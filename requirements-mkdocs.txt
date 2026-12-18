@@ -1,0 +1,6 @@
+# Fallback builder: MkDocs + Material for MkDocs reading the same mkdocs.yml (runs the hooks in tools/mkdocs_hooks/).
+#   NO_MKDOCS_2_WARNING=1 mkdocs build --clean && python3 tools/postbuild_links.py
+# Main builder: Zensical, see requirements-docs.txt.
+mkdocs>=1.6,<2
+mkdocs-material>=9.5
+mkdocs-jupyter>=0.25

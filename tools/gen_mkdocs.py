@@ -114,12 +114,21 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      # keep Cyrillic in heading ids («## 0. Що таке патерн» → #0-що-таке-патерн), as the book's links expect;
+      # the default slugify drops non-ASCII letters (→ #0, #_1)
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/notebooks.css
 extra_javascript:
   - javascripts/sidebars.js
 
+# Two builders read this file. Zensical (main) ignores `hooks:` and the search options below:
+# after `zensical build` run tools/postbuild_links.py (it does notebook_links.py's job).
+# MkDocs (fallback, requirements-mkdocs.txt) runs the hooks; postbuild_links.py then changes nothing.
 hooks:
   - tools/mkdocs_hooks/uk_search.py
   - tools/mkdocs_hooks/notebook_links.py
