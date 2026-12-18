@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Відкрита книга українською: аналіз даних з pandas, візуалізація, DuckDB і дашборди на реальних українських датасетах.">
+        <meta name="description" content="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.">
       
       
         <meta name="author" content="Viktor Nikoriak">
       
       
-        <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-pandas/01_pandas_foundation/">
+        <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-visualization/01_pandas_foundation/">
       
       
         <link rel="prev" href="..">
@@ -29,7 +29,7 @@
     
     
       
-        <title>📊 Pandas — Фундамент аналізу даних - Data Science з pandas — Viktor Nikoriak</title>
+        <title>📊 Pandas — Фундамент аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak</title>
       
     
     
@@ -96,7 +96,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href=".." title="Data Science з pandas — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science з pandas — Viktor Nikoriak" data-md-component="logo">
+    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -110,7 +110,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Data Science з pandas — Viktor Nikoriak
+            Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -198,13 +198,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/NikoriakViktor/data-science-pandas" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    NikoriakViktor/data-science-pandas
+    NikoriakViktor/data-science-visualization
   </div>
 </a>
       </div>
@@ -459,23 +459,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Data Science з pandas — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science з pandas — Viktor Nikoriak" data-md-component="logo">
+    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Data Science з pandas — Viktor Nikoriak
+    Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/NikoriakViktor/data-science-pandas" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    NikoriakViktor/data-science-pandas
+    NikoriakViktor/data-science-visualization
   </div>
 </a>
     </div>
@@ -2097,7 +2097,7 @@
 
 
   
-    <a href="https://github.com/NikoriakViktor/data-science-pandas/edit/main/docs/01_pandas_foundation.ipynb" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/01_pandas_foundation.ipynb" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2331,7 +2331,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a href="https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/01_pandas_foundation.ipynb" target="_parent"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
+<p><a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/01_pandas_foundation.ipynb" target="_parent"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
 </div>
 </div>
 </div>
@@ -2358,16 +2358,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># ☁️ Colab / новий комп'ютер: завантажити дані книги (папку data/) й встановити пакети</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="n">REPO</span> <span class="o">=</span> <span class="s2">"https://github.com/NikoriakViktor/data-science-pandas.git"</span>
+<span class="n">REPO</span> <span class="o">=</span> <span class="s2">"https://github.com/NikoriakViktor/data-science-visualization.git"</span>
 <span class="c1"># Ноутбуки лежать у docs/, дані — у data/ в корені репозиторію книги.</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"data"</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">".."</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)):</span>      <span class="c1"># локально: ноутбук відкрито з папки docs/</span>
         <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">".."</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>                                               <span class="c1"># Colab або окрема папка: завантажити лише data/</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"data-science-pandas"</span><span class="p">):</span>
-            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"clone"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="s2">"--depth"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"--filter=blob:none"</span><span class="p">,</span> <span class="s2">"--sparse"</span><span class="p">,</span> <span class="n">REPO</span><span class="p">,</span> <span class="s2">"data-science-pandas"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"-C"</span><span class="p">,</span> <span class="s2">"data-science-pandas"</span><span class="p">,</span> <span class="s2">"sparse-checkout"</span><span class="p">,</span> <span class="s2">"set"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"data-science-pandas"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"data-science-visualization"</span><span class="p">):</span>
+            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"clone"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="s2">"--depth"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"--filter=blob:none"</span><span class="p">,</span> <span class="s2">"--sparse"</span><span class="p">,</span> <span class="n">REPO</span><span class="p">,</span> <span class="s2">"data-science-visualization"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"-C"</span><span class="p">,</span> <span class="s2">"data-science-visualization"</span><span class="p">,</span> <span class="s2">"sparse-checkout"</span><span class="p">,</span> <span class="s2">"set"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"data-science-visualization"</span><span class="p">)</span>
 
 <span class="n">packages</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pandas"</span><span class="p">:</span> <span class="s2">"pandas"</span><span class="p">,</span> <span class="s2">"matplotlib"</span><span class="p">:</span> <span class="s2">"matplotlib"</span><span class="p">,</span> <span class="s2">"seaborn"</span><span class="p">:</span> <span class="s2">"seaborn"</span><span class="p">,</span> <span class="s2">"plotly"</span><span class="p">:</span> <span class="s2">"plotly"</span><span class="p">,</span>
             <span class="s2">"scipy"</span><span class="p">:</span> <span class="s2">"scipy"</span><span class="p">,</span> <span class="s2">"pyarrow"</span><span class="p">:</span> <span class="s2">"pyarrow"</span><span class="p">}</span>
@@ -2379,16 +2379,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <div class="clipboard-copy-txt" id="cell-1"># ☁️ Colab / новий комп'ютер: завантажити дані книги (папку data/) й встановити пакети
 import importlib.util, os, subprocess, sys
 
-REPO = "https://github.com/NikoriakViktor/data-science-pandas.git"
+REPO = "https://github.com/NikoriakViktor/data-science-visualization.git"
 # Ноутбуки лежать у docs/, дані — у data/ в корені репозиторію книги.
 if not os.path.isdir("data"):
     if os.path.isdir(os.path.join("..", "data")):      # локально: ноутбук відкрито з папки docs/
         os.chdir("..")
     else:                                               # Colab або окрема папка: завантажити лише data/
-        if not os.path.isdir("data-science-pandas"):
-            subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", REPO, "data-science-pandas"], check=True)
-            subprocess.run(["git", "-C", "data-science-pandas", "sparse-checkout", "set", "data"], check=True)
-        os.chdir("data-science-pandas")
+        if not os.path.isdir("data-science-visualization"):
+            subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", REPO, "data-science-visualization"], check=True)
+            subprocess.run(["git", "-C", "data-science-visualization", "sparse-checkout", "set", "data"], check=True)
+        os.chdir("data-science-visualization")
 
 packages = {"pandas": "pandas", "matplotlib": "matplotlib", "seaborn": "seaborn", "plotly": "plotly",
             "scipy": "scipy", "pyarrow": "pyarrow"}
@@ -2407,7 +2407,7 @@ print("папка:", os.getcwd(), "| даних:", len(os.listdir("data")))</div
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>папка: C:\Users\user\data-science-pandas | даних: 12
+<pre>папка: C:\Users\user\data-science-visualization | даних: 12
 </pre>
 </div>
 </div>
@@ -7826,9 +7826,9 @@ Name: зміна_рік_%, dtype: float64
 </tr>
 </tbody>
 </table>
-<h3 id="">Наступний крок<a class="anchor-link" href="#">¶</a></h3><p>У наступному ноутбуці — <a href="https://github.com/NikoriakViktor/data-science-pandas/blob/main/docs/02_matplotlib.ipynb">Matplotlib</a> — ми візуалізуємо ці дані через <strong>Matplotlib та Plotly</strong></p>
+<h3 id="">Наступний крок<a class="anchor-link" href="#">¶</a></h3><p>У наступному ноутбуці — <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb">Matplotlib</a> — ми візуалізуємо ці дані через <strong>Matplotlib та Plotly</strong></p>
 <hr/>
-<p><em>📚 Data Science з pandas · Data Analysis &amp; Visualization</em></p>
+<p><em>📚 Data Science і візуалізація · Data Analysis &amp; Visualization</em></p>
 </div>
 </div>
 </div>

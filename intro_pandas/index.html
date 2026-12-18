@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Відкрита книга українською: аналіз даних з pandas, візуалізація, DuckDB і дашборди на реальних українських датасетах.">
+        <meta name="description" content="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.">
       
       
         <meta name="author" content="Viktor Nikoriak">
       
       
-        <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-pandas/intro_pandas/">
+        <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-visualization/intro_pandas/">
       
       
         <link rel="prev" href="../intro_duckdb/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science з pandas — Viktor Nikoriak</title>
+        <title>Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak</title>
       
     
     
@@ -96,7 +96,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href=".." title="Data Science з pandas — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science з pandas — Viktor Nikoriak" data-md-component="logo">
+    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -110,7 +110,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Data Science з pandas — Viktor Nikoriak
+            Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -198,13 +198,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/NikoriakViktor/data-science-pandas" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    NikoriakViktor/data-science-pandas
+    NikoriakViktor/data-science-visualization
   </div>
 </a>
       </div>
@@ -459,23 +459,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Data Science з pandas — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science з pandas — Viktor Nikoriak" data-md-component="logo">
+    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Data Science з pandas — Viktor Nikoriak
+    Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/NikoriakViktor/data-science-pandas" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    NikoriakViktor/data-science-pandas
+    NikoriakViktor/data-science-visualization
   </div>
 </a>
     </div>
@@ -1497,7 +1497,7 @@
 
 
   
-    <a href="https://github.com/NikoriakViktor/data-science-pandas/edit/main/docs/intro_pandas.md" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/intro_pandas.md" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1545,22 +1545,22 @@
 <tbody>
 <tr>
 <td>1</td>
-<td><a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/01_pandas_foundation.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td><a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/01_pandas_foundation.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
 <td>DataFrame, типи й пам'ять, <code>read_csv</code>, <code>loc</code>/<code>query</code>, <code>groupby</code>, дати й <code>resample</code>, <code>merge</code>/<code>concat</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/02_matplotlib.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td><a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
 <td>Figure і Axes, line / bar / histogram, subplots, стилі</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/03_seaborn_plotly.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td><a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
 <td>boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/04_real_datasets.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td><a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
 <td>«брудний» CSV Держстату, зарплата проти хліба, <code>pivot</code>, порти й <code>resample</code>, ціни у світі</td>
 </tr>
 <tr>
@@ -1584,7 +1584,7 @@
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Звідки дані</p>
-<p>Файли в <a href="https://github.com/NikoriakViktor/data-science-pandas/tree/main/data"><code>data/</code></a> завантажено у вересні 2026 року: <strong>HDX</strong> (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; <strong>data.gov.ua</strong> — зарплати Держстату. Ліцензії й описи — у <a href="https://github.com/NikoriakViktor/data-science-pandas/blob/main/data/README.md"><code>data/README.md</code></a>. У Colab перша клітинка кожного ноутбука завантажує папку <code>data/</code> з репозиторію книги.</p>
+<p>Файли в <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a> завантажено у вересні 2026 року: <strong>HDX</strong> (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; <strong>data.gov.ua</strong> — зарплати Держстату. Ліцензії й описи — у <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md"><code>data/README.md</code></a>. У Colab перша клітинка кожного ноутбука завантажує папку <code>data/</code> з репозиторію книги.</p>
 </div>
 <h2 id="_1">Пригадай<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1991,11 +1991,11 @@
 <p><strong>Dash</strong> — фреймворк для аналітичних вебзастосунків на Python: інтерфейс описується Python-об'єктами (<code>html.Div</code>, <code>dcc.Graph</code>, <code>dcc.Dropdown</code>), а реакція на дії користувача — <strong>callbacks</strong>: функції, які Dash викликає, коли змінюється вхід. Під капотом — Flask (сервер) і React (браузер). Теорія — у довіднику <a href="../reference/dash_architecture/">«Архітектура Dash»</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Код застосунку</p>
-<p>Повний код лежить у <a href="https://github.com/NikoriakViktor/data-science-pandas/tree/main/projects/dash_api"><code>projects/dash_api/</code></a>. Дані він бере з теки <code>data/</code> у корені репозиторію.</p>
+<p>Повний код лежить у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_api"><code>projects/dash_api/</code></a>. Дані він бере з теки <code>data/</code> у корені репозиторію.</p>
 </div>
 <p>Запуск:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git clone https://github.com/NikoriakViktor/data-science-pandas.git
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>cd data-science-pandas
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git clone https://github.com/NikoriakViktor/data-science-visualization.git
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>cd data-science-visualization
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>pip install -r requirements.txt
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>cd projects/dash_api
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>python app.py            # → http://localhost:8055
@@ -2205,7 +2205,7 @@
 </ul>
 <h2 id="_9">Документація і джерела<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ноутбуки: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; дані — <a href="https://github.com/NikoriakViktor/data-science-pandas/tree/main/data"><code>data/</code></a>.</li>
+<li>Ноутбуки: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; дані — <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>.</li>
 <li>pandas: <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a>, <a href="https://pandas.pydata.org/docs/user_guide/groupby.html">Group by: split-apply-combine</a>, <a href="https://pandas.pydata.org/docs/user_guide/reshaping.html">Reshaping and pivot tables</a>, <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series</a>, <a href="https://pandas.pydata.org/docs/user_guide/merging.html">Merge, join, concatenate</a></li>
 <li>Сторітелінг: Cole Nussbaumer Knaflic, <em>Storytelling with Data: Let's Practice!</em> (Wiley, 2019) — контекст і Big Idea (розд. 1), вибір візуалу (2), прибирання зайвого (3), фокус уваги (4), заголовки-висновки й наративна дуга (5–6); сайт <a href="https://www.storytellingwithdata.com/">storytellingwithdata.com</a></li>
 <li><a href="https://matplotlib.org/stable/users/index.html">Matplotlib</a>, <a href="https://seaborn.pydata.org/tutorial.html">seaborn</a>, <a href="https://plotly.com/python/plotly-express/">Plotly Express</a>, <a href="https://dash.plotly.com/">Dash</a></li>
