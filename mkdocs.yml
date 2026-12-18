@@ -1,0 +1,106 @@
+site_name: Data Science з pandas — Viktor Nikoriak
+site_description: "Відкрита книга українською: аналіз даних з pandas, візуалізація, DuckDB і дашборди на реальних українських датасетах."
+site_author: Viktor Nikoriak
+site_url: https://nikoriakviktor.github.io/data-science-pandas/
+repo_url: https://github.com/NikoriakViktor/data-science-pandas
+repo_name: NikoriakViktor/data-science-pandas
+edit_uri: edit/main/docs/
+copyright: "© 2026 Viktor Nikoriak · текст — CC BY 4.0, код — MIT"
+docs_dir: docs
+
+theme:
+  name: material
+  language: uk
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Темна тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Світла тема
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/sidebars.js
+
+hooks:
+  - tools/mkdocs_hooks/uk_search.py
+  - tools/mkdocs_hooks/notebook_links.py
+
+plugins:
+  - search:
+      lang: en
+      pipeline: [stemmer, stopWordFilter, trimmer]
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      include_source: true
+      execute: false
+      include_requirejs: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NikoriakViktor
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+
+nav:
+  - Про книгу: index.md
+  - ./index.md
+  - "Pandas — Фундамент аналізу даних": 01_pandas_foundation.ipynb
+  - "Matplotlib — Візуальний фундамент": 02_matplotlib.ipynb
+  - "Seaborn + Plotly — Сучасна аналітична візуалізація": 03_seaborn_plotly.ipynb
+  - "Додаткові датасети: реальні дані, реальні проблеми": 04_real_datasets.ipynb
+  - "DuckDB і data lake: патерни зберігання та аналізу даних": 05_duckdb_data_lake.ipynb
+  - "DuckDB, Apache Parquet та архітектура Data Lake": duckdb_parquet_datalake.md
+  - "DuckDB і data lake: патерни зберігання та аналізу даних": intro_duckdb.md
+  - "Аналіз даних з pandas: графіки, сторітелінг і Dash": intro_pandas.md
+  - "Довідник":
+    - "Dash: Архітектура, Layout і Callbacks": reference/dash_architecture.md
+    - "Основи Data Analytics: Патерни, Мислення та Структура": reference/data_analytics.md
+    - "Довідник: Streamlit — веб-інтерфейс на Python": reference/streamlit.md
+    - "Streamlit від нуля: будуємо Bistro Analytics крок за кроком": reference/streamlit_zero_to_hero.md

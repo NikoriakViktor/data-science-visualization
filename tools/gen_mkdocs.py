@@ -1,0 +1,150 @@
+"""Generate mkdocs.yml (with nav from page titles) for a book. Usage: python tools/gen_mkdocs.py .  (run from the repo root after adding or renaming pages)"""
+import json, re, sys
+from pathlib import Path
+
+root = Path(sys.argv[1]); docs = root / "docs"
+BOOKS = {
+ "python-fundamentals": dict(
+   name="Основи Python — Viktor Nikoriak",
+   desc="Відкрита книга українською: Python від першої програми до ООП, алгоритмів і конкурентності. Інтерактивні схеми та ноутбуки Google Colab.",
+   parts=[("Початок роботи", "01_start"), ("Основи мови", "02_basics"), ("Функції", "03_functions"),
+          ("Програма: модулі, помилки, файли, тести", "04_program"), ("ООП і патерни", "05_oop"),
+          ("Алгоритми та структури даних", "06_algorithms"), ("Конкурентність", "07_concurrency"),
+          ("Інтерактивні схеми", "interactive"), ("Довідник", "reference")]),
+ "data-science-pandas": dict(
+   name="Data Science з pandas — Viktor Nikoriak",
+   desc="Відкрита книга українською: аналіз даних з pandas, візуалізація, DuckDB і дашборди на реальних українських датасетах.",
+   parts=None),
+}
+cfg = BOOKS[root.name]
+SUB = {"projects": "Практичні завдання", "patterns": "Патерни (текстові версії схем)", "diagrams": "Діаграми",
+       "python_core": "Python Core", "reference": "Довідник", "interactive": "Інтерактивні схеми"}
+
+def title(p: Path) -> str:
+    if p.suffix == ".ipynb":
+        nb = json.loads(p.read_text(encoding="utf-8"))
+        text = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "markdown")
+    else:
+        text = p.read_text(encoding="utf-8")
+    m = re.search(r"^#\s+(.+)$", text, re.M)
+    t = m.group(1) if m else p.stem.replace("_", " ")
+    t = re.sub(r"[`*]", "", t)
+    t = re.sub(r"^[^\wА-Яа-яІіЇїЄєҐґ(]+", "", t).strip()   # leading emoji
+    return t.replace('"', "'")
+
+def entries(folder: Path, indent: int):
+    out = []; pad = " " * indent
+    idx = folder / "index.md"
+    if idx.exists(): out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')
+    ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
+                          "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"]}
+    order = ORDER.get(folder.name, [])
+    key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
+    for p in sorted(folder.iterdir(), key=key):
+        if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md":
+            out.append(f'{pad}- "{title(p)}": {p.relative_to(docs).as_posix()}')
+    for p in sorted(folder.iterdir()):
+        if p.is_dir() and any(q.suffix in (".md", ".ipynb") for q in p.rglob("*")) and p.name not in ("img", "stylesheets", "javascripts", "classes"):
+            out.append(f'{pad}- "{SUB.get(p.name, p.name)}":'); out += entries(p, indent + 2)
+    return out
+
+nav = ["nav:", "  - Про книгу: index.md"]
+if cfg["parts"]:
+    for label, d in cfg["parts"]:
+        nav.append(f'  - "{label}":'); nav += entries(docs / d, 4)
+else:
+    nav += [l for l in entries(docs, 2) if not l.strip().startswith("- index.md")]
+repo = root.name
+yml = f"""site_name: {cfg['name']}
+site_description: "{cfg['desc']}"
+site_author: Viktor Nikoriak
+site_url: https://nikoriakviktor.github.io/{repo}/
+repo_url: https://github.com/NikoriakViktor/{repo}
+repo_name: NikoriakViktor/{repo}
+edit_uri: edit/main/docs/
+copyright: "© 2026 Viktor Nikoriak · текст — CC BY 4.0, код — MIT"
+docs_dir: docs
+
+theme:
+  name: material
+  language: uk
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Темна тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Світла тема
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/sidebars.js
+
+hooks:
+  - tools/mkdocs_hooks/uk_search.py
+  - tools/mkdocs_hooks/notebook_links.py
+
+plugins:
+  - search:
+      lang: en
+      pipeline: [stemmer, stopWordFilter, trimmer]
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      include_source: true
+      execute: false
+      include_requirejs: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NikoriakViktor
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+
+"""
+(root / "mkdocs.yml").write_text(yml + "\n".join(nav) + "\n", encoding="utf-8")
+print("\n".join(nav))
