@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="uk" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-visualization/duckdb_parquet_datalake/">
       
       
+      
+      
         <link rel="prev" href="../05_duckdb_data_lake/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -33,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -50,14 +60,16 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="../stylesheets/notebooks.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -78,14 +90,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#duckdb-apache-parquet-data-lake" class="md-skip">
-          Перейти до змісту
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Перейти до змісту
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -96,15 +105,16 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+    <a href="./.." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навігація</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -158,57 +168,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Шукати</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Пошук" placeholder="Пошук" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Шукати">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Очистити" aria-label="Очистити" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Пошук розпочато
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Шукати">
+  <button type="button" class="md-search__button">
+    Шукати
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/data-science-visualization
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -229,11 +211,8 @@
   
   
     <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
+      <a href="./.." class="md-tabs__link">
         
-  
-  
-    
   
   Про книгу
 
@@ -248,11 +227,8 @@
   
   
     <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
+      <a href="./.." class="md-tabs__link">
         
-  
-  
-    
   
   Про книгу
 
@@ -270,10 +246,7 @@
       <a href="../01_pandas_foundation/" class="md-tabs__link">
         
   
-  
-    
-  
-  📊 Pandas — Фундамент аналізу даних
+  Pandas — Фундамент аналізу даних
 
       </a>
     </li>
@@ -289,10 +262,7 @@
       <a href="../02_matplotlib/" class="md-tabs__link">
         
   
-  
-    
-  
-  📈 Matplotlib — Візуальний фундамент
+  Matplotlib — Візуальний фундамент
 
       </a>
     </li>
@@ -308,10 +278,7 @@
       <a href="../03_seaborn_plotly/" class="md-tabs__link">
         
   
-  
-    
-  
-  🔬 Seaborn + Plotly — Сучасна аналітична візуалізація
+  Seaborn + Plotly — Сучасна аналітична візуалізація
 
       </a>
     </li>
@@ -327,10 +294,7 @@
       <a href="../04_real_datasets/" class="md-tabs__link">
         
   
-  
-    
-  
-  🧪 Додаткові датасети: реальні дані, реальні проблеми
+  Додаткові датасети: реальні дані, реальні проблеми
 
       </a>
     </li>
@@ -346,10 +310,7 @@
       <a href="../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  
-    
-  
-  🦆 DuckDB і data lake: патерни зберігання та аналізу даних
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
       </a>
     </li>
@@ -364,11 +325,8 @@
   
   
     <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
+      <a href="././" class="md-tabs__link">
         
-  
-  
-    
   
   DuckDB, Apache Parquet та архітектура Data Lake
 
@@ -386,9 +344,6 @@
       <a href="../intro_duckdb/" class="md-tabs__link">
         
   
-  
-    
-  
   DuckDB і data lake: патерни зберігання та аналізу даних
 
       </a>
@@ -405,9 +360,6 @@
       <a href="../intro_pandas/" class="md-tabs__link">
         
   
-  
-    
-  
   Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
@@ -421,13 +373,23 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../reference/dash_architecture/" class="md-tabs__link">
           
-  
-  
-    
   
   Довідник
 
@@ -459,10 +421,10 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+    <a href="./.." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
@@ -472,7 +434,7 @@
       <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/data-science-visualization
@@ -489,15 +451,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Про книгу
-  
+  Про книгу
 
     
   </span>
@@ -516,15 +477,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Про книгу
-  
+  Про книгу
 
     
   </span>
@@ -550,8 +510,7 @@
   <span class="md-ellipsis">
     
   
-    📊 Pandas — Фундамент аналізу даних
-  
+  Pandas — Фундамент аналізу даних
 
     
   </span>
@@ -577,8 +536,7 @@
   <span class="md-ellipsis">
     
   
-    📈 Matplotlib — Візуальний фундамент
-  
+  Matplotlib — Візуальний фундамент
 
     
   </span>
@@ -604,8 +562,7 @@
   <span class="md-ellipsis">
     
   
-    🔬 Seaborn + Plotly — Сучасна аналітична візуалізація
-  
+  Seaborn + Plotly — Сучасна аналітична візуалізація
 
     
   </span>
@@ -631,8 +588,7 @@
   <span class="md-ellipsis">
     
   
-    🧪 Додаткові датасети: реальні дані, реальні проблеми
-  
+  Додаткові датасети: реальні дані, реальні проблеми
 
     
   </span>
@@ -658,8 +614,7 @@
   <span class="md-ellipsis">
     
   
-    🦆 DuckDB і data lake: патерни зберігання та аналізу даних
-  
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
     
   </span>
@@ -681,7 +636,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -694,8 +649,7 @@
   <span class="md-ellipsis">
     
   
-    DuckDB, Apache Parquet та архітектура Data Lake
-  
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -705,15 +659,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    DuckDB, Apache Parquet та архітектура Data Lake
-  
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -723,6 +676,7 @@
       </a>
       
         
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Зміст">
   
@@ -738,11 +692,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-duckdb" class="md-nav__link">
+  <a href="#1-що-таке-duckdb-і-яку-проблему-він-вирішує" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Що таке DuckDB і яку проблему він вирішує
-      
+      </span>
     </span>
   </a>
   
@@ -751,31 +705,31 @@
         <li class="md-nav__item">
   <a href="#2-oltp-vs-olap-duckdb-vs-postgresql" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. OLTP vs OLAP: DuckDB vs PostgreSQL
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-колонкове-зберігання--чому-це-швидко" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Колонкове зберігання — чому це швидко
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-duckdb" class="md-nav__link">
+  <a href="#4-архітектура-duckdb--внутрішній-пайплайн" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. Архітектура DuckDB — внутрішній пайплайн
-      
+      </span>
     </span>
   </a>
   
@@ -783,11 +737,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#ключові-компоненти" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ключові компоненти:
-      
+      </span>
     </span>
   </a>
   
@@ -799,33 +753,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-vectorized-execution" class="md-nav__link">
+  <a href="#5-векторизоване-виконання-vectorized-execution" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Векторизоване виконання (Vectorized Execution)
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-scan-filter-aggregate" class="md-nav__link">
+  <a href="#6-пайплайн-виконання-запиту-scan--filter--aggregate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Пайплайн виконання запиту: SCAN → FILTER → AGGREGATE
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-apache-parquet" class="md-nav__link">
+  <a href="#7-apache-parquet--формат-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Apache Parquet — формат файлів
-      
+      </span>
     </span>
   </a>
   
@@ -833,22 +787,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#parquet" class="md-nav__link">
+  <a href="#ієрархічна-структура-parquet-файлу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ієрархічна структура Parquet файлу
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#parquet_1" class="md-nav__link">
+  <a href="#ключові-концепції-parquet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ключові концепції Parquet:
-      
+      </span>
     </span>
   </a>
   
@@ -860,11 +814,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-parquet-predicate-pushdown-column-pruning" class="md-nav__link">
+  <a href="#8-оптимізації-parquet-predicate-pushdown-і-column-pruning" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. Оптимізації Parquet: Predicate Pushdown і Column Pruning
-      
+      </span>
     </span>
   </a>
   
@@ -872,11 +826,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#кодування-та-стиснення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Кодування та стиснення
-      
+      </span>
     </span>
   </a>
   
@@ -888,11 +842,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-data-lake-duckdb" class="md-nav__link">
+  <a href="#9-архітектура-data-lake-з-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. Архітектура Data Lake з DuckDB
-      
+      </span>
     </span>
   </a>
   
@@ -900,11 +854,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#duckdb-data-lake" class="md-nav__link">
+  <a href="#як-duckdb-взаємодіє-з-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як DuckDB взаємодіє з Data Lake
-      
+      </span>
     </span>
   </a>
   
@@ -916,11 +870,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-sql-duckdb" class="md-nav__link">
+  <a href="#10-основні-sql-запити-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Основні SQL-запити DuckDB
-      
+      </span>
     </span>
   </a>
   
@@ -928,77 +882,77 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#читання-файлів-на-льоту" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Читання файлів "на льоту"
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#створення-таблиць-та-імпорт" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Створення таблиць та імпорт
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#eda" class="md-nav__link">
+  <a href="#розвідувальний-аналіз-eda" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Розвідувальний аналіз (EDA)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#group-by-all-filter" class="md-nav__link">
+  <a href="#group-by-all-і-filter-у-агрегаціях" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         GROUP BY ALL і FILTER у агрегаціях
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#asof-join" class="md-nav__link">
+  <a href="#asof-join-для-часових-рядів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ASOF JOIN для часових рядів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#window-functions" class="md-nav__link">
+  <a href="#віконні-функції-window-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Віконні функції (Window Functions)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#експорт-результатів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Експорт результатів
-      
+      </span>
     </span>
   </a>
   
@@ -1010,11 +964,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-duckdb-python-data-science" class="md-nav__link">
+  <a href="#11-duckdb-в-екосистемі-python--data-science" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         11. DuckDB в екосистемі Python / Data Science
-      
+      </span>
     </span>
   </a>
   
@@ -1023,9 +977,9 @@
         <li class="md-nav__item">
   <a href="#12-data-lake-schema-on-read-vs-schema-on-write" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         12. Data Lake: Schema-on-Read vs Schema-on-Write
-      
+      </span>
     </span>
   </a>
   
@@ -1033,11 +987,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#дві-парадигми-зберігання-та-обробки-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Дві парадигми зберігання та обробки даних
-      
+      </span>
     </span>
   </a>
   
@@ -1049,11 +1003,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-duckdb-vs" class="md-nav__link">
+  <a href="#13-duckdb-vs-традиційна-бд-практичне-порівняння" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         13. DuckDB vs Традиційна БД: практичне порівняння
-      
+      </span>
     </span>
   </a>
   
@@ -1061,22 +1015,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#schema-on-write-etl" class="md-nav__link">
+  <a href="#традиційний-підхід-schema-on-write--etl" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Традиційний підхід (Schema-on-Write / ETL)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#duckdb-data-lake-schema-on-read-elt" class="md-nav__link">
+  <a href="#duckdb-data-lake-підхід-schema-on-read--elt" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DuckDB Data Lake підхід (Schema-on-Read / ELT)
-      
+      </span>
     </span>
   </a>
   
@@ -1088,33 +1042,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-glob-views-data-lake" class="md-nav__link">
+  <a href="#14-glob-патерни-та-views-над-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         14. Glob-патерни та Views над Data Lake
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-data-lake" class="md-nav__link">
+  <a href="#15-data-lake--детально" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         15. Data Lake — детально
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#16-medallion-architecture" class="md-nav__link">
+  <a href="#16-medallion-architecture-архітектура-медальйон" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         16. Medallion Architecture (Архітектура Медальйон)
-      
+      </span>
     </span>
   </a>
   
@@ -1122,11 +1076,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#характеристики-кожного-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Характеристики кожного шару:
-      
+      </span>
     </span>
   </a>
   
@@ -1138,33 +1092,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#17-data-swamp" class="md-nav__link">
+  <a href="#17-data-swamp--болото-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         17. Data Swamp — «Болото даних»
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-data-lake" class="md-nav__link">
+  <a href="#18-сценарії-використання-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         18. Сценарії використання Data Lake
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#19-data-lakehouse" class="md-nav__link">
+  <a href="#19-data-lakehouse--гібридна-архітектура" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         19. Data Lakehouse — гібридна архітектура
-      
+      </span>
     </span>
   </a>
   
@@ -1172,44 +1126,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#як-це-працює-технічно" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як це працює технічно
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#parquet_2" class="md-nav__link">
+  <a href="#що-додає-транзакційний-шар-до-parquet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що додає транзакційний шар до Parquet:
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#lakehouse" class="md-nav__link">
+  <a href="#переваги-lakehouse" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Переваги Lakehouse:
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#порівняння-архітектур" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Порівняння архітектур:
-      
+      </span>
     </span>
   </a>
   
@@ -1221,11 +1175,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#20-parquet" class="md-nav__link">
+  <a href="#20-як-правильно-будувати-каталоги-parquet-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         20. Як правильно будувати каталоги Parquet файлів
-      
+      </span>
     </span>
   </a>
   
@@ -1233,44 +1187,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hive-style" class="md-nav__link">
+  <a href="#hive-style-партиціонування--основа-ефективного-доступу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Hive-style партиціонування — основа ефективного доступу
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#принципи-вибору-колонок-для-партиціонування" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Принципи вибору колонок для партиціонування
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#оптимальний-розмір-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Оптимальний розмір файлів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#рекомендована-структура-директорій-для-різних-сценаріїв" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рекомендована структура директорій для різних сценаріїв
-      
+      </span>
     </span>
   </a>
   
@@ -1278,33 +1232,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#сценарій-1-логи--події-часто-фільтруємо-за-датою" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 1: Логи / події (часто фільтруємо за датою)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-" class="md-nav__link">
+  <a href="#сценарій-2-мульти-тенантні-дані-фільтр-за-клієнтом-і-датою" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 2: Мульти-тенантні дані (фільтр за клієнтом і датою)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-iot" class="md-nav__link">
+  <a href="#сценарій-3-iot--часові-ряди-висока-частота-запису" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 3: IoT / часові ряди (висока частота запису)
-      
+      </span>
     </span>
   </a>
   
@@ -1316,22 +1270,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#medallion-hive-partitioning" class="md-nav__link">
+  <a href="#повна-архітектура-каталогу-medallion--hive-partitioning" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Повна архітектура каталогу: Medallion + Hive Partitioning
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#duckdb" class="md-nav__link">
+  <a href="#duckdb-читання-партиціонованого-каталогу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DuckDB: читання партиціонованого каталогу
-      
+      </span>
     </span>
   </a>
   
@@ -1343,11 +1297,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#21-medallion-architecture" class="md-nav__link">
+  <a href="#21-medallion-architecture-погляд-архітектора" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         21. Medallion Architecture: погляд архітектора
-      
+      </span>
     </span>
   </a>
   
@@ -1355,22 +1309,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#детальна-схема-потоків-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Детальна схема потоків даних
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#що-відбувається-на-кожному-шарі--детально" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що відбувається на кожному шарі — детально
-      
+      </span>
     </span>
   </a>
   
@@ -1378,33 +1332,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bronze" class="md-nav__link">
+  <a href="#bronze-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Bronze: правила шару
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#silver" class="md-nav__link">
+  <a href="#silver-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Silver: правила шару
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#gold" class="md-nav__link">
+  <a href="#gold-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Gold: правила шару
-      
+      </span>
     </span>
   </a>
   
@@ -1416,11 +1370,11 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#10-gb-10-pb" class="md-nav__link">
+  <a href="#масштабованість-від-10-gb-до-10-pb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Масштабованість: від 10 GB до 10 PB
-      
+      </span>
     </span>
   </a>
   
@@ -1432,11 +1386,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-обмеження-та-антипатерни" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         22. Обмеження та антипатерни
-      
+      </span>
     </span>
   </a>
   
@@ -1444,66 +1398,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#duckdb_1" class="md-nav__link">
+  <a href="#критичні-обмеження-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Критичні обмеження DuckDB
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#антипатерни-партиціонування" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Антипатерни партиціонування
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#small-files-duckdb" class="md-nav__link">
+  <a href="#рецепт-компактування-small-files-через-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: компактування small files через DuckDB
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#silver-bronze" class="md-nav__link">
+  <a href="#рецепт-повна-побудова-silver-шару-з-bronze" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: повна побудова Silver шару з Bronze
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#gold_1" class="md-nav__link">
+  <a href="#рецепт-gold-шар--агрегована-аналітика" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: Gold шар — агрегована аналітика
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#вибір-кодека-стиснення-залежно-від-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Вибір кодека стиснення залежно від шару
-      
+      </span>
     </span>
   </a>
   
@@ -1515,11 +1469,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#підсумок" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Підсумок
-      
+      </span>
     </span>
   </a>
   
@@ -1547,8 +1501,7 @@
   <span class="md-ellipsis">
     
   
-    DuckDB і data lake: патерни зберігання та аналізу даних
-  
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
     
   </span>
@@ -1574,8 +1527,7 @@
   <span class="md-ellipsis">
     
   
-    Аналіз даних з pandas: графіки, сторітелінг і Dash
-  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -1627,8 +1579,7 @@
   <span class="md-ellipsis">
     
   
-    Довідник
-  
+  Довідник
 
     
   </span>
@@ -1638,19 +1589,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Довідник
-  
+  Довідник
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1663,8 +1614,7 @@
   <span class="md-ellipsis">
     
   
-    Dash: Архітектура, Layout і Callbacks
-  
+  Dash: Архітектура, Layout і Callbacks
 
     
   </span>
@@ -1675,10 +1625,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1691,8 +1641,7 @@
   <span class="md-ellipsis">
     
   
-    Основи Data Analytics: Патерни, Мислення та Структура
-  
+  Основи Data Analytics: Патерни, Мислення та Структура
 
     
   </span>
@@ -1703,10 +1652,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1719,8 +1668,7 @@
   <span class="md-ellipsis">
     
   
-    Довідник: Streamlit — веб-інтерфейс на Python
-  
+  Довідник: Streamlit — веб-інтерфейс на Python
 
     
   </span>
@@ -1731,10 +1679,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1747,8 +1695,7 @@
   <span class="md-ellipsis">
     
   
-    Streamlit від нуля: будуємо Bistro Analytics крок за кроком
-  
+  Streamlit від нуля: будуємо Bistro Analytics крок за кроком
 
     
   </span>
@@ -1759,10 +1706,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1778,8 +1726,22 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Зміст">
   
@@ -1795,11 +1757,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-duckdb" class="md-nav__link">
+  <a href="#1-що-таке-duckdb-і-яку-проблему-він-вирішує" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Що таке DuckDB і яку проблему він вирішує
-      
+      </span>
     </span>
   </a>
   
@@ -1808,31 +1770,31 @@
         <li class="md-nav__item">
   <a href="#2-oltp-vs-olap-duckdb-vs-postgresql" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. OLTP vs OLAP: DuckDB vs PostgreSQL
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-колонкове-зберігання--чому-це-швидко" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Колонкове зберігання — чому це швидко
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-duckdb" class="md-nav__link">
+  <a href="#4-архітектура-duckdb--внутрішній-пайплайн" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. Архітектура DuckDB — внутрішній пайплайн
-      
+      </span>
     </span>
   </a>
   
@@ -1840,11 +1802,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#ключові-компоненти" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ключові компоненти:
-      
+      </span>
     </span>
   </a>
   
@@ -1856,33 +1818,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-vectorized-execution" class="md-nav__link">
+  <a href="#5-векторизоване-виконання-vectorized-execution" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Векторизоване виконання (Vectorized Execution)
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-scan-filter-aggregate" class="md-nav__link">
+  <a href="#6-пайплайн-виконання-запиту-scan--filter--aggregate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Пайплайн виконання запиту: SCAN → FILTER → AGGREGATE
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-apache-parquet" class="md-nav__link">
+  <a href="#7-apache-parquet--формат-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Apache Parquet — формат файлів
-      
+      </span>
     </span>
   </a>
   
@@ -1890,22 +1852,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#parquet" class="md-nav__link">
+  <a href="#ієрархічна-структура-parquet-файлу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ієрархічна структура Parquet файлу
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#parquet_1" class="md-nav__link">
+  <a href="#ключові-концепції-parquet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ключові концепції Parquet:
-      
+      </span>
     </span>
   </a>
   
@@ -1917,11 +1879,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-parquet-predicate-pushdown-column-pruning" class="md-nav__link">
+  <a href="#8-оптимізації-parquet-predicate-pushdown-і-column-pruning" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. Оптимізації Parquet: Predicate Pushdown і Column Pruning
-      
+      </span>
     </span>
   </a>
   
@@ -1929,11 +1891,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#кодування-та-стиснення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Кодування та стиснення
-      
+      </span>
     </span>
   </a>
   
@@ -1945,11 +1907,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-data-lake-duckdb" class="md-nav__link">
+  <a href="#9-архітектура-data-lake-з-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. Архітектура Data Lake з DuckDB
-      
+      </span>
     </span>
   </a>
   
@@ -1957,11 +1919,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#duckdb-data-lake" class="md-nav__link">
+  <a href="#як-duckdb-взаємодіє-з-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як DuckDB взаємодіє з Data Lake
-      
+      </span>
     </span>
   </a>
   
@@ -1973,11 +1935,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-sql-duckdb" class="md-nav__link">
+  <a href="#10-основні-sql-запити-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Основні SQL-запити DuckDB
-      
+      </span>
     </span>
   </a>
   
@@ -1985,77 +1947,77 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#читання-файлів-на-льоту" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Читання файлів "на льоту"
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#створення-таблиць-та-імпорт" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Створення таблиць та імпорт
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#eda" class="md-nav__link">
+  <a href="#розвідувальний-аналіз-eda" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Розвідувальний аналіз (EDA)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#group-by-all-filter" class="md-nav__link">
+  <a href="#group-by-all-і-filter-у-агрегаціях" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         GROUP BY ALL і FILTER у агрегаціях
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#asof-join" class="md-nav__link">
+  <a href="#asof-join-для-часових-рядів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ASOF JOIN для часових рядів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#window-functions" class="md-nav__link">
+  <a href="#віконні-функції-window-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Віконні функції (Window Functions)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#експорт-результатів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Експорт результатів
-      
+      </span>
     </span>
   </a>
   
@@ -2067,11 +2029,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-duckdb-python-data-science" class="md-nav__link">
+  <a href="#11-duckdb-в-екосистемі-python--data-science" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         11. DuckDB в екосистемі Python / Data Science
-      
+      </span>
     </span>
   </a>
   
@@ -2080,9 +2042,9 @@
         <li class="md-nav__item">
   <a href="#12-data-lake-schema-on-read-vs-schema-on-write" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         12. Data Lake: Schema-on-Read vs Schema-on-Write
-      
+      </span>
     </span>
   </a>
   
@@ -2090,11 +2052,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#дві-парадигми-зберігання-та-обробки-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Дві парадигми зберігання та обробки даних
-      
+      </span>
     </span>
   </a>
   
@@ -2106,11 +2068,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-duckdb-vs" class="md-nav__link">
+  <a href="#13-duckdb-vs-традиційна-бд-практичне-порівняння" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         13. DuckDB vs Традиційна БД: практичне порівняння
-      
+      </span>
     </span>
   </a>
   
@@ -2118,22 +2080,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#schema-on-write-etl" class="md-nav__link">
+  <a href="#традиційний-підхід-schema-on-write--etl" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Традиційний підхід (Schema-on-Write / ETL)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#duckdb-data-lake-schema-on-read-elt" class="md-nav__link">
+  <a href="#duckdb-data-lake-підхід-schema-on-read--elt" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DuckDB Data Lake підхід (Schema-on-Read / ELT)
-      
+      </span>
     </span>
   </a>
   
@@ -2145,33 +2107,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-glob-views-data-lake" class="md-nav__link">
+  <a href="#14-glob-патерни-та-views-над-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         14. Glob-патерни та Views над Data Lake
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-data-lake" class="md-nav__link">
+  <a href="#15-data-lake--детально" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         15. Data Lake — детально
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#16-medallion-architecture" class="md-nav__link">
+  <a href="#16-medallion-architecture-архітектура-медальйон" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         16. Medallion Architecture (Архітектура Медальйон)
-      
+      </span>
     </span>
   </a>
   
@@ -2179,11 +2141,11 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#характеристики-кожного-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Характеристики кожного шару:
-      
+      </span>
     </span>
   </a>
   
@@ -2195,33 +2157,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#17-data-swamp" class="md-nav__link">
+  <a href="#17-data-swamp--болото-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         17. Data Swamp — «Болото даних»
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-data-lake" class="md-nav__link">
+  <a href="#18-сценарії-використання-data-lake" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         18. Сценарії використання Data Lake
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#19-data-lakehouse" class="md-nav__link">
+  <a href="#19-data-lakehouse--гібридна-архітектура" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         19. Data Lakehouse — гібридна архітектура
-      
+      </span>
     </span>
   </a>
   
@@ -2229,44 +2191,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#як-це-працює-технічно" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як це працює технічно
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#parquet_2" class="md-nav__link">
+  <a href="#що-додає-транзакційний-шар-до-parquet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що додає транзакційний шар до Parquet:
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#lakehouse" class="md-nav__link">
+  <a href="#переваги-lakehouse" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Переваги Lakehouse:
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#порівняння-архітектур" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Порівняння архітектур:
-      
+      </span>
     </span>
   </a>
   
@@ -2278,11 +2240,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#20-parquet" class="md-nav__link">
+  <a href="#20-як-правильно-будувати-каталоги-parquet-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         20. Як правильно будувати каталоги Parquet файлів
-      
+      </span>
     </span>
   </a>
   
@@ -2290,44 +2252,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hive-style" class="md-nav__link">
+  <a href="#hive-style-партиціонування--основа-ефективного-доступу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Hive-style партиціонування — основа ефективного доступу
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#принципи-вибору-колонок-для-партиціонування" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Принципи вибору колонок для партиціонування
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#оптимальний-розмір-файлів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Оптимальний розмір файлів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#рекомендована-структура-директорій-для-різних-сценаріїв" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рекомендована структура директорій для різних сценаріїв
-      
+      </span>
     </span>
   </a>
   
@@ -2335,33 +2297,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#сценарій-1-логи--події-часто-фільтруємо-за-датою" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 1: Логи / події (часто фільтруємо за датою)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-" class="md-nav__link">
+  <a href="#сценарій-2-мульти-тенантні-дані-фільтр-за-клієнтом-і-датою" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 2: Мульти-тенантні дані (фільтр за клієнтом і датою)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-iot" class="md-nav__link">
+  <a href="#сценарій-3-iot--часові-ряди-висока-частота-запису" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Сценарій 3: IoT / часові ряди (висока частота запису)
-      
+      </span>
     </span>
   </a>
   
@@ -2373,22 +2335,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#medallion-hive-partitioning" class="md-nav__link">
+  <a href="#повна-архітектура-каталогу-medallion--hive-partitioning" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Повна архітектура каталогу: Medallion + Hive Partitioning
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#duckdb" class="md-nav__link">
+  <a href="#duckdb-читання-партиціонованого-каталогу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DuckDB: читання партиціонованого каталогу
-      
+      </span>
     </span>
   </a>
   
@@ -2400,11 +2362,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#21-medallion-architecture" class="md-nav__link">
+  <a href="#21-medallion-architecture-погляд-архітектора" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         21. Medallion Architecture: погляд архітектора
-      
+      </span>
     </span>
   </a>
   
@@ -2412,22 +2374,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#детальна-схема-потоків-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Детальна схема потоків даних
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#що-відбувається-на-кожному-шарі--детально" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що відбувається на кожному шарі — детально
-      
+      </span>
     </span>
   </a>
   
@@ -2435,33 +2397,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bronze" class="md-nav__link">
+  <a href="#bronze-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Bronze: правила шару
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#silver" class="md-nav__link">
+  <a href="#silver-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Silver: правила шару
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#gold" class="md-nav__link">
+  <a href="#gold-правила-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Gold: правила шару
-      
+      </span>
     </span>
   </a>
   
@@ -2473,11 +2435,11 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#10-gb-10-pb" class="md-nav__link">
+  <a href="#масштабованість-від-10-gb-до-10-pb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Масштабованість: від 10 GB до 10 PB
-      
+      </span>
     </span>
   </a>
   
@@ -2489,11 +2451,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-обмеження-та-антипатерни" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         22. Обмеження та антипатерни
-      
+      </span>
     </span>
   </a>
   
@@ -2501,66 +2463,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#duckdb_1" class="md-nav__link">
+  <a href="#критичні-обмеження-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Критичні обмеження DuckDB
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#антипатерни-партиціонування" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Антипатерни партиціонування
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#small-files-duckdb" class="md-nav__link">
+  <a href="#рецепт-компактування-small-files-через-duckdb" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: компактування small files через DuckDB
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#silver-bronze" class="md-nav__link">
+  <a href="#рецепт-повна-побудова-silver-шару-з-bronze" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: повна побудова Silver шару з Bronze
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#gold_1" class="md-nav__link">
+  <a href="#рецепт-gold-шар--агрегована-аналітика" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рецепт: Gold шар — агрегована аналітика
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#вибір-кодека-стиснення-залежно-від-шару" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Вибір кодека стиснення залежно від шару
-      
+      </span>
     </span>
   </a>
   
@@ -2572,11 +2534,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#підсумок" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Підсумок
-      
+      </span>
     </span>
   </a>
   
@@ -2602,22 +2564,25 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
     <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/duckdb_parquet_datalake.md" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Редагувати сторінку</span>
     </a>
   
   
 
 
-<h1 id="duckdb-apache-parquet-data-lake">DuckDB, Apache Parquet та архітектура Data Lake<a class="headerlink" href="#duckdb-apache-parquet-data-lake" title="Permanent link">&para;</a></h1>
+<h1 id="duckdb-apache-parquet-та-архітектура-data-lake">DuckDB, Apache Parquet та архітектура Data Lake<a class="headerlink" href="#duckdb-apache-parquet-та-архітектура-data-lake" title="Permanent link">&para;</a></h1>
 <hr />
-<h2 id="1-duckdb">1. Що таке DuckDB і яку проблему він вирішує<a class="headerlink" href="#1-duckdb" title="Permanent link">&para;</a></h2>
+<h2 id="1-що-таке-duckdb-і-яку-проблему-він-вирішує">1. Що таке DuckDB і яку проблему він вирішує<a class="headerlink" href="#1-що-таке-duckdb-і-яку-проблему-він-вирішує" title="Permanent link">&para;</a></h2>
 <p><strong>DuckDB</strong> — це сучасна вбудована (in-process) реляційна СКБД, розроблена спеціально для <strong>аналітичної обробки даних (OLAP)</strong>.</p>
 <p>Раніше для аналізу великих датасетів потрібні були:
 - важкі кластери Apache Spark або Hadoop
@@ -2697,7 +2662,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="3">3. Колонкове зберігання — чому це швидко<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h2 id="3-колонкове-зберігання--чому-це-швидко">3. Колонкове зберігання — чому це швидко<a class="headerlink" href="#3-колонкове-зберігання--чому-це-швидко" title="Permanent link">&para;</a></h2>
 <p>Традиційні бази зберігають дані <strong>рядками</strong> — усі поля одного запису разом. Аналітичні системи (як DuckDB та Parquet) зберігають дані <strong>колонками</strong> — усі значення однієї колонки разом.</p>
 <pre class="mermaid"><code>graph TD
     subgraph ROW["Рядкове зберігання (CSV, PostgreSQL)"]
@@ -2722,7 +2687,7 @@
     style Q fill:#264653,color:#fff</code></pre>
 <p><strong>Перевага:</strong> для запиту <code>SELECT SUM(sales)</code> колонкова БД читає лише колонку <code>sales</code>, ігноруючи <code>id</code> та <code>name</code>. При мільйонах рядків — це різниця між секундами та хвилинами.</p>
 <hr />
-<h2 id="4-duckdb">4. Архітектура DuckDB — внутрішній пайплайн<a class="headerlink" href="#4-duckdb" title="Permanent link">&para;</a></h2>
+<h2 id="4-архітектура-duckdb--внутрішній-пайплайн">4. Архітектура DuckDB — внутрішній пайплайн<a class="headerlink" href="#4-архітектура-duckdb--внутрішній-пайплайн" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
     SQL["SQL Запит"] --&gt; PARSER
 
@@ -2756,7 +2721,7 @@
     style ENGINE fill:#264653,color:#fff
     style RUNTIME fill:#f4a261,color:#000
     style OPTIMIZER fill:#2a9d8f,color:#fff</code></pre>
-<h3 id="_1">Ключові компоненти:<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="ключові-компоненти">Ключові компоненти:<a class="headerlink" href="#ключові-компоненти" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2792,7 +2757,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="5-vectorized-execution">5. Векторизоване виконання (Vectorized Execution)<a class="headerlink" href="#5-vectorized-execution" title="Permanent link">&para;</a></h2>
+<h2 id="5-векторизоване-виконання-vectorized-execution">5. Векторизоване виконання (Vectorized Execution)<a class="headerlink" href="#5-векторизоване-виконання-vectorized-execution" title="Permanent link">&para;</a></h2>
 <p>Замість обробки <strong>одного рядка</strong> за раз DuckDB обробляє <strong>вектори по 2048 значень</strong> одночасно.</p>
 <pre class="mermaid"><code>graph LR
     subgraph ROW_PROC["Рядкова обробка"]
@@ -2815,7 +2780,7 @@
 - SIMD-інструкції обробляють кілька значень за один такт процесора
 - Менші накладні витрати на виконання порівняно з рядковою моделлю</p>
 <hr />
-<h2 id="6-scan-filter-aggregate">6. Пайплайн виконання запиту: SCAN → FILTER → AGGREGATE<a class="headerlink" href="#6-scan-filter-aggregate" title="Permanent link">&para;</a></h2>
+<h2 id="6-пайплайн-виконання-запиту-scan--filter--aggregate">6. Пайплайн виконання запиту: SCAN → FILTER → AGGREGATE<a class="headerlink" href="#6-пайплайн-виконання-запиту-scan--filter--aggregate" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     FILE["parquet файл\nна диску / S3"]
 
@@ -2838,9 +2803,9 @@
     style AGG fill:#f4a261,color:#000</code></pre>
 <p><strong>Пізня матеріалізація (Late Materialization):</strong> DuckDB завантажує повні рядки в пам'ять лише тоді, коли вони дійсно потрібні. До цього момент він оперує лише індексами та метаданими.</p>
 <hr />
-<h2 id="7-apache-parquet">7. Apache Parquet — формат файлів<a class="headerlink" href="#7-apache-parquet" title="Permanent link">&para;</a></h2>
+<h2 id="7-apache-parquet--формат-файлів">7. Apache Parquet — формат файлів<a class="headerlink" href="#7-apache-parquet--формат-файлів" title="Permanent link">&para;</a></h2>
 <p><strong>Apache Parquet</strong> — це відкритий колонковий формат файлів, розроблений для ефективного зберігання та читання аналітичних даних.</p>
-<h3 id="parquet">Ієрархічна структура Parquet файлу<a class="headerlink" href="#parquet" title="Permanent link">&para;</a></h3>
+<h3 id="ієрархічна-структура-parquet-файлу">Ієрархічна структура Parquet файлу<a class="headerlink" href="#ієрархічна-структура-parquet-файлу" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TD
     FILE["📄 Parquet File"]
 
@@ -2861,7 +2826,7 @@
     style META fill:#e9c46a,color:#000
     style RG1 fill:#457b9d,color:#fff
     style RG2 fill:#457b9d,color:#fff</code></pre>
-<h3 id="parquet_1">Ключові концепції Parquet:<a class="headerlink" href="#parquet_1" title="Permanent link">&para;</a></h3>
+<h3 id="ключові-концепції-parquet">Ключові концепції Parquet:<a class="headerlink" href="#ключові-концепції-parquet" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2893,7 +2858,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="8-parquet-predicate-pushdown-column-pruning">8. Оптимізації Parquet: Predicate Pushdown і Column Pruning<a class="headerlink" href="#8-parquet-predicate-pushdown-column-pruning" title="Permanent link">&para;</a></h2>
+<h2 id="8-оптимізації-parquet-predicate-pushdown-і-column-pruning">8. Оптимізації Parquet: Predicate Pushdown і Column Pruning<a class="headerlink" href="#8-оптимізації-parquet-predicate-pushdown-і-column-pruning" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
     QUERY["SELECT SUM(sales)\nFROM data.parquet\nWHERE year = 2023"]
 
@@ -2916,7 +2881,7 @@
     style RG3 fill:#e76f51,color:#fff</code></pre>
 <p><strong>Column Pruning (Projection Pushdown):</strong> читаємо лише потрібні колонки (<code>year</code>, <code>sales</code>), ігноруємо решту.</p>
 <p><strong>Predicate Pushdown (Filter Pushdown):</strong> перевіряємо статистику min/max у метаданих Footer і пропускаємо цілі Row Groups без їх читання.</p>
-<h3 id="_2">Кодування та стиснення<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="кодування-та-стиснення">Кодування та стиснення<a class="headerlink" href="#кодування-та-стиснення" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     RAW["Сирі дані\n[A, A, A, B, B, C]"]
     --&gt; ENC["Кодування\nRLE: 3×A, 2×B, 1×C\nДиктонарне кодування"]
@@ -2928,7 +2893,7 @@
     style COMP fill:#f4a261,color:#000
     style STORED fill:#264653,color:#fff</code></pre>
 <hr />
-<h2 id="9-data-lake-duckdb">9. Архітектура Data Lake з DuckDB<a class="headerlink" href="#9-data-lake-duckdb" title="Permanent link">&para;</a></h2>
+<h2 id="9-архітектура-data-lake-з-duckdb">9. Архітектура Data Lake з DuckDB<a class="headerlink" href="#9-архітектура-data-lake-з-duckdb" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph TB
     subgraph SOURCES["Джерела даних"]
         S1["IoT сенсори"]
@@ -2965,7 +2930,7 @@
     style DUCK fill:#f4a261,color:#000
     style GOLD fill:#2a9d8f,color:#fff
     style SILVER fill:#457b9d,color:#fff</code></pre>
-<h3 id="duckdb-data-lake">Як DuckDB взаємодіє з Data Lake<a class="headerlink" href="#duckdb-data-lake" title="Permanent link">&para;</a></h3>
+<h3 id="як-duckdb-взаємодіє-з-data-lake">Як DuckDB взаємодіє з Data Lake<a class="headerlink" href="#як-duckdb-взаємодіє-з-data-lake" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong><code>httpfs</code> розширення</strong> — дозволяє DuckDB читати файли напряму з S3/HTTP без завантаження</li>
 <li><strong>Predicate pushdown</strong> — фільтри застосовуються на рівні Parquet метаданих ще до читання даних</li>
@@ -2973,8 +2938,8 @@
 <li><strong>Без постійного сервера</strong> — немає витрат на idle-кластер, платиш лише за виконання запиту</li>
 </ol>
 <hr />
-<h2 id="10-sql-duckdb">10. Основні SQL-запити DuckDB<a class="headerlink" href="#10-sql-duckdb" title="Permanent link">&para;</a></h2>
-<h3 id="_3">Читання файлів "на льоту"<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h2 id="10-основні-sql-запити-duckdb">10. Основні SQL-запити DuckDB<a class="headerlink" href="#10-основні-sql-запити-duckdb" title="Permanent link">&para;</a></h2>
+<h3 id="читання-файлів-на-льоту">Читання файлів "на льоту"<a class="headerlink" href="#читання-файлів-на-льоту" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- CSV з автовизначенням схеми</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">read_csv_auto</span><span class="p">(</span><span class="s1">'data.csv'</span><span class="p">);</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -2987,21 +2952,21 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1">-- Запит напряму до Amazon S3 (потрібне розширення httpfs)</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'s3://my-bucket/data/sales.parquet'</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="_4">Створення таблиць та імпорт<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="створення-таблиць-та-імпорт">Створення таблиць та імпорт<a class="headerlink" href="#створення-таблиць-та-імпорт" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- Таблиця з CSV</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">read_csv_auto</span><span class="p">(</span><span class="s1">'sales.csv'</span><span class="p">);</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">-- Завантаження Parquet у таблицю</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">COPY</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'data.parquet'</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">PARQUET</span><span class="p">);</span>
 </code></pre></div>
-<h3 id="eda">Розвідувальний аналіз (EDA)<a class="headerlink" href="#eda" title="Permanent link">&para;</a></h3>
+<h3 id="розвідувальний-аналіз-eda">Розвідувальний аналіз (EDA)<a class="headerlink" href="#розвідувальний-аналіз-eda" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- Структура таблиці</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">DESCRIBE</span><span class="w"> </span><span class="n">sales</span><span class="p">;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">-- Статистика по всіх колонках (min, max, avg, кількість унікальних)</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">SUMMARIZE</span><span class="w"> </span><span class="n">sales</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="group-by-all-filter">GROUP BY ALL і FILTER у агрегаціях<a class="headerlink" href="#group-by-all-filter" title="Permanent link">&para;</a></h3>
+<h3 id="group-by-all-і-filter-у-агрегаціях">GROUP BY ALL і FILTER у агрегаціях<a class="headerlink" href="#group-by-all-і-filter-у-агрегаціях" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">-- GROUP BY ALL — автоматично групує за всіма не-агрегованими колонками</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">department</span><span class="p">,</span><span class="w"> </span><span class="n">region</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span>
@@ -3014,7 +2979,7 @@
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="n">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'US'</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">us_sales</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="asof-join">ASOF JOIN для часових рядів<a class="headerlink" href="#asof-join" title="Permanent link">&para;</a></h3>
+<h3 id="asof-join-для-часових-рядів">ASOF JOIN для часових рядів<a class="headerlink" href="#asof-join-для-часових-рядів" title="Permanent link">&para;</a></h3>
 <p><code>ASOF JOIN</code> з'єднує кожен запис із <strong>найближчим попереднім</strong> записом в іншій таблиці — критично для аналізу нерівномірних часових рядів (біржові котирування, сенсорні дані).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">-- Приєднуємо ціну на момент кожної транзакції</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="k">time</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">price</span>
@@ -3036,7 +3001,7 @@
     sale→price=105 :09:20, 5m
     sale→price=105 :09:35, 5m
     sale→price=110 :09:50, 5m</code></pre>
-<h3 id="window-functions">Віконні функції (Window Functions)<a class="headerlink" href="#window-functions" title="Permanent link">&para;</a></h3>
+<h3 id="віконні-функції-window-functions">Віконні функції (Window Functions)<a class="headerlink" href="#віконні-функції-window-functions" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">-- Ковзне середнє за 7 днів</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SELECT</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nb">date</span><span class="p">,</span>
@@ -3055,7 +3020,7 @@
 <a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="n">DENSE_RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">department</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rank</span>
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="k">FROM</span><span class="w"> </span><span class="n">employees</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="_5">Експорт результатів<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="експорт-результатів">Експорт результатів<a class="headerlink" href="#експорт-результатів" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">-- Експорт у Parquet зі стисненням SNAPPY</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">COPY</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2023</span><span class="p">)</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">TO</span><span class="w"> </span><span class="s1">'output_2023.parquet'</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">PARQUET</span><span class="p">,</span><span class="w"> </span><span class="n">CODEC</span><span class="w"> </span><span class="s1">'SNAPPY'</span><span class="p">);</span>
@@ -3064,7 +3029,7 @@
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">EXPORT</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="s1">'backup_dir'</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">PARQUET</span><span class="p">);</span>
 </code></pre></div>
 <hr />
-<h2 id="11-duckdb-python-data-science">11. DuckDB в екосистемі Python / Data Science<a class="headerlink" href="#11-duckdb-python-data-science" title="Permanent link">&para;</a></h2>
+<h2 id="11-duckdb-в-екосистемі-python--data-science">11. DuckDB в екосистемі Python / Data Science<a class="headerlink" href="#11-duckdb-в-екосистемі-python--data-science" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph LR
     subgraph PYTHON["Python процес"]
         PANDAS["pandas\nDataFrame"]
@@ -3108,7 +3073,7 @@
 </code></pre></div>
 <hr />
 <h2 id="12-data-lake-schema-on-read-vs-schema-on-write">12. Data Lake: Schema-on-Read vs Schema-on-Write<a class="headerlink" href="#12-data-lake-schema-on-read-vs-schema-on-write" title="Permanent link">&para;</a></h2>
-<h3 id="_6">Дві парадигми зберігання та обробки даних<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="дві-парадигми-зберігання-та-обробки-даних">Дві парадигми зберігання та обробки даних<a class="headerlink" href="#дві-парадигми-зберігання-та-обробки-даних" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     subgraph ETL["ETL (Schema-on-Write)\nТрадиційний Data Warehouse"]
         direction TB
@@ -3166,8 +3131,8 @@
 </table>
 <p><strong>Apache Parquet</strong> є фундаментом Schema-on-Read: кожен <code>.parquet</code> файл містить самоописову схему у Footer, тому DuckDB (і Spark, і Athena) можуть читати структуру <strong>без попереднього <code>CREATE TABLE</code></strong>.</p>
 <hr />
-<h2 id="13-duckdb-vs">13. DuckDB vs Традиційна БД: практичне порівняння<a class="headerlink" href="#13-duckdb-vs" title="Permanent link">&para;</a></h2>
-<h3 id="schema-on-write-etl">Традиційний підхід (Schema-on-Write / ETL)<a class="headerlink" href="#schema-on-write-etl" title="Permanent link">&para;</a></h3>
+<h2 id="13-duckdb-vs-традиційна-бд-практичне-порівняння">13. DuckDB vs Традиційна БД: практичне порівняння<a class="headerlink" href="#13-duckdb-vs-традиційна-бд-практичне-порівняння" title="Permanent link">&para;</a></h2>
+<h3 id="традиційний-підхід-schema-on-write--etl">Традиційний підхід (Schema-on-Write / ETL)<a class="headerlink" href="#традиційний-підхід-schema-on-write--etl" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">-- 1. Спочатку визначаємо схему</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="nb">DATE</span><span class="p">);</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
@@ -3177,7 +3142,7 @@
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1">-- 3. Тільки тепер можна виконати аналіз</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="duckdb-data-lake-schema-on-read-elt">DuckDB Data Lake підхід (Schema-on-Read / ELT)<a class="headerlink" href="#duckdb-data-lake-schema-on-read-elt" title="Permanent link">&para;</a></h3>
+<h3 id="duckdb-data-lake-підхід-schema-on-read--elt">DuckDB Data Lake підхід (Schema-on-Read / ELT)<a class="headerlink" href="#duckdb-data-lake-підхід-schema-on-read--elt" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">-- Встановлюємо розширення для роботи з S3</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">INSTALL</span><span class="w"> </span><span class="n">httpfs</span><span class="p">;</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">LOAD</span><span class="w"> </span><span class="n">httpfs</span><span class="p">;</span>
@@ -3203,7 +3168,7 @@
     DuckDB-&gt;&gt;DuckDB: Filter + Aggregate
     DuckDB--&gt;&gt;User: SUM = 1_234_567.89</code></pre>
 <hr />
-<h2 id="14-glob-views-data-lake">14. Glob-патерни та Views над Data Lake<a class="headerlink" href="#14-glob-views-data-lake" title="Permanent link">&para;</a></h2>
+<h2 id="14-glob-патерни-та-views-над-data-lake">14. Glob-патерни та Views над Data Lake<a class="headerlink" href="#14-glob-патерни-та-views-над-data-lake" title="Permanent link">&para;</a></h2>
 <p>Якщо у вас <strong>тисячі Parquet файлів</strong> у Data Lake, DuckDB дозволяє звертатись до них як до єдиної таблиці:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">-- Читання всіх Parquet файлів у директорії рекурсивно</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'s3://my-data-lake/sales/*/*.parquet'</span><span class="p">;</span>
@@ -3240,7 +3205,7 @@
     style F2 fill:#2a9d8f,color:#fff
     style QUERY fill:#264653,color:#fff</code></pre>
 <hr />
-<h2 id="15-data-lake">15. Data Lake — детально<a class="headerlink" href="#15-data-lake" title="Permanent link">&para;</a></h2>
+<h2 id="15-data-lake--детально">15. Data Lake — детально<a class="headerlink" href="#15-data-lake--детально" title="Permanent link">&para;</a></h2>
 <p><strong>Data Lake (озеро даних)</strong> — це централізоване сховище, яке приймає та зберігає величезні обсяги даних у їхньому <strong>первісному, незміненому («сирому») форматі</strong>.</p>
 <p>На відміну від Data Warehouse (де дані потрібно спочатку очистити і структурувати), Data Lake приймає все:</p>
 <table>
@@ -3267,7 +3232,7 @@
 </table>
 <p>Ключовий принцип: <strong>schema-on-read</strong> — структура застосовується не під час запису, а лише під час читання та аналізу.</p>
 <hr />
-<h2 id="16-medallion-architecture">16. Medallion Architecture (Архітектура Медальйон)<a class="headerlink" href="#16-medallion-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="16-medallion-architecture-архітектура-медальйон">16. Medallion Architecture (Архітектура Медальйон)<a class="headerlink" href="#16-medallion-architecture-архітектура-медальйон" title="Permanent link">&para;</a></h2>
 <p>Сучасні Data Lake зазвичай організовані за рівневим принципом — <strong>Medallion Architecture</strong> — де дані поступово очищуються і трансформуються:</p>
 <pre class="mermaid"><code>flowchart LR
     subgraph SOURCES["Джерела"]
@@ -3310,7 +3275,7 @@
     style SILVER fill:#c0c0c0,color:#000
     style GOLD fill:#ffd700,color:#000
     style LAKE fill:#264653,color:#fff</code></pre>
-<h3 id="_7">Характеристики кожного шару:<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="характеристики-кожного-шару">Характеристики кожного шару:<a class="headerlink" href="#характеристики-кожного-шару" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3342,7 +3307,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="17-data-swamp">17. Data Swamp — «Болото даних»<a class="headerlink" href="#17-data-swamp" title="Permanent link">&para;</a></h2>
+<h2 id="17-data-swamp--болото-даних">17. Data Swamp — «Болото даних»<a class="headerlink" href="#17-data-swamp--болото-даних" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph LR
     subgraph GOOD["✅ Здоровий Data Lake"]
         G1["Каталог метаданих"] --&gt; G2["Тегування та опис"]
@@ -3367,7 +3332,7 @@
 - Дані зберігаються без документації про їх походження</p>
 <p><strong>Рішення:</strong> Apache Atlas, AWS Glue Data Catalog, Delta Lake, Apache Iceberg.</p>
 <hr />
-<h2 id="18-data-lake">18. Сценарії використання Data Lake<a class="headerlink" href="#18-data-lake" title="Permanent link">&para;</a></h2>
+<h2 id="18-сценарії-використання-data-lake">18. Сценарії використання Data Lake<a class="headerlink" href="#18-сценарії-використання-data-lake" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>mindmap
   root((Data Lake\nсценарії))
     IoT та потокові дані
@@ -3391,7 +3356,7 @@
       Усунення розрізненості відділів
       BI та дашборди</code></pre>
 <hr />
-<h2 id="19-data-lakehouse">19. Data Lakehouse — гібридна архітектура<a class="headerlink" href="#19-data-lakehouse" title="Permanent link">&para;</a></h2>
+<h2 id="19-data-lakehouse--гібридна-архітектура">19. Data Lakehouse — гібридна архітектура<a class="headerlink" href="#19-data-lakehouse--гібридна-архітектура" title="Permanent link">&para;</a></h2>
 <p><strong>Data Lakehouse</strong> поєднує гнучкість Data Lake із надійністю Data Warehouse:</p>
 <pre class="mermaid"><code>graph TB
     subgraph DW["Data Warehouse (традиційний)"]
@@ -3412,7 +3377,7 @@
     style DW fill:#457b9d,color:#fff
     style DL fill:#e9c46a,color:#000
     style LH fill:#2a9d8f,color:#fff</code></pre>
-<h3 id="_8">Як це працює технічно<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="як-це-працює-технічно">Як це працює технічно<a class="headerlink" href="#як-це-працює-технічно" title="Permanent link">&para;</a></h3>
 <p>В основі Lakehouse — дешеве об'єктне сховище (S3/GCS) + <strong>транзакційний шар управління метаданими</strong> поверх Parquet файлів:</p>
 <pre class="mermaid"><code>flowchart TB
     subgraph LAKEHOUSE["Data Lakehouse Stack"]
@@ -3443,7 +3408,7 @@
     style TXN fill:#264653,color:#fff
     style STORAGE fill:#457b9d,color:#fff
     style META fill:#e9c46a,color:#000</code></pre>
-<h3 id="parquet_2">Що додає транзакційний шар до Parquet:<a class="headerlink" href="#parquet_2" title="Permanent link">&para;</a></h3>
+<h3 id="що-додає-транзакційний-шар-до-parquet">Що додає транзакційний шар до Parquet:<a class="headerlink" href="#що-додає-транзакційний-шар-до-parquet" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3474,7 +3439,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="lakehouse">Переваги Lakehouse:<a class="headerlink" href="#lakehouse" title="Permanent link">&para;</a></h3>
+<h3 id="переваги-lakehouse">Переваги Lakehouse:<a class="headerlink" href="#переваги-lakehouse" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph LR
     subgraph BENEFITS["Переваги Data Lakehouse"]
         B1["Одна система\nдля всіх задач\n(BI + ML + ETL)"]
@@ -3484,7 +3449,7 @@
     end
 
     style BENEFITS fill:#2a9d8f,color:#fff</code></pre>
-<h3 id="_9">Порівняння архітектур:<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="порівняння-архітектур">Порівняння архітектур:<a class="headerlink" href="#порівняння-архітектур" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3540,8 +3505,8 @@
 </tbody>
 </table>
 <hr />
-<h2 id="20-parquet">20. Як правильно будувати каталоги Parquet файлів<a class="headerlink" href="#20-parquet" title="Permanent link">&para;</a></h2>
-<h3 id="hive-style">Hive-style партиціонування — основа ефективного доступу<a class="headerlink" href="#hive-style" title="Permanent link">&para;</a></h3>
+<h2 id="20-як-правильно-будувати-каталоги-parquet-файлів">20. Як правильно будувати каталоги Parquet файлів<a class="headerlink" href="#20-як-правильно-будувати-каталоги-parquet-файлів" title="Permanent link">&para;</a></h2>
+<h3 id="hive-style-партиціонування--основа-ефективного-доступу">Hive-style партиціонування — основа ефективного доступу<a class="headerlink" href="#hive-style-партиціонування--основа-ефективного-доступу" title="Permanent link">&para;</a></h3>
 <p>DuckDB (як і Spark, Athena, Presto) підтримує <strong>Hive-style partition pruning</strong>: якщо структура директорій відповідає конвенції <code>key=value</code>, DuckDB <strong>автоматично пропускає</strong> непотрібні папки ще до читання будь-яких файлів.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>s3://my-lake/sales/year=2023/month=07/day=15/data.parquet
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3578,7 +3543,7 @@
     style Y23 fill:#2a9d8f,color:#fff
     style M07 fill:#2a9d8f,color:#fff
     style QUERY fill:#264653,color:#fff</code></pre>
-<h3 id="_10">Принципи вибору колонок для партиціонування<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<h3 id="принципи-вибору-колонок-для-партиціонування">Принципи вибору колонок для партиціонування<a class="headerlink" href="#принципи-вибору-колонок-для-партиціонування" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph LR
     subgraph GOOD["✅ Хороші кандидати для партицій"]
         G1["Дата / час\nyear= month= day="]
@@ -3598,7 +3563,7 @@
     style BAD fill:#e76f51,color:#fff</code></pre>
 <p><strong>Правило:</strong> партиціонуй за колонками з <strong>низькою кардинальністю</strong> (мало унікальних значень), за якими ти <strong>часто фільтруєш</strong> у <code>WHERE</code>.</p>
 <hr />
-<h3 id="_11">Оптимальний розмір файлів<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="оптимальний-розмір-файлів">Оптимальний розмір файлів<a class="headerlink" href="#оптимальний-розмір-файлів" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>xychart-beta
     title "Вплив розміру Parquet-файлу на продуктивність"
     x-axis ["1 KB", "1 MB", "10 MB", "128 MB", "512 MB", "1 GB"]
@@ -3641,8 +3606,8 @@
 </tbody>
 </table>
 <hr />
-<h3 id="_12">Рекомендована структура директорій для різних сценаріїв<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
-<h4 id="1">Сценарій 1: Логи / події (часто фільтруємо за датою)<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
+<h3 id="рекомендована-структура-директорій-для-різних-сценаріїв">Рекомендована структура директорій для різних сценаріїв<a class="headerlink" href="#рекомендована-структура-директорій-для-різних-сценаріїв" title="Permanent link">&para;</a></h3>
+<h4 id="сценарій-1-логи--події-часто-фільтруємо-за-датою">Сценарій 1: Логи / події (часто фільтруємо за датою)<a class="headerlink" href="#сценарій-1-логи--події-часто-фільтруємо-за-датою" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>data-lake/
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>└── events/
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    ├── year=2024/
@@ -3660,7 +3625,7 @@
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">year</span><span class="o">=</span><span class="mi">2024</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">month</span><span class="o">=</span><span class="mi">1</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ALL</span><span class="p">;</span>
 </code></pre></div>
-<h4 id="2-">Сценарій 2: Мульти-тенантні дані (фільтр за клієнтом і датою)<a class="headerlink" href="#2-" title="Permanent link">&para;</a></h4>
+<h4 id="сценарій-2-мульти-тенантні-дані-фільтр-за-клієнтом-і-датою">Сценарій 2: Мульти-тенантні дані (фільтр за клієнтом і датою)<a class="headerlink" href="#сценарій-2-мульти-тенантні-дані-фільтр-за-клієнтом-і-датою" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>data-lake/
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>└── transactions/
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    ├── tenant_id=acme/
@@ -3675,7 +3640,7 @@
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'acme'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2024</span><span class="p">;</span>
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1">-- DuckDB пропускає всі папки інших tenant_id</span>
 </code></pre></div>
-<h4 id="3-iot">Сценарій 3: IoT / часові ряди (висока частота запису)<a class="headerlink" href="#3-iot" title="Permanent link">&para;</a></h4>
+<h4 id="сценарій-3-iot--часові-ряди-висока-частота-запису">Сценарій 3: IoT / часові ряди (висока частота запису)<a class="headerlink" href="#сценарій-3-iot--часові-ряди-висока-частота-запису" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>data-lake/
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>└── sensors/
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    ├── device_type=temperature/
@@ -3686,7 +3651,7 @@
 <a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    └── device_type=pressure/
 </code></pre></div>
 <hr />
-<h3 id="medallion-hive-partitioning">Повна архітектура каталогу: Medallion + Hive Partitioning<a class="headerlink" href="#medallion-hive-partitioning" title="Permanent link">&para;</a></h3>
+<h3 id="повна-архітектура-каталогу-medallion--hive-partitioning">Повна архітектура каталогу: Medallion + Hive Partitioning<a class="headerlink" href="#повна-архітектура-каталогу-medallion--hive-partitioning" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TB
     subgraph S3["☁️ S3 Bucket: company-data-lake/"]
         direction TB
@@ -3710,7 +3675,7 @@
     style SILVER_DIR fill:#888,color:#fff
     style GOLD_DIR fill:#b8860b,color:#fff</code></pre>
 <hr />
-<h3 id="duckdb">DuckDB: читання партиціонованого каталогу<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h3>
+<h3 id="duckdb-читання-партиціонованого-каталогу">DuckDB: читання партиціонованого каталогу<a class="headerlink" href="#duckdb-читання-партиціонованого-каталогу" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1">-- hive_partitioning=true — DuckDB читає year/month/day як колонки</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
@@ -3732,8 +3697,8 @@
 <a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2024</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<h2 id="21-medallion-architecture">21. Medallion Architecture: погляд архітектора<a class="headerlink" href="#21-medallion-architecture" title="Permanent link">&para;</a></h2>
-<h3 id="_13">Детальна схема потоків даних<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h2 id="21-medallion-architecture-погляд-архітектора">21. Medallion Architecture: погляд архітектора<a class="headerlink" href="#21-medallion-architecture-погляд-архітектора" title="Permanent link">&para;</a></h2>
+<h3 id="детальна-схема-потоків-даних">Детальна схема потоків даних<a class="headerlink" href="#детальна-схема-потоків-даних" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     subgraph INGEST["Інгест (Ingestion Layer)"]
         direction LR
@@ -3784,8 +3749,8 @@
     style INGEST fill:#264653,color:#fff
     style CONSUMERS fill:#457b9d,color:#fff</code></pre>
 <hr />
-<h3 id="_14">Що відбувається на кожному шарі — детально<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
-<h4 id="bronze">Bronze: правила шару<a class="headerlink" href="#bronze" title="Permanent link">&para;</a></h4>
+<h3 id="що-відбувається-на-кожному-шарі--детально">Що відбувається на кожному шарі — детально<a class="headerlink" href="#що-відбувається-на-кожному-шарі--детально" title="Permanent link">&para;</a></h3>
+<h4 id="bronze-правила-шару">Bronze: правила шару<a class="headerlink" href="#bronze-правила-шару" title="Permanent link">&para;</a></h4>
 <pre class="mermaid"><code>flowchart LR
     IN["Вхідні дані\n(будь-який формат)"] --&gt; BRONZE_RULE
 
@@ -3799,7 +3764,7 @@
     end
 
     style BRONZE_RULE fill:#cd7f32,color:#fff</code></pre>
-<h4 id="silver">Silver: правила шару<a class="headerlink" href="#silver" title="Permanent link">&para;</a></h4>
+<h4 id="silver-правила-шару">Silver: правила шару<a class="headerlink" href="#silver-правила-шару" title="Permanent link">&para;</a></h4>
 <pre class="mermaid"><code>flowchart LR
     subgraph SILVER_RULE["Silver правила"]
         direction TB
@@ -3812,7 +3777,7 @@
     end
 
     style SILVER_RULE fill:#888,color:#fff</code></pre>
-<h4 id="gold">Gold: правила шару<a class="headerlink" href="#gold" title="Permanent link">&para;</a></h4>
+<h4 id="gold-правила-шару">Gold: правила шару<a class="headerlink" href="#gold-правила-шару" title="Permanent link">&para;</a></h4>
 <pre class="mermaid"><code>flowchart LR
     subgraph GOLD_RULE["Gold правила"]
         direction TB
@@ -3826,7 +3791,7 @@
 
     style GOLD_RULE fill:#b8860b,color:#fff</code></pre>
 <hr />
-<h3 id="10-gb-10-pb">Масштабованість: від 10 GB до 10 PB<a class="headerlink" href="#10-gb-10-pb" title="Permanent link">&para;</a></h3>
+<h3 id="масштабованість-від-10-gb-до-10-pb">Масштабованість: від 10 GB до 10 PB<a class="headerlink" href="#масштабованість-від-10-gb-до-10-pb" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TB
     subgraph SMALL["Малий масштаб\n(до ~100 GB)\nDuckDB alone"]
         SM1["DuckDB локально\nчитає Parquet з S3"]
@@ -3861,8 +3826,8 @@
     style LARGE fill:#264653,color:#fff
     style XLARGE fill:#1d3557,color:#fff</code></pre>
 <hr />
-<h2 id="22">22. Обмеження та антипатерни<a class="headerlink" href="#22" title="Permanent link">&para;</a></h2>
-<h3 id="duckdb_1">Критичні обмеження DuckDB<a class="headerlink" href="#duckdb_1" title="Permanent link">&para;</a></h3>
+<h2 id="22-обмеження-та-антипатерни">22. Обмеження та антипатерни<a class="headerlink" href="#22-обмеження-та-антипатерни" title="Permanent link">&para;</a></h2>
+<h3 id="критичні-обмеження-duckdb">Критичні обмеження DuckDB<a class="headerlink" href="#критичні-обмеження-duckdb" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TD
     subgraph LIMITS["Обмеження DuckDB"]
         L1["❌ Не для конкурентного запису\n(один writer за раз)"]
@@ -3889,7 +3854,7 @@
     style LIMITS fill:#e76f51,color:#fff
     style SOLUTIONS fill:#2a9d8f,color:#fff</code></pre>
 <hr />
-<h3 id="_15">Антипатерни партиціонування<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<h3 id="антипатерни-партиціонування">Антипатерни партиціонування<a class="headerlink" href="#антипатерни-партиціонування" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     subgraph ANTI["❌ Антипатерни"]
         A1["Over-partitioning\n(партиції за user_id,\nмільйони папок)"]
@@ -3916,7 +3881,7 @@
     style ANTI fill:#e76f51,color:#fff
     style FIX fill:#2a9d8f,color:#fff</code></pre>
 <hr />
-<h3 id="small-files-duckdb">Рецепт: компактування small files через DuckDB<a class="headerlink" href="#small-files-duckdb" title="Permanent link">&para;</a></h3>
+<h3 id="рецепт-компактування-small-files-через-duckdb">Рецепт: компактування small files через DuckDB<a class="headerlink" href="#рецепт-компактування-small-files-через-duckdb" title="Permanent link">&para;</a></h3>
 <p>Після тривалого стрімінгу часто накопичуються тисячі дрібних файлів. DuckDB дозволяє їх компактувати без зовнішніх інструментів:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">-- Зчитуємо всі маленькі файли за місяць і записуємо один великий</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">COPY</span><span class="w"> </span><span class="p">(</span>
@@ -3932,7 +3897,7 @@
 <a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="c1">-- ROW_GROUP_SIZE 131072 = 128K рядків на один Row Group</span>
 </code></pre></div>
 <hr />
-<h3 id="silver-bronze">Рецепт: повна побудова Silver шару з Bronze<a class="headerlink" href="#silver-bronze" title="Permanent link">&para;</a></h3>
+<h3 id="рецепт-повна-побудова-silver-шару-з-bronze">Рецепт: повна побудова Silver шару з Bronze<a class="headerlink" href="#рецепт-повна-побудова-silver-шару-з-bronze" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 <a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">con</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
@@ -3974,7 +3939,7 @@
 <a id="__codelineno-20-39" name="__codelineno-20-39" href="#__codelineno-20-39"></a><span class="s2">"""</span><span class="p">)</span>
 </code></pre></div>
 <hr />
-<h3 id="gold_1">Рецепт: Gold шар — агрегована аналітика<a class="headerlink" href="#gold_1" title="Permanent link">&para;</a></h3>
+<h3 id="рецепт-gold-шар--агрегована-аналітика">Рецепт: Gold шар — агрегована аналітика<a class="headerlink" href="#рецепт-gold-шар--агрегована-аналітика" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1">-- Gold: щоденна revenue-таблиця для BI дашборду</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">COPY</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="k">SELECT</span>
@@ -4002,7 +3967,7 @@
 <a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a><span class="p">);</span>
 </code></pre></div>
 <hr />
-<h3 id="_16">Вибір кодека стиснення залежно від шару<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="вибір-кодека-стиснення-залежно-від-шару">Вибір кодека стиснення залежно від шару<a class="headerlink" href="#вибір-кодека-стиснення-залежно-від-шару" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph LR
     subgraph CODEC["Вибір кодека Parquet"]
         BRONZE_C["🥉 Bronze\nБез стиснення\nабо Snappy\n(швидкий запис,\nчасто перечитуємо)"]
@@ -4057,7 +4022,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="_17">Підсумок<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<h2 id="підсумок">Підсумок<a class="headerlink" href="#підсумок" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>mindmap
   root((DuckDB))
     Архітектура
@@ -4103,6 +4068,8 @@
 
 
 
+
+
                 
               </article>
             </div>
@@ -4113,7 +4080,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Повернутись нагору
 </button>
         
@@ -4126,17 +4093,17 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 🦆 DuckDB і data lake: патерни зберігання та аналізу даних">
+          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--prev" aria-label="Назад: DuckDB і data lake: патерни зберігання та аналізу даних">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Назад
               </span>
               <div class="md-ellipsis">
-                🦆 DuckDB і data lake: патерни зберігання та аналізу даних
+                DuckDB і data lake: патерни зберігання та аналізу даних
               </div>
             </div>
           </a>
@@ -4154,7 +4121,7 @@
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -4171,8 +4138,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -4188,7 +4155,7 @@
       
     
     <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
 </div>
@@ -4198,7 +4165,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -4206,120 +4173,18 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопійовано в буфер","clipboard.copy":"Скопіювати в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ще 1 збіг на цій сторінці","search.result.more.other":"Ще # збігів на цій сторінці","search.result.none":"Збігів не знайдено","search.result.one":"Знайдено 1 збіг","search.result.other":"Знайдено # збігів","search.result.placeholder":"Розпочніть писати для пошуку","search.result.term.missing":"Не знайдено запиту","select.version":"Обрати версію"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
         <script src="../javascripts/sidebars.js"></script>
       
     
-  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
-/* Shared by full pages and Material's instant navigation. */
-(() => {
-  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
-  if (window.mkdocsJupyterMathJax) return;
-
-  let loading;
-  let queue = Promise.resolve();
-  let previous = [];
-
-  const ready = async () => {
-    if (!loading) {
-      loading = (async () => {
-        let math = window.MathJax;
-        if (!math?.typesetPromise) {
-          const url = new URL(config.url, document.baseURI).href;
-          const existing = Array.from(document.scripts).find(script =>
-            script.src && (script.src === url || script.id === 'MathJax-script' ||
-              (/mathjax/i.test(script.src) &&
-               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
-          if (existing) {
-            if (!math?.startup?.promise) {
-              await new Promise((resolve, reject) => {
-                existing.addEventListener('load', resolve, { once: true });
-                existing.addEventListener('error', reject, { once: true });
-              });
-            }
-          } else {
-            // Keep site macros, delimiters and startup hooks when supplied.
-            const options = math || {};
-            window.MathJax = {
-              ...options,
-              loader: {
-                ...options.loader,
-                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
-              },
-              startup: { typeset: false, ...options.startup },
-              tex: {
-                tags: 'ams',
-                useLabelIds: true,
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true,
-                processEnvironments: true,
-                ...options.tex
-              }
-            };
-            await new Promise((resolve, reject) => {
-              const script = document.createElement('script');
-              script.src = config.url;
-              script.id = 'MathJax-script';
-              script.async = true;
-              script.onload = resolve;
-              script.onerror = reject;
-              document.head.appendChild(script);
-            });
-          }
-        }
-        math = window.MathJax;
-        await math.startup.promise;
-        return math;
-      })();
-    }
-    const math = await loading;
-    // A site owner can extend the v3 queue again on each navigation.
-    await math.startup.promise;
-    return math;
-  };
-
-  const unrendered = node => {
-    if (node.matches('mjx-container')) return [];
-    if (!node.querySelector('mjx-container')) return [node];
-    // In v3, scanning generated assistive MathML again produces nested output.
-    return Array.from(node.children).flatMap(unrendered);
-  };
-
-  const refresh = () => {
-    // A separate chain also serializes v3, without changing v4's startup promise.
-    queue = queue.then(async () => {
-      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
-      if (!notebooks.length && !previous.length) return;
-      if (notebooks.length === previous.length &&
-          notebooks.every((node, index) => node === previous[index])) return;
-      const math = await ready();
-      if (previous.length) {
-        math.typesetClear(previous);
-        math.texReset();
-      }
-      previous = notebooks.filter(node => node.isConnected);
-      const pending = previous.flatMap(unrendered);
-      if (pending.length) await math.typesetPromise(pending);
-    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
-    return queue;
-  };
-
-  window.mkdocsJupyterMathJax = { refresh };
-  const start = () => {
-    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
-    else refresh();
-  };
-  // Theme bundles and user-provided MathJax scripts can follow notebook content.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
-  } else start();
-})();
-
-</script>
-</body>
+  </body>
 </html>

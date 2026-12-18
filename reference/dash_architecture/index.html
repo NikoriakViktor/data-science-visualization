@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="uk" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://nikoriakviktor.github.io/data-science-visualization/reference/dash_architecture/">
       
       
+      
+      
         <link rel="prev" href="../../intro_pandas/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -33,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -50,14 +60,16 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="../../stylesheets/notebooks.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -78,14 +90,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#dash-layout-callbacks" class="md-skip">
-          Перейти до змісту
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Перейти до змісту
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -99,12 +108,13 @@
     <a href="../.." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навігація</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -158,57 +168,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Шукати</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Пошук" placeholder="Пошук" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Шукати">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Очистити" aria-label="Очистити" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Пошук розпочато
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Шукати">
+  <button type="button" class="md-search__button">
+    Шукати
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/data-science-visualization
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -232,9 +214,6 @@
       <a href="../.." class="md-tabs__link">
         
   
-  
-    
-  
   Про книгу
 
       </a>
@@ -250,9 +229,6 @@
     <li class="md-tabs__item">
       <a href="../.." class="md-tabs__link">
         
-  
-  
-    
   
   Про книгу
 
@@ -270,10 +246,7 @@
       <a href="../../01_pandas_foundation/" class="md-tabs__link">
         
   
-  
-    
-  
-  📊 Pandas — Фундамент аналізу даних
+  Pandas — Фундамент аналізу даних
 
       </a>
     </li>
@@ -289,10 +262,7 @@
       <a href="../../02_matplotlib/" class="md-tabs__link">
         
   
-  
-    
-  
-  📈 Matplotlib — Візуальний фундамент
+  Matplotlib — Візуальний фундамент
 
       </a>
     </li>
@@ -308,10 +278,7 @@
       <a href="../../03_seaborn_plotly/" class="md-tabs__link">
         
   
-  
-    
-  
-  🔬 Seaborn + Plotly — Сучасна аналітична візуалізація
+  Seaborn + Plotly — Сучасна аналітична візуалізація
 
       </a>
     </li>
@@ -327,10 +294,7 @@
       <a href="../../04_real_datasets/" class="md-tabs__link">
         
   
-  
-    
-  
-  🧪 Додаткові датасети: реальні дані, реальні проблеми
+  Додаткові датасети: реальні дані, реальні проблеми
 
       </a>
     </li>
@@ -346,10 +310,7 @@
       <a href="../../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  
-    
-  
-  🦆 DuckDB і data lake: патерни зберігання та аналізу даних
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
       </a>
     </li>
@@ -364,9 +325,6 @@
     <li class="md-tabs__item">
       <a href="../../duckdb_parquet_datalake/" class="md-tabs__link">
         
-  
-  
-    
   
   DuckDB, Apache Parquet та архітектура Data Lake
 
@@ -384,9 +342,6 @@
       <a href="../../intro_duckdb/" class="md-tabs__link">
         
   
-  
-    
-  
   DuckDB і data lake: патерни зберігання та аналізу даних
 
       </a>
@@ -403,9 +358,6 @@
       <a href="../../intro_pandas/" class="md-tabs__link">
         
   
-  
-    
-  
   Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
@@ -421,13 +373,23 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="././" class="md-tabs__link">
           
-  
-  
-    
   
   Довідник
 
@@ -462,7 +424,7 @@
     <a href="../.." title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
@@ -472,7 +434,7 @@
       <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/data-science-visualization
@@ -496,8 +458,7 @@
   <span class="md-ellipsis">
     
   
-    Про книгу
-  
+  Про книгу
 
     
   </span>
@@ -523,8 +484,7 @@
   <span class="md-ellipsis">
     
   
-    Про книгу
-  
+  Про книгу
 
     
   </span>
@@ -550,8 +510,7 @@
   <span class="md-ellipsis">
     
   
-    📊 Pandas — Фундамент аналізу даних
-  
+  Pandas — Фундамент аналізу даних
 
     
   </span>
@@ -577,8 +536,7 @@
   <span class="md-ellipsis">
     
   
-    📈 Matplotlib — Візуальний фундамент
-  
+  Matplotlib — Візуальний фундамент
 
     
   </span>
@@ -604,8 +562,7 @@
   <span class="md-ellipsis">
     
   
-    🔬 Seaborn + Plotly — Сучасна аналітична візуалізація
-  
+  Seaborn + Plotly — Сучасна аналітична візуалізація
 
     
   </span>
@@ -631,8 +588,7 @@
   <span class="md-ellipsis">
     
   
-    🧪 Додаткові датасети: реальні дані, реальні проблеми
-  
+  Додаткові датасети: реальні дані, реальні проблеми
 
     
   </span>
@@ -658,8 +614,7 @@
   <span class="md-ellipsis">
     
   
-    🦆 DuckDB і data lake: патерни зберігання та аналізу даних
-  
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
     
   </span>
@@ -685,8 +640,7 @@
   <span class="md-ellipsis">
     
   
-    DuckDB, Apache Parquet та архітектура Data Lake
-  
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -712,8 +666,7 @@
   <span class="md-ellipsis">
     
   
-    DuckDB і data lake: патерни зберігання та аналізу даних
-  
+  DuckDB і data lake: патерни зберігання та аналізу даних
 
     
   </span>
@@ -739,8 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Аналіз даних з pandas: графіки, сторітелінг і Dash
-  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -797,8 +749,7 @@
   <span class="md-ellipsis">
     
   
-    Довідник
-  
+  Довідник
 
     
   </span>
@@ -808,19 +759,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Довідник
-  
+  Довідник
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -829,7 +780,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -842,8 +793,7 @@
   <span class="md-ellipsis">
     
   
-    Dash: Архітектура, Layout і Callbacks
-  
+  Dash: Архітектура, Layout і Callbacks
 
     
   </span>
@@ -853,15 +803,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Dash: Архітектура, Layout і Callbacks
-  
+  Dash: Архітектура, Layout і Callbacks
 
     
   </span>
@@ -871,6 +820,7 @@
       </a>
       
         
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Зміст">
   
@@ -886,22 +836,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#зміст" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Зміст
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-dash" class="md-nav__link">
+  <a href="#1-що-таке-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Що таке Dash
-      
+      </span>
     </span>
   </a>
   
@@ -909,44 +859,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#коротке-пояснення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Коротке пояснення
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#як-він-працює" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як він працює
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#python-ui" class="md-nav__link">
+  <a href="#основна-ідея-python--ui" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Основна ідея (Python → UI)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#архітектурна-схема" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурна схема
-      
+      </span>
     </span>
   </a>
   
@@ -958,67 +908,67 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-dash" class="md-nav__link">
+  <a href="#2-як-працює-dash-під-капотом" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. Як працює Dash "під капотом"
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Як працює Dash &#34;під капотом&#34;">
+    <nav class="md-nav" aria-label="2. Як працює Dash &quot;під капотом&quot;">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#layout" class="md-nav__link">
+  <a href="#layout-опис-інтерфейсу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Layout (опис інтерфейсу)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback" class="md-nav__link">
+  <a href="#callback-реактивна-логіка" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Callback (реактивна логіка)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dash-ui" class="md-nav__link">
+  <a href="#як-dash-оновлює-ui" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як Dash оновлює UI
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dependency-graph" class="md-nav__link">
+  <a href="#dependency-graph-граф-залежностей" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Dependency graph (Граф залежностей)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#ментальна-модель" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ментальна модель
-      
+      </span>
     </span>
   </a>
   
@@ -1030,11 +980,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-layout" class="md-nav__link">
+  <a href="#3-layout-інтерфейс" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Layout (інтерфейс)
-      
+      </span>
     </span>
   </a>
   
@@ -1042,55 +992,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#html-dcc" class="md-nav__link">
+  <a href="#html--dcc-компоненти" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         html / dcc компоненти
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#layout-children" class="md-nav__link">
+  <a href="#структура-layout-та-вкладеність-композиція-через-children" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Структура layout та вкладеність (Композиція через children)
-      
+      <span class="md-typeset">
+        Структура layout та вкладеність (Композиція через <code>children</code>)
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#id" class="md-nav__link">
+  <a href="#id-компонентів-система-адресації-та-реактивність" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ID компонентів (Система адресації та Реактивність)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#приклад" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Приклад
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#типові-помилки" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Типові помилки
-      
+      </span>
     </span>
   </a>
   
@@ -1102,11 +1052,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-callbacks" class="md-nav__link">
+  <a href="#4-callbacks-логіка" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. Callbacks (логіка)
-      
+      </span>
     </span>
   </a>
   
@@ -1114,66 +1064,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#input-output-state" class="md-nav__link">
+  <a href="#input--output--state-управління-потоком-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Input / Output / State (Управління потоком даних)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_1" class="md-nav__link">
+  <a href="#як-працює-callback-магія-декораторів-та-порядок-аргументів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як працює callback (Магія декораторів та порядок аргументів)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_2" class="md-nav__link">
+  <a href="#приклад-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Приклад callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#preventupdate" class="md-nav__link">
+  <a href="#патерн-раннього-виходу-preventupdate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Патерн раннього виходу (PreventUpdate)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#що-таке-реактивність-граф-залежностей" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що таке реактивність (Граф залежностей)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#типові-помилки_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Типові помилки
-      
+      </span>
     </span>
   </a>
   
@@ -1185,11 +1135,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-dash-" class="md-nav__link">
+  <a href="#5-архітектура-dash-додатку" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Архітектура Dash-додатку
-      
+      </span>
     </span>
   </a>
   
@@ -1197,33 +1147,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#рекомендована-структура" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рекомендована структура
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#схема-модульності" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Схема модульності
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#separation-of-concerns" class="md-nav__link">
+  <a href="#принцип-separation-of-concerns" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Принцип Separation of Concerns
-      
+      </span>
     </span>
   </a>
   
@@ -1235,11 +1185,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-tabs" class="md-nav__link">
+  <a href="#6-tabs-і-модульність" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Tabs і модульність
-      
+      </span>
     </span>
   </a>
   
@@ -1247,33 +1197,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tabs" class="md-nav__link">
+  <a href="#чому-tabs--це-окремі-домени" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому tabs — це окремі домени
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#як-розділяти-логіку-багатосторінкова-маршрутизація" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як розділяти логіку (Багатосторінкова маршрутизація)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_3" class="md-nav__link">
+  <a href="#чому-не-можна-робити-один-великий-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому не можна робити один великий callback
-      
+      </span>
     </span>
   </a>
   
@@ -1285,11 +1235,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-data-flow-dash" class="md-nav__link">
+  <a href="#7-data-flow-у-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Data Flow у Dash
-      
+      </span>
     </span>
   </a>
   
@@ -1297,22 +1247,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#як-дані-рухаються" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як дані рухаються
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#де-робити-обробку" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Де робити обробку
-      
+      </span>
     </span>
   </a>
   
@@ -1320,22 +1270,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#callback_4" class="md-nav__link">
+  <a href="#-не-в-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ НЕ в callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#-в-окремих-функціях" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ✅ В окремих функціях
-      
+      </span>
     </span>
   </a>
   
@@ -1347,11 +1297,11 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#lifecycle" class="md-nav__link">
+  <a href="#ідеальний-lifecycle-розподіл-по-фазах" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ідеальний lifecycle (розподіл по фазах)
-      
+      </span>
     </span>
   </a>
   
@@ -1363,11 +1313,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-performance" class="md-nav__link">
+  <a href="#8-performance-і-оптимізація" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. Performance і оптимізація
-      
+      </span>
     </span>
   </a>
   
@@ -1375,33 +1325,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#caching-dccstore" class="md-nav__link">
+  <a href="#caching-кешування-через-dccstore" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Caching (кешування) через dcc.Store
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dccstore" class="md-nav__link">
+  <a href="#чому-dccstore-вирішує-проблему-персоналізованих-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому dcc.Store вирішує проблему персоналізованих даних
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#уникнення-повторних-обчислень" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Уникнення повторних обчислень
-      
+      </span>
     </span>
   </a>
   
@@ -1413,11 +1363,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-anti-patterns" class="md-nav__link">
+  <a href="#9-anti-patterns-дуже-важливо" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. Anti-patterns (дуже важливо)
-      
+      </span>
     </span>
   </a>
   
@@ -1425,55 +1375,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#callbacks" class="md-nav__link">
+  <a href="#-глобальні-callbacks-модифікація-стану" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Глобальні callbacks (модифікація стану)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#merge-dataframe" class="md-nav__link">
+  <a href="#-merge-всіх-даних-в-один-dataframe-всередині-логіки-взаємодії" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Merge всіх даних в один dataframe (всередині логіки взаємодії)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#layout_1" class="md-nav__link">
+  <a href="#-логіка-в-layout" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Логіка в layout
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_5" class="md-nav__link">
+  <a href="#-один-великий-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Один великий callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#-дублювання-коду" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Дублювання коду
-      
+      </span>
     </span>
   </a>
   
@@ -1487,9 +1437,9 @@
         <li class="md-nav__item">
   <a href="#10-best-practices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Best Practices
-      
+      </span>
     </span>
   </a>
   
@@ -1497,33 +1447,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dash" class="md-nav__link">
+  <a href="#як-писати-чистий-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як писати чистий Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#як-масштабувати" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як масштабувати
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#як-мислити-як-архітектор" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як мислити як архітектор
-      
+      </span>
     </span>
   </a>
   
@@ -1535,11 +1485,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-глибинний-архітектурний-рівень" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         11. Глибинний архітектурний рівень
-      
+      </span>
     </span>
   </a>
   
@@ -1547,66 +1497,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#single-page-application-spa" class="md-nav__link">
+  <a href="#архітектурний-патерн-single-page-application-spa" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурний патерн: Single-Page Application (SPA)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#flask-api" class="md-nav__link">
+  <a href="#flask-бекенд-та-невидиме-api" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Flask (Бекенд та невидиме API)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#reactjs" class="md-nav__link">
+  <a href="#reactjs-фронтенд-та-управління-станом" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         React.js (Фронтенд та управління станом)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#plotlyjs" class="md-nav__link">
+  <a href="#plotlyjs-графічний-рушій" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Plotly.js (Графічний рушій)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#повний-цикл-мережевої-взаємодії" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Повний цикл мережевої взаємодії
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#архітектурний-висновок-про-мережу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурний висновок про мережу
-      
+      </span>
     </span>
   </a>
   
@@ -1618,11 +1568,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-висновок" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         12. Висновок
-      
+      </span>
     </span>
   </a>
   
@@ -1630,55 +1580,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dash_1" class="md-nav__link">
+  <a href="#мислення-розробника-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Мислення розробника Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dash_2" class="md-nav__link">
+  <a href="#три-стовпи-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Три стовпи Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_22" class="md-nav__link">
+  <a href="#архітектурна-модель-мислення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурна модель мислення
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_23" class="md-nav__link">
+  <a href="#якщо-ти-це-зрозумів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Якщо ти це зрозумів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_24" class="md-nav__link">
+  <a href="#наступний-рівень-для-поглибленого-вивчення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Наступний рівень (для поглибленого вивчення)
-      
+      </span>
     </span>
   </a>
   
@@ -1696,10 +1646,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1712,8 +1662,7 @@
   <span class="md-ellipsis">
     
   
-    Основи Data Analytics: Патерни, Мислення та Структура
-  
+  Основи Data Analytics: Патерни, Мислення та Структура
 
     
   </span>
@@ -1724,10 +1673,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1740,8 +1689,7 @@
   <span class="md-ellipsis">
     
   
-    Довідник: Streamlit — веб-інтерфейс на Python
-  
+  Довідник: Streamlit — веб-інтерфейс на Python
 
     
   </span>
@@ -1752,10 +1700,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1768,8 +1716,7 @@
   <span class="md-ellipsis">
     
   
-    Streamlit від нуля: будуємо Bistro Analytics крок за кроком
-  
+  Streamlit від нуля: будуємо Bistro Analytics крок за кроком
 
     
   </span>
@@ -1780,10 +1727,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1799,8 +1747,22 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Зміст">
   
@@ -1816,22 +1778,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#зміст" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Зміст
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-dash" class="md-nav__link">
+  <a href="#1-що-таке-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Що таке Dash
-      
+      </span>
     </span>
   </a>
   
@@ -1839,44 +1801,44 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#коротке-пояснення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Коротке пояснення
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#як-він-працює" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як він працює
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#python-ui" class="md-nav__link">
+  <a href="#основна-ідея-python--ui" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Основна ідея (Python → UI)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#архітектурна-схема" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурна схема
-      
+      </span>
     </span>
   </a>
   
@@ -1888,67 +1850,67 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-dash" class="md-nav__link">
+  <a href="#2-як-працює-dash-під-капотом" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. Як працює Dash "під капотом"
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Як працює Dash &#34;під капотом&#34;">
+    <nav class="md-nav" aria-label="2. Як працює Dash &quot;під капотом&quot;">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#layout" class="md-nav__link">
+  <a href="#layout-опис-інтерфейсу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Layout (опис інтерфейсу)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback" class="md-nav__link">
+  <a href="#callback-реактивна-логіка" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Callback (реактивна логіка)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dash-ui" class="md-nav__link">
+  <a href="#як-dash-оновлює-ui" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як Dash оновлює UI
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dependency-graph" class="md-nav__link">
+  <a href="#dependency-graph-граф-залежностей" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Dependency graph (Граф залежностей)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#ментальна-модель" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ментальна модель
-      
+      </span>
     </span>
   </a>
   
@@ -1960,11 +1922,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-layout" class="md-nav__link">
+  <a href="#3-layout-інтерфейс" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Layout (інтерфейс)
-      
+      </span>
     </span>
   </a>
   
@@ -1972,55 +1934,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#html-dcc" class="md-nav__link">
+  <a href="#html--dcc-компоненти" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         html / dcc компоненти
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#layout-children" class="md-nav__link">
+  <a href="#структура-layout-та-вкладеність-композиція-через-children" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Структура layout та вкладеність (Композиція через children)
-      
+      <span class="md-typeset">
+        Структура layout та вкладеність (Композиція через <code>children</code>)
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#id" class="md-nav__link">
+  <a href="#id-компонентів-система-адресації-та-реактивність" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ID компонентів (Система адресації та Реактивність)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#приклад" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Приклад
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#типові-помилки" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Типові помилки
-      
+      </span>
     </span>
   </a>
   
@@ -2032,11 +1994,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-callbacks" class="md-nav__link">
+  <a href="#4-callbacks-логіка" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. Callbacks (логіка)
-      
+      </span>
     </span>
   </a>
   
@@ -2044,66 +2006,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#input-output-state" class="md-nav__link">
+  <a href="#input--output--state-управління-потоком-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Input / Output / State (Управління потоком даних)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_1" class="md-nav__link">
+  <a href="#як-працює-callback-магія-декораторів-та-порядок-аргументів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як працює callback (Магія декораторів та порядок аргументів)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_2" class="md-nav__link">
+  <a href="#приклад-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Приклад callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#preventupdate" class="md-nav__link">
+  <a href="#патерн-раннього-виходу-preventupdate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Патерн раннього виходу (PreventUpdate)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#що-таке-реактивність-граф-залежностей" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Що таке реактивність (Граф залежностей)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#типові-помилки_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Типові помилки
-      
+      </span>
     </span>
   </a>
   
@@ -2115,11 +2077,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-dash-" class="md-nav__link">
+  <a href="#5-архітектура-dash-додатку" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Архітектура Dash-додатку
-      
+      </span>
     </span>
   </a>
   
@@ -2127,33 +2089,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#рекомендована-структура" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Рекомендована структура
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#схема-модульності" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Схема модульності
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#separation-of-concerns" class="md-nav__link">
+  <a href="#принцип-separation-of-concerns" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Принцип Separation of Concerns
-      
+      </span>
     </span>
   </a>
   
@@ -2165,11 +2127,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-tabs" class="md-nav__link">
+  <a href="#6-tabs-і-модульність" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Tabs і модульність
-      
+      </span>
     </span>
   </a>
   
@@ -2177,33 +2139,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tabs" class="md-nav__link">
+  <a href="#чому-tabs--це-окремі-домени" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому tabs — це окремі домени
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#як-розділяти-логіку-багатосторінкова-маршрутизація" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як розділяти логіку (Багатосторінкова маршрутизація)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_3" class="md-nav__link">
+  <a href="#чому-не-можна-робити-один-великий-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому не можна робити один великий callback
-      
+      </span>
     </span>
   </a>
   
@@ -2215,11 +2177,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-data-flow-dash" class="md-nav__link">
+  <a href="#7-data-flow-у-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Data Flow у Dash
-      
+      </span>
     </span>
   </a>
   
@@ -2227,22 +2189,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#як-дані-рухаються" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як дані рухаються
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#де-робити-обробку" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Де робити обробку
-      
+      </span>
     </span>
   </a>
   
@@ -2250,22 +2212,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#callback_4" class="md-nav__link">
+  <a href="#-не-в-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ НЕ в callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#-в-окремих-функціях" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ✅ В окремих функціях
-      
+      </span>
     </span>
   </a>
   
@@ -2277,11 +2239,11 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#lifecycle" class="md-nav__link">
+  <a href="#ідеальний-lifecycle-розподіл-по-фазах" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ідеальний lifecycle (розподіл по фазах)
-      
+      </span>
     </span>
   </a>
   
@@ -2293,11 +2255,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-performance" class="md-nav__link">
+  <a href="#8-performance-і-оптимізація" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. Performance і оптимізація
-      
+      </span>
     </span>
   </a>
   
@@ -2305,33 +2267,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#caching-dccstore" class="md-nav__link">
+  <a href="#caching-кешування-через-dccstore" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Caching (кешування) через dcc.Store
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dccstore" class="md-nav__link">
+  <a href="#чому-dccstore-вирішує-проблему-персоналізованих-даних" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Чому dcc.Store вирішує проблему персоналізованих даних
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#уникнення-повторних-обчислень" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Уникнення повторних обчислень
-      
+      </span>
     </span>
   </a>
   
@@ -2343,11 +2305,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-anti-patterns" class="md-nav__link">
+  <a href="#9-anti-patterns-дуже-важливо" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. Anti-patterns (дуже важливо)
-      
+      </span>
     </span>
   </a>
   
@@ -2355,55 +2317,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#callbacks" class="md-nav__link">
+  <a href="#-глобальні-callbacks-модифікація-стану" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Глобальні callbacks (модифікація стану)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#merge-dataframe" class="md-nav__link">
+  <a href="#-merge-всіх-даних-в-один-dataframe-всередині-логіки-взаємодії" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Merge всіх даних в один dataframe (всередині логіки взаємодії)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#layout_1" class="md-nav__link">
+  <a href="#-логіка-в-layout" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Логіка в layout
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#callback_5" class="md-nav__link">
+  <a href="#-один-великий-callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Один великий callback
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#-дублювання-коду" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ❌ Дублювання коду
-      
+      </span>
     </span>
   </a>
   
@@ -2417,9 +2379,9 @@
         <li class="md-nav__item">
   <a href="#10-best-practices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Best Practices
-      
+      </span>
     </span>
   </a>
   
@@ -2427,33 +2389,33 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dash" class="md-nav__link">
+  <a href="#як-писати-чистий-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як писати чистий Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#як-масштабувати" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як масштабувати
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#як-мислити-як-архітектор" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Як мислити як архітектор
-      
+      </span>
     </span>
   </a>
   
@@ -2465,11 +2427,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-глибинний-архітектурний-рівень" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         11. Глибинний архітектурний рівень
-      
+      </span>
     </span>
   </a>
   
@@ -2477,66 +2439,66 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#single-page-application-spa" class="md-nav__link">
+  <a href="#архітектурний-патерн-single-page-application-spa" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурний патерн: Single-Page Application (SPA)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#flask-api" class="md-nav__link">
+  <a href="#flask-бекенд-та-невидиме-api" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Flask (Бекенд та невидиме API)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#reactjs" class="md-nav__link">
+  <a href="#reactjs-фронтенд-та-управління-станом" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         React.js (Фронтенд та управління станом)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#plotlyjs" class="md-nav__link">
+  <a href="#plotlyjs-графічний-рушій" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Plotly.js (Графічний рушій)
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#повний-цикл-мережевої-взаємодії" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Повний цикл мережевої взаємодії
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#архітектурний-висновок-про-мережу" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурний висновок про мережу
-      
+      </span>
     </span>
   </a>
   
@@ -2548,11 +2510,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-висновок" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         12. Висновок
-      
+      </span>
     </span>
   </a>
   
@@ -2560,55 +2522,55 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dash_1" class="md-nav__link">
+  <a href="#мислення-розробника-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Мислення розробника Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#dash_2" class="md-nav__link">
+  <a href="#три-стовпи-dash" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Три стовпи Dash
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_22" class="md-nav__link">
+  <a href="#архітектурна-модель-мислення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Архітектурна модель мислення
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_23" class="md-nav__link">
+  <a href="#якщо-ти-це-зрозумів" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Якщо ти це зрозумів
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#_24" class="md-nav__link">
+  <a href="#наступний-рівень-для-поглибленого-вивчення" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Наступний рівень (для поглибленого вивчення)
-      
+      </span>
     </span>
   </a>
   
@@ -2646,6 +2608,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Про книгу
   </span>
@@ -2661,9 +2624,23 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
-        <a href="./" class="md-path__link">
+        <a href="././" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Довідник
   </span>
@@ -2679,20 +2656,23 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
     <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/reference/dash_architecture.md" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Редагувати сторінку</span>
     </a>
   
   
 
 
-<h1 id="dash-layout-callbacks">🧠 Dash: Архітектура, Layout і Callbacks<a class="headerlink" href="#dash-layout-callbacks" title="Permanent link">&para;</a></h1>
+<h1 id="-dash-архітектура-layout-і-callbacks">🧠 Dash: Архітектура, Layout і Callbacks<a class="headerlink" href="#-dash-архітектура-layout-і-callbacks" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Довідник до частини «Аналіз даних з pandas»</p>
 <p>Теорія до частини <a href="../../intro_pandas/">«Аналіз даних з pandas»</a>. Структура файлів тут — загальний приклад Dash-проєкту; навчальний застосунок (<code>dash_API</code>: <code>app.py</code>, <code>layouts/</code>, <code>callbacks/</code>, <code>data_utils/</code>) розбирається на сторінці <a href="../../intro_pandas/#architecture">«Аналіз даних з pandas»</a>.</p>
@@ -2702,30 +2682,30 @@
 Це <strong>архітектурна модель мислення</strong>, яка переводить тебе з рівня "пишу графіки" → до рівня "будую системи".</p>
 </blockquote>
 <hr />
-<h2 id="_1">Зміст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
 <ol>
-<li><a href="#1-dash">Що таке Dash</a></li>
-<li><a href="#2-dash">Як працює Dash "під капотом"</a></li>
-<li><a href="#3-layout">Layout (інтерфейс)</a></li>
-<li><a href="#4-callbacks">Callbacks (логіка)</a></li>
-<li><a href="#5-dash-">Архітектура Dash-додатку</a></li>
-<li><a href="#6-tabs">Tabs і модульність</a></li>
-<li><a href="#7-data-flow-dash">Data Flow у Dash</a></li>
-<li><a href="#8-performance">Performance і оптимізація</a></li>
-<li><a href="#9-anti-patterns">Anti-patterns (дуже важливо)</a></li>
+<li><a href="#1-що-таке-dash">Що таке Dash</a></li>
+<li><a href="#2-як-працює-dash-під-капотом">Як працює Dash "під капотом"</a></li>
+<li><a href="#3-layout-інтерфейс">Layout (інтерфейс)</a></li>
+<li><a href="#4-callbacks-логіка">Callbacks (логіка)</a></li>
+<li><a href="#5-архітектура-dash-додатку">Архітектура Dash-додатку</a></li>
+<li><a href="#6-tabs-і-модульність">Tabs і модульність</a></li>
+<li><a href="#7-data-flow-у-dash">Data Flow у Dash</a></li>
+<li><a href="#8-performance-і-оптимізація">Performance і оптимізація</a></li>
+<li><a href="#9-anti-patterns-дуже-важливо">Anti-patterns (дуже важливо)</a></li>
 <li><a href="#10-best-practices">Best Practices</a></li>
-<li><a href="#11">Глибинний архітектурний рівень</a></li>
-<li><a href="#12">Висновок</a></li>
+<li><a href="#11-глибинний-архітектурний-рівень">Глибинний архітектурний рівень</a></li>
+<li><a href="#12-висновок">Висновок</a></li>
 </ol>
 <hr />
-<h2 id="1-dash">1. Що таке Dash<a class="headerlink" href="#1-dash" title="Permanent link">&para;</a></h2>
-<h3 id="_2">Коротке пояснення<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h2 id="1-що-таке-dash">1. Що таке Dash<a class="headerlink" href="#1-що-таке-dash" title="Permanent link">&para;</a></h2>
+<h3 id="коротке-пояснення">Коротке пояснення<a class="headerlink" href="#коротке-пояснення" title="Permanent link">&para;</a></h3>
 <p>Dash — це повноцінний веб-фреймворк від компанії Plotly, який дозволяє розробникам Python створювати інтерактивні аналітичні веб-додатки та дашборди без необхідності вивчати HTML, CSS або JavaScript.</p>
-<h3 id="_3">Як він працює<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="як-він-працює">Як він працює<a class="headerlink" href="#як-він-працює" title="Permanent link">&para;</a></h3>
 <p>Під капотом будь-який додаток Dash є комбінацією трьох потужних технологій. Він використовує фреймворк <strong>Flask</strong> як серверний бекенд, графічну бібліотеку <strong>Plotly</strong> для побудови діаграм, та бібліотеку <strong>React.js</strong> для управління інтерактивними компонентами на фронтенді.</p>
-<h3 id="python-ui">Основна ідея (Python → UI)<a class="headerlink" href="#python-ui" title="Permanent link">&para;</a></h3>
+<h3 id="основна-ідея-python--ui">Основна ідея (Python → UI)<a class="headerlink" href="#основна-ідея-python--ui" title="Permanent link">&para;</a></h3>
 <p>Dash приховує від розробника всю складність веб-технологій (наприклад, серіалізацію даних, маршрутизацію API або HTTP-запити). Ви пишете код на чистому Python, а Dash автоматично генерує відповідну HTML та JavaScript розмітку для відображення в браузері.</p>
-<h3 id="_4">Архітектурна схема<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="архітектурна-схема">Архітектурна схема<a class="headerlink" href="#архітектурна-схема" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     A[Python Code] --&gt; B[Dash Engine]
     B --&gt; C1[Flask\nBackend]
@@ -2735,12 +2715,12 @@
     C2 --&gt; D
     C3 --&gt; D</code></pre>
 <hr />
-<h2 id="2-dash">2. Як працює Dash "під капотом"<a class="headerlink" href="#2-dash" title="Permanent link">&para;</a></h2>
-<h3 id="layout">Layout (опис інтерфейсу)<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h3>
+<h2 id="2-як-працює-dash-під-капотом">2. Як працює Dash "під капотом"<a class="headerlink" href="#2-як-працює-dash-під-капотом" title="Permanent link">&para;</a></h2>
+<h3 id="layout-опис-інтерфейсу">Layout (опис інтерфейсу)<a class="headerlink" href="#layout-опис-інтерфейсу" title="Permanent link">&para;</a></h3>
 <p>Layout — це клієнтська частина (фронтенд) програми. Вона визначається як ієрархічне дерево компонентів (контейнерів, графіків, кнопок), що відповідає за те, як виглядають елементи та де вони розташовані на сторінці.</p>
-<h3 id="callback">Callback (реактивна логіка)<a class="headerlink" href="#callback" title="Permanent link">&para;</a></h3>
+<h3 id="callback-реактивна-логіка">Callback (реактивна логіка)<a class="headerlink" href="#callback-реактивна-логіка" title="Permanent link">&para;</a></h3>
 <p>Це серверна частина програми. Callbacks — це функції Python, які зв'язують візуальні елементи. Вони автоматично викликаються Dash тоді, коли користувач взаємодіє з компонентом (наприклад, обирає значення у списку), визначаючи реакцію системи.</p>
-<h3 id="dash-ui">Як Dash оновлює UI<a class="headerlink" href="#dash-ui" title="Permanent link">&para;</a></h3>
+<h3 id="як-dash-оновлює-ui">Як Dash оновлює UI<a class="headerlink" href="#як-dash-оновлює-ui" title="Permanent link">&para;</a></h3>
 <p>Коли користувач взаємодіє з інтерфейсом у браузері, HTTP-запит відправляється через веб-сервер (та WSGI-сервер) до бекенду на Flask. Далі виконується відповідна функція callback на Python, і згенерована відповідь повертається назад у браузер (через React), оновлюючи лише необхідну частину сторінки без її повного перезавантаження.</p>
 <pre class="mermaid"><code>sequenceDiagram
     participant User
@@ -2756,9 +2736,9 @@
     Python-&gt;&gt;Flask: result (figure JSON)
     Flask-&gt;&gt;React: response
     React-&gt;&gt;Browser: update UI (без перезавантаження)</code></pre>
-<h3 id="dependency-graph">Dependency graph (Граф залежностей)<a class="headerlink" href="#dependency-graph" title="Permanent link">&para;</a></h3>
+<h3 id="dependency-graph-граф-залежностей">Dependency graph (Граф залежностей)<a class="headerlink" href="#dependency-graph-граф-залежностей" title="Permanent link">&para;</a></h3>
 <p>Dash автоматично будує граф зворотних викликів (Callback Graph), який візуалізує зв'язки між усіма елементами вводу та виводу, порядок запуску callback-ів та час їхнього виконання.</p>
-<h3 id="_5">Ментальна модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="ментальна-модель">Ментальна модель<a class="headerlink" href="#ментальна-модель" title="Permanent link">&para;</a></h3>
 <p>Уявіть, що ваш Dash-додаток — це живий організм:</p>
 <ul>
 <li><strong>Layout</strong> — це його тіло та органи чуття (очі, вуха), які взаємодіють зі світом.</li>
@@ -2766,8 +2746,8 @@
 </ul>
 <p>Коли органи чуття фіксують зміну (<code>Input</code>), сигнал іде в мозок (функція Python), мозок приймає рішення і надсилає наказ м'язам (<code>Output</code>) для виконання дії.</p>
 <hr />
-<h2 id="3-layout">3. Layout (інтерфейс)<a class="headerlink" href="#3-layout" title="Permanent link">&para;</a></h2>
-<h3 id="html-dcc">html / dcc компоненти<a class="headerlink" href="#html-dcc" title="Permanent link">&para;</a></h3>
+<h2 id="3-layout-інтерфейс">3. Layout (інтерфейс)<a class="headerlink" href="#3-layout-інтерфейс" title="Permanent link">&para;</a></h2>
+<h3 id="html--dcc-компоненти">html / dcc компоненти<a class="headerlink" href="#html--dcc-компоненти" title="Permanent link">&para;</a></h3>
 <p>Dash надає два ключові пакети для побудови макету.</p>
 <p><strong><code>dash_html_components</code> (HTML)</strong> — структурний фундамент. Це клієнтська частина програми. Кожен клас тут є прямою Python-обгорткою над стандартним HTML-тегом. Архітектурно вони відповідають за "скелет" сторінки: розміщення блоків, абзаців, відступів та гіперпосилань:</p>
 <table>
@@ -2827,14 +2807,14 @@
 </tr>
 </tbody>
 </table>
-<h3 id="layout-children">Структура layout та вкладеність (Композиція через <code>children</code>)<a class="headerlink" href="#layout-children" title="Permanent link">&para;</a></h3>
+<h3 id="структура-layout-та-вкладеність-композиція-через-children">Структура layout та вкладеність (Композиція через <code>children</code>)<a class="headerlink" href="#структура-layout-та-вкладеність-композиція-через-children" title="Permanent link">&para;</a></h3>
 <p>Макет будується за принципом вкладеності. Архітектура Dash використовує патерн <strong>"Композиція"</strong> для побудови інтерфейсу. Базовим контейнером зазвичай виступає <code>html.Div</code>, який приймає список інших компонентів через аргумент <code>children</code>. Аргумент <code>children</code> може приймати число, рядок тексту, один компонент або список інших компонентів.</p>
 <pre class="mermaid"><code>graph TD
     A["html.Div (root)"] --&gt; B["html.H1 (заголовок)"]
     A --&gt; C["dcc.Dropdown (список)"]
     A --&gt; D["dcc.Graph (графік)"]
     D --&gt; E["Plotly Figure Object"]</code></pre>
-<h3 id="id">ID компонентів (Система адресації та Реактивність)<a class="headerlink" href="#id" title="Permanent link">&para;</a></h3>
+<h3 id="id-компонентів-система-адресації-та-реактивність">ID компонентів (Система адресації та Реактивність)<a class="headerlink" href="#id-компонентів-система-адресації-та-реактивність" title="Permanent link">&para;</a></h3>
 <p>Якщо <code>children</code> формує фізичну структуру програми, то <strong><code>id</code></strong> формує її нервову систему.</p>
 <ul>
 <li><strong>Унікальна адреса:</strong> Кожен компонент може мати аргумент <code>id</code>, який є унікальним текстовим рядком на рівні всього додатка.</li>
@@ -2844,7 +2824,7 @@
 <blockquote>
 <p><strong>Головне правило:</strong> Компонент без <code>id</code> — це просто статична декорація (наприклад, заголовок тексту); компонент із <code>id</code> — це активний вузол програми, готовий до взаємодії.</p>
 </blockquote>
-<h3 id="_6">Приклад<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="приклад">Приклад<a class="headerlink" href="#приклад" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dash_core_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dcc</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dash_html_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">html</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -2859,15 +2839,15 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'my-graph'</span><span class="p">)</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">])</span>
 </code></pre></div>
-<h3 id="_7">Типові помилки<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="типові-помилки">Типові помилки<a class="headerlink" href="#типові-помилки" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Перевищення ширини сітки:</strong> Використання колонок (<code>dbc.Col</code>), сума ширин яких перевищує 12 одиниць сітки Bootstrap. Це змусить Dash перенести компоненти на новий рядок, ламаючи передбачений макет.</li>
 <li><strong>Відсутність або дублювання ID:</strong> Присвоєння однакових ідентифікаторів різним компонентам або звернення до ID, якого немає в Layout.</li>
 <li><strong>Логіка в layout:</strong> Захаращення макету <code>app.layout</code> довгою бізнес-логікою. Файл макету повинен бути декларативним описом інтерфейсу. Якщо ви пишете розрахунки всередині <code>html.Div</code>, ви робите помилку.</li>
 </ul>
 <hr />
-<h2 id="4-callbacks">4. Callbacks (логіка)<a class="headerlink" href="#4-callbacks" title="Permanent link">&para;</a></h2>
-<h3 id="input-output-state">Input / Output / State (Управління потоком даних)<a class="headerlink" href="#input-output-state" title="Permanent link">&para;</a></h3>
+<h2 id="4-callbacks-логіка">4. Callbacks (логіка)<a class="headerlink" href="#4-callbacks-логіка" title="Permanent link">&para;</a></h2>
+<h3 id="input--output--state-управління-потоком-даних">Input / Output / State (Управління потоком даних)<a class="headerlink" href="#input--output--state-управління-потоком-даних" title="Permanent link">&para;</a></h3>
 <p>У Dash чітко розмежовано, що є тригером, що є даними, а що є результатом:</p>
 <table>
 <thead>
@@ -2893,12 +2873,12 @@
 </table>
 <p><strong>Архітектурне обмеження <code>Output</code>:</strong> один і той самий <code>Output</code> може оновлюватися лише з одного callback-у. Це зроблено для того, щоб уникнути конфліктів і стану гонки (race conditions) під час оновлення інтерфейсу.</p>
 <p><strong>Геніальна архітектура <code>State</code>:</strong> уявіть, що у вас є текстове поле і кнопка "Відправити". Якщо зробити текстове поле як <code>Input</code>, то кожне натискання клавіші (кожна літера) буде генерувати мережевий запит на сервер і викликати функцію. Зробивши кнопку як <code>Input</code>, а текстове поле як <code>State</code>, ви кажете системі: <em>"Запускай функцію лише при кліку на кнопку, але під час запуску захопи поточний текст із поля"</em>.</p>
-<h3 id="callback_1">Як працює callback (Магія декораторів та порядок аргументів)<a class="headerlink" href="#callback_1" title="Permanent link">&para;</a></h3>
+<h3 id="як-працює-callback-магія-декораторів-та-порядок-аргументів">Як працює callback (Магія декораторів та порядок аргументів)<a class="headerlink" href="#як-працює-callback-магія-декораторів-та-порядок-аргументів" title="Permanent link">&para;</a></h3>
 <p>Callback використовує декоратор <code>@app.callback</code>, який обгортає звичайну функцію Python. Коли ви обгортаєте звичайну Python-функцію цим декоратором, Dash "реєструє" її у внутрішньому маршрутизаторі Flask.</p>
 <p><strong>Критичне правило — суворий порядок аргументів:</strong> Ваша Python-функція завжди отримує значення у суворо визначеному порядку — <strong>рівно в тому самому, в якому ви перелічили їх у декораторі</strong>. Спочатку в функцію передаються значення всіх <code>Input</code>, а потім — усіх <code>State</code>. Імена самих аргументів у функції для рушія Dash не мають жодного значення, він орієнтується виключно на позицію аргументу.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>порядок: Input → State → function args
 </code></pre></div>
-<h3 id="callback_2">Приклад callback<a class="headerlink" href="#callback_2" title="Permanent link">&para;</a></h3>
+<h3 id="приклад-callback">Приклад callback<a class="headerlink" href="#приклад-callback" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash.dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span><span class="p">,</span> <span class="n">Input</span><span class="p">,</span> <span class="n">State</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreventUpdate</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2915,9 +2895,9 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">fig</span> <span class="o">=</span> <span class="n">create_figure_logic</span><span class="p">(</span><span class="n">selected_value</span><span class="p">)</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">return</span> <span class="n">fig</span>
 </code></pre></div>
-<h3 id="preventupdate">Патерн раннього виходу (PreventUpdate)<a class="headerlink" href="#preventupdate" title="Permanent link">&para;</a></h3>
+<h3 id="патерн-раннього-виходу-preventupdate">Патерн раннього виходу (PreventUpdate)<a class="headerlink" href="#патерн-раннього-виходу-preventupdate" title="Permanent link">&para;</a></h3>
 <p>За замовчуванням, Dash викликає всі callback-и один раз при першому завантаженні сторінки. Якщо вхідні дані ще не вибрані, функція може видати помилку або перевантажити сервер. Для вирішення цього Dash надає спеціальний виняток <code>raise PreventUpdate</code>. Якщо на початку функції перевірити наявність даних і викликати цей виняток, Dash тихо зупинить виконання функції і не буде оновлювати <code>Output</code>.</p>
-<h3 id="_8">Що таке реактивність (Граф залежностей)<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="що-таке-реактивність-граф-залежностей">Що таке реактивність (Граф залежностей)<a class="headerlink" href="#що-таке-реактивність-граф-залежностей" title="Permanent link">&para;</a></h3>
 <p>Реактивність означає, що вам не потрібно писати цикли, які постійно опитують стан елементів. Замість цього система працює на основі подій (event-driven).</p>
 <p><strong>Граф колбеків (Callback Graph):</strong> під час запуску програми Dash аналізує всі ваші декоратори і будує карту залежностей (спрямований ациклічний граф). Система точно знає: <em>"Зміна випадаючого списку А впливає на графік Б, що своєю чергою є вхідними даними для таблиці В"</em>.</p>
 <pre class="mermaid"><code>graph LR
@@ -2925,16 +2905,16 @@
     B --&gt; C[Table В]
     D[Slider D] --&gt; B</code></pre>
 <p>Коли стається подія, Dash через React.js миттєво визначає, яку саме частину інтерфейсу треба перемалювати, залишаючи решту сторінки недоторканою. Ви навіть можете побачити цей граф візуально під час розробки, увімкнувши режим налагодження (кнопка "Callbacks" в інтерфейсі інструментів відладки).</p>
-<h3 id="_9">Типові помилки<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="типові-помилки_1">Типові помилки<a class="headerlink" href="#типові-помилки_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Callback на неіснуючий компонент:</strong> Декоратор посилається на <code>id</code>, який забули додати у <code>app.layout</code>.</li>
 <li><strong>Циклічні залежності:</strong> Коли компонент А оновлює компонент Б, а компонент Б оновлює компонент А. Dash підтримує циркулярні колбеки для синхронізації, але без перевірки контексту (<code>callback_context</code>) це створить нескінченний цикл та помилки.</li>
 <li><strong>Зайві перерахунки:</strong> За замовчуванням Dash запускає всі callback-и під час першого завантаження сторінки. Якщо дані ще не вибрані, це може викликати виняток або перевантажити сервер. Використовуйте <code>prevent_initial_call=True</code> у декораторі або повертайте <code>raise PreventUpdate</code> всередині функції.</li>
 </ul>
 <hr />
-<h2 id="5-dash-">5. Архітектура Dash-додатку<a class="headerlink" href="#5-dash-" title="Permanent link">&para;</a></h2>
+<h2 id="5-архітектура-dash-додатку">5. Архітектура Dash-додатку<a class="headerlink" href="#5-архітектура-dash-додатку" title="Permanent link">&para;</a></h2>
 <p>У міру розростання коду написання всього додатка в одному файлі <code>app.py</code> стає антипатерном. Якщо макети, колбеки та логіка генерації графіків знаходяться в одному місці, код перетворюється на нечитабельний хаос на тисячі рядків, який важко підтримувати, тестувати та дебажити. Логіка повинна бути архітектурно розділена.</p>
-<h3 id="_10">Рекомендована структура<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<h3 id="рекомендована-структура">Рекомендована структура<a class="headerlink" href="#рекомендована-структура" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>my_dash_app/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>│
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>├── app.py                              # Ініціалізація додатку Dash, створення змінної server (app.server)
@@ -2955,7 +2935,7 @@
 <a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>│
 <a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>└── requirements.txt                    # Залежності
 </code></pre></div>
-<h3 id="_11">Схема модульності<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="схема-модульності">Схема модульності<a class="headerlink" href="#схема-модульності" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     A[index.py\nточка входу] --&gt; B[app.py\nініціалізація]
     A --&gt; C[layouts/\nмакети]
@@ -2963,7 +2943,7 @@
     D --&gt; E[utils/figures.py\nгенерація графіків]
     D --&gt; F[utils/data.py\nобробка даних]
     C --&gt; G[utils/reusable_components.py\nспільні компоненти]</code></pre>
-<h3 id="separation-of-concerns">Принцип Separation of Concerns<a class="headerlink" href="#separation-of-concerns" title="Permanent link">&para;</a></h3>
+<h3 id="принцип-separation-of-concerns">Принцип Separation of Concerns<a class="headerlink" href="#принцип-separation-of-concerns" title="Permanent link">&para;</a></h3>
 <p>Кожен модуль відповідає лише за свою область:</p>
 <table>
 <thead>
@@ -3000,8 +2980,8 @@
 </tbody>
 </table>
 <hr />
-<h2 id="6-tabs">6. Tabs і модульність<a class="headerlink" href="#6-tabs" title="Permanent link">&para;</a></h2>
-<h3 id="tabs">Чому tabs — це окремі домени<a class="headerlink" href="#tabs" title="Permanent link">&para;</a></h3>
+<h2 id="6-tabs-і-модульність">6. Tabs і модульність<a class="headerlink" href="#6-tabs-і-модульність" title="Permanent link">&para;</a></h2>
+<h3 id="чому-tabs--це-окремі-домени">Чому tabs — це окремі домени<a class="headerlink" href="#чому-tabs--це-окремі-домени" title="Permanent link">&para;</a></h3>
 <p>Коли додаток розростається, відображення всіх графіків та панелей управління на одному екрані стає неможливим і візуально перевантажує користувача. Використання вкладок (<code>dcc.Tabs</code> або <code>dbc.Tabs</code> з бібліотеки Dash Bootstrap Components) дозволяє застосувати архітектурний підхід "розділяй і володарюй".</p>
 <ul>
 <li><strong>Інкапсуляція контексту:</strong> Вкладки забезпечують зручний спосіб розділити контент на незалежні панелі. Завдяки цьому ви можете показувати кінцевому користувачеві лише невеликі, логічно завершені частини великого проєкту (наприклад, окремо вкладку з інформацією, окремо — робочу зону з повзунками, і окремо — таблицю результатів).</li>
@@ -3014,7 +2994,7 @@
     Tab1 --&gt; T1L[layout_analytics.py]
     Tab2 --&gt; T2L[layout_model.py]
     Tab3 --&gt; T3L[layout_results.py]</code></pre>
-<h3 id="_12">Як розділяти логіку (Багатосторінкова маршрутизація)<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="як-розділяти-логіку-багатосторінкова-маршрутизація">Як розділяти логіку (Багатосторінкова маршрутизація)<a class="headerlink" href="#як-розділяти-логіку-багатосторінкова-маршрутизація" title="Permanent link">&para;</a></h3>
 <p>Щоб не тримати весь код у єдиному гігантському файлі макету, професійні Dash-додатки будуються за принципом модульності та багатосторінковості.</p>
 <ul>
 <li><strong>Базовий контейнер (Shell):</strong> Створюється один основний (головний) макет програми, який містить навігаційну панель та порожній елемент <code>html.Div</code> (контейнер для контенту).</li>
@@ -3029,7 +3009,7 @@
     P1 --&gt; Container[html.Div\npage-content]
     P2 --&gt; Container
     P3 --&gt; Container</code></pre>
-<h3 id="callback_3">Чому не можна робити один великий callback<a class="headerlink" href="#callback_3" title="Permanent link">&para;</a></h3>
+<h3 id="чому-не-можна-робити-один-великий-callback">Чому не можна робити один великий callback<a class="headerlink" href="#чому-не-можна-робити-один-великий-callback" title="Permanent link">&para;</a></h3>
 <p>Одним із найсуворіших архітектурних обмежень Dash є те, що <strong>кожен <code>Output</code> (конкретна властивість компонента) може оновлюватися виключно з одного єдиного callback-у</strong>.</p>
 <p>Новачки часто намагаються обійти це обмеження, запихаючи всі можливі <code>Input</code> (кнопки, списки, слайдери з усього додатку) в одну гігантську функцію зворотного виклику, яка керує всіма графіками одночасно. Це є серйозним антипатерном:</p>
 <ul>
@@ -3037,15 +3017,15 @@
 <li><strong>Рішення — Декомпозиція логіки:</strong> Замість того, щоб писати бізнес-логіку прямо всередині callback-у, слід використовувати окремі допоміжні функції (helper functions) для кожного конкретного процесу або трансформації даних. Сам callback має залишатися "тонким" — він лише отримує тригери (<code>Input</code>), викликає відповідну допоміжну функцію з іншого модуля і повертає готовий результат у <code>Output</code>. Це робить логіку вашого додатку модульною та придатною для повторного використання.</li>
 </ul>
 <hr />
-<h2 id="7-data-flow-dash">7. Data Flow у Dash<a class="headerlink" href="#7-data-flow-dash" title="Permanent link">&para;</a></h2>
-<h3 id="_13">Як дані рухаються<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h2 id="7-data-flow-у-dash">7. Data Flow у Dash<a class="headerlink" href="#7-data-flow-у-dash" title="Permanent link">&para;</a></h2>
+<h3 id="як-дані-рухаються">Як дані рухаються<a class="headerlink" href="#як-дані-рухаються" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     A[Завантаження Data] --&gt; B[Попередня обробка\nPreprocessing]
     B --&gt; C[Взаємодія користувача\nInput]
     C --&gt; D[Функція callback]
     D --&gt; E[Оновлений об'єкт\nGraph Output]</code></pre>
-<h3 id="_14">Де робити обробку<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
-<h4 id="callback_4">❌ НЕ в callback<a class="headerlink" href="#callback_4" title="Permanent link">&para;</a></h4>
+<h3 id="де-робити-обробку">Де робити обробку<a class="headerlink" href="#де-робити-обробку" title="Permanent link">&para;</a></h3>
+<h4 id="-не-в-callback">❌ НЕ в callback<a class="headerlink" href="#-не-в-callback" title="Permanent link">&para;</a></h4>
 <p>Не читайте величезні датасети безпосередньо всередині функції callback. Оскільки callback викликається при кожному кліці, це призведе до значних затримок у відповіді та заблокує сервер для інших користувачів.</p>
 <p>Якщо ви помістите команду <code>pd.read_csv('huge_data.csv')</code> або важкий SQL-запит всередину цієї функції, відбудеться наступне:</p>
 <ul>
@@ -3060,10 +3040,10 @@
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">df</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>  <span class="c1"># ❌ обробляється КОЖЕН РАЗ</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">return</span> <span class="n">px</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span><span class="p">],</span> <span class="n">x</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">)</span>
 </code></pre></div>
-<h4 id="_15">✅ В окремих функціях<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<h4 id="-в-окремих-функціях">✅ В окремих функціях<a class="headerlink" href="#-в-окремих-функціях" title="Permanent link">&para;</a></h4>
 <p>Важкі операції та завантаження даних слід виконувати на глобальному рівні (поза callback-ами) до старту сервера. Callback повинен лише отримувати вхідні фільтри, робити "легку" вибірку вже завантаженого DataFrame і повертати графік.</p>
 <p>Коли ви пишете <code>df = pd.read_csv('data.csv')</code> поза межами будь-яких функцій, цей датафрейм стає глобальною змінною. Він завантажується в оперативну пам'ять (RAM) сервера <strong>лише один раз</strong> під час старту додатку. Оперативна пам'ять працює в тисячі разів швидше за жорсткий диск.</p>
-<h3 id="lifecycle">Ідеальний lifecycle (розподіл по фазах)<a class="headerlink" href="#lifecycle" title="Permanent link">&para;</a></h3>
+<h3 id="ідеальний-lifecycle-розподіл-по-фазах">Ідеальний lifecycle (розподіл по фазах)<a class="headerlink" href="#ідеальний-lifecycle-розподіл-по-фазах" title="Permanent link">&para;</a></h3>
 <p><strong>Фаза 1: Важка атлетика — Глобальний рівень (виконується 1 раз)</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># ✅ Завантаження Data — один раз при старті сервера</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
@@ -3087,15 +3067,15 @@
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">return</span> <span class="n">fig</span>
 </code></pre></div>
 <hr />
-<h2 id="8-performance">8. Performance і оптимізація<a class="headerlink" href="#8-performance" title="Permanent link">&para;</a></h2>
-<h3 id="caching-dccstore">Caching (кешування) через dcc.Store<a class="headerlink" href="#caching-dccstore" title="Permanent link">&para;</a></h3>
+<h2 id="8-performance-і-оптимізація">8. Performance і оптимізація<a class="headerlink" href="#8-performance-і-оптимізація" title="Permanent link">&para;</a></h2>
+<h3 id="caching-кешування-через-dccstore">Caching (кешування) через dcc.Store<a class="headerlink" href="#caching-кешування-через-dccstore" title="Permanent link">&para;</a></h3>
 <p>У Dash для уникнення повторних важких запитів та кешування даних у сесії користувача використовується компонент <code>dcc.Store</code>. Він дозволяє непомітно зберігати проміжні обчислені дані (JSON або словники) безпосередньо у пам'яті веб-браузера конкретного користувача (від 2 до 10 МБ). Це дозволяє блискавично передавати дані між різними callback-ами без повторних розрахунків.</p>
 <pre class="mermaid"><code>flowchart LR
     A[Server / DB] --&gt;|важкий запит\nодин раз| B["dcc.Store\n(browser memory)"]
     B --&gt;|швидко, без сервера| C[Graph callback]
     B --&gt;|швидко, без сервера| D[Table callback]
     B --&gt;|швидко, без сервера| E[Stats callback]</code></pre>
-<h3 id="dccstore">Чому dcc.Store вирішує проблему персоналізованих даних<a class="headerlink" href="#dccstore" title="Permanent link">&para;</a></h3>
+<h3 id="чому-dccstore-вирішує-проблему-персоналізованих-даних">Чому dcc.Store вирішує проблему персоналізованих даних<a class="headerlink" href="#чому-dccstore-вирішує-проблему-персоналізованих-даних" title="Permanent link">&para;</a></h3>
 <p>Існує суворе правило: <strong>ніколи не змінюйте глобальний DataFrame всередині <code>callback</code></strong>. Оскільки глобальна змінна спільна для всіх користувачів, зміна її одним клієнтом зламає дані для іншого.</p>
 <p>Для вирішення цієї проблеми:</p>
 <ol>
@@ -3104,14 +3084,14 @@
 <li>JSON зберігається в <code>dcc.Store</code> — прямо в браузері конкретного користувача.</li>
 <li>Інші callback-и беруть дані з <code>dcc.Store</code> (через <code>State</code> або <code>Input</code>), не навантажуючи сервер.</li>
 </ol>
-<h3 id="_16">Уникнення повторних обчислень<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="уникнення-повторних-обчислень">Уникнення повторних обчислень<a class="headerlink" href="#уникнення-повторних-обчислень" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Завжди завантажуйте дані та проводьте масштабні перетворення (злиття, очищення) лише один раз поза функціями зворотного виклику.</li>
 <li>Обробляйте дані порціями. Якщо у вас є масивний загальний файл, на етапі ініціалізації розбийте його на менші, специфічні DataFrames, з якими легше і швидше працювати всередині конкретного callback-у.</li>
 </ul>
 <hr />
-<h2 id="9-anti-patterns">9. Anti-patterns (дуже важливо)<a class="headerlink" href="#9-anti-patterns" title="Permanent link">&para;</a></h2>
-<h3 id="callbacks">❌ Глобальні callbacks (модифікація стану)<a class="headerlink" href="#callbacks" title="Permanent link">&para;</a></h3>
+<h2 id="9-anti-patterns-дуже-важливо">9. Anti-patterns (дуже важливо)<a class="headerlink" href="#9-anti-patterns-дуже-важливо" title="Permanent link">&para;</a></h2>
+<h3 id="-глобальні-callbacks-модифікація-стану">❌ Глобальні callbacks (модифікація стану)<a class="headerlink" href="#-глобальні-callbacks-модифікація-стану" title="Permanent link">&para;</a></h3>
 <p>Зміна глобальних змінних всередині callback-ів. Оскільки Dash за замовчуванням працює багатопоточно (через Flask) і обслуговує різних користувачів, модифікація глобального DataFrame одним користувачем може зламати сесію іншому. Зберігати сесійний стан потрібно через <code>dcc.Store</code> або <code>State</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ❌ НЕБЕЗПЕЧНО — глобальний стан мутується в callback</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">df_global</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
@@ -3121,13 +3101,13 @@
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">df_global</span><span class="p">[</span><span class="s2">"new_col"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_global</span><span class="p">[</span><span class="s2">"col"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span>  <span class="c1"># ❌ зламає іншого користувача!</span>
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">return</span> <span class="n">fig</span>
 </code></pre></div>
-<h3 id="merge-dataframe">❌ Merge всіх даних в один dataframe (всередині логіки взаємодії)<a class="headerlink" href="#merge-dataframe" title="Permanent link">&para;</a></h3>
+<h3 id="-merge-всіх-даних-в-один-dataframe-всередині-логіки-взаємодії">❌ Merge всіх даних в один dataframe (всередині логіки взаємодії)<a class="headerlink" href="#-merge-всіх-даних-в-один-dataframe-всередині-логіки-взаємодії" title="Permanent link">&para;</a></h3>
 <p>Завантаження абсолютно всього файлу в пам'ять callback-а і його там обробка. Антипатерн — завантажувати всі колонки, навіть ті, що не використовуються. Це витрачає пам'ять. Правильно — створювати під-датафрейми, що містять тільки необхідні стовпці для конкретного графіку.</p>
-<h3 id="layout_1">❌ Логіка в layout<a class="headerlink" href="#layout_1" title="Permanent link">&para;</a></h3>
+<h3 id="-логіка-в-layout">❌ Логіка в layout<a class="headerlink" href="#-логіка-в-layout" title="Permanent link">&para;</a></h3>
 <p>Захаращення макету <code>app.layout</code> довгою бізнес-логікою. Файл макету повинен бути декларативним описом інтерфейсу. Якщо ви пишете розрахунки всередині <code>html.Div</code>, ви робите помилку.</p>
-<h3 id="callback_5">❌ Один великий callback<a class="headerlink" href="#callback_5" title="Permanent link">&para;</a></h3>
+<h3 id="-один-великий-callback">❌ Один великий callback<a class="headerlink" href="#-один-великий-callback" title="Permanent link">&para;</a></h3>
 <p>Запихання всіх <code>Input</code> програми в одну гігантську функцію зворотного виклику, яка керує всіма графіками одночасно. З додаванням нових функцій такий callback стає величезним і надзвичайно складним для читання та підтримки.</p>
-<h3 id="_17">❌ Дублювання коду<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<h3 id="-дублювання-коду">❌ Дублювання коду<a class="headerlink" href="#-дублювання-коду" title="Permanent link">&para;</a></h3>
 <p>Повторне створення десятків однакових кнопок або графіків вручну у файлі <code>app.py</code>. Натомість слід:</p>
 <ul>
 <li>Створити перевикористовувані компоненти (wrapper functions) у модулі <code>dash_reusable_components.py</code>.</li>
@@ -3135,7 +3115,7 @@
 </ul>
 <hr />
 <h2 id="10-best-practices">10. Best Practices<a class="headerlink" href="#10-best-practices" title="Permanent link">&para;</a></h2>
-<h3 id="dash">Як писати чистий Dash<a class="headerlink" href="#dash" title="Permanent link">&para;</a></h3>
+<h3 id="як-писати-чистий-dash">Як писати чистий Dash<a class="headerlink" href="#як-писати-чистий-dash" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Рефакторте логіку: виносьте генерацію макетів, графіків та кастомних елементів у папку <code>utils/</code>.</li>
 <li>Використовуйте інструменти автоформатування коду (наприклад, Black), щоб код залишався читабельним, особливо в ієрархічних структурах макетів.</li>
@@ -3150,7 +3130,7 @@
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="o">...</span>
 </code></pre></div>
-<h3 id="_18">Як масштабувати<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<h3 id="як-масштабувати">Як масштабувати<a class="headerlink" href="#як-масштабувати" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Переходьте до багатосторінкової архітектури за допомогою <code>dcc.Location</code> та <code>dcc.Link</code> замість "впихання" всього на один екран.</li>
 <li>Використовуйте словники в якості ID (<code>{'type': 'chart', 'index': MATCH}</code>) для створення динамічних інтерфейсів, де користувач може додавати елементи "на льоту".</li>
@@ -3163,34 +3143,34 @@
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">children</span><span class="o">=</span><span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'heavy-graph'</span><span class="p">)</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="_19">Як мислити як архітектор<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<h3 id="як-мислити-як-архітектор">Як мислити як архітектор<a class="headerlink" href="#як-мислити-як-архітектор" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Відокремлюйте отримання даних від їх візуалізації.</li>
 <li>Завжди аналізуйте та перетворюйте "широкі" дані в "довгий" (tidy) формат за допомогою Pandas <em>до</em> побудови графіків. Plotly Express ідеально працює саме з довгим форматом.</li>
 <li>Використовуйте інструменти WSGI-сервери типу Gunicorn, щоб масштабувати розгортання в production.</li>
 </ul>
 <hr />
-<h2 id="11">11. Глибинний архітектурний рівень<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
-<h3 id="single-page-application-spa">Архітектурний патерн: Single-Page Application (SPA)<a class="headerlink" href="#single-page-application-spa" title="Permanent link">&para;</a></h3>
+<h2 id="11-глибинний-архітектурний-рівень">11. Глибинний архітектурний рівень<a class="headerlink" href="#11-глибинний-архітектурний-рівень" title="Permanent link">&para;</a></h2>
+<h3 id="архітектурний-патерн-single-page-application-spa">Архітектурний патерн: Single-Page Application (SPA)<a class="headerlink" href="#архітектурний-патерн-single-page-application-spa" title="Permanent link">&para;</a></h3>
 <p>З архітектурної точки зору, Dash реалізує патерн <strong>Single-Page Application (SPA — односторінковий веб-додаток)</strong>. Замість того, щоб змушувати розробника писати окремі шари для бази даних, серверного API та клієнтського інтерфейсу, Dash бере роль системного інтегратора на себе.</p>
-<h3 id="flask-api">Flask (Бекенд та невидиме API)<a class="headerlink" href="#flask-api" title="Permanent link">&para;</a></h3>
+<h3 id="flask-бекенд-та-невидиме-api">Flask (Бекенд та невидиме API)<a class="headerlink" href="#flask-бекенд-та-невидиме-api" title="Permanent link">&para;</a></h3>
 <p>Ваш Python-код не виконується в браузері. Під капотом об'єкта <code>app</code> працює класичний, надійний веб-сервер <strong>Flask</strong>.</p>
 <ul>
 <li><strong>Що він робить:</strong> Коли ви запускаєте Dash, Flask починає прослуховувати вказаний порт (зазвичай 8050) і діє як WSGI-сервер для обробки HTTP-запитів.</li>
 <li><strong>Магія абстракції:</strong> У традиційному веб-програмуванні вам довелося б самостійно писати маршрути (routes) для кожного запиту та вручну обробляти формати даних. Dash приховує цю складність: він автоматично генерує невидимі REST API ендпоінти для кожної вашої функції <code>callback</code>.</li>
 </ul>
-<h3 id="reactjs">React.js (Фронтенд та управління станом)<a class="headerlink" href="#reactjs" title="Permanent link">&para;</a></h3>
+<h3 id="reactjs-фронтенд-та-управління-станом">React.js (Фронтенд та управління станом)<a class="headerlink" href="#reactjs-фронтенд-та-управління-станом" title="Permanent link">&para;</a></h3>
 <p>Браузер не розуміє Python — він розуміє лише HTML, CSS та JavaScript. Саме тут у гру вступає <strong>React.js</strong>.</p>
 <ul>
 <li><strong>Що він робить:</strong> Коли ви описуєте інтерфейс за допомогою модулів <code>dash_html_components</code> (наприклад, <code>html.Div</code> або <code>html.H1</code>), Dash бере ці Python-об'єкти і <strong>серіалізує</strong> їх у формат JSON.</li>
 <li><strong>Магія абстракції:</strong> React.js на стороні клієнта отримує цей JSON і "на льоту" будує з нього дерево віртуального DOM, перетворюючи на реальні HTML-теги в браузері. React також діє як "слухач": він фіксує кожну дію користувача (наприклад, вибір елемента в випадаючому списку) і готує дані для відправки назад на сервер.</li>
 </ul>
-<h3 id="plotlyjs">Plotly.js (Графічний рушій)<a class="headerlink" href="#plotlyjs" title="Permanent link">&para;</a></h3>
+<h3 id="plotlyjs-графічний-рушій">Plotly.js (Графічний рушій)<a class="headerlink" href="#plotlyjs-графічний-рушій" title="Permanent link">&para;</a></h3>
 <p>Для відмальовування самих діаграм використовується бібліотека <strong>Plotly.js</strong>, яка своєю чергою побудована поверх потужного інструменту маніпуляції документами на основі даних — <strong>D3.js</strong> (Document-Driven Data).</p>
 <ul>
 <li><strong>Що він робить:</strong> Коли сервер повертає об'єкт графіка, Plotly.js відповідає за його рендеринг у браузері з використанням SVG або WebGL, що забезпечує масштабування, наведення (hover) та інтерактивність діаграм.</li>
 </ul>
-<h3 id="_20">Повний цикл мережевої взаємодії<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<h3 id="повний-цикл-мережевої-взаємодії">Повний цикл мережевої взаємодії<a class="headerlink" href="#повний-цикл-мережевої-взаємодії" title="Permanent link">&para;</a></h3>
 <p>Давайте простежимо шлях одного кліку користувача (наприклад, зміну параметра на слайдері):</p>
 <pre class="mermaid"><code>sequenceDiagram
     participant User
@@ -3208,14 +3188,14 @@
     Flask-&gt;&gt;React: 5. HTTP відповідь (JSON)
     Note over React: React + Plotly.js оновлюють\nТІЛЬКИ графік на екрані
     React-&gt;&gt;User: 6. оновлений UI (без reload)</code></pre>
-<h3 id="_21">Архітектурний висновок про мережу<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<h3 id="архітектурний-висновок-про-мережу">Архітектурний висновок про мережу<a class="headerlink" href="#архітектурний-висновок-про-мережу" title="Permanent link">&para;</a></h3>
 <p>Dash звільняє фахівця з даних від необхідності бути full-stack розробником, приховуючи складні процеси серіалізації та HTTP-комунікації. Однак, як архітектор, ви завжди маєте пам'ятати про <strong>"пляшкове горлечко"</strong> цієї системи — мережу.</p>
 <p>Оскільки між фронтендом та бекендом літають JSON-пакети, <strong>ніколи не передавайте через <code>callback</code> сирі датафрейми на гігабайти</strong>; виконуйте важкі фільтрації на бекенді, а в браузер повертайте лише легкі агреговані результати або координати для графіка.</p>
 <hr />
-<h2 id="12">12. Висновок<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
-<h3 id="dash_1">Мислення розробника Dash<a class="headerlink" href="#dash_1" title="Permanent link">&para;</a></h3>
+<h2 id="12-висновок">12. Висновок<a class="headerlink" href="#12-висновок" title="Permanent link">&para;</a></h2>
+<h3 id="мислення-розробника-dash">Мислення розробника Dash<a class="headerlink" href="#мислення-розробника-dash" title="Permanent link">&para;</a></h3>
 <p>Мислення розробника Dash — це поєднання декларативного дизайну (через Layout) з реактивною логікою (через Callbacks). Грамотна архітектура базується на модульності: макети мають бути відокремлені від логіки побудови графіків і маніпуляцій з даними. Уникаючи виконання складних операцій усередині зворотних викликів і використовуючи кешування сесії в <code>dcc.Store</code>, ви зможете створювати продуктивні, масштабовані та надійні аналітичні програми, здатні працювати з великими потоками даних.</p>
-<h3 id="dash_2">Три стовпи Dash<a class="headerlink" href="#dash_2" title="Permanent link">&para;</a></h3>
+<h3 id="три-стовпи-dash">Три стовпи Dash<a class="headerlink" href="#три-стовпи-dash" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3242,7 +3222,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_22">Архітектурна модель мислення<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<h3 id="архітектурна-модель-мислення">Архітектурна модель мислення<a class="headerlink" href="#архітектурна-модель-мислення" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     Data[Дані\nджерело істини] --&gt; Processing[Preprocessing\nглобальний рівень]
     Processing --&gt; Store["dcc.Store\nкеш браузера"]
@@ -3250,13 +3230,13 @@
     Callback --&gt; UI[UI Output\nграфіки / таблиці]
     UI --&gt; Interaction[Взаємодія\nкористувача]
     Interaction --&gt; Callback</code></pre>
-<h3 id="_23">Якщо ти це зрозумів<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<h3 id="якщо-ти-це-зрозумів">Якщо ти це зрозумів<a class="headerlink" href="#якщо-ти-це-зрозумів" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Ти вже не просто <strong>користувач Dash</strong>.
 Ти мислиш як <strong>архітектор системи потоків даних</strong>.</p>
 </blockquote>
 <hr />
-<h3 id="_24">Наступний рівень (для поглибленого вивчення)<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<h3 id="наступний-рівень-для-поглибленого-вивчення">Наступний рівень (для поглибленого вивчення)<a class="headerlink" href="#наступний-рівень-для-поглибленого-вивчення" title="Permanent link">&para;</a></h3>
 <p>Якщо хочеш рухатися далі:</p>
 <ul>
 <li><strong>Pattern-Matching Callbacks</strong> (<code>MATCH</code>, <code>ALL</code>) — динамічне керування нескінченною кількістю компонентів</li>
@@ -3264,6 +3244,8 @@
 <li><strong>Інтеграція з PostGIS + FastAPI</strong> — production архітектура для геосторонніх даних</li>
 <li><strong>Gunicorn + Docker</strong> — масштабоване розгортання Dash у production</li>
 </ul>
+
+
 
 
 
@@ -3286,7 +3268,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Повернутись нагору
 </button>
         
@@ -3302,7 +3284,7 @@
           <a href="../../intro_pandas/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Аналіз даних з pandas: графіки, сторітелінг і Dash">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -3327,7 +3309,7 @@
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -3344,8 +3326,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -3361,7 +3343,7 @@
       
     
     <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
 </div>
@@ -3371,7 +3353,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3379,120 +3361,18 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопійовано в буфер","clipboard.copy":"Скопіювати в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ще 1 збіг на цій сторінці","search.result.more.other":"Ще # збігів на цій сторінці","search.result.none":"Збігів не знайдено","search.result.one":"Знайдено 1 збіг","search.result.other":"Знайдено # збігів","search.result.placeholder":"Розпочніть писати для пошуку","search.result.term.missing":"Не знайдено запиту","select.version":"Обрати версію"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
         <script src="../../javascripts/sidebars.js"></script>
       
     
-  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
-/* Shared by full pages and Material's instant navigation. */
-(() => {
-  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
-  if (window.mkdocsJupyterMathJax) return;
-
-  let loading;
-  let queue = Promise.resolve();
-  let previous = [];
-
-  const ready = async () => {
-    if (!loading) {
-      loading = (async () => {
-        let math = window.MathJax;
-        if (!math?.typesetPromise) {
-          const url = new URL(config.url, document.baseURI).href;
-          const existing = Array.from(document.scripts).find(script =>
-            script.src && (script.src === url || script.id === 'MathJax-script' ||
-              (/mathjax/i.test(script.src) &&
-               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
-          if (existing) {
-            if (!math?.startup?.promise) {
-              await new Promise((resolve, reject) => {
-                existing.addEventListener('load', resolve, { once: true });
-                existing.addEventListener('error', reject, { once: true });
-              });
-            }
-          } else {
-            // Keep site macros, delimiters and startup hooks when supplied.
-            const options = math || {};
-            window.MathJax = {
-              ...options,
-              loader: {
-                ...options.loader,
-                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
-              },
-              startup: { typeset: false, ...options.startup },
-              tex: {
-                tags: 'ams',
-                useLabelIds: true,
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true,
-                processEnvironments: true,
-                ...options.tex
-              }
-            };
-            await new Promise((resolve, reject) => {
-              const script = document.createElement('script');
-              script.src = config.url;
-              script.id = 'MathJax-script';
-              script.async = true;
-              script.onload = resolve;
-              script.onerror = reject;
-              document.head.appendChild(script);
-            });
-          }
-        }
-        math = window.MathJax;
-        await math.startup.promise;
-        return math;
-      })();
-    }
-    const math = await loading;
-    // A site owner can extend the v3 queue again on each navigation.
-    await math.startup.promise;
-    return math;
-  };
-
-  const unrendered = node => {
-    if (node.matches('mjx-container')) return [];
-    if (!node.querySelector('mjx-container')) return [node];
-    // In v3, scanning generated assistive MathML again produces nested output.
-    return Array.from(node.children).flatMap(unrendered);
-  };
-
-  const refresh = () => {
-    // A separate chain also serializes v3, without changing v4's startup promise.
-    queue = queue.then(async () => {
-      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
-      if (!notebooks.length && !previous.length) return;
-      if (notebooks.length === previous.length &&
-          notebooks.every((node, index) => node === previous[index])) return;
-      const math = await ready();
-      if (previous.length) {
-        math.typesetClear(previous);
-        math.texReset();
-      }
-      previous = notebooks.filter(node => node.isConnected);
-      const pending = previous.flatMap(unrendered);
-      if (pending.length) await math.typesetPromise(pending);
-    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
-    return queue;
-  };
-
-  window.mkdocsJupyterMathJax = { refresh };
-  const start = () => {
-    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
-    else refresh();
-  };
-  // Theme bundles and user-provided MathJax scripts can follow notebook content.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
-  } else start();
-})();
-
-</script>
-</body>
+  </body>
 </html>
