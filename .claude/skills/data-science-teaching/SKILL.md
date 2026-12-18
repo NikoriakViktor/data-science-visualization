@@ -1,9 +1,9 @@
 ---
 name: data-science-teaching
-description: Use when writing, editing or reviewing chapters of the book «Data Science з pandas» (notebooks in docs/, part intros, reference pages, projects/) — pandas, NumPy, matplotlib, seaborn, Plotly, DuckDB, Dash, Streamlit. Covers teaching method, chapter structure, Ukrainian style, notebook rules and checks. For library mechanics defer to pandas-pro, matplotlib, seaborn, dash-app-dev, developing-with-streamlit and the duckdb-skills plugin.
+description: Use when writing, editing or reviewing chapters of the book «Data Science і візуалізація» (notebooks in docs/, part intros, reference pages, projects/) — pandas, NumPy, matplotlib, seaborn, Plotly, DuckDB, Dash, Streamlit. Covers teaching method, chapter structure, Ukrainian style, notebook rules and checks. For library mechanics defer to pandas-pro, matplotlib, seaborn, dash-app-dev, developing-with-streamlit and the duckdb-skills plugin.
 ---
 
-# Навчальна методика книги «Data Science з pandas»
+# Навчальна методика книги «Data Science і візуалізація»
 
 Ця книга — самостійна відкрита книга Віктора Никоряка, **не курс**. Ніяких «урок N», модулів,
 домашніх завдань, груп, дедлайнів чи викладача в тексті.
@@ -36,7 +36,7 @@ description: Use when writing, editing or reviewing chapters of the book «Data 
 
 ## Правила ноутбуків (`docs/*.ipynb`)
 
-- Перша клітинка — бейдж «Open in Colab» на **власний** шлях ноутбука в `NikoriakViktor/data-science-pandas`.
+- Перша клітинка — бейдж «Open in Colab» на **власний** шлях ноутбука в `NikoriakViktor/data-science-visualization`.
 - Друга — клітинка підготовки: бере `data/`, якщо поруч, інакше робить shallow/sparse clone репозиторію. Не ламай її.
 - Дані читаються як `data/<файл>` з кореня репозиторію. Нових датасетів не додавай без згоди автора; джерела — в `data/README.md`.
 - Редагуй ноутбуки через `json`/`nbformat`, зберігай виводи й метадані; `kernelspec` — `python3`.

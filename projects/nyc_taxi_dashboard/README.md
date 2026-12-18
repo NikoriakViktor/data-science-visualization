@@ -18,7 +18,7 @@ data/year=2019/month=01/*.parquet ─▶ DuckDB (VIEW + SQL) ─▶ Dash (KPI, �
 
 ## Запуск
 
-**1. Відкрий термінал у корені репозиторію книги.** У PyCharm — вкладка **Terminal** унизу: вона відкривається саме в корені проєкту. Або PowerShell чи cmd і `cd` до папки, куди ти склонував репозиторій (`git clone https://github.com/NikoriakViktor/data-science-pandas.git`).
+**1. Відкрий термінал у корені репозиторію книги.** У PyCharm — вкладка **Terminal** унизу: вона відкривається саме в корені проєкту. Або PowerShell чи cmd і `cd` до папки, куди ти склонував репозиторій (`git clone https://github.com/NikoriakViktor/data-science-visualization.git`).
 
 **2. Перейди в папку дашборду** — туди, де лежить `app.py`:
 

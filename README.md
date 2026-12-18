@@ -1,8 +1,10 @@
-# Data Science з pandas
+# Data Science і візуалізація
+
+**Від pandas до дашборда на Dash.**
 
 Відкрита книга українською. Автор — **Viktor Nikoriak**.
 
-📖 Читати онлайн: **https://nikoriakviktor.github.io/data-science-pandas/**
+📖 Читати онлайн: **https://nikoriakviktor.github.io/data-science-visualization/**
 
 Кожен розділ — ноутбук Jupyter у `docs/`, який можна відкрити в Google Colab кнопкою на початку сторінки.
 

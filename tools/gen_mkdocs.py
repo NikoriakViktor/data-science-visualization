@@ -2,7 +2,7 @@
 import json, re, sys
 from pathlib import Path
 
-root = Path(sys.argv[1]); docs = root / "docs"
+root = Path(sys.argv[1]).resolve(); docs = root / "docs"
 BOOKS = {
  "python-fundamentals": dict(
    name="Основи Python — Viktor Nikoriak",
@@ -11,9 +11,9 @@ BOOKS = {
           ("Програма: модулі, помилки, файли, тести", "04_program"), ("ООП і патерни", "05_oop"),
           ("Алгоритми та структури даних", "06_algorithms"), ("Конкурентність", "07_concurrency"),
           ("Інтерактивні схеми", "interactive"), ("Довідник", "reference")]),
- "data-science-pandas": dict(
-   name="Data Science з pandas — Viktor Nikoriak",
-   desc="Відкрита книга українською: аналіз даних з pandas, візуалізація, DuckDB і дашборди на реальних українських датасетах.",
+ "data-science-visualization": dict(
+   name="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak",
+   desc="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.",
    parts=None),
 }
 cfg = BOOKS[root.name]
@@ -55,7 +55,7 @@ if cfg["parts"]:
 else:
     nav += [l for l in entries(docs, 2) if not l.strip().startswith("- index.md")]
 repo = root.name
-yml = f"""site_name: {cfg['name']}
+yml = f"""site_name: "{cfg['name']}"
 site_description: "{cfg['desc']}"
 site_author: Viktor Nikoriak
 site_url: https://nikoriakviktor.github.io/{repo}/

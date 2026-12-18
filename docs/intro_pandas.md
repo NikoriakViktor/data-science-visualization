@@ -36,10 +36,10 @@ flowchart LR
 
 | Крок | Матеріал | Що вчимо |
 |---|---|---|
-| 1 | [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/01_pandas_foundation.ipynb) | DataFrame, типи й пам'ять, `read_csv`, `loc`/`query`, `groupby`, дати й `resample`, `merge`/`concat` |
-| 2 | [`02_matplotlib.ipynb`](02_matplotlib.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/02_matplotlib.ipynb) | Figure і Axes, line / bar / histogram, subplots, стилі |
-| 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly |
-| 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/04_real_datasets.ipynb) | «брудний» CSV Держстату, зарплата проти хліба, `pivot`, порти й `resample`, ціни у світі |
+| 1 | [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/01_pandas_foundation.ipynb) | DataFrame, типи й пам'ять, `read_csv`, `loc`/`query`, `groupby`, дати й `resample`, `merge`/`concat` |
+| 2 | [`02_matplotlib.ipynb`](02_matplotlib.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb) | Figure і Axes, line / bar / histogram, subplots, стилі |
+| 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly |
+| 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb) | «брудний» CSV Держстату, зарплата проти хліба, `pivot`, порти й `resample`, ціни у світі |
 | 5 | `dash_API/` | дашборд на Dash: вкладка «📖 Історія даних» + 7 аналітичних вкладок, фільтри, карта ринків, кореляції |
 
 Теорія — у двох довідниках: [**аналіз даних: патерни й мислення**](reference/data_analytics.md) (рівні аналітики, «дані = інформація + шум», вісім патернів — агрегація, фільтрація, групування, порівняння, час, простір, зв'язки, розподіл — повний цикл, типові помилки, метрики) і [**архітектура Dash**](reference/dash_architecture.md). На цій сторінці — маршрут частини й ключові результати на справжніх даних.
@@ -57,7 +57,7 @@ flowchart LR
 - запустити й прочитати Dash-застосунок: layout, callbacks, шар даних.
 
 !!! info "Звідки дані"
-    Файли в [`data/`](https://github.com/NikoriakViktor/data-science-pandas/tree/main/data) завантажено у вересні 2026 року: **HDX** (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; **data.gov.ua** — зарплати Держстату. Ліцензії й описи — у [`data/README.md`](https://github.com/NikoriakViktor/data-science-pandas/blob/main/data/README.md). У Colab перша клітинка кожного ноутбука завантажує папку `data/` з репозиторію книги.
+    Файли в [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) завантажено у вересні 2026 року: **HDX** (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; **data.gov.ua** — зарплати Держстату. Ліцензії й описи — у [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). У Colab перша клітинка кожного ноутбука завантажує папку `data/` з репозиторію книги.
 
 ## Пригадай
 
@@ -466,13 +466,13 @@ print(monthly.groupby("епоха").size().to_dict(), "місяців")
 **Dash** — фреймворк для аналітичних вебзастосунків на Python: інтерфейс описується Python-об'єктами (`html.Div`, `dcc.Graph`, `dcc.Dropdown`), а реакція на дії користувача — **callbacks**: функції, які Dash викликає, коли змінюється вхід. Під капотом — Flask (сервер) і React (браузер). Теорія — у довіднику [«Архітектура Dash»](reference/dash_architecture.md).
 
 !!! note "Код застосунку"
-    Повний код лежить у [`projects/dash_api/`](https://github.com/NikoriakViktor/data-science-pandas/tree/main/projects/dash_api). Дані він бере з теки `data/` у корені репозиторію.
+    Повний код лежить у [`projects/dash_api/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_api). Дані він бере з теки `data/` у корені репозиторію.
 
 Запуск:
 
 ```text
-git clone https://github.com/NikoriakViktor/data-science-pandas.git
-cd data-science-pandas
+git clone https://github.com/NikoriakViktor/data-science-visualization.git
+cd data-science-visualization
 pip install -r requirements.txt
 cd projects/dash_api
 python app.py            # → http://localhost:8055
@@ -666,7 +666,7 @@ KeyError: "['Bread (wheat)'] not in index"
 
 ## Документація і джерела
 
-- Ноутбуки: [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb), [`02_matplotlib.ipynb`](02_matplotlib.ipynb), [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb), [`04_real_datasets.ipynb`](04_real_datasets.ipynb); дані — [`data/`](https://github.com/NikoriakViktor/data-science-pandas/tree/main/data).
+- Ноутбуки: [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb), [`02_matplotlib.ipynb`](02_matplotlib.ipynb), [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb), [`04_real_datasets.ipynb`](04_real_datasets.ipynb); дані — [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data).
 - pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html), [Group by: split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html), [Reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html), [Time series](https://pandas.pydata.org/docs/user_guide/timeseries.html), [Merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html)
 - Сторітелінг: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019) — контекст і Big Idea (розд. 1), вибір візуалу (2), прибирання зайвого (3), фокус уваги (4), заголовки-висновки й наративна дуга (5–6); сайт [storytellingwithdata.com](https://www.storytellingwithdata.com/)
 - [Matplotlib](https://matplotlib.org/stable/users/index.html), [seaborn](https://seaborn.pydata.org/tutorial.html), [Plotly Express](https://plotly.com/python/plotly-express/), [Dash](https://dash.plotly.com/)

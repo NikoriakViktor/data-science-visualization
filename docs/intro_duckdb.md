@@ -24,7 +24,7 @@
 
 **Задача розділу.** Озеро даних «Смачно + Таксі» на синтетичних даних (330 тисяч замовлень і 166 тисяч поїздок за вересень–жовтень 2026 року): від «брудних» CSV і JSON до вітрин для дашборду. Повний розбір — у розділі [«Практика»](#practice).
 
-**Ноутбук:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/05_duckdb_data_lake.ipynb) — дані генеруються в ноутбуці, мережа не потрібна; усі приклади цієї сторінки — звідти, з їхніми справжніми результатами.
+**Ноутбук:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb) — дані генеруються в ноутбуці, мережа не потрібна; усі приклади цієї сторінки — звідти, з їхніми справжніми результатами.
 
 ## Пригадай
 
@@ -2217,7 +2217,7 @@ print(wh.sql("SELECT count(*) AS silver_rows FROM fact_orders"))
 
 ### Що далі
 
-- Ноутбук: [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-pandas/blob/main/docs/05_duckdb_data_lake.ipynb) — 50 прикладів, три задачі з перевірками, пакет конвеєра з тестами.
+- Ноутбук: [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb) — 50 прикладів, три задачі з перевірками, пакет конвеєра з тестами.
 - [DuckDB, Apache Parquet та архітектура Data Lake](duckdb_parquet_datalake.md) — довідковий розділ про DuckDB, Parquet і озеро даних.
 - [Аналіз даних з pandas](intro_pandas.md) — графіки й Dash-застосунок, які можна будувати прямо з gold-вітрин (`pd.read_parquet` або `duckdb.sql(...).df()`).
 - Якщо бекенд на FastAPI пише замовлення в PostgreSQL, нічне вивантаження в озеро — природне продовження конвеєра з цієї сторінки.

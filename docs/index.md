@@ -1,8 +1,10 @@
-# Data Science з pandas
+# Data Science і візуалізація
+
+**Від pandas до дашборда на Dash**
 
 **Автор:** Viktor Nikoriak · **Видання:** 1.0 · **Python:** 3.12 · **Оновлено:** 18.12.2026
 
-Відкрита книга українською про аналіз даних на Python: pandas, візуалізація, DuckDB і дашборди —
+Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власного інтерактивного дашборда на Dash —
 на реальних відкритих датасетах про Україну (ціни на продукти, зарплати, курси валют, порти, клімат).
 
 Кожен розділ — це ноутбук Jupyter: читай його тут або відкрий у Google Colab кнопкою
@@ -21,12 +23,12 @@
 | [DuckDB і data lake](intro_duckdb.md) | SQL поверх Parquet, патерни зберігання та аналізу |
 | Довідник | аналіз даних, архітектура Dash, Streamlit |
 
-Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-pandas/tree/main/data),
-код дашборда — у [`projects/nyc_taxi_dashboard/`](https://github.com/NikoriakViktor/data-science-pandas/tree/main/projects/nyc_taxi_dashboard).
+Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
+код дашборда — у [`projects/nyc_taxi_dashboard/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/nyc_taxi_dashboard).
 
 ## Знайшли помилку?
 
-Відкрийте [issue на GitHub](https://github.com/NikoriakViktor/data-science-pandas/issues) або натисніть ✏️ угорі сторінки.
+Відкрийте [issue на GitHub](https://github.com/NikoriakViktor/data-science-visualization/issues) або натисніть ✏️ угорі сторінки.
 
 ## Ліцензія
 
