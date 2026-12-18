@@ -190,3 +190,32 @@
 .md-typeset .api-lab__quiz { padding: 0.5em 0; border-top: 1px dashed var(--md-default-fg-color--lightest); }
 .md-typeset .api-lab__question { font-weight: 600; }
 .md-typeset .api-lab__feedback { min-height: 1.2em; color: var(--md-default-fg-color--light); }
+
+/* ---- Notebook cells: readable code and output, also on phones ---- */
+/* Output (print, DataFrame repr) keeps its columns: scroll sideways instead of breaking words. */
+.jupyter-wrapper .jp-OutputArea-output pre,
+.jp-OutputArea-output pre {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.jupyter-wrapper .jp-OutputArea-output,
+.jp-OutputArea-output { min-width: 0; overflow-x: auto; }
+.jupyter-wrapper .jp-OutputArea-output table,
+.jp-OutputArea-output table { display: block; overflow-x: auto; max-width: 100%; }
+
+@media screen and (max-width: 44.9375em) {
+  /* "In [6]:" / "Out[6]:" take a third of a phone screen and say nothing to a reader */
+  .jupyter-wrapper .jp-InputPrompt, .jupyter-wrapper .jp-OutputPrompt,
+  .jp-InputPrompt, .jp-OutputPrompt { display: none !important; }
+  .jupyter-wrapper .jp-Cell, .jp-Cell { padding-left: 0 !important; padding-right: 0 !important; }
+  .jupyter-wrapper .jp-InputArea-editor, .jp-InputArea-editor { margin: 0 !important; }
+  .jupyter-wrapper .jp-CodeMirrorEditor pre, .jupyter-wrapper .highlight pre,
+  .jp-CodeMirrorEditor pre, .jp-InputArea .highlight pre { font-size: .68rem !important; line-height: 1.5; }
+  .jupyter-wrapper .jp-OutputArea-output pre, .jp-OutputArea-output pre { font-size: .66rem !important; }
+  /* code and output reach the screen edges, like code blocks in the rest of the book */
+  .jupyter-wrapper .jp-Notebook, .jp-Notebook { padding: 0 !important; margin: 0 !important; }
+  .jupyter-wrapper .jp-Cell, .jp-Cell { margin: 0 !important; }
+}
