@@ -62,7 +62,7 @@ site_url: https://nikoriakviktor.github.io/{repo}/
 repo_url: https://github.com/NikoriakViktor/{repo}
 repo_name: NikoriakViktor/{repo}
 edit_uri: edit/main/docs/
-copyright: "© 2026 Viktor Nikoriak · текст — CC BY 4.0, код — MIT"
+copyright: '© 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT'
 docs_dir: docs
 
 theme:
