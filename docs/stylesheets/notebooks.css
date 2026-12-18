@@ -1,0 +1,8 @@
+/* Code blocks inside notebook markdown cells (```python … ``` in a text cell).
+   Zensical's notebook HTML leaves them with overflow: visible, so a long line pushes the whole
+   page wider than a phone screen. Scroll the block sideways instead, as MkDocs did. */
+.jupyter-wrapper .jp-RenderedHTMLCommon pre,
+.jp-RenderedHTMLCommon pre {
+  overflow-x: auto;
+  max-width: 100%;
+}

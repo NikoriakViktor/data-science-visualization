@@ -1,2 +1,7 @@
-mkdocs-material>=9.5
-mkdocs-jupyter>=0.25
+# Zensical builds the book from mkdocs.yml (successor of Material for MkDocs); notebooks need nbconvert + jupytext.
+#   zensical build --clean --strict && python3 tools/postbuild_links.py
+# Fallback builder (MkDocs, runs the hooks in tools/mkdocs_hooks/): see requirements-mkdocs.txt
+#   pip install -r requirements-mkdocs.txt && mkdocs build --clean && python3 tools/postbuild_links.py
+zensical>=0.1.7
+nbconvert>=7
+jupytext>=1.16

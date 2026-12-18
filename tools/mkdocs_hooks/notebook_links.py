@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 LINK = re.compile(r'(href|src)="([^"#?:]+?)(#[^"]*)?"')
+MARK = "<!-- postbuild_links -->"  # same marker as tools/postbuild_links.py: it skips pages done here
 _cfg = {}
 
 
@@ -71,7 +72,7 @@ def on_post_page(output, page, config):
     if start < 0 or end < 0:
         return output
     body = _rewrite(output[start:end], posixpath.dirname(src), page.url.rstrip("/"))
-    return output[:start] + body + output[end:]
+    return output[:start] + body + output[end:] + MARK + "\n"
 
 
 def on_post_build(config):
@@ -81,4 +82,6 @@ def on_post_build(config):
         out = site / rel
         if out.exists():
             d = posixpath.dirname(rel)
-            out.write_text(_rewrite(out.read_text(encoding="utf-8"), d, d), encoding="utf-8")
+            html = out.read_text(encoding="utf-8")
+            if MARK not in html:
+                out.write_text(_rewrite(html, d, d) + MARK + "\n", encoding="utf-8")
