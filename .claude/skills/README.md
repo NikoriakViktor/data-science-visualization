@@ -5,6 +5,7 @@
 | `data-science-teaching` | власний | CC BY 4.0 / MIT, як книга | методика, структура розділів, стиль, перевірки |
 | `dash-app-dev` | Plotly Cloud CLI 0.6.0: `plotly app scaffold . --update --harness claude` (пакет `plotly-cloud`) | — | розробка й візуальна перевірка Dash через `dash_duo` |
 | `developing-with-streamlit` | копія skill, що постачається зі Streamlit 1.68 (`streamlit skills`) | Apache-2.0 | Streamlit: віджети, стан, кешування, тести, дизайн |
+| `matplotlib`, `seaborn` | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (коміт `157fc7b`, 14.12.2026) | MIT (`LICENSE` у теці) | Figure/Axes/Artist, типи графіків, subplots, стилі, експорт; статистичні графіки Seaborn |
 | `pandas-pro` | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) v1.1.0, baseline pandas 3.0 | MIT (`pandas-pro/LICENSE`) | pandas: очищення, groupby, merge, продуктивність |
 
 Оновлення: Dash — повторити `plotly app scaffold . --update --harness claude`; Streamlit — скопіювати

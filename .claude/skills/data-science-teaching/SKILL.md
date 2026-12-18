@@ -1,6 +1,6 @@
 ---
 name: data-science-teaching
-description: Use when writing, editing or reviewing chapters of the book «Data Science з pandas» (notebooks in docs/, part intros, reference pages, projects/) — pandas, NumPy, matplotlib, seaborn, Plotly, DuckDB, Dash, Streamlit. Covers teaching method, chapter structure, Ukrainian style, notebook rules and checks. For library mechanics defer to pandas-pro, dash-app-dev, developing-with-streamlit and the duckdb-skills plugin.
+description: Use when writing, editing or reviewing chapters of the book «Data Science з pandas» (notebooks in docs/, part intros, reference pages, projects/) — pandas, NumPy, matplotlib, seaborn, Plotly, DuckDB, Dash, Streamlit. Covers teaching method, chapter structure, Ukrainian style, notebook rules and checks. For library mechanics defer to pandas-pro, matplotlib, seaborn, dash-app-dev, developing-with-streamlit and the duckdb-skills plugin.
 ---
 
 # Навчальна методика книги «Data Science з pandas»
@@ -15,7 +15,7 @@ description: Use when writing, editing or reviewing chapters of the book «Data 
 1. **Проблема з даних.** Одне конкретне питання до реального датасету з `data/`
    («Чи росла ціна хліба швидше за зарплату?»), а не абстрактне «розглянемо метод».
 2. **Концепція.** Ментальна модель до синтаксису: `groupby` — це Split → Apply → Combine;
-   `merge` — це SQL JOIN за ключем; `pivot`/`melt` — довгий і широкий формат; DuckDB — SQL-рушій у процесі Python.
+   `merge` — це SQL JOIN за ключем; Matplotlib — Figure (полотно) → Axes (область графіка) → Axis (вісь) → Artist (усе, що намальовано), тому з першого прикладу — `fig, ax = plt.subplots()`; `pivot`/`melt` — довгий і широкий формат; DuckDB — SQL-рушій у процесі Python.
 3. **Механізм.** Що відбувається з даними: форма таблиці до і після, індекс, типи, копія чи вигляд.
    Для алгоритму (групування, злиття, resample, rolling) — покрокова Mermaid-діаграма на тих самих даних, що й код поруч.
 4. **Мінімальний код** на справжніх даних, з виводом.
