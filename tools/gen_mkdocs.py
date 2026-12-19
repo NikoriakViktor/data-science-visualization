@@ -58,7 +58,7 @@ repo = root.name
 yml = f"""site_name: "{cfg['name']}"
 site_description: "{cfg['desc']}"
 site_author: Viktor Nikoriak
-site_url: https://nikoriakviktor.github.io/{repo}/
+site_url: https://nikoriak.dev/{repo}/
 repo_url: https://github.com/NikoriakViktor/{repo}
 repo_name: NikoriakViktor/{repo}
 edit_uri: edit/main/docs/

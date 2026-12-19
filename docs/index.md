@@ -42,5 +42,5 @@
 Текст — за ліцензією [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.uk): можна використовувати з посиланням на автора (Viktor Nikoriak) і книгу. Код — MIT.
 
 ```text
-Nikoriak, V. (2026). Data Science і візуалізація: від pandas до дашборда на Dash. https://nikoriakviktor.github.io/data-science-visualization/
+Nikoriak, V. (2026). Data Science і візуалізація: від pandas до дашборда на Dash. https://nikoriak.dev/data-science-visualization/
 ```
