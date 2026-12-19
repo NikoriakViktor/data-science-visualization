@@ -4276,7 +4276,7 @@
 («у 30 разів швидше»), а не «0,004 с». Усі файли ноутбук створює сам у папці
 <code>duckdb_lab/</code> поруч із собою, мережа не потрібна; кожен запуск стирає цю папку і
 починає з чистого озера. Теорія, схеми й таблиці порівнянь — у частині
-<a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/intro_duckdb.md">DuckDB і data lake</a>. Вправи зібрано в розділі «Практика»
+<a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake</a>. Вправи зібрано в розділі «Практика»
 наприкінці.</p>
 </div>
 </div>
@@ -5692,7 +5692,7 @@ replacement scan). Її pandas-таблиці з журналами одразу
 клієнтів».</p>
 <p>Марта просить табличку «кількість замовлень: райони в рядках, кухні в
 стовпцях». У pandas це <code>pivot_table</code> (частина
-<a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/intro_pandas.md">«Аналіз даних з pandas»</a>),
+<a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>),
 у DuckDB — <code>PIVOT … ON … USING …</code>.</p>
 </div>
 </div>
@@ -6336,7 +6336,7 @@ Snowflake, BigQuery; у PostgreSQL його немає, там лишаєтьс�
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="pandas-duckdb">pandas і DuckDB разом<a class="anchor-link headerlink" href="#pandas-duckdb">¶</a></h2>
 <p>До цього розділу всі звіти Ліни були на pandas
-(<a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/intro_pandas.md">«Аналіз даних з pandas»</a>).
+(<a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>).
 DuckDB не заміняє pandas, а <strong>доповнює</strong>: важке групування й з'єднання — SQL у
 DuckDB, графік і дрібна обробка — pandas. Дані між ними ходять без копіювання.</p>
 <p>Ліна порівнює свій старий звіт по районах (pandas: <code>merge</code> → <code>groupby</code> → <code>agg</code>)
@@ -10543,8 +10543,8 @@ pruning). Надто дрібне розбиття дає тисячі крих�
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="_24">Далі<a class="anchor-link headerlink" href="#_24">¶</a></h2>
 <ul>
-<li>Теорія, схеми й порівняльні таблиці: <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/intro_duckdb.md">DuckDB і data lake</a>;
-довідник — <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/duckdb_parquet_datalake.md">DuckDB, Apache Parquet та архітектура Data Lake</a>.</li>
+<li>Теорія, схеми й порівняльні таблиці: <a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake</a>;
+довідник — <a href="https://nikoriak.dev/data-science-visualization/duckdb_parquet_datalake/">DuckDB, Apache Parquet та архітектура Data Lake</a>.</li>
 <li>Документація DuckDB: <a href="https://duckdb.org/docs/stable/clients/python/overview">Python API</a>,
 <a href="https://duckdb.org/docs/stable/data/parquet/overview">Parquet</a>,
 <a href="https://duckdb.org/docs/stable/data/partitioning/hive_partitioning">Hive partitioning</a>,
@@ -10552,7 +10552,7 @@ pruning). Надто дрібне розбиття дає тисячі крих�
 <a href="https://duckdb.org/docs/stable/sql/functions/window_functions">Window functions</a>,
 <a href="https://duckdb.org/docs/stable/connect/concurrency">Concurrency</a>.</li>
 <li>PostgreSQL (транзакції, параметри й індекси) і Redis — сусіди DuckDB в
-архітектурі; <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/docs/intro_pandas.md">«Аналіз даних з pandas»</a> — графіки й Dash,
+архітектурі; <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a> — графіки й Dash,
 які можна будувати прямо з gold-вітрин.</li>
 <li>Великий приклад озера даних: дашборд NYC Taxi на DuckDB —
 <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/nyc_taxi_dashboard"><code>projects/nyc_taxi_dashboard</code></a>.</li>
