@@ -40,7 +40,7 @@ flowchart LR
 | 2 | [`02_matplotlib.ipynb`](02_matplotlib.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb) | Figure і Axes, line / bar / histogram, subplots, стилі |
 | 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly |
 | 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb) | «брудний» CSV Держстату, зарплата проти хліба, `pivot`, порти й `resample`, ціни у світі |
-| 5 | `dash_API/` | дашборд на Dash: вкладка «📖 Історія даних» + 7 аналітичних вкладок, фільтри, карта ринків, кореляції |
+| 5 | `projects/dash_api/` | дашборд на Dash: вкладка «📖 Історія даних» + 7 аналітичних вкладок, фільтри, карта ринків, кореляції |
 
 Теорія — у двох довідниках: [**аналіз даних: патерни й мислення**](reference/data_analytics.md) (рівні аналітики, «дані = інформація + шум», вісім патернів — агрегація, фільтрація, групування, порівняння, час, простір, зв'язки, розподіл — повний цикл, типові помилки, метрики) і [**архітектура Dash**](reference/dash_architecture.md). На цій сторінці — маршрут частини й ключові результати на справжніх даних.
 
@@ -404,7 +404,8 @@ fig.tight_layout()
 Три рівні візуалізації: **matplotlib** — повний контроль, **seaborn** — статистика й стиль одним викликом (boxplot, heatmap, pairplot), **Plotly** — інтерактивність (hover, zoom, RangeSlider). Центральна частина ноутбука — pairplot «ціни ↔ курс UAH/USD» до і після 2022 року. Ось кореляція, яку він показує, на свіжих даних:
 
 ```python
-rates = pd.read_csv(os.path.join(DATA_DIR, "exchange-rates_ukr.csv"), usecols=["StartDate", "Value"], parse_dates=["StartDate"])
+rates = pd.read_csv(os.path.join(DATA_DIR, "exchange-rates_ukr.csv"), usecols=["StartDate", "Months", "Value"], parse_dates=["StartDate"])
+rates = rates.query("Months != 'Annual value' and StartDate >= '1996-01-01'")  # без річних рядків і курсу до гривні
 rates = rates.rename(columns={"StartDate": "date", "Value": "uah_per_usd"})
 rates["month"] = rates["date"].dt.to_period("M")
 
@@ -424,12 +425,12 @@ print(monthly.groupby("епоха").size().to_dict(), "місяців")
 
 ```text
          Meat (pork)  Oil (sunflower)
-до 2022         0.66             0.68
+до 2022         0.68             0.69
 з 2022          0.78             0.43
-{'до 2022': 94, 'з 2022': 57} місяців
+{'до 2022': 82, 'з 2022': 49} місяців
 ```
 
-Після 2022 року ціна свинини ходить за курсом тісніше (0,66 → 0,78), а олії — слабше (0,68 → 0,43): на олію сильніше вплинули власні фактори ринку. Кореляція — не причинність: і ціни, і курс ростуть з часом, тож частина зв'язку — спільний тренд (див. довідник, [«Relationship Analysis»](reference/data_analytics.md#-37-relationship-analysis-звязки)).
+Після 2022 року ціна свинини ходить за курсом тісніше (0,68 → 0,78), а олії — слабше (0,69 → 0,43): на олію сильніше вплинули власні фактори ринку. Кореляція — не причинність: і ціни, і курс ростуть з часом, тож частина зв'язку — спільний тренд (див. довідник, [«Relationship Analysis»](reference/data_analytics.md#-37-relationship-analysis-звязки)).
 
 !!! tip "Висновок розділу"
     Відповідь Тарасу: **«Курс пояснює свинину краще, ніж олію: після 2022 року свинина ходить за доларом тісніше (r = 0,78), а олія — слабше (0,43). Тож "це все курс" — правда лише наполовину».** Хороша історія з даними не підтверджує першу гіпотезу, яка спала на думку, а перевіряє її.
@@ -478,7 +479,7 @@ cd projects/dash_api
 python app.py            # → http://localhost:8055
 ```
 
-Структура `dash_API/`:
+Структура `projects/dash_api/`:
 
 ```mermaid
 flowchart TD
