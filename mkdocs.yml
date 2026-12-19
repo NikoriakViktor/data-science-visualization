@@ -110,6 +110,49 @@ nav:
   - "DuckDB, Apache Parquet та архітектура Data Lake": duckdb_parquet_datalake.md
   - "DuckDB і data lake: патерни зберігання та аналізу даних": intro_duckdb.md
   - "Аналіз даних з pandas: графіки, сторітелінг і Dash": intro_pandas.md
+  - "Практика":
+    - practice/index.md
+    - "pandas: основи":
+      - practice/01_pandas/index.md
+      - "Series і DataFrame": practice/01_pandas/01_series_dataframe.ipynb
+      - "read_csv і перший погляд": practice/01_pandas/02_read_csv_first_look.ipynb
+      - "Типи даних і пам'ять": practice/01_pandas/03_dtypes_memory.ipynb
+      - "Фільтрація: loc, query і булеві маски": practice/01_pandas/04_filtering.ipynb
+      - "groupby і агрегації": practice/01_pandas/05_groupby.ipynb
+      - "Дати: .dt, resample і курс долара": practice/01_pandas/06_dates.ipynb
+      - "merge і concat": practice/01_pandas/07_merge_concat.ipynb
+    - "Matplotlib":
+      - practice/02_matplotlib/index.md
+      - "Лінійний графік": practice/02_matplotlib/01_line_plot.ipynb
+      - "Стовпчаста діаграма": practice/02_matplotlib/02_bar_chart.ipynb
+      - "Гістограма": practice/02_matplotlib/03_histogram.ipynb
+      - "Figure, Axes і subplots": practice/02_matplotlib/04_subplots.ipynb
+      - "Кольори, стилі, анотації й збереження": practice/02_matplotlib/05_styles_annotate_save.ipynb
+    - "Seaborn і Plotly":
+      - practice/03_seaborn_plotly/index.md
+      - "Розподіли: boxplot, violinplot, histplot": practice/03_seaborn_plotly/01_distributions.ipynb
+      - "Кореляції і heatmap": practice/03_seaborn_plotly/02_heatmaps.ipynb
+      - "Pairplot: курс і ціни": practice/03_seaborn_plotly/03_pairplot.ipynb
+      - "Інтерактивні графіки в Plotly Express": practice/03_seaborn_plotly/04_plotly_express.ipynb
+      - "Налаштування Plotly: hover, facet, layout": practice/03_seaborn_plotly/05_plotly_layout.ipynb
+    - "Реальні дані":
+      - practice/04_real_datasets/index.md
+      - "Український CSV: роздільники, кома, дати, кодування": practice/04_real_datasets/01_read_formats.ipynb
+      - "Зарплати Держстату: розбір, melt і типи": practice/04_real_datasets/02_salary_cleaning.ipynb
+      - "Огляд таблиці й фільтри": practice/04_real_datasets/03_explore_filters.ipynb
+      - "Групування: agg, transform, rank": practice/04_real_datasets/04_groupby.ipynb
+      - "merge: хліб на зарплату": practice/04_real_datasets/05_merge.ipynb
+      - "pivot, pivot_table і melt": practice/04_real_datasets/06_reshape.ipynb
+      - "Дати з поясом, resample і великий файл": practice/04_real_datasets/07_ports_big_file.ipynb
+    - "DuckDB і data lake":
+      - practice/05_duckdb/index.md
+      - "Перші запити в DuckDB": practice/05_duckdb/01_first_queries.ipynb
+      - "Агрегації: GROUP BY, HAVING, PIVOT": practice/05_duckdb/02_group_by.ipynb
+      - "Віконні функції: день у день і найкращі кур'єри": practice/05_duckdb/03_window_functions.ipynb
+      - "pandas і DuckDB разом": practice/05_duckdb/04_pandas_duckdb.ipynb
+      - "Формати: CSV, Parquet і розбиття на папки": practice/05_duckdb/05_formats.ipynb
+      - "Озеро даних: bronze → silver": practice/05_duckdb/06_lake_layers.ipynb
+      - "Зіркова схема і gold-вітрини": practice/05_duckdb/07_star_schema.ipynb
   - "Довідник":
     - "Dash: Архітектура, Layout і Callbacks": reference/dash_architecture.md
     - "Основи Data Analytics: Патерни, Мислення та Структура": reference/data_analytics.md
