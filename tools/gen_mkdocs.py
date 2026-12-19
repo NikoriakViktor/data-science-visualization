@@ -35,7 +35,7 @@ def title(p: Path) -> str:
 def entries(folder: Path, indent: int):
     out = []; pad = " " * indent
     idx = folder / "index.md"
-    if idx.exists(): out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')
+    if idx.exists() and folder != docs: out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')  # the root index is «Про книгу» already
     ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
                           "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"]}
     order = ORDER.get(folder.name, [])
@@ -48,7 +48,7 @@ def entries(folder: Path, indent: int):
             out.append(f'{pad}- "{SUB.get(p.name, p.name)}":'); out += entries(p, indent + 2)
     return out
 
-nav = ["nav:", "  - Про книгу: index.md"]
+nav = ["nav:", "  - \"← nikoriak.dev\": https://nikoriak.dev/", "  - Про книгу: index.md"]
 if cfg["parts"]:
     for label, d in cfg["parts"]:
         nav.append(f'  - "{label}":'); nav += entries(docs / d, 4)
@@ -144,6 +144,7 @@ plugins:
       include_requirejs: true
 
 extra:
+  homepage: https://nikoriak.dev/
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/NikoriakViktor
