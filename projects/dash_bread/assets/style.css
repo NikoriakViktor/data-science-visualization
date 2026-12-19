@@ -1,0 +1,50 @@
+/* Dash підключає всі .css з теки assets/ автоматично — без <link> і без CDN. */
+:root {
+  --accent: #eb6834;
+  --text: #2f2e2b;
+  --muted: #6b6a66;
+  --line: #e3e2de;
+  --bg: #faf9f7;
+  /* змінні Dash 4: акцентний колір вкладок, слайдера й меню */
+  --Dash-Fill-Interactive-Strong: var(--accent);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page { max-width: 1180px; margin: 0 auto; padding: 16px 24px 32px; }
+
+.header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.header h1 { font-size: 24px; margin: 8px 0; }
+.nav a { margin-left: 16px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--accent); }
+
+.controls {
+  display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 12px 0;
+}
+.control { min-width: 140px; }
+.control-wide { flex: 1 1 260px; }
+.control label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+.button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 6px;
+  padding: 9px 20px; font-weight: 600; cursor: pointer;
+}
+.button:hover { filter: brightness(0.95); }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.kpi-accent { border-left: 4px solid var(--accent); }
+.kpi-title { font-size: 13px; color: var(--muted); }
+.kpi-value { font-size: 26px; font-weight: 700; margin: 4px 0; }
+.kpi-accent .kpi-value { color: #b84a1c; }
+.kpi-note { font-size: 13px; color: var(--muted); }
+
+.lead { max-width: 760px; }
+.note { color: var(--muted); font-size: 14px; }
+.footer { margin-top: 24px; color: var(--muted); font-size: 13px; }

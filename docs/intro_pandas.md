@@ -463,7 +463,7 @@ print(monthly.groupby("епоха").size().to_dict(), "місяців")
 !!! note "📖 Історія · розв'язка"
     Ноутбуки — робочий стіл Ліни: там безлад, спроби, глухі кути. Марті Петрівні їх не покажеш. Їй потрібен **один екран**, де історія розказана від початку до кінця, а за потреби можна «копнути глибше» — вибрати свій товар чи область. Це і є дашборд: explanatory-шар поверх exploratory-роботи.
 
-**Dash** — фреймворк для аналітичних вебзастосунків на Python: інтерфейс описується Python-об'єктами (`html.Div`, `dcc.Graph`, `dcc.Dropdown`), а реакція на дії користувача — **callbacks**: функції, які Dash викликає, коли змінюється вхід. Під капотом — Flask (сервер) і React (браузер). Теорія — у довіднику [«Архітектура Dash»](reference/dash_architecture.md).
+**Dash** — фреймворк для аналітичних вебзастосунків на Python: інтерфейс описується Python-об'єктами (`html.Div`, `dcc.Graph`, `dcc.Dropdown`), а реакція на дії користувача — **callbacks**: функції, які Dash викликає, коли змінюється вхід. Під капотом — Flask (сервер) і React (браузер). Теорія — у довіднику [«Архітектура Dash»](reference/dash_architecture.md). Як зібрати такий застосунок з нуля, крок за кроком, — в інструкціях [Dash і Plotly](dashboards/dash.md) і [Streamlit](dashboards/streamlit.md).
 
 !!! note "Код застосунку"
     Повний код лежить у [`projects/dash_api/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_api). Дані він бере з теки `data/` у корені репозиторію.

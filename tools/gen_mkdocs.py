@@ -19,7 +19,7 @@ BOOKS = {
 cfg = BOOKS[root.name]
 SUB = {"projects": "Практичні завдання", "patterns": "Патерни (текстові версії схем)", "diagrams": "Діаграми",
        "python_core": "Python Core", "reference": "Довідник", "interactive": "Інтерактивні схеми",
-       "practice": "Практика", "01_pandas": "pandas: основи", "02_matplotlib": "Matplotlib",
+       "practice": "Практика", "dashboards": "Дашборди: Streamlit і Dash", "01_pandas": "pandas: основи", "02_matplotlib": "Matplotlib",
        "03_seaborn_plotly": "Seaborn і Plotly", "04_real_datasets": "Реальні дані", "05_duckdb": "DuckDB і data lake"}
 
 def title(p: Path) -> str:
@@ -39,7 +39,8 @@ def entries(folder: Path, indent: int):
     idx = folder / "index.md"
     if idx.exists() and folder != docs: out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')  # the root index is «Про книгу» already
     ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
-                          "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"]}
+                          "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"],
+             "dashboards": ["streamlit.md", "dash.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
     for p in sorted(folder.iterdir(), key=key):

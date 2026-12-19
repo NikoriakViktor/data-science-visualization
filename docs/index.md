@@ -30,10 +30,11 @@
 | Seaborn і Plotly | boxplot, heatmap кореляцій, pairplot, інтерактивні графіки |
 | Реальні датасети | параметри `read_csv`, очищення брудних файлів, `groupby`/`transform`, `pivot`/`melt`, часові ряди, великі файли |
 | [DuckDB і data lake](intro_duckdb.md) | SQL поверх Parquet, патерни зберігання та аналізу |
+| [Дашборди: Streamlit і Dash](dashboards/index.md) | два дашборди для Марти Петрівни крок за кроком: від порожньої папки до тестів і деплою |
 | Довідник | аналіз даних, архітектура Dash, Streamlit |
 
 Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
-код дашборда — у [`projects/nyc_taxi_dashboard/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/nyc_taxi_dashboard).
+код дашбордів — у [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (дашборд історії книги), `streamlit_bread/` і `dash_bread/` (покрокові інструкції), `nyc_taxi_dashboard/` (озеро даних на DuckDB).
 
 ## Знайшли помилку?
 
