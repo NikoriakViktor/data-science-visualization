@@ -3468,7 +3468,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>У файлі курсу FAO поруч із місячними рядками лежать річні (<code>Annual value</code>). Якщо їх не прибрати, середнє за рік порахує той самий рік двічі. Ліна лишає тільки місячні значення:</p>
+<p>У файлі курсу FAO поруч із місячними рядками лежать річні (<code>Annual value</code>). Якщо їх не прибрати, середнє за рік порахує той самий рік двічі. Ліна лишає тільки місячні значення. А ще відкидає два рядки 1992–1993 років: це курс до введення гривні, у тисячі разів менший, і після нього в ряду три роки порожнечі (розділ 1, «Курс долара: перевір дати»):</p>
 </div>
 </div>
 </div>
@@ -3482,6 +3482,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"month != 'Annual value'"</span><span class="p">)</span>
+<span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">"1996-01-01"</span><span class="p">]</span>
 <span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"курс: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span><span class="si">}</span><span class="s2"> місяців, "</span>
@@ -3498,7 +3499,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>курс: 362 місяців, 1992-12 — 2026-01
+<pre>курс: 360 місяців, 1996-02 — 2026-01
 </pre>
 </div>
 </div>
@@ -3595,9 +3596,15 @@ Name: count, dtype: int64</pre>
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">BREAD</span> <span class="o">=</span> <span class="s2">"Bread (first grade flour)"</span>   <span class="c1"># грн за кг</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">yearly</span><span class="p">(</span><span class="n">commodity</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">yearly</span><span class="p">(</span><span class="n">commodity</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Середня ціна по Україні за рік, від 6 місяців даних."""</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="n">national</span><span class="p">[</span><span class="n">national</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span> <span class="o">==</span> <span class="n">commodity</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span> <span class="o">==</span> <span class="n">unit</span><span class="p">]</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># кг і літри в одне середнє не складаються</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">commodity</span><span class="si">}</span><span class="s2">: одиниці </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+                         <span class="s2">"вкажи unit="</span><span class="p">)</span>
     <span class="n">by_year</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">by_year</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">price</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">months</span><span class="o">=</span><span class="s2">"size"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"months &gt;= 6"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -3688,6 +3695,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>yearly()</code> стежить і за одиницями: у дорахованому середньому той самий товар буває і в кілограмах, і в літрах (молоко — <code>KG</code> і <code>L</code>). Тоді функція не рахує середнє «кілограмів і літрів», а просить вказати одиницю: <code>yearly("Milk", unit="KG")</code>.</p>
 <p>Вісім чисел, і вже видно, що вони ростуть. Але Марта Петрівна просила не числа. Перший графік Ліна будує «для себе», щоб побачити форму даних: дві команди, без жодних налаштувань.</p>
 </div>
 </div>

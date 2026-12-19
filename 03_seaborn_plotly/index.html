@@ -3274,6 +3274,7 @@
 <span class="p">)</span>
 <span class="n">rates</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">,</span> <span class="s2">"uah_per_usd"</span><span class="p">]</span>
 <span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"month != 'Annual value'"</span><span class="p">)</span>
+<span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">"1996-01-01"</span><span class="p">]</span>  <span class="c1"># до гривні: розділ 1</span>
 
 <span class="n">world</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
     <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"global-market-monitor.csv"</span><span class="p">))</span>
@@ -3299,7 +3300,7 @@
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>ціни WFP:  112,259 рядків
-курс:      362 місяців
+курс:      360 місяців
 світ:      11,957 рядків, 81 країн
 seaborn:   0.13.2
 </pre>

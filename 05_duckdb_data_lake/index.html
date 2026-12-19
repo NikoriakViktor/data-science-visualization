@@ -6864,10 +6864,14 @@ DuckDB показує їх через <code>DESCRIBE</code> і функцію <c
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Майже все вгадано, бо файл записав сам DuckDB. Але <code>total</code> у базі був
 <code>DECIMAL(10,2)</code>, а з CSV повернувся <code>DOUBLE</code>: у тексті <code>412.50</code> — просто число з
-крапкою, і точний грошовий тип загубився. З чужими файлами буває гірше:
-<code>"0501234567"</code> стане числом і втратить нуль, дата <code>03.10.2026</code> лишиться текстом.
-Тоді типи задають явно: <code>read_csv('f.csv', types={'phone': 'VARCHAR'})</code>, або
-читають усе текстом (<code>all_varchar = true</code>) і перетворюють самі. Саме так Ліна
+крапкою, і точний грошовий тип загубився. З чужими файлами вгадування теж
+різниться від інструмента до інструмента. DuckDB 2.0 (на ньому зібрано цей
+розділ) лишає телефон <code>0501234567</code> текстом із нулем і читає <code>03.10.2026</code> як дату
+3 жовтня. А <code>pandas.read_csv</code> за замовчуванням робить із телефону число <code>501234567</code>
+(нуль зник), а дату лишає текстом. Вгадування залежить від версії й від того, які
+рядки потрапили у вибірку, тому в конвеєрі на нього не покладаються: типи задають
+явно (<code>read_csv('f.csv', types={'phone': 'VARCHAR'})</code>, <code>dateformat='%d.%m.%Y'</code>),
+або читають усе текстом (<code>all_varchar = true</code>) і перетворюють самі. Саме так Ліна
 зробить у своєму конвеєрі.</p>
 <h3 id="json">JSON<a class="anchor-link headerlink" href="#json">¶</a></h3>
 <p>Кооператив «Таксі» має мобільний застосунок, і поїздки в нього приходять у
