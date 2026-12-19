@@ -67,6 +67,7 @@ docs_dir: docs
 
 theme:
   name: material
+  custom_dir: overrides
   language: uk
   features:
     - navigation.tabs
