@@ -1,6 +1,7 @@
 """Post-build step: fix relative links that the site generator does not rewrite.
 
 Usage (from the repo root, after `zensical build`):  python3 tools/postbuild_links.py [site]
+* notebook pages: the Colab-only lines «📖 Відкрити … у книзі» / «Повернутися до …» are removed (see COLAB_ONLY).
 
 Zensical does not run MkDocs hooks, so this script does the job of the MkDocs hook
 `tools/mkdocs_hooks/notebook_links.py` on the finished `site/`. After a MkDocs build (the
@@ -32,6 +33,12 @@ import sys
 from pathlib import Path
 
 LINK = re.compile(r'(href|src)="([^"#?:]+?)(#[^"]*)?"')
+# Colab-only lines of a notebook: «📖 Відкрити цей розділ у книзі · Зміст книги» at the top and «Повернутися до …» at the
+# bottom lead from Colab back to the book. On the book's own page they point to itself, so they are removed there.
+COLAB_ONLY = re.compile(
+    r'(?:<hr\s*/?>\s*)?<p>📖 <a href="https://nikoriak\.dev/[^"]*">'
+    r'(?:Відкрити (?:цей розділ|цю сторінку) [ув] книзі|Повернутися до (?:розділу [ув] книзі|книги))</a>'
+    r' · <a href="https://nikoriak\.dev/[^"]*">Зміст книги</a></p>\s*')
 MARK = "<!-- postbuild_links -->"
 
 
@@ -126,6 +133,7 @@ def main() -> None:
             body = outside_to_github(body, base, docs, repo)
         else:  # MkDocs + mkdocs-jupyter: the body is as in the notebook
             body = rewrite(body, src_dir, base, docs, repo)
+        body = COLAB_ONLY.sub("", body)
         out.write_text(head + body + tail + MARK + "\n", encoding="utf-8")
         done += 1
 
