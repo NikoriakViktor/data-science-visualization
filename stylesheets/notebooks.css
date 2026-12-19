@@ -6,3 +6,6 @@
   overflow-x: auto;
   max-width: 100%;
 }
+
+/* practice notebooks: the task/check/setup/solution tags are for tools/practice.py, not for readers */
+.jp-Cell .celltoolbar:has(> .cell-tag) { display: none !important; }
