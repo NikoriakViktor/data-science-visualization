@@ -87,6 +87,7 @@ plugins:
       include_requirejs: true
 
 extra:
+  homepage: https://nikoriak.dev/
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/NikoriakViktor
@@ -98,6 +99,7 @@ validation:
     not_found: warn
 
 nav:
+  - "← nikoriak.dev": https://nikoriak.dev/
   - Про книгу: index.md
   - ./index.md
   - "Розділ 1. Pandas: фундамент аналізу даних": 01_pandas_foundation.ipynb
