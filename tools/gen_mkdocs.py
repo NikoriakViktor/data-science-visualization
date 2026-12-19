@@ -51,7 +51,7 @@ def entries(folder: Path, indent: int):
             out.append(f'{pad}- "{SUB.get(p.name, p.name)}":'); out += entries(p, indent + 2)
     return out
 
-nav = ["nav:", "  - \"← nikoriak.dev\": https://nikoriak.dev/", "  - Про книгу: index.md"]
+nav = ["nav:", "  - Про книгу: index.md"]   # the way back to nikoriak.dev is the menu bar in overrides/main.html
 if cfg["parts"]:
     for label, d in cfg["parts"]:
         nav.append(f'  - "{label}":'); nav += entries(docs / d, 4)
