@@ -56,6 +56,9 @@ jobs:
       - name: Fix notebook and HTML links
         run: python tools/postbuild_links.py site
 
+      - name: Give every page its own meta description
+        run: python tools/page_descriptions.py site
+
       - name: Publish to GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
