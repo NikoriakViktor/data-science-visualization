@@ -955,7 +955,7 @@
   <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Нові питання від Марти Петрівни
       </span>
     </span>
   </a>
@@ -967,6 +967,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Далі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Практика
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Документація
       </span>
     </span>
   </a>
@@ -3207,7 +3240,7 @@
   <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Нові питання від Марти Петрівни
       </span>
     </span>
   </a>
@@ -3219,6 +3252,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Далі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Практика
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Документація
       </span>
     </span>
   </a>
@@ -3810,7 +3876,11 @@
 <blockquote>
 <p>«Хліб подорожчав? Де найбільше? Мені треба знати, куди наступного місяця везти більше хліба.»</p>
 </blockquote>
+<blockquote>
+<p><strong>Головне питання розділу:</strong> чи справді подорожчав хліб, у яких областях найбільше і чи винен у цьому лише долар — так, щоб Марта Петрівна могла вирішити, куди наступного місяця везти більше хліба?</p>
+</blockquote>
 <p>За годину Тарас надсилає файл <code>wfp_food_prices_ukr.csv</code> — ціни Всесвітньої продовольчої програми (WFP) на ринках України з порталу HDX. Щоб відповісти Марті Петрівні, Ліні доведеться завантажити цей файл, роздивитися його, відібрати хліб, згрупувати ціни по областях, розібратися з датами й зшити ціни з курсом долара. Саме це ми й зробимо разом із нею.</p>
+<p>Готових відповідей Ліні ніхто не дасть, зате поруч є люди, які ставлять добрі питання: Тарас знає, звідки беруться дані і де в них пастки, а сама Ліна вчиться перед кожним кроком питати себе «а що тут повторюється?» чи «а якщо рядків стане мільйон?». Перед деякими комірками стоїть «🤔 <strong>Як думаєш</strong>»: спробуй передбачити результат разом з Ліною, запусти комірку й перевір себе.</p>
 <p>Файли, які знадобляться в розділі (усі лежать у папці <code>data/</code> репозиторію книги):</p>
 <ul>
 <li><code>wfp_food_prices_ukr.csv</code> — ціни на продукти в Україні (WFP);</li>
@@ -3916,7 +3986,7 @@ Name: Хліб житній, грн, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="dataframe">Записка стає таблицею: DataFrame<a class="anchor-link headerlink" href="#dataframe">¶</a></h2>
-<p>Наступного дня Тарас дописує ціну молока й регіон, а заодно додає Одесу. Тепер у записці кілька колонок різних типів:</p>
+<p>Наступного дня Тарас дописує ціну молока й регіон, а заодно додає Одесу. Тепер у записці кілька колонок різних типів, і Ліна питає себе: «Series тримає один тип і одну колонку. Куди мені покласти і ціни, і назви регіонів?» Вона пробує зібрати записку зі словника колонок:</p>
 </div>
 </div>
 </div>
@@ -4225,7 +4295,13 @@ Name: Львів, dtype: object</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="_3">Лютий без Києва: вирівнювання за мітками<a class="anchor-link headerlink" href="#_3">¶</a></h2>
-<p>У лютому Тарас не встиг на київський ринок, зате побував в Одесі. Його лютнева записка має інший набір міст. Ліна хоче знати, на скільки змінилася ціна, і просто віднімає січень від лютого:</p>
+<p>У лютому Тарас не встиг на київський ринок, зате побував в Одесі. Його лютнева записка має інший набір міст. Ліна хоче знати, на скільки змінилася ціна, і просто віднімає січень від лютого.</p>
+<p>🤔 <strong>Як думаєш:</strong> що pandas поставить навпроти Києва, якого немає в лютневій записці?</p>
+<ul>
+<li>(а) впаде з помилкою, бо в Series різна кількість міст;</li>
+<li>(б) <code>-34.0</code>, ніби в лютому хліб у Києві коштував 0;</li>
+<li>(в) <code>NaN</code>, тобто «не знаю».</li>
+</ul>
 </div>
 </div>
 </div>
@@ -4271,6 +4347,9 @@ Name: Хліб житній, грн, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (в). Помилки немає, і Львів не відняли від Києва за позицією: для Києва немає лютневої ціни, тому результат — <code>NaN</code>.</p>
+</details>
 <p>Pandas не віднімав «перше від першого». Він зіставив ціни <strong>за назвами міст</strong>: Львів не змінився, Харків подорожчав на 2 грн. Для Києва немає лютневої ціни, для Одеси — січневої, тому там <code>NaN</code>. Pandas не вигадав ціну, якої Тарас не записав, і це саме те, що потрібно Ліні.</p>
 <p>Це <strong>автоматичне вирівнювання даних</strong> (data alignment) — фундаментальна особливість pandas: в операціях над кількома об'єктами дані зіставляються за мітками індексу, а не за позицією в масиві. Якщо мітка є лише в одному з об'єктів, на її місці з'являється <code>NaN</code>. Це аналог SQL <code>FULL OUTER JOIN</code>.</p>
 </div>
@@ -4284,7 +4363,7 @@ Name: Хліб житній, грн, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="2-architecture"></a></p>
 <h2 id="pandas">Перш ніж відкрити файл: що pandas робить під капотом<a class="anchor-link headerlink" href="#pandas">¶</a></h2>
-<p>Файл WFP набагато більший за записку Тараса. Перш ніж його відкривати, Ліна дивиться, скільки він займає на диску:</p>
+<p>Файл WFP набагато більший за записку Тараса. Перш ніж його відкривати, Ліна питає себе: «А скільки пам'яті забере цей файл, коли я його відкрию?» Для початку вона дивиться, скільки він займає на диску:</p>
 </div>
 </div>
 </div>
@@ -4568,7 +4647,56 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Шістнадцять стовпців, і для питання Марти Петрівни половина з них зайва: координати, ідентифікатори, ціна в доларах. Ліна залишає вісім: дату, область (<code>admin1</code>), ринок, категорію, товар, одиницю, валюту й ціну. Правило просте: <strong>завантажуй лише ті колонки, що потрібні</strong> (<code>usecols</code>). На датасетах від мільйона рядків це критично.</p>
+<p>Шістнадцять стовпців. Ліна робить те, що зробив би будь-хто на її місці: <strong>наївна спроба</strong> — прочитати файл цілком і подивитися, скільки він займе в пам'яті.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fc3b916d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[13]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">naive_full</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">FOOD_CSV</span><span class="p">)</span>
+<span class="n">full_mb</span> <span class="o">=</span> <span class="n">naive_full</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">naive_full</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"у пам'яті: </span><span class="si">{</span><span class="n">full_mb</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> МБ"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(112259, 16)
+у пам'яті: 22.7 МБ
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5257aff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Файл на диску важив 13,5 МБ, а в пам'яті вже більший. Тарас, побачивши список колонок, питає: «Тобі справді потрібні координати, ідентифікатори й ціна в доларах, щоб відповісти Марті Петрівні?»</p>
+<p>Ні. Для її питання вистачить восьми: дати, області (<code>admin1</code>), ринку, категорії, товару, одиниці, валюти й ціни. Правило просте: <strong>завантажуй лише ті колонки, що потрібні</strong> (<code>usecols</code>). На датасетах від мільйона рядків це критично.</p>
+<p>🤔 <strong>Як думаєш:</strong> Ліна бере вісім колонок із шістнадцяти. Скільки пам'яті займе нова таблиця?</p>
+<ul>
+<li>(а) рівно вдвічі менше;</li>
+<li>(б) менше, але не вдвічі;</li>
+<li>(в) більше ніж удвічі менше.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -4578,7 +4706,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[13]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[14]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">FOOD_COLS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"admin1"</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span>
@@ -4600,10 +4728,54 @@ PyArrow 26.0.1
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[13]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[14]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>(112259, 8)</pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b65f8c8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[15]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">usecols_mb</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"усі 16 колонок: </span><span class="si">{</span><span class="n">full_mb</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> МБ"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"8 потрібних:    </span><span class="si">{</span><span class="n">usecols_mb</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> МБ"</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">naive_full</span>  <span class="c1"># наївна таблиця більше не потрібна</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>усі 16 колонок:  22.7 МБ
+8 потрібних:     12.5 МБ
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfae3c73">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (б): колонок удвічі менше, а пам'яті — лише на 45% менше (22,7 → 12,5 МБ). Серед відкинутих колонок багато чисел (координати, ідентифікатори, ціна в доларах), а число коштує лише 8 байтів на рядок. Найважчий у таблиці — текст: назви областей, ринків, категорій, товарів, і саме ці колонки Ліні потрібні. До цього тексту вона ще повернеться.</p>
+</details>
 </div>
 </div>
 </div>
@@ -4613,7 +4785,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[14]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[16]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"—"</span><span class="p">,</span>
@@ -4642,7 +4814,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[15]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[17]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="p">[[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span>
@@ -4657,7 +4829,7 @@ PyArrow 26.0.1
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[15]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[17]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -4739,7 +4911,7 @@ PyArrow 26.0.1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="2017">Середнє по країні після 2017 року<a class="anchor-link headerlink" href="#2017">¶</a></h3>
-<p>Перші рядки — це «National Average», середня ціна по Україні. Ліна радіє: ось і готова відповідь на питання «чи подорожчав хліб». Але перевіряє, за які роки є ці рядки:</p>
+<p>Перші рядки — це «National Average», середня ціна по Україні. Ліна радіє: ось і готова відповідь на питання «чи подорожчав хліб». Це друга наївна спроба: просто взяти офіційне середнє. Але Тарас, який роками збирає ціни, питає: «А ти глянула, за які роки воно є?» Ліна перевіряє:</p>
 </div>
 </div>
 </div>
@@ -4749,7 +4921,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[16]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[18]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">official</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="n">prices</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
@@ -4780,7 +4952,7 @@ PyArrow 26.0.1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>National Average у свіжих даних WFP є лише за <strong>2014–2017</strong>. З 2018 року WFP публікує ціни тільки по регіональних ринках, де заповнений <code>admin1</code>. Якщо брати «ціну по Україні» як <code>admin1.isna()</code>, ряд обірветься на 2017 році, і подорожчання після 2022 року просто не буде видно.</p>
-<p>Тож Ліна дораховує середнє по країні сама — як <strong>просте середнє по всіх ринках</strong> на кожну дату, товар і одиницю — там, де офіційного немає. Це класичне <em>Split-Apply-Combine</em> (<code>groupby</code> → <code>mean</code> → <code>concat</code>), до якого ми ще повернемося.</p>
+<p>Ліна питає себе: «Якщо WFP після 2017 року дає лише ціни ринків, чи можу я з них зібрати середнє сама?» Може: вона дораховує середнє по країні — як <strong>просте середнє по всіх ринках</strong> на кожну дату, товар і одиницю — там, де офіційного немає. Це класичне <em>Split-Apply-Combine</em> (<code>groupby</code> → <code>mean</code> → <code>concat</code>), до якого ми ще повернемося.</p>
 </div>
 </div>
 </div>
@@ -4790,7 +4962,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[17]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[19]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_national_average</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
@@ -4838,7 +5010,7 @@ PyArrow 26.0.1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[18]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[20]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">national</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
@@ -4852,7 +5024,7 @@ PyArrow 26.0.1
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[18]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[20]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>market
 National Average                  986
@@ -4919,7 +5091,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[19]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[21]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
@@ -4961,7 +5133,7 @@ memory usage: 13.0 MB
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[20]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[22]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -4975,7 +5147,7 @@ memory usage: 13.0 MB
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[20]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[22]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>count    116046.00
 mean         49.08
@@ -4996,7 +5168,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Мінімум і максимум відрізняються в сотні разів. Це не помилка Тараса: в одній колонці <code>price</code> лежать ціни за кілограм, за літр, за 10 пігулок. <code>describe()</code> чесно рахує середнє по всьому, але середнє «кілограма з пігулками» нічого не означає. Звідси перше правило цього файлу: ціни можна порівнювати лише в межах одного товару й однієї одиниці.</p>
+<p>Ліна дивиться на ці числа й питає себе: «Що означає середня ціна 49,08 грн, якщо мінімум 1,39, а максимум 434,12?» Мінімум і максимум відрізняються в сотні разів. Це не помилка Тараса: в одній колонці <code>price</code> лежать ціни за кілограм, за літр, за 10 пігулок. <code>describe()</code> чесно рахує середнє по всьому, але середнє «кілограма з пігулками» нічого не означає. Звідси перше правило цього файлу: ціни можна порівнювати лише в межах одного товару й однієї одиниці.</p>
 <p>Де в таблиці пропуски:</p>
 </div>
 </div>
@@ -5007,7 +5179,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[21]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[23]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">missing</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -5025,7 +5197,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[21]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[23]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -5114,7 +5286,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[22]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[24]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
@@ -5128,7 +5300,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[22]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[24]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>category
 cereals and tubers       31804
@@ -5149,7 +5321,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[23]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[25]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
@@ -5163,7 +5335,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[23]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[25]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>commodity
 Sugar            3433
@@ -5187,7 +5359,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[24]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[26]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
@@ -5201,7 +5373,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[24]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[26]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>currency
 UAH    116046
@@ -5238,7 +5410,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[25]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[27]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">before</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -5253,7 +5425,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[25]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[27]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>np.float64(13.0)</pre>
 </div>
@@ -5266,7 +5438,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Подивися на колонки <code>admin1</code>, <code>market</code>, <code>category</code>, <code>commodity</code>, <code>unit</code>: у кожній кілька десятків різних значень, які повторюються сто тисяч разів. Такий текст вигідно зберігати як <strong><code>category</code></strong>: pandas один раз запам'ятовує список значень, а в кожному рядку тримає лише маленький номер. Ціна теж не потребує 8 байтів <code>float64</code>: для копійок вистачить <code>float32</code>, удвічі меншого.</p>
+<p>Ліна згадує, що текст займає найбільше, і питає себе: «Що в цих колонках повторюється?» Подивися на колонки <code>admin1</code>, <code>market</code>, <code>category</code>, <code>commodity</code>, <code>unit</code>: у кожній кілька десятків різних значень, які повторюються сто тисяч разів. Такий текст вигідно зберігати як <strong><code>category</code></strong>: pandas один раз запам'ятовує список значень, а в кожному рядку тримає лише маленький номер. Ціна теж не потребує 8 байтів <code>float64</code>: для копійок вистачить <code>float32</code>, удвічі меншого.</p>
 </div>
 </div>
 </div>
@@ -5276,7 +5448,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[26]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[28]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">compact</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -5295,7 +5467,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[26]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[28]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>date         datetime64[us]
 admin1             category
@@ -5311,12 +5483,27 @@ dtype: object</pre>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36a8498a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>🤔 <strong>Як думаєш:</strong> скільки займе <code>compact</code> замість 13,0 МБ?</p>
+<ul>
+<li>(а) близько 10 МБ: <code>float32</code> зекономить на ціні, а текст лишиться текстом;</li>
+<li>(б) близько 6–7 МБ, удвічі менше;</li>
+<li>(в) близько 2 МБ.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ch01-46">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[27]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[29]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">after</span> <span class="o">=</span> <span class="n">compact</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -5349,7 +5536,10 @@ dtype: object</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Та сама таблиця замість 13,0 МБ займає 2,0 МБ, на 85% менше, і жодне значення не загубилося. Три практичні оптимізації, які тут спрацювали або ще знадобляться:</p>
+<details><summary>Перевір себе</summary>
+<p>Правильно (в). Та сама таблиця замість 13,0 МБ займає 2,0 МБ, на 85% менше, і жодне значення не загубилося. Головну економію дав <code>category</code>: назва області в кожному рядку перетворилася на маленький номер.</p>
+</details>
+<p>Це перший виміряний вау-момент розділу: дві зміни типів — і таблиця в пам'яті більш ніж ушестеро менша. Три практичні оптимізації, які тут спрацювали або ще знадобляться:</p>
 <ol>
 <li><strong>Category</strong> — для текстових колонок із невеликою кількістю різних значень (регіони, товари, одиниці). Економія буває до 90% пам'яті.</li>
 <li><strong>Downcasting</strong> — менший числовий тип, якщо значення в нього вміщаються: <code>float64</code> → <code>float32</code>, <code>int64</code> (8 байтів) → <code>int8</code> (1 байт) для чисел від −128 до 127 або <code>int16</code> із запасом.</li>
@@ -5401,7 +5591,7 @@ dtype: object</pre>
 <p><a id="6-filtering"></a></p>
 <h2 id="loc-query">Тільки хліб: фільтрація через loc і query<a class="anchor-link headerlink" href="#loc-query">¶</a></h2>
 <p>Сто тисяч рядків про все на світі, а Марту Петрівну цікавить хліб. Думати таблицями — це вміти залишити лише те, що потрібно.</p>
-<p>Спершу Ліна відкидає рядки National Average і дивиться на регіональні ринки:</p>
+<p>Ліна питає себе: «Як сказати pandas „тільки ці рядки“ — без циклу по ста тисячах записів?» Відповідь — умова, яку pandas перевіряє для всіх рядків одразу. Спершу Ліна відкидає рядки National Average і дивиться на регіональні ринки:</p>
 </div>
 </div>
 </div>
@@ -5411,7 +5601,7 @@ dtype: object</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[28]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[30]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">regional</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">prices</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -5426,7 +5616,7 @@ dtype: object</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[28]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[30]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>(111273, 26)</pre>
 </div>
@@ -5439,7 +5629,7 @@ dtype: object</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[29]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[31]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">regional</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
@@ -5453,7 +5643,7 @@ dtype: object</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[29]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[31]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>admin1
 Kharkivska                   4525
@@ -5484,7 +5674,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[30]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[32]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">is_bread</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span>
@@ -5506,7 +5696,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[30]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[32]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>4685</pre>
 </div>
@@ -5519,7 +5709,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[31]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[33]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_2022</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -5533,7 +5723,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[31]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[33]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -5608,7 +5798,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Хліб, виявляється, різний. Скільки його видів і в яких одиницях він записаний?</p>
+<p>Хліб, виявляється, різний. Тарас, побачивши цю вибірку, питає: «А в чому ти міряєш хліб — у батонах чи в кілограмах?» Ліна перевіряє, скільки видів хліба і в яких одиницях записано:</p>
 </div>
 </div>
 </div>
@@ -5618,7 +5808,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[32]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[34]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">prices</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">is_bread</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
@@ -5633,7 +5823,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[32]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[34]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>commodity                  unit 
 Bread (first grade flour)  KG       2235
@@ -5675,7 +5865,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[33]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[35]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">pricey_cereals</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -5692,7 +5882,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[33]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[35]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>2508</pre>
 </div>
@@ -5705,7 +5895,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[34]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[36]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">pricey_cereals</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">)[</span>
@@ -5720,7 +5910,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[34]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[36]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -5806,7 +5996,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[35]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[37]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -5842,8 +6032,8 @@ dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>numexpr: немає
-.loc     3.66 мс, рядків 8,035
-.query   5.41 мс, рядків 8,035
+.loc     4.30 мс, рядків 8,035
+.query   5.59 мс, рядків 8,035
 однаковий результат: True
 </pre>
 </div>
@@ -5905,7 +6095,7 @@ dtype: int64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="7-groupby"></a></p>
 <h2 id="groupby">Де подорожчало найбільше: groupby<a class="anchor-link headerlink" href="#groupby">¶</a></h2>
-<p>Тепер головне питання: де? Ліна відбирає житній хліб за кілограм на регіональних ринках і додає рік (як працює <code>.dt.year</code>, ми детально розберемо в наступному розділі):</p>
+<p>Тепер головне питання: де? Ліна питає себе: «Областей 24. Невже писати 24 фільтри і 24 рази рахувати середнє?» Ліна відбирає житній хліб за кілограм на регіональних ринках і додає рік (як працює <code>.dt.year</code>, ми детально розберемо в наступному розділі):</p>
 </div>
 </div>
 </div>
@@ -5915,7 +6105,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[36]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[38]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rye</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -5934,7 +6124,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[36]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[38]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6014,7 +6204,13 @@ dtype: int64</pre>
 2. APPLY    .mean()            порахувати в кожній
 3. COMBINE  підсумок           зшити результати
 </code></pre>
-<p>Ліна викликає <code>groupby</code> і дивиться, що повернулося:</p>
+<p>Ліна викликає <code>groupby</code> і дивиться, що повернулося.</p>
+<p>🤔 <strong>Як думаєш:</strong> що виведе комірка нижче?</p>
+<ul>
+<li>(а) таблицю середніх цін по областях;</li>
+<li>(б) 24 маленькі таблиці, по одній на область;</li>
+<li>(в) жодного числа, лише об'єкт-«заготовку».</li>
+</ul>
 </div>
 </div>
 </div>
@@ -6024,7 +6220,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[37]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[39]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">by_region</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"admin1"</span><span class="p">)</span>
@@ -6039,9 +6235,9 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[37]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[39]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;pandas.api.typing.DataFrameGroupBy object at 0x7619a7474110&gt;</pre>
+<pre>&lt;pandas.api.typing.DataFrameGroupBy object at 0x7095c24f6ff0&gt;</pre>
 </div>
 </div>
 </div>
@@ -6052,7 +6248,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[38]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[40]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">by_region</span><span class="o">.</span><span class="n">ngroups</span>
@@ -6066,7 +6262,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[38]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[40]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>24</pre>
 </div>
@@ -6079,6 +6275,9 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (в): <code>groupby</code> ще нічого не порахував, а <code>ngroups</code> показує, що груп 24.</p>
+</details>
 <p>Жодного числа. <code>groupby()</code> нічого не рахує одразу: він лише створює об'єкт <strong><code>DataFrameGroupBy</code></strong> — по суті словник індексів, які рядки належать до якої групи. Обчислення стартують, коли викликаєш агрегацію (<code>.mean()</code>, <code>.sum()</code>). Це ліниве виконання економить пам'ять.</p>
 <p>На стадії Apply є чотири шляхи:</p>
 <table>
@@ -6122,7 +6321,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[39]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[41]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_yearly</span> <span class="o">=</span> <span class="p">(</span>
@@ -6141,7 +6340,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[39]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[41]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6229,7 +6428,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[40]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[42]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">p2021</span> <span class="o">=</span> <span class="n">bread_yearly</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">2021</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">]</span>
@@ -6273,7 +6472,7 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[41]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[43]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rye</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
@@ -6287,7 +6486,7 @@ dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[41]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[43]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>admin1
 Lvivska            69
@@ -6315,7 +6514,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[42]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[44]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">steady</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"admin1"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
@@ -6361,7 +6560,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[43]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[45]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">yearly</span> <span class="o">=</span> <span class="p">(</span>
@@ -6382,7 +6581,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[43]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[45]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>admin1
 Chernivetska    201.0
@@ -6401,7 +6600,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[44]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[46]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">growth</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -6415,7 +6614,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[44]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[46]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>admin1
 Cherkaska      98.0
@@ -6432,7 +6631,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[45]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[47]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">yearly</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">growth</span><span class="o">.</span><span class="n">index</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">,</span> <span class="mi">2026</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -6446,7 +6645,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[45]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[47]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6532,7 +6731,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[46]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[48]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">by_category</span> <span class="o">=</span> <span class="p">(</span>
@@ -6553,7 +6752,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[46]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[48]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6688,7 +6887,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[47]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[49]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">stats</span> <span class="o">=</span> <span class="p">(</span>
@@ -6714,7 +6913,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[47]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[49]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6829,7 +7028,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[48]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[50]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"category"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
@@ -6844,7 +7043,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[48]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[50]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>category
 meat, fish and eggs      107.57
@@ -6866,7 +7065,56 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="transform">Кожен рядок проти своєї групи: transform<a class="anchor-link headerlink" href="#transform">¶</a></h3>
-<p>Марта Петрівна думає не річними середніми, а так: «Де хліб зараз дорожчий, ніж загалом по країні?» Для цього кожну ціну треба порівняти із середньою по Україні <strong>на ту саму дату</strong>. <code>.transform()</code> рахує середнє в групі, але повертає його в кожен рядок, тож форма таблиці не змінюється:</p>
+<p>Марта Петрівна думає не річними середніми, а так: «Де хліб зараз дорожчий, ніж загалом по країні?» Для цього кожну ціну треба порівняти із середньою по Україні <strong>на ту саму дату</strong>.</p>
+<p>Перша думка Ліни — <strong>наївна спроба</strong>: пройти циклом по рядках і для кожного знайти середню ціну того самого дня. Код короткий і правильний, але подивимося, скільки він працює:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d5fb38d9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[51]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">loop_means</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">steady</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">same_day</span> <span class="o">=</span> <span class="n">steady</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">steady</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">"date"</span><span class="p">],</span> <span class="s2">"price"</span><span class="p">]</span>
+    <span class="n">loop_means</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">same_day</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">loop_ms</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"рядків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">steady</span><span class="p">)</span><span class="si">}</span><span class="s2">, різних дат: </span><span class="si">{</span><span class="n">steady</span><span class="p">[</span><span class="s1">'date'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"цикл: </span><span class="si">{</span><span class="n">loop_ms</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> мс"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>рядків: 1839, різних дат: 83
+цикл: 386 мс
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aca8d699">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Тарас дивиться через плече: «Дат же небагато. Скільки разів ти рахуєш середнє для однієї й тієї самої дати?» Для кожного рядка цикл заново переглядає всю таблицю, тобто рахує те саме середнє стільки разів, скільки рядків має ця дата. А якщо рядків стане мільйон, переглядів стане мільйон на мільйон.</p>
+<p>Краще порахувати середнє <strong>один раз на дату</strong> й роздати його всім рядкам цієї дати. Саме це робить <code>.transform()</code>: рахує середнє в групі, але повертає його в кожен рядок, тож форма таблиці не змінюється:</p>
 </div>
 </div>
 </div>
@@ -6876,7 +7124,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[49]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[52]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">same_date</span> <span class="o">=</span> <span class="n">steady</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
@@ -6907,7 +7155,7 @@ Name: price, dtype: float64</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[49]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[52]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -6977,6 +7225,72 @@ Name: price, dtype: float64</pre>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81468194">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>🤔 <strong>Як думаєш:</strong> у скільки разів <code>transform</code> швидший за цикл?</p>
+<ul>
+<li>(а) приблизно вдвічі;</li>
+<li>(б) у кілька десятків разів;</li>
+<li>(в) у сотні разів і більше.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f7defe8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[53]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">fast</span> <span class="o">=</span> <span class="n">same_date</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">)</span>
+<span class="n">fast_ms</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"цикл:      </span><span class="si">{</span><span class="n">loop_ms</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> мс"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transform: </span><span class="si">{</span><span class="n">fast_ms</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> мс"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"швидше в </span><span class="si">{</span><span class="n">loop_ms</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fast_ms</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> разів"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"однаковий результат:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">loop_means</span><span class="p">,</span> <span class="n">fast</span><span class="p">))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>цикл:         386.1 мс
+transform:      0.4 мс
+швидше в 861 разів
+однаковий результат: True
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6fd95ff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (в). У цьому запуску цикл працював 386,1 мс, а <code>transform</code> — 0,4 мс: у 861 раз швидше, і результат той самий. У тебе числа будуть інші, але порядок — сотні разів і більше. Цикл 1839 разів переглядав усю таблицю, а <code>transform</code> один раз поділив її на 83 дати.</p>
+<p>Це другий виміряний вау-момент розділу: та сама відповідь, а різниця в часі — три порядки. На таблиці в мільйон рядків цикл не дочекаєшся, а <code>transform</code> упорається за частку секунди.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7004,7 +7318,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[50]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[54]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
@@ -7080,7 +7394,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[51]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[55]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">dates</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[[</span><span class="s2">"date"</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -7099,7 +7413,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[51]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[55]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7205,7 +7519,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="resample-groupby">resample: groupby для часу<a class="anchor-link headerlink" href="#resample-groupby">¶</a></h3>
-<p>Метод <code>.resample()</code> — це <code>groupby</code> для часових рядів: він групує дані за інтервалами часу (тиждень, місяць, квартал, рік). Для нього дата має бути індексом. Ліна бере розраховану середню ціну кілограма житнього хліба по Україні і переходить до кварталів:</p>
+<p>Ліна питає себе: «Роки я брала з <code>.dt.year</code>. А як згрупувати за кварталами, якщо колонки з кварталом немає?» Метод <code>.resample()</code> — це <code>groupby</code> для часових рядів: він групує дані за інтервалами часу (тиждень, місяць, квартал, рік). Для нього дата має бути індексом. Ліна бере розраховану середню ціну кілограма житнього хліба по Україні і переходить до кварталів:</p>
 </div>
 </div>
 </div>
@@ -7215,7 +7529,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[52]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[56]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">national_rye</span> <span class="o">=</span> <span class="p">(</span>
@@ -7242,7 +7556,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[52]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[56]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7325,7 +7639,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[53]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[57]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">quarterly</span><span class="p">[</span><span class="s2">"change_%"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
@@ -7341,7 +7655,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[53]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[57]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7431,7 +7745,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[54]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[58]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
@@ -7440,6 +7754,7 @@ Name: price, dtype: float64</pre>
     <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"StartDate"</span><span class="p">],</span>
 <span class="p">)</span>
 <span class="n">rates</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">,</span> <span class="s2">"uah_per_usd"</span><span class="p">]</span>
+<span class="n">rates_raw</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># сирий курс знадобиться для порівняння</span>
 <span class="n">rates</span><span class="o">.</span><span class="n">shape</span>
 </code></pre></div>
 </div>
@@ -7451,7 +7766,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[54]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[58]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>(431, 4)</pre>
 </div>
@@ -7464,7 +7779,13 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Місячний курс — це одна дата на місяць. Ліна перевіряє, чи це так:</p>
+<p>Місячний курс — це одна дата на місяць. Тарас попереджає: «Я цей файл не перевіряв». Ліна питає себе: «Чи справді кожна дата тут лише один раз?»</p>
+<p>🤔 <strong>Як думаєш:</strong> скільки дат-дублікатів знайде <code>duplicated().sum()</code>?</p>
+<ul>
+<li>(а) 0 — це ж місячний курс;</li>
+<li>(б) кілька;</li>
+<li>(в) кілька десятків.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -7474,7 +7795,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[55]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[59]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -7488,7 +7809,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[55]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[59]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>np.int64(63)</pre>
 </div>
@@ -7501,7 +7822,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[56]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[60]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2025-01-01"</span><span class="p">]</span>
@@ -7515,7 +7836,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[56]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[60]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7576,6 +7897,9 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (в): 63 дублікати.</p>
+</details>
 <p>Ось і дублікати: на дату 1 січня, крім самого січня, записане ще й річне значення (<code>Annual value</code>), тут навіть двічі — у файлі дві серії FAO. Якби Ліна їх не помітила, кожен січень потрапив би в таблицю кілька разів. Вона прибирає річні рядки:</p>
 </div>
 </div>
@@ -7586,7 +7910,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[57]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[61]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="n">rates</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Annual value"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -7601,7 +7925,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[57]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[61]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>np.int64(0)</pre>
 </div>
@@ -7624,7 +7948,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[58]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[62]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
@@ -7638,7 +7962,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[58]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[62]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7716,7 +8040,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[59]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[63]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">"1996-01-01"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -7731,7 +8055,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[59]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[63]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>(datetime.date(1996, 2, 1), 360)</pre>
 </div>
@@ -7744,7 +8068,7 @@ Name: price, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[58]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[64]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">yearly_rate</span> <span class="o">=</span> <span class="p">(</span>
@@ -7763,7 +8087,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[58]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[64]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>year
 2017    26.60
@@ -7826,7 +8150,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">prices_2022</span><span class="p">,</span> <span class="n">prices_2023</span><span class="p">],</span>
           <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
-<p>Спершу обидві таблиці треба привести до спільного ключа: рік і місяць. Ціна хліба по місяцях:</p>
+<p>Ліна питає себе: «Що спільного в цих двох таблицях, за чим їх можна зшити?» Дата, але не зовсім: ціни записані на 15-те число, а курс — на 1-ше. Тож обидві таблиці треба привести до спільного ключа: рік і місяць. Ціна хліба по місяцях:</p>
 </div>
 </div>
 </div>
@@ -7836,7 +8160,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[59]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[65]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_monthly</span> <span class="o">=</span> <span class="p">(</span>
@@ -7859,7 +8183,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[59]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[65]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>83</pre>
 </div>
@@ -7872,7 +8196,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[60]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[66]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_monthly</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
@@ -7886,7 +8210,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[60]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[66]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7965,7 +8289,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[63]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[67]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates_monthly</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
@@ -7984,7 +8308,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[63]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[67]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>360</pre>
 </div>
@@ -7997,7 +8321,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[62]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[68]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">rates_monthly</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
@@ -8011,7 +8335,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[62]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[68]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8080,7 +8404,13 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Тепер зшиваємо за двома ключами. <code>how="inner"</code> лишає лише ті місяці, які є в обох таблицях:</p>
+<p>Тепер зшиваємо за двома ключами. <code>how="inner"</code> лишає лише ті місяці, які є в обох таблицях.</p>
+<p>🤔 <strong>Як думаєш:</strong> скільки рядків вийде, якщо в цінах хліба 83 місяці, а в курсі — 360?</p>
+<ul>
+<li>(а) 360;</li>
+<li>(б) 83;</li>
+<li>(в) менше за 83.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -8090,7 +8420,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[63]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[69]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
@@ -8110,7 +8440,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[63]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[69]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>76</pre>
 </div>
@@ -8123,7 +8453,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[64]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[70]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_rates</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
@@ -8137,7 +8467,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[64]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[70]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8228,11 +8558,129 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c123a7ca">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Ліна згадує річні рядки <code>Annual value</code>, які прибрала з курсу, і питає себе: «А що було б, якби я їх не помітила?» Вона зшиває ті самі ціни хліба із сирим курсом:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef86946e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">raw_monthly</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"year"</span><span class="p">:</span> <span class="n">rates_raw</span><span class="p">[</span><span class="s2">"year"</span><span class="p">],</span>
+    <span class="s2">"month"</span><span class="p">:</span> <span class="n">rates_raw</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span><span class="p">,</span>
+    <span class="s2">"uah_per_usd"</span><span class="p">:</span> <span class="n">rates_raw</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="n">naive_join</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">bread_monthly</span><span class="p">,</span> <span class="n">raw_monthly</span><span class="p">,</span>
+                      <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
+<span class="n">extra</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">naive_join</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">bread_rates</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"з очищеним курсом:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bread_rates</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"із сирим курсом:  "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">naive_join</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"зайвих рядків:    "</span><span class="p">,</span> <span class="n">extra</span><span class="p">)</span>
+<span class="n">naive_join</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year == 2024 and month == 1"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>з очищеним курсом: 76
+із сирим курсом:   88
+зайвих рядків:     12
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[71]</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>year</th>
+<th>month</th>
+<th>bread_uah</th>
+<th>uah_per_usd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>71</th>
+<td>2024</td>
+<td>1</td>
+<td>36.4</td>
+<td>40.15</td>
+</tr>
+<tr>
+<th>72</th>
+<td>2024</td>
+<td>1</td>
+<td>36.4</td>
+<td>37.87</td>
+</tr>
+<tr>
+<th>73</th>
+<td>2024</td>
+<td>1</td>
+<td>36.4</td>
+<td>40.15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1235de8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Помилки немає, а рядків стало 88 замість 76: 12 зайвих. У січні кожного року до місячного курсу приклеїлися ще дві копії річного (<code>Annual value</code>), і ціна хліба за січень 2024 року тепер стоїть у таблиці тричі, з різним курсом. Будь-яке середнє по роках тихо зсунулося б. <code>merge</code> не попереджає про дублікати ключів, тому перевіряти їх (<code>duplicated()</code>) треба до злиття — як Ліна й зробила.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-114">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Перевір себе</summary>
+<p>Правильно (в): 76. Ціни хліба є до серпня 2026 року, а курс у файлі закінчується січнем 2026-го, тож сім місяців, з лютого по серпень 2026-го, лишилися без пари.</p>
+</details>
 <p>Тепер в одному рядку є і ціна, і курс, тож можна порахувати ціну кілограма хліба в доларах:</p>
 </div>
 </div>
@@ -8243,7 +8691,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[65]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_rates</span><span class="p">[</span><span class="s2">"bread_usd"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
@@ -8268,7 +8716,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[65]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[72]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8389,7 +8837,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[66]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">before_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &lt; 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -8428,7 +8876,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[67]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[74]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">both</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"era"</span><span class="p">)[</span>
@@ -8444,7 +8892,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[67]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[74]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8512,7 +8960,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[68]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[75]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bread_small</span> <span class="o">=</span> <span class="p">(</span><span class="n">uah_vs_usd</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">2019</span><span class="p">:</span><span class="mi">2022</span><span class="p">,</span> <span class="p">[</span><span class="s2">"bread_uah"</span><span class="p">]]</span>
@@ -8551,7 +8999,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[69]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[76]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"LEFT: усі роки хліба, у 2019 немає курсу"</span><span class="p">)</span>
@@ -8586,7 +9034,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[70]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[77]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"OUTER: усі роки, NaN там, де немає пари"</span><span class="p">)</span>
@@ -8633,7 +9081,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[78]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">monitor</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
@@ -8689,7 +9137,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[79]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="p">(</span><span class="n">ukraine</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"yoy_%"</span><span class="p">])</span>
@@ -8705,7 +9153,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[72]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[79]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8825,7 +9273,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[80]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">ukraine</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ukraine</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span>
@@ -8860,7 +9308,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[73]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[80]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8952,7 +9400,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[74]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[81]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">corr</span> <span class="o">=</span> <span class="n">with_rate</span><span class="p">[[</span><span class="s2">"yoy_%"</span><span class="p">,</span> <span class="s2">"uah_per_usd"</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
@@ -8967,7 +9415,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[74]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[81]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9031,7 +9479,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[75]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[82]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bins</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
@@ -9051,7 +9499,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[75]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[82]</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>rate_band
 &lt;20       NaN
@@ -9160,10 +9608,7 @@ CSV      info()        groupby()         де і коли
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_11">Практика<a class="anchor-link headerlink" href="#_11">¶</a></h2>
-<blockquote>
-<p>🏋️ <strong>Більше практики:</strong> <a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/">7 коротких ноутбуків до цього розділу</a> — 41 задач з автоматичною перевіркою і розв'язками, кожен відкривається в Colab.</p>
-</blockquote>
+<h2 id="_11">Нові питання від Марти Петрівни<a class="anchor-link headerlink" href="#_11">¶</a></h2>
 <p>Наступного тижня Тарас надішле новий файл, і Марта Петрівна поставить нові питання. Потренуйся на тій самій таблиці <code>prices</code>.</p>
 <p><strong>Знайомство з даними</strong></p>
 <ol>
@@ -9172,21 +9617,6 @@ CSV      info()        groupby()         де і коли
 <li>Яка мінімальна й максимальна ціна? Знайди товар і одиницю для кожної. Чи виглядають вони реалістично?</li>
 </ol>
 <p>Очікуваний висновок: значна частина записів — National Average без прив'язки до області; під час регіонального аналізу їх треба відкидати.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ch01-138">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[76]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Твій код тут</span>
-</code></pre></div>
-</div>
 </div>
 </div>
 </div>
@@ -9207,21 +9637,6 @@ CSV      info()        groupby()         де і коли
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ch01-140">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[77]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Твій код тут</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-141">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9238,21 +9653,6 @@ CSV      info()        groupby()         де і коли
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ch01-142">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[78]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Твій код тут</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-143">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9265,21 +9665,6 @@ CSV      info()        groupby()         де і коли
 <li>Знайди місяць, коли курс зробив найбільший стрибок (<code>pct_change</code>).</li>
 </ol>
 <p>Очікуваний висновок: курс гривні пов'язаний із цінами на імпортовані товари — девальвація відбивається в споживчих цінах.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ch01-144">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[79]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Твій код тут</span>
-</code></pre></div>
-</div>
 </div>
 </div>
 </div>
@@ -9302,21 +9687,6 @@ CSV      info()        groupby()         де і коли
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ch01-146">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[80]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Твій код тут</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-147">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9325,6 +9695,66 @@ CSV      info()        groupby()         де і коли
 <h2 id="_12">Далі<a class="anchor-link headerlink" href="#_12">¶</a></h2>
 <p>Відповідь у Ліни є, але Марта Петрівна не читає таблиці. У наступному розділі Ліна вчиться показувати: ті самі ціни на хліб стануть графіками Matplotlib, які зрозуміло з першого погляду.</p>
 <p>Наступний розділ — <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">Matplotlib</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8c550e2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_13">🧭 Перевір розуміння<a class="anchor-link headerlink" href="#_13">¶</a></h2>
+<p>Перш ніж показувати відповідь, Марта Петрівна й Тарас ставлять Ліні кілька питань. Спробуй відповісти сама або сам, а потім розгорни відповідь.</p>
+<p><strong>1. Тарас:</strong> «Чому <code>february - january</code> дало <code>NaN</code> для Києва, а не 34 і не помилку?»</p>
+<details><summary>Відповідь</summary>
+<p>Pandas зіставляє значення за мітками індексу, а не за позицією. Мітка «Київ» є лише в січні, лютневої ціни для неї немає, тому результат — пропуск. Pandas не вигадує ціну, якої ніхто не записав.</p>
+</details>
+<p><strong>2. Марта Петрівна:</strong> «Чому ти не взяла середню ціну з <code>describe()</code> — 49 гривень — як ціну продуктів?»</p>
+<details><summary>Відповідь</summary>
+<p>Бо в одній колонці <code>price</code> лежать ціни за кілограм, літр, батон і 10 пігулок. Середнє змішаних одиниць нічого не означає. Порівнювати можна лише один товар в одній одиниці — тому Ліна взяла житній хліб за кілограм.</p>
+</details>
+<p><strong>3. Тарас:</strong> «Чому <code>category</code> стиснув таблицю з 13,0 до 2,0 МБ?»</p>
+<details><summary>Відповідь</summary>
+<p>У текстових колонках кілька десятків різних значень повторюються сто тисяч разів. <code>category</code> зберігає кожне значення один раз, а в рядках — маленький номер. Унікальні значення (наприклад, майже всі ціни) так не стиснеш — для них допомагає менший числовий тип, <code>float32</code>.</p>
+</details>
+<p><strong>4. Тарас:</strong> «Чому <code>transform</code> у сотні разів швидший за цикл, хоча рахує те саме?»</p>
+<details><summary>Відповідь</summary>
+<p>Цикл для кожного рядка заново переглядає всю таблицю: n рядків × n переглядів. <code>transform</code> один раз ділить таблицю на групи за датою, рахує одне середнє на групу і роздає його рядкам. Різниця росте разом із даними: на мільйоні рядків цикл просто не дочекаєшся.</p>
+</details>
+<p><strong>5. Марта Петрівна:</strong> «Чому, перш ніж зшивати ціни з курсом, ти прибирала річні рядки?»</p>
+<details><summary>Відповідь</summary>
+<p><code>merge</code> поєднує кожен рядок з кожним відповідним рядком іншої таблиці. Якщо на один місяць у курсі три рядки, рядок ціни розмножиться втричі, і середні по роках тихо спотворяться. Помилки при цьому не буде — тому ключі перевіряють на дублікати до злиття (<code>duplicated()</code>).</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fcd93134">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_14">Практика<a class="anchor-link headerlink" href="#_14">¶</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/">7 коротких ноутбуків до цього розділу</a>: Series і DataFrame, <code>read_csv</code>, типи й пам'ять, фільтрація, <code>groupby</code>, дати, <code>merge</code> і <code>concat</code> — 41 задача з автоматичною перевіркою і розв'язками, кожен відкривається в Colab.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e53bd22b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_15">Документація<a class="anchor-link headerlink" href="#_15">¶</a></h2>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> — короткий огляд Series, DataFrame, вибірки, групування й злиття.</li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"><code>pandas.read_csv</code></a> — усі параметри читання: <code>usecols</code>, <code>parse_dates</code>, <code>dtype</code>, <code>nrows</code>, <code>chunksize</code>.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/indexing.html">Indexing and selecting data</a> — <code>[]</code>, <code>.loc</code>, булеві маски, <code>.query()</code> і вирівнювання за мітками.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html">Group by: split-apply-combine</a> — <code>agg</code>, <code>transform</code>, <code>filter</code> та іменовані агрегації.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html">Merge, join, concatenate and compare</a> — типи <code>how=</code> у <code>merge</code>, <code>concat</code> і перевірка ключів через <code>validate=</code>.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/scale.html">Scaling to large datasets</a> — як економити пам'ять: менше колонок, <code>category</code>, менші числові типи, читання частинами.</li>
+</ul>
 </div>
 </div>
 </div>

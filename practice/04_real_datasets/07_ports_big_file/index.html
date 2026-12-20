@@ -2092,6 +2092,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Завдання 7. Які порти виграли, а які втратили
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2703,6 +2714,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Завдання 6. Файл частинами: chunksize
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Завдання 7. Які порти виграли, а які втратили
       </span>
     </span>
   </a>
@@ -3391,7 +3413,7 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>дані: /tmp/claude-1000/s/893332257327/scratchpad/wt_practice/data
+<pre>дані: /tmp/claude-1000/s/893332257327/scratchpad/wt_dss/data
 </pre>
 </div>
 </div>
@@ -3963,6 +3985,102 @@ TypeError → Invalid comparison between dtype=datetime64[us, UTC] and Timestamp
     <span class="n">ukr_rows</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">((</span><span class="n">chunk</span><span class="p">[</span><span class="s2">"countryiso3"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"UKR"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 <p>Кожна частина — звичайний <code>DataFrame</code>; у пам'яті одночасно лише 50 000 рядків, а підсумок накопичуємо у змінній.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=342844d9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="7">Завдання 7. Які порти виграли, а які втратили<a class="anchor-link headerlink" href="#7">¶</a></h3>
+<p>Для кожного порту порахуй <strong>середню кількість заходів суден на день</strong> до і після 24.02.2022. У <code>ports</code> один рядок — це день одного порту, тож середнє <code>portcalls</code> по рядках порту і є «на день».</p>
+<p>Змінні:</p>
+<ul>
+<li><code>calls</code> — <code>DataFrame</code> з індексом <code>portname</code> і стовпцями <code>до</code>, <code>після</code>, <code>зміна</code> (<code>після − до</code>), округленими до 2 знаків, відсортований за <code>зміна</code> від більшої до меншої;</li>
+<li><code>winners</code> — <strong>список</strong> назв портів, у яких <code>зміна &gt; 0.5</code>, у порядку сортування.</li>
+</ul>
+<p>Підказка: стовпець <code>період</code> зі значеннями <code>"до"</code>/<code>"після"</code> (маска <code>ports["date"] &lt; WAR</code>) → <code>groupby(["portname", "період"])</code> → <code>unstack()</code>. Не забудь, що <code>date</code> — з часовим поясом.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2782c4cf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[20]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">WAR</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2022-02-24"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">)</span>   <span class="c1"># межа з поясом, як у завданні 1</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_task" id="cell-id=87075dd8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="celltoolbar">
+<span class="cell-tag">task</span>
+</div>
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">calls</span> <span class="o">=</span> <span class="o">...</span>    <span class="c1"># ваш код</span>
+<span class="n">winners</span> <span class="o">=</span> <span class="o">...</span>  <span class="c1"># ваш код</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_check" id="cell-id=2c3f6b58">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="celltoolbar">
+<span class="cell-tag">check</span>
+</div>
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">),</span> <span class="s2">"calls має бути DataFrame: groupby(...).mean().unstack()"</span>
+<span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">calls</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"до"</span><span class="p">,</span> <span class="s2">"після"</span><span class="p">,</span> <span class="s2">"зміна"</span><span class="p">],</span> <span class="s2">"стовпці: до, після, зміна"</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span> <span class="o">==</span> <span class="n">ports</span><span class="p">[</span><span class="s2">"portname"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"очікуємо </span><span class="si">{</span><span class="n">ports</span><span class="p">[</span><span class="s1">'portname'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> портів, а є </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">assert</span> <span class="n">calls</span><span class="p">[</span><span class="s2">"зміна"</span><span class="p">]</span><span class="o">.</span><span class="n">is_monotonic_decreasing</span><span class="p">,</span> <span class="s2">"відсортуй за зміною від більшої до меншої"</span>
+<span class="k">assert</span> <span class="n">calls</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Odesa"</span><span class="p">,</span> <span class="s2">"до"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">3.2</span><span class="p">,</span> <span class="s2">"Одеса до війни — 3.2 на день: межа з tz='UTC'?"</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">winners</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">winners</span> <span class="o">==</span> <span class="n">calls</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">calls</span><span class="p">[</span><span class="s2">"зміна"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"winners — список портів зі зміною &gt; 0.5"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Правильно: виграли </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">winners</span><span class="p">)</span><span class="si">}</span><span class="s2">; найбільше втратила </span><span class="si">{</span><span class="n">calls</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">calls</span><span class="p">[</span><span class="s1">'зміна'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> на день)"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b2cc03a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_solution" data-mime-type="text/markdown">
+<details><summary>Розв'язок</summary>
+<div class="highlight"><pre><span></span><span class="n">period</span> <span class="o">=</span> <span class="n">ports</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">lt</span><span class="p">(</span><span class="n">WAR</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="kc">True</span><span class="p">:</span> <span class="s2">"до"</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s2">"після"</span><span class="p">})</span>
+<span class="n">calls</span> <span class="o">=</span> <span class="p">(</span><span class="n">ports</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">період</span><span class="o">=</span><span class="n">period</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"portname"</span><span class="p">,</span> <span class="s2">"період"</span><span class="p">])[</span><span class="s2">"portcalls"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+         <span class="o">.</span><span class="n">unstack</span><span class="p">()[[</span><span class="s2">"до"</span><span class="p">,</span> <span class="s2">"після"</span><span class="p">]])</span>
+<span class="n">calls</span><span class="p">[</span><span class="s2">"зміна"</span><span class="p">]</span> <span class="o">=</span> <span class="n">calls</span><span class="p">[</span><span class="s2">"після"</span><span class="p">]</span> <span class="o">-</span> <span class="n">calls</span><span class="p">[</span><span class="s2">"до"</span><span class="p">]</span>
+<span class="n">calls</span> <span class="o">=</span> <span class="n">calls</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"зміна"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">calls</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">winners</span> <span class="o">=</span> <span class="n">calls</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">calls</span><span class="p">[</span><span class="s2">"зміна"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+</pre></div>
+<p>Дунайські порти (Ізмаїл, Рені) і Керч виграли: коли великі порти Чорного моря зупинились, частина вантажів пішла через Дунай.</p>
 </details>
 </div>
 </div>
