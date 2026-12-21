@@ -13,7 +13,7 @@ BOOKS = {
           ("Інтерактивні схеми", "interactive"), ("Довідник", "reference")]),
  "data-science-visualization": dict(
    name="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak",
-   desc="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.",
+   desc="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.",
    parts=None),
 }
 cfg = BOOKS[root.name]
@@ -167,3 +167,4 @@ validation:
 """
 (root / "mkdocs.yml").write_text(yml + "\n".join(nav) + "\n", encoding="utf-8")
 print("\n".join(nav))
+
