@@ -9,3 +9,7 @@
 - [groupby і агрегації](05_groupby.ipynb) — `size`, `mean`, іменовані `agg`, `filter`, `transform`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/05_groupby.ipynb)
 - [Дати: .dt, resample і курс долара](06_dates.ipynb) — `.dt`, `resample`, `pct_change`, дублікати дат. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.ipynb)
 - [merge і concat](07_merge_concat.ipynb) — `merge` (inner/left/outer), ціна в доларах, `concat`, кореляція по продуктах. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/07_merge_concat.ipynb)
+
+## Далі
+
+Зошити йдуть від простого до складного, тож почни з першого — [Series і DataFrame](01_series_dataframe.ipynb). Після останнього — [практика до розділу 2](../02_matplotlib/index.md).

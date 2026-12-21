@@ -9,3 +9,7 @@
 - [Формати: CSV, Parquet і розбиття на папки](05_formats.ipynb) — розмір CSV і Parquet, читання двох стовпців, типи в CSV, групи рядків, Hive-розбиття. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/05_duckdb/05_formats.ipynb)
 - [Озеро даних: bronze → silver](06_lake_layers.ipynb) — профіль сирих журналів, `TRY_CAST`, повтори, чисті й відкинуті рядки, ідемпотентний запис, маленька gold-вітрина. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/05_duckdb/06_lake_layers.ipynb)
 - [Зіркова схема і gold-вітрини](07_star_schema.ipynb) — вимір дат, факти × виміри, вітрина у Parquet, звіт для Марти, `DELETE + INSERT` у транзакції. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/05_duckdb/07_star_schema.ipynb)
+
+## Далі
+
+Зошити йдуть від простого до складного, тож почни з першого — [Перші запити в DuckDB](01_first_queries.ipynb). Після останнього — [Довідник](../../reference/dash_architecture.md).

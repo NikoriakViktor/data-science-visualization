@@ -7,3 +7,7 @@
 3. [Гістограма](03_histogram.ipynb) — викиди в таблиці Тараса, `where()`, середнє й медіана, `density=True`, асиметрія. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/03_histogram.ipynb)
 4. [Figure, Axes і subplots](04_subplots.ipynb) — сітки `plt.subplots`, сторінка 2×2, `sharex`, кореляція, `GridSpec`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/04_subplots.ipynb)
 5. [Кольори, стилі, анотації й збереження](05_styles_annotate_save.ipynb) — формат-рядки, акцентний колір, `plt.style.context`, `ax.annotate`, `fig.savefig`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/05_styles_annotate_save.ipynb)
+
+## Далі
+
+Зошити йдуть від простого до складного, тож почни з першого — [Лінійний графік](01_line_plot.ipynb). Після останнього — [практика до розділу 3](../03_seaborn_plotly/index.md).

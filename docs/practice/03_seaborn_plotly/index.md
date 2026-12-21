@@ -7,3 +7,7 @@
 - [Pairplot: курс і ціни](03_pairplot.ipynb) — `sns.pairplot` з `hue`, кореляція з курсом по епохах, рівні проти змін. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/03_pairplot.ipynb)
 - [Інтерактивні графіки в Plotly Express](04_plotly_express.ipynb) — `px.line`, `px.scatter`, `px.bar`; що лежить у `fig.data` і `fig.layout`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/04_plotly_express.ipynb)
 - [Налаштування Plotly: hover, facet, layout](05_plotly_layout.ipynb) — RangeSlider, `hovermode`, `hovertemplate`, `facet_col`, `add_vline`, `make_subplots`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/05_plotly_layout.ipynb)
+
+## Далі
+
+Зошити йдуть від простого до складного, тож почни з першого — [Розподіли: boxplot, violinplot, histplot](01_distributions.ipynb). Після останнього — [практика до розділу 4](../04_real_datasets/index.md).

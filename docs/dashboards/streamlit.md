@@ -1212,7 +1212,7 @@ docker run --rm -p 8501:8501 bread-dashboard
 
 ## Що далі { #next }
 
-Той самий екран на Dash — з layout і callbacks замість перезапуску скрипту — розібрано в довіднику [«Архітектура Dash»](../reference/dash_architecture.md) і в розділі [«Dash-застосунок»](../intro_pandas.md#architecture); якщо Ліна захоче поділитися фільтрами посиланням, наступний крок — `bind="query-params"` у віджетах, а якщо Тарас почне докладати дані щотижня — `ttl` у кеші й DuckDB з [розділу 5](../05_duckdb_data_lake.ipynb) замість CSV.
+Той самий екран на Dash — з layout і callbacks замість перезапуску скрипту — Ліна збирає на наступній сторінці, [«Dash і Plotly: дашборд для Марти Петрівни крок за кроком»](dash.md). Теорію Dash розібрано в довіднику [«Архітектура Dash»](../reference/dash_architecture.md) і в розділі [«Dash-застосунок»](../intro_pandas.md#architecture); якщо Ліна захоче поділитися фільтрами посиланням, наступний крок — `bind="query-params"` у віджетах, а якщо Тарас почне докладати дані щотижня — `ttl` у кеші й DuckDB з [розділу 5](../05_duckdb_data_lake.ipynb) замість CSV.
 
 ## 🧭 Перевір розуміння { #check }
 
