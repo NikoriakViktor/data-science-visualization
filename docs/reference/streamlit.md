@@ -610,6 +610,8 @@ sequenceDiagram
 
 ### 8. Кешування: `st.cache_data` і `st.cache_resource` { #cache }
 
+Для розуміння `@st.cache_data` і `@st.cache_resource` спершу повтори [декоратори Python](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/). Потім застосуй кеш на реальному прикладі в [покроковому дашборді Streamlit](../dashboards/streamlit.md#step-3).
+
 Скрипт перезапускається на кожен клік. Без кешу кожен клік знову читав би файл, ходив у API чи підключався до бази.
 
 ```python
@@ -1313,3 +1315,4 @@ streamlit run app.py --server.port 8502    streamlit cache clear
 - [Форми](https://docs.streamlit.io/develop/concepts/architecture/forms), [фрагменти](https://docs.streamlit.io/develop/concepts/architecture/fragments), [багатосторінкові застосунки](https://docs.streamlit.io/develop/concepts/multipage-apps)
 - [Тестування застосунків (`AppTest`)](https://docs.streamlit.io/develop/concepts/app-testing), [конфігурація](https://docs.streamlit.io/develop/concepts/configuration), [секрети](https://docs.streamlit.io/develop/concepts/connections/secrets-management)
 - [Деплой на Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud), [Docker](https://docs.streamlit.io/deploy/tutorials/docker)
+

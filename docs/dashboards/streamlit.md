@@ -277,6 +277,8 @@ sequenceDiagram
 
 ## Крок 3. Дані й кеш { #step-3 }
 
+Перш ніж читати `@st.cache_data`, пригадай [декоратори Python](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/): обгортка вирішує, коли викликати оригінальну функцію. Якщо дані вже не вміщуються в зручний DataFrame, наступний рівень — [DuckDB і Data Lake](../intro_duckdb.md).
+
 Після кроку 2 Ліна питає себе: «Файл читається на кожен клік. Зараз це 0,06 с — а якщо Тарас докладатиме дані, доки рядків не стане мільйон?» Перш ніж щось прискорювати, вона розділяє дві речі: **звідки** беруться дані і **скільки разів** їх читати.
 
 Тепер — шар даних. Усе, що стосується pandas, живе в `bread_data.py`, без жодного `st.*`. Найважливіші дві функції — пошук папки `data/` і читання цін:
@@ -1268,3 +1270,4 @@ docker run --rm -p 8501:8501 bread-dashboard
 - [`st.metric`](https://docs.streamlit.io/develop/api-reference/data/st.metric) — `delta`, `delta_color="inverse"`, `border`.
 - [Pages and navigation](https://docs.streamlit.io/develop/concepts/multipage-apps/page-and-navigation) — `st.Page`, `st.navigation`, адреси сторінок.
 - [App testing](https://docs.streamlit.io/develop/api-reference/app-testing) — `AppTest`: як «натиснути» віджет у тесті й перевірити результат.
+

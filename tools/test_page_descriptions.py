@@ -1,0 +1,81 @@
+"""Regression tests for curated SEO metadata shared by both site builders."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from page_descriptions import MANIFEST, SITE_URL, SM, apply_curated, rewrite_head
+
+SAMPLE = '''<!doctype html><html lang="uk"><head>
+<title>Old story title</title>
+<meta name="description" content="Old">
+<meta content="Old" property="og:title" />
+<meta property="og:description" content="Old">
+<meta name="twitter:title" content="Old">
+<meta name="twitter:description" content="Old">
+<link rel="canonical" href="https://nikoriak.dev/data-science-visualization/">
+</head><body><article><h1>Історія Ліни</h1><p>Текст книги.</p>
+<svg><title>Keep this title</title></svg></article></body></html>'''
+
+
+class SEOMetadataTests(unittest.TestCase):
+    def test_only_head_changes_and_metadata_is_escaped(self):
+        title = "Pandas & DuckDB"
+        description = 'Практика "Pandas" та DuckDB'
+        result = rewrite_head(SAMPLE, title, description)
+        self.assertIn("<title>Pandas &amp; DuckDB</title>", result)
+        self.assertEqual(result.count('Практика &quot;Pandas&quot; та DuckDB'), 3)
+        self.assertIn('content="Pandas &amp; DuckDB"', result)
+        self.assertEqual(result.split("</head>")[1], SAMPLE.split("</head>")[1])
+        self.assertIn('<link rel="canonical" href="https://nikoriak.dev/data-science-visualization/">', result)
+        self.assertEqual(rewrite_head(result, title, description), result)
+
+    def test_missing_metadata_tag_is_error(self):
+        with self.assertRaisesRegex(ValueError, "Missing SEO meta tags"):
+            rewrite_head(SAMPLE.replace('<meta name="twitter:title" content="Old">', ''), "Title", "Description")
+
+    def fixture(self, site, routes):
+        sitemap = ET.Element(SM + "urlset")
+        for route in routes:
+            page = site / route / "index.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(SAMPLE, encoding="utf-8")
+            entry = ET.SubElement(sitemap, SM + "url")
+            ET.SubElement(entry, SM + "loc").text = SITE_URL + route
+        ET.ElementTree(sitemap).write(site / "sitemap.xml", encoding="utf-8")
+
+    def test_manifest_unique_and_applies_to_all_declared_routes(self):
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(manifest), 53)
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            self.fixture(site, manifest)
+            curated = apply_curated(site, manifest)
+            self.assertEqual(len(curated), len(manifest))
+            for route, meta in manifest.items():
+                page = site / route / "index.html"
+                self.assertIn("<title>", page.read_text(encoding="utf-8"))
+                self.assertIn("Історія Ліни", page.read_text(encoding="utf-8"))
+
+    def test_stale_route_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            self.fixture(site, [""])
+            with self.assertRaisesRegex(ValueError, "missing from sitemap"):
+                apply_curated(site, {"not-a-chapter/": {"title": "Title", "description": "Description"}})
+
+    def test_duplicate_descriptions_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            self.fixture(site, ["", "chapter/"])
+            with self.assertRaisesRegex(ValueError, "Repeated curated metadata"):
+                apply_curated(site, {
+                    "": {"title": "Title 1", "description": "Same description"},
+                    "chapter/": {"title": "Title 2", "description": "Same description"},
+                })
+
+
+if __name__ == "__main__":
+    unittest.main()

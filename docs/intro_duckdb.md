@@ -28,6 +28,8 @@
 
 **Ноутбук:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb) — дані генеруються в ноутбуці, мережа не потрібна; усі приклади цієї сторінки — звідти, з їхніми справжніми результатами.
 
+**Закріпи SQL на практиці:** [сім ноутбуків DuckDB](practice/05_duckdb/index.md). Коли дані підготовлено, порівняй [дашборд Streamlit](dashboards/streamlit.md) та [дашборд Dash](dashboards/dash.md): обидва можуть показувати результати аналітичних запитів.
+
 ## Пригадай
 
 1. Що робить `GROUP BY` з рядками таблиці і де фільтрують групи — у `WHERE` чи в `HAVING`?
@@ -2233,3 +2235,4 @@ print(wh.sql("SELECT count(*) AS silver_rows FROM fact_orders"))
 - Табличні формати: [Apache Iceberg](https://iceberg.apache.org/docs/latest/); [Delta Lake](https://docs.delta.io/latest/index.html); [DuckLake](https://ducklake.select/)
 - Моделювання і архітектура: [Kimball Group — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) (факти, виміри, зіркова схема); [Databricks — Medallion architecture](https://www.databricks.com/glossary/medallion-architecture)
 - Python: [sqlite3](https://docs.python.org/3/library/sqlite3.html)
+

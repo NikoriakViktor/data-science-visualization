@@ -1,10 +1,10 @@
 # Data Science і візуалізація
 
-**Від pandas до дашборда на Dash**
+**Data Science на Python українською: Pandas, DuckDB, Matplotlib, Streamlit і Dash**
 
 **Автор:** Viktor Nikoriak · **Видання:** 1.0 · **Python:** 3.12 · **Оновлено:** 18.12.2026
 
-Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власного інтерактивного дашборда на Dash —
+Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власних інтерактивних дашбордів на Streamlit і Dash —
 на реальних відкритих датасетах про Україну (ціни на продукти, зарплати, курси валют, порти, клімат).
 
 Кожен розділ — це ноутбук Jupyter: читай його тут або відкрий у Google Colab кнопкою
@@ -28,18 +28,18 @@
 
 Порядок — як у меню: кожна сторінка спирається на попередні, тому вперше краще читати підряд.
 
-| Розділ | Про що |
-|---|---|
-| [1. pandas: основи](01_pandas_foundation.ipynb) | `DataFrame` і типи даних, завантаження CSV, `loc` і `query`, групування, дати, `merge` і `concat` |
-| [2. Matplotlib](02_matplotlib.ipynb) | Figure і Axes, лінійні графіки, стовпчикові діаграми, гістограми, subplots, стилі |
-| [3. Seaborn і Plotly](03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot, інтерактивні графіки |
-| [4. Реальні датасети](04_real_datasets.ipynb) | параметри `read_csv`, очищення брудних файлів, `groupby`/`transform`, `pivot`/`melt`, часові ряди, великі файли |
-| [Аналіз даних з pandas](intro_pandas.md) | огляд розділів 1–4: від таблиці до висновку, і Dash-застосунок книги |
-| [5. DuckDB і data lake](05_duckdb_data_lake.ipynb) | SQL поверх DataFrame і Parquet, озеро даних bronze → silver → gold |
-| [DuckDB і data lake: огляд](intro_duckdb.md) і [довідник про Parquet і Data Lake](duckdb_parquet_datalake.md) | огляд розділу 5, патерни зберігання та аналізу |
-| [Дашборди: Streamlit і Dash](dashboards/index.md) | два дашборди для Марти Петрівни крок за кроком: від порожньої папки до тестів і деплою |
-| [Практика](practice/index.md) | короткі ноутбуки із задачами до розділів 1–5 |
-| Довідник | аналіз даних, архітектура Dash, Streamlit |
+| Технологія | Теорія та навчальний маршрут | Практика і довідники |
+|---|---|---|
+| **Pandas** | [Series, DataFrame, CSV, фільтри, groupby](01_pandas_foundation.ipynb) | [7 практичних ноутбуків](practice/01_pandas/index.md) |
+| **Matplotlib** | [Figure, Axes, графіки та гістограми](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
+| **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
+| **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
+| **Аналіз даних** | [Огляд розділів 1–4 та Dash-застосунок](intro_pandas.md) | [Патерни Data Analytics](reference/data_analytics.md) |
+| **DuckDB і Data Lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
+| **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
+| **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
+
+Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 
 Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
 код дашбордів — у [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (дашборд історії книги), `streamlit_bread/` і `dash_bread/` (покрокові інструкції), `nyc_taxi_dashboard/` (озеро даних на DuckDB).
@@ -59,3 +59,4 @@
 ```text
 Nikoriak, V. (2026). Data Science і візуалізація: від pandas до дашборда на Dash. https://nikoriak.dev/data-science-visualization/
 ```
+

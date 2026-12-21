@@ -8,6 +8,8 @@
 
 ---
 
+Щоб застосувати цю архітектуру на практиці, відкрий [Dash і Plotly: дашборд з нуля](../dashboards/dash.md). Для розуміння `@app.callback` стануть у пригоді [декоратори Python як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/).
+
 ## Зміст
 
 1. [Що таке Dash](#1-що-таке-dash)
@@ -630,3 +632,4 @@ flowchart TD
 - **State management** — синхронізація стану як у React
 - **Інтеграція з PostGIS + FastAPI** — production архітектура для геосторонніх даних
 - **Gunicorn + Docker** — масштабоване розгортання Dash у production
+

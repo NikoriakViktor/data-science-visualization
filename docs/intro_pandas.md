@@ -61,6 +61,8 @@ flowchart LR
 !!! info "Звідки дані"
     Файли в [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) завантажено у вересні 2026 року: **HDX** (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; **data.gov.ua** — зарплати Держстату. Ліцензії й описи — у [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). У Colab перша клітинка кожного ноутбука завантажує папку `data/` з репозиторію книги.
 
+**Практичний маршрут:** [вправи Pandas](practice/01_pandas/index.md) → [Matplotlib](practice/02_matplotlib/index.md) → [Seaborn і Plotly](practice/03_seaborn_plotly/index.md) → [реальні датасети](practice/04_real_datasets/index.md). Далі — порівняй [Streamlit і Dash](dashboards/index.md).
+
 ## Пригадай
 
 1. Як прочитати CSV модулем `csv` і що він повертає для кожного рядка?
@@ -676,3 +678,4 @@ KeyError: "['Bread (wheat)'] not in index"
 - Сторітелінг: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019) — контекст і Big Idea (розд. 1), вибір візуалу (2), прибирання зайвого (3), фокус уваги (4), заголовки-висновки й наративна дуга (5–6); сайт [storytellingwithdata.com](https://www.storytellingwithdata.com/)
 - [Matplotlib](https://matplotlib.org/stable/users/index.html), [seaborn](https://seaborn.pydata.org/tutorial.html), [Plotly Express](https://plotly.com/python/plotly-express/), [Dash](https://dash.plotly.com/)
 - Дані: [HDX — Ukraine Food Prices (WFP)](https://data.humdata.org/dataset/wfp-food-prices-for-ukraine), [HDX — Ukraine](https://data.humdata.org/group/ukr), [data.gov.ua — середньомісячна заробітна плата за регіонами](https://data.gov.ua/)
+

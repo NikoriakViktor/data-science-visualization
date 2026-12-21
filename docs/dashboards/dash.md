@@ -530,6 +530,8 @@ if __name__ == "__main__":
 
 ## Крок 5. Перший callback { #step-5 }
 
+Якщо запис `@app.callback(...)` ще не очевидний, повтори [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/). Тут декоратор реєструє залежності між компонентами, а Python-функція обчислює результат.
+
 Марта Петрівна питає: «Я обрала цукор, а графік досі про хліб. Він сам не зміниться?» Ліна ставить питання точніше: «Як сказати Dash: коли змінилося *це* меню, перерахуй *той* графік?»
 
 **Callback** — функція, яку Dash викликає, коли змінюється властивість компонента. Декоратор описує зв'язок: `Input("commodity", "value")` — слухати властивість `value` меню `commodity`, `Output("trend", "figure")` — результат функції покласти у властивість `figure` графіка `trend`. Значення `Input` приходять у функцію **як аргументи в тому самому порядку**, що й у декораторі.
@@ -1658,3 +1660,4 @@ docker run --rm -p 8050:8050 dash-bread       # → http://127.0.0.1:8050
 - Деплой: [gunicorn](https://gunicorn.org/), [Render — Deploy a Python web app](https://render.com/docs/deploy-flask)
 - Сторітелінг: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019)
 - Дані: [HDX — Ukraine Food Prices (WFP)](https://data.humdata.org/dataset/wfp-food-prices-for-ukraine), [HDX — Ukraine](https://data.humdata.org/group/ukr); опис файлів — [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md)
+

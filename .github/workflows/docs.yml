@@ -56,7 +56,10 @@ jobs:
       - name: Fix notebook and HTML links
         run: python tools/postbuild_links.py site
 
-      - name: Give every page its own meta description
+      - name: Test curated SEO metadata
+        run: python -m unittest discover -s tools -p test_page_descriptions.py
+
+      - name: Apply page-specific SEO titles and descriptions
         run: python tools/page_descriptions.py site
 
       - name: Publish to GitHub Pages
@@ -66,3 +69,4 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           pip install ghp-import
           ghp-import --no-jekyll --push --force --message "Deploy $GITHUB_SHA ($BUILDER)" site
+
