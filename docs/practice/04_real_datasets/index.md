@@ -9,3 +9,7 @@
 - [merge: хліб на зарплату](05_merge.ipynb) — `merge`, `how`, `indicator`, `validate`, «хліб на зарплату» по областях. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/05_merge.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 - [pivot, pivot_table і melt](06_reshape.ipynb) — `pivot`, `pivot_table`, `melt` на даних Світового банку й WFP. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/06_reshape.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 - [Дати з поясом, resample і великий файл](07_ports_big_file.ipynb) — дати з поясом UTC, `sort_index` і зрізи, `resample`, `usecols`, `dtype`, `chunksize`. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/07_ports_big_file.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+
+## Далі
+
+Зошити йдуть від простого до складного, тож почни з першого — [Український CSV: роздільники, кома, дати, кодування](01_read_formats.ipynb). Після останнього — [практика до розділу 5](../05_duckdb/index.md).

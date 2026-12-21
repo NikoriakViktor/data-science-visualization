@@ -40,7 +40,10 @@ def entries(folder: Path, indent: int):
     if idx.exists() and folder != docs: out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')  # the root index is «Про книгу» already
     ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
                           "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"],
-             "dashboards": ["streamlit.md", "dash.md"]}
+             "dashboards": ["streamlit.md", "dash.md"],
+             # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
+             "docs": ["01_pandas_foundation.ipynb", "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
+                      "intro_pandas.md", "05_duckdb_data_lake.ipynb", "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
     for p in sorted(folder.iterdir(), key=key):

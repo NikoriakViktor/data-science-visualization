@@ -1594,7 +1594,7 @@ docker run --rm -p 8050:8050 dash-bread       # → http://127.0.0.1:8050
 | тести | callbacks — звичайні функції; `dash_duo` — один браузерний тест |
 | деплой | `server = app.server`, `gunicorn app:server`, Render або Docker |
 
-**Що далі:** Streamlit — інший підхід до того самого дашборду (скрипт перезапускається згори донизу замість callbacks), довідник — [«Streamlit»](../reference/streamlit.md); а щоб дані не жили в CSV — [DuckDB і data lake](../intro_duckdb.md).
+**Що далі:** Streamlit — інший підхід до того самого дашборду (скрипт перезапускається згори донизу замість callbacks), довідник — [«Streamlit»](../reference/streamlit.md); а щоб дані не жили в CSV — [DuckDB і data lake](../intro_duckdb.md). Наступна сторінка в меню — [Практика](../practice/index.md): короткі ноутбуки із задачами до розділів 1–5, якщо хочеш закріпити pandas, графіки й SQL на тих самих даних.
 
 ## 🧭 Перевір розуміння { #check }
 
