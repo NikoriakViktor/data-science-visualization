@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Streamlit перетворює звичайний Python-скрипт на веб-сторінку: фільтри, кнопки, таблиці, графіки. Без HTML, CSS і JavaScript. Ти пишеш st.slider(...), а в…">
+        <meta name="description" content="Практичний довідник Streamlit українською: rerun, віджети, макет, session_state, cache_data, форми, сторінки, тести і розгортання.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -33,7 +33,7 @@
     
     
       
-        <title>Довідник: Streamlit — веб-інтерфейс на Python - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak</title>
+        <title>Довідник Streamlit: віджети, стан, кеш і архітектура — Viktor Nikoriak</title>
       
     
     
@@ -79,16 +79,16 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Довідник: Streamlit — веб-інтерфейс на Python - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Streamlit перетворює звичайний Python-скрипт на веб-сторінку: фільтри, кнопки, таблиці, графіки. Без HTML, CSS і JavaScript. Ти пишеш st.slider(...), а в…">
+<meta property="og:title" content="Довідник Streamlit: віджети, стан, кеш і архітектура — Viktor Nikoriak">
+<meta property="og:description" content="Практичний довідник Streamlit українською: rerun, віджети, макет, session_state, cache_data, форми, сторінки, тести і розгортання.">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/reference/streamlit/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Довідник: Streamlit — веб-інтерфейс на Python - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Streamlit перетворює звичайний Python-скрипт на веб-сторінку: фільтри, кнопки, таблиці, графіки. Без HTML, CSS і JavaScript. Ти пишеш st.slider(...), а в…">
+<meta name="twitter:title" content="Довідник Streamlit: віджети, стан, кеш і архітектура — Viktor Nikoriak">
+<meta name="twitter:description" content="Практичний довідник Streamlit українською: rerun, віджети, макет, session_state, cache_data, форми, сторінки, тести і розгортання.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
   </head>
@@ -4407,6 +4407,7 @@
 </details>
 <hr />
 <h3 id="cache">8. Кешування: <code>st.cache_data</code> і <code>st.cache_resource</code><a class="headerlink" href="#cache" title="Permanent link">&para;</a></h3>
+<p>Для розуміння <code>@st.cache_data</code> і <code>@st.cache_resource</code> спершу повтори <a href="https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/">декоратори Python</a>. Потім застосуй кеш на реальному прикладі в <a href="../../dashboards/streamlit/#step-3">покроковому дашборді Streamlit</a>.</p>
 <p>Скрипт перезапускається на кожен клік. Без кешу кожен клік знову читав би файл, ходив у API чи підключався до бази.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>

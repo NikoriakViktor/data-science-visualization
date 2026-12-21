@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.">
+        <meta name="description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -31,7 +31,7 @@
     
     
       
-        <title>Про книгу - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak</title>
+        <title>Data Science на Python українською — Pandas, DuckDB, Matplotlib, Streamlit і Dash</title>
       
     
     
@@ -77,23 +77,23 @@
     <meta property="og:type" content="book">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.">
+<meta property="og:title" content="Data Science на Python українською — Pandas, DuckDB, Matplotlib, Streamlit і Dash">
+<meta property="og:description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.">
+<meta name="twitter:title" content="Data Science на Python українською — Pandas, DuckDB, Matplotlib, Streamlit і Dash">
+<meta name="twitter:description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Book",
   "name": "Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak",
-  "description": "Відкрита книга українською: аналіз і візуалізація даних від pandas до дашборда на Dash — на реальних українських датасетах.",
+  "description": "Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.",
   "url": "https://nikoriak.dev/data-science-visualization/",
   "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png",
   "inLanguage": "uk",
@@ -2683,9 +2683,9 @@
 
 
 <h1 id="data-science-і-візуалізація">Data Science і візуалізація<a class="headerlink" href="#data-science-і-візуалізація" title="Permanent link">&para;</a></h1>
-<p><strong>Від pandas до дашборда на Dash</strong></p>
+<p><strong>Data Science на Python українською: Pandas, DuckDB, Matplotlib, Streamlit і Dash</strong></p>
 <p><strong>Автор:</strong> Viktor Nikoriak · <strong>Видання:</strong> 1.0 · <strong>Python:</strong> 3.12 · <strong>Оновлено:</strong> 18.12.2026</p>
-<p>Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власного інтерактивного дашборда на Dash —
+<p>Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власних інтерактивних дашбордів на Streamlit і Dash —
 на реальних відкритих датасетах про Україну (ціни на продукти, зарплати, курси валют, порти, клімат).</p>
 <p>Кожен розділ — це ноутбук Jupyter: читай його тут або відкрий у Google Colab кнопкою
 <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> на початку сторінки.
@@ -2704,53 +2704,55 @@
 <table>
 <thead>
 <tr>
-<th>Розділ</th>
-<th>Про що</th>
+<th>Технологія</th>
+<th>Теорія та навчальний маршрут</th>
+<th>Практика і довідники</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="01_pandas_foundation/">1. pandas: основи</a></td>
-<td><code>DataFrame</code> і типи даних, завантаження CSV, <code>loc</code> і <code>query</code>, групування, дати, <code>merge</code> і <code>concat</code></td>
+<td><strong>Pandas</strong></td>
+<td><a href="01_pandas_foundation/">Series, DataFrame, CSV, фільтри, groupby</a></td>
+<td><a href="practice/01_pandas/">7 практичних ноутбуків</a></td>
 </tr>
 <tr>
-<td><a href="02_matplotlib/">2. Matplotlib</a></td>
-<td>Figure і Axes, лінійні графіки, стовпчикові діаграми, гістограми, subplots, стилі</td>
+<td><strong>Matplotlib</strong></td>
+<td><a href="02_matplotlib/">Figure, Axes, графіки та гістограми</a></td>
+<td><a href="practice/02_matplotlib/">5 ноутбуків із візуалізації</a></td>
 </tr>
 <tr>
-<td><a href="03_seaborn_plotly/">3. Seaborn і Plotly</a></td>
-<td>boxplot, heatmap кореляцій, pairplot, інтерактивні графіки</td>
+<td><strong>Seaborn і Plotly</strong></td>
+<td><a href="03_seaborn_plotly/">Розподіли, кореляції, інтерактивні графіки</a></td>
+<td><a href="practice/03_seaborn_plotly/">5 практичних ноутбуків</a></td>
 </tr>
 <tr>
-<td><a href="04_real_datasets/">4. Реальні датасети</a></td>
-<td>параметри <code>read_csv</code>, очищення брудних файлів, <code>groupby</code>/<code>transform</code>, <code>pivot</code>/<code>melt</code>, часові ряди, великі файли</td>
+<td><strong>Реальні датасети</strong></td>
+<td><a href="04_real_datasets/">Очищення, merge, pivot, часові ряди</a></td>
+<td><a href="practice/04_real_datasets/">7 ноутбуків на українських даних</a></td>
 </tr>
 <tr>
-<td><a href="intro_pandas/">Аналіз даних з pandas</a></td>
-<td>огляд розділів 1–4: від таблиці до висновку, і Dash-застосунок книги</td>
+<td><strong>Аналіз даних</strong></td>
+<td><a href="intro_pandas/">Огляд розділів 1–4 та Dash-застосунок</a></td>
+<td><a href="reference/data_analytics/">Патерни Data Analytics</a></td>
 </tr>
 <tr>
-<td><a href="05_duckdb_data_lake/">5. DuckDB і data lake</a></td>
-<td>SQL поверх DataFrame і Parquet, озеро даних bronze → silver → gold</td>
+<td><strong>DuckDB і Data Lake</strong></td>
+<td><a href="05_duckdb_data_lake/">SQL, Parquet, bronze → silver → gold</a> · <a href="intro_duckdb/">Огляд DuckDB</a></td>
+<td><a href="practice/05_duckdb/">7 практичних ноутбуків</a> · <a href="duckdb_parquet_datalake/">Довідник Parquet і Data Lake</a></td>
 </tr>
 <tr>
-<td><a href="intro_duckdb/">DuckDB і data lake: огляд</a> і <a href="duckdb_parquet_datalake/">довідник про Parquet і Data Lake</a></td>
-<td>огляд розділу 5, патерни зберігання та аналізу</td>
+<td><strong>Streamlit</strong></td>
+<td><a href="dashboards/streamlit/">Дашборд з нуля: фільтри, графіки, кеш, стан, деплой</a></td>
+<td><a href="reference/streamlit/">Довідник Streamlit</a> · <a href="reference/streamlit_zero_to_hero/">Bistro Analytics крок за кроком</a></td>
 </tr>
 <tr>
-<td><a href="dashboards/">Дашборди: Streamlit і Dash</a></td>
-<td>два дашборди для Марти Петрівни крок за кроком: від порожньої папки до тестів і деплою</td>
-</tr>
-<tr>
-<td><a href="practice/">Практика</a></td>
-<td>короткі ноутбуки із задачами до розділів 1–5</td>
-</tr>
-<tr>
-<td>Довідник</td>
-<td>аналіз даних, архітектура Dash, Streamlit</td>
+<td><strong>Dash</strong></td>
+<td><a href="dashboards/dash/">Дашборд з нуля: Plotly, layout, callbacks, тести</a></td>
+<td><a href="reference/dash_architecture/">Архітектура Dash</a> · <a href="dashboards/">Порівняння Streamlit і Dash</a></td>
 </tr>
 </tbody>
 </table>
+<p>Хочеш повторити Python перед дашбордами? <a href="https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/">Декоратори</a> пояснюють синтаксис, на якому побудовано кешування Streamlit; <a href="https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/">декоратори як архітектурний інструмент</a> допоможуть зрозуміти реєстрацію callbacks.</p>
 <p>Дані лежать у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>,
 код дашбордів — у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects"><code>projects/</code></a>: <code>dash_api/</code> (дашборд історії книги), <code>streamlit_bread/</code> і <code>dash_bread/</code> (покрокові інструкції), <code>nyc_taxi_dashboard/</code> (озеро даних на DuckDB).</p>
 <h2 id="з-чого-почати">З чого почати<a class="headerlink" href="#з-чого-почати" title="Permanent link">&para;</a></h2>

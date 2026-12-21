@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
+        <meta name="description" content="Огляд архітектури аналітики з DuckDB: OLTP проти OLAP, віконні функції, Pandas, формати даних, зберігання історії та вітрини.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -33,7 +33,7 @@
     
     
       
-        <title>DuckDB і data lake: патерни зберігання та аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak</title>
+        <title>DuckDB і Data Lake: OLAP, Parquet, SQL та патерни — Viktor Nikoriak</title>
       
     
     
@@ -79,16 +79,16 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="DuckDB і data lake: патерни зберігання та аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
+<meta property="og:title" content="DuckDB і Data Lake: OLAP, Parquet, SQL та патерни — Viktor Nikoriak">
+<meta property="og:description" content="Огляд архітектури аналітики з DuckDB: OLTP проти OLAP, віконні функції, Pandas, формати даних, зберігання історії та вітрини.">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/intro_duckdb/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DuckDB і data lake: патерни зберігання та аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
+<meta name="twitter:title" content="DuckDB і Data Lake: OLAP, Parquet, SQL та патерни — Viktor Nikoriak">
+<meta name="twitter:description" content="Огляд архітектури аналітики з DuckDB: OLTP проти OLAP, віконні функції, Pandas, формати даних, зберігання історії та вітрини.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
   </head>
@@ -3720,6 +3720,7 @@
 </ul>
 <p><strong>Задача розділу.</strong> Озеро даних «Смачно + Таксі» на синтетичних даних (330 тисяч замовлень і 166 тисяч поїздок за вересень–жовтень 2026 року): від «брудних» CSV і JSON до вітрин для дашборду. Повний розбір — у розділі <a href="#practice">«Практика»</a>.</p>
 <p><strong>Ноутбук:</strong> <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a> — дані генеруються в ноутбуці, мережа не потрібна; усі приклади цієї сторінки — звідти, з їхніми справжніми результатами.</p>
+<p><strong>Закріпи SQL на практиці:</strong> <a href="../practice/05_duckdb/">сім ноутбуків DuckDB</a>. Коли дані підготовлено, порівняй <a href="../dashboards/streamlit/">дашборд Streamlit</a> та <a href="../dashboards/dash/">дашборд Dash</a>: обидва можуть показувати результати аналітичних запитів.</p>
 <h2 id="пригадай">Пригадай<a class="headerlink" href="#пригадай" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Що робить <code>GROUP BY</code> з рядками таблиці і де фільтрують групи — у <code>WHERE</code> чи в <code>HAVING</code>?</li>
