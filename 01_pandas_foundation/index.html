@@ -324,10 +324,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+      <a href="../intro_pandas/" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -340,10 +340,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -372,10 +372,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../intro_pandas/" class="md-tabs__link">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -968,7 +968,7 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -979,7 +979,7 @@
   <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🧭 Перевір розуміння
+        Практика
       </span>
     </span>
   </a>
@@ -990,7 +990,7 @@
   <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Документація
       </span>
     </span>
   </a>
@@ -1001,7 +1001,7 @@
   <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація
+        Далі
       </span>
     </span>
   </a>
@@ -1101,14 +1101,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      <a href="../intro_pandas/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -1127,14 +1127,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+      <a href="../05_duckdb_data_lake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
     
   </span>
@@ -1179,14 +1179,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../intro_pandas/" class="md-nav__link">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -3253,7 +3253,7 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -3264,7 +3264,7 @@
   <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🧭 Перевір розуміння
+        Практика
       </span>
     </span>
   </a>
@@ -3275,7 +3275,7 @@
   <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Документація
       </span>
     </span>
   </a>
@@ -3286,7 +3286,7 @@
   <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація
+        Далі
       </span>
     </span>
   </a>
@@ -3871,7 +3871,7 @@
 <h1 id="1-pandas">Розділ 1. Pandas: фундамент аналізу даних<a class="anchor-link headerlink" href="#1-pandas">¶</a></h1>
 <h2 id="_1">Знайомство<a class="anchor-link headerlink" href="#_1">¶</a></h2>
 <p>Цей розділ, як і вся книга, — історія однієї аналітикині. Кожен інструмент pandas з'являтиметься тоді, коли без нього вона не зможе відповісти на чиєсь питання: спершу питання, потім таблиця, потім код, і лише наприкінці правило.</p>
-<p><strong>Ліна</strong> щойно прийшла аналітикинею в благодійний фонд <strong>«Хлібний кошик»</strong>, який розвозить продуктові набори по Україні. Вона знає Python, а pandas відкриває майже вперше.</p>
+<p><strong>Ліна</strong> щойно прийшла аналітикинею в благодійний фонд <strong>«Хлібний кошик»</strong>, який розвозить продуктові набори по Україні. Вона знає Python на рівні книги <a href="https://nikoriak.dev/python-fundamentals/">«Основи Python»</a>: списки й словники, функції та <code>lambda</code>, файли й CSV, модулі й <code>pip</code>. А от pandas відкриває майже вперше.</p>
 <p><strong>Марта Петрівна</strong> — керівниця фонду. Вона щодня вирішує, куди їде вантажівка і що в ній буде. Часу в неї мало: таблиця на сто тисяч рядків їй не потрібна, їй потрібна відповідь «куди везти і чому».</p>
 <p><strong>Тарас</strong> — волонтер. Він збирає ціни на ринках і надсилає Ліні таблиці. У них бувають пропуски, дублікати й дивні числа — не зі зла, а тому що реальні дані завжди такі.</p>
 <h3 id="_2">Перше питання<a class="anchor-link headerlink" href="#_2">¶</a></h3>
@@ -4955,7 +4955,7 @@ PyArrow 26.0.1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>National Average у свіжих даних WFP є лише за <strong>2014–2017</strong>. З 2018 року WFP публікує ціни тільки по регіональних ринках, де заповнений <code>admin1</code>. Якщо брати «ціну по Україні» як <code>admin1.isna()</code>, ряд обірветься на 2017 році, і подорожчання після 2022 року просто не буде видно.</p>
-<p>Ліна питає себе: «Якщо WFP після 2017 року дає лише ціни ринків, чи можу я з них зібрати середнє сама?» Може: вона дораховує середнє по країні — як <strong>просте середнє по всіх ринках</strong> на кожну дату, товар і одиницю — там, де офіційного немає. Це класичне <em>Split-Apply-Combine</em> (<code>groupby</code> → <code>mean</code> → <code>concat</code>), до якого ми ще повернемося.</p>
+<p>Ліна питає себе: «Якщо WFP після 2017 року дає лише ціни ринків, чи можу я з них зібрати середнє сама?» Може: вона дораховує середнє по країні — як <strong>просте середнє по всіх ринках</strong> на кожну дату, товар і одиницю — там, де офіційного немає. Це класичне <em>Split-Apply-Combine</em> (<code>groupby</code> → <code>mean</code> → <code>concat</code>). Функцію <code>add_national_average</code> нижче поки прийми як є: <code>groupby</code> детально розібрано в підрозділі «Де подорожчало найбільше: groupby», а <code>concat</code> — у «У гривнях чи в доларах: merge і concat».</p>
 </div>
 </div>
 </div>
@@ -6098,7 +6098,7 @@ dtype: int64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="7-groupby"></a></p>
 <h2 id="groupby">Де подорожчало найбільше: groupby<a class="anchor-link headerlink" href="#groupby">¶</a></h2>
-<p>Тепер головне питання: де? Ліна питає себе: «Областей 24. Невже писати 24 фільтри і 24 рази рахувати середнє?» Ліна відбирає житній хліб за кілограм на регіональних ринках і додає рік (як працює <code>.dt.year</code>, ми детально розберемо в наступному розділі):</p>
+<p>Тепер головне питання: де? Ліна питає себе: «Областей 24. Невже писати 24 фільтри і 24 рази рахувати середнє?» Ліна відбирає житній хліб за кілограм на регіональних ринках і додає рік (як працює <code>.dt.year</code>, детально — нижче, у підрозділі «Коли подорожчало: дати»):</p>
 </div>
 </div>
 </div>
@@ -6724,7 +6724,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Ось друга частина відповіді: <strong>де найбільше</strong>. У Чернівецькій області кілограм житнього хліба подорожчав з 25,1 до 75,7 грн (+201%), в Одеській — на 183%. Найменше — у Житомирській області (+76%) і Києві (+83%). Ліна бачить не одне число, а розкид між областями більш ніж удвічі, і це вже матеріал для розмови з Мартою Петрівною.</p>
-<p>Те саме групування за двома ключами працює і для всього файлу. Марта Петрівна напевно спитає, чи дорожчав лише хліб. Ліна рахує середню ціну кожної категорії по роках (нагадаємо: усередині категорії змішані різні одиниці, тому дивимося лише на напрям, а не на самі гривні):</p>
+<p>Те саме групування за двома ключами працює і для всього файлу. Марта Петрівна напевно спитає, чи дорожчав лише хліб. Рік вона додає методом <code>assign(year=...)</code>: він повертає копію таблиці з новим стовпцем і не змінює саму <code>prices</code>. Ліна рахує середню ціну кожної категорії по роках (нагадаємо: усередині категорії змішані різні одиниці, тому дивимося лише на напрям, а не на самі гривні):</p>
 </div>
 </div>
 </div>
@@ -9690,24 +9690,12 @@ CSV      info()        groupby()         де і коли
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-147">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_12">Далі<a class="anchor-link headerlink" href="#_12">¶</a></h2>
-<p>Відповідь у Ліни є, але Марта Петрівна не читає таблиці. У наступному розділі Ліна вчиться показувати: ті самі ціни на хліб стануть графіками Matplotlib, які зрозуміло з першого погляду.</p>
-<p>Наступний розділ — <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">Matplotlib</a>.</p>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8c550e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_13">🧭 Перевір розуміння<a class="anchor-link headerlink" href="#_13">¶</a></h2>
+<h2 id="_12">🧭 Перевір розуміння<a class="anchor-link headerlink" href="#_12">¶</a></h2>
 <p>Перш ніж показувати відповідь, Марта Петрівна й Тарас ставлять Ліні кілька питань. Спробуй відповісти сама або сам, а потім розгорни відповідь.</p>
 <p><strong>1. Тарас:</strong> «Чому <code>february - january</code> дало <code>NaN</code> для Києва, а не 34 і не помилку?»</p>
 <details><summary>Відповідь</summary>
@@ -9738,7 +9726,7 @@ CSV      info()        groupby()         де і коли
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_14">Практика<a class="anchor-link headerlink" href="#_14">¶</a></h2>
+<h2 id="_13">Практика<a class="anchor-link headerlink" href="#_13">¶</a></h2>
 <p><a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/">7 коротких ноутбуків до цього розділу</a>: Series і DataFrame, <code>read_csv</code>, типи й пам'ять, фільтрація, <code>groupby</code>, дати, <code>merge</code> і <code>concat</code> — 41 задача з автоматичною перевіркою і розв'язками, кожен відкривається в Colab.</p>
 </div>
 </div>
@@ -9749,7 +9737,7 @@ CSV      info()        groupby()         де і коли
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_15">Документація<a class="anchor-link headerlink" href="#_15">¶</a></h2>
+<h2 id="_14">Документація<a class="anchor-link headerlink" href="#_14">¶</a></h2>
 <ul>
 <li><a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> — короткий огляд Series, DataFrame, вибірки, групування й злиття.</li>
 <li><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"><code>pandas.read_csv</code></a> — усі параметри читання: <code>usecols</code>, <code>parse_dates</code>, <code>dtype</code>, <code>nrows</code>, <code>chunksize</code>.</li>
@@ -9758,6 +9746,18 @@ CSV      info()        groupby()         де і коли
 <li><a href="https://pandas.pydata.org/docs/user_guide/merging.html">Merge, join, concatenate and compare</a> — типи <code>how=</code> у <code>merge</code>, <code>concat</code> і перевірка ключів через <code>validate=</code>.</li>
 <li><a href="https://pandas.pydata.org/docs/user_guide/scale.html">Scaling to large datasets</a> — як економити пам'ять: менше колонок, <code>category</code>, менші числові типи, читання частинами.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ch01-147">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_15">Далі<a class="anchor-link headerlink" href="#_15">¶</a></h2>
+<p>Відповідь у Ліни є, але Марта Петрівна не читає таблиці. У наступному розділі Ліна вчиться показувати: ті самі ціни на хліб стануть графіками Matplotlib, які зрозуміло з першого погляду.</p>
+<p>Наступний розділ — <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">Matplotlib</a>.</p>
 </div>
 </div>
 </div>

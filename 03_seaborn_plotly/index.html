@@ -324,10 +324,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+      <a href="../intro_pandas/" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -340,10 +340,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -372,10 +372,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../intro_pandas/" class="md-tabs__link">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -849,6 +849,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Далі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -872,6 +883,32 @@
     
   
   Розділ 4. Реальні дані, реальні проблеми
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -916,32 +953,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  DuckDB, Apache Parquet та архітектура Data Lake
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../intro_duckdb/" class="md-nav__link">
         
   
@@ -968,14 +979,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../intro_pandas/" class="md-nav__link">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -2865,6 +2876,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Документація
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Далі
       </span>
     </span>
   </a>
@@ -6038,7 +6060,6 @@ pandas .plot()
 Plotly ── Python → JSON → plotly.js (D3/WebGL) → HTML ──→ Dash
 </code></pre>
 <p>І головний висновок розділу: висока кореляція двох рядів, що ростуть з часом, ще нічого не доводить. Перевіряй зв'язок на змінах, а не лише на рівнях.</p>
-<p>Далі — <a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">«Додаткові датасети»</a>: брудні файли Держстату, порти й ціни у світі. А з Plotly-графіків цього розділу виростає дашборд на Dash (розділ «Dash-застосунок» у частині <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>): вебзастосунок із фільтрами, випадними списками й оновленням графіків за діями користувача.</p>
 </div>
 </div>
 </div>
@@ -6151,6 +6172,18 @@ Plotly ── Python → JSON → plotly.js (D3/WebGL) → HTML ──→ Dash
 <li><a href="https://plotly.com/python/plotly-express/">Plotly Express</a> — <code>px.line</code>, <code>px.scatter</code>, <code>px.imshow</code>, аргументи <code>color</code>, <code>hover_data</code>, <code>labels</code>.</li>
 <li><a href="https://plotly.com/python/range-slider/">Range slider і selector у Plotly</a> та <a href="https://plotly.com/python/subplots/">subplots</a> — <code>rangeslider_visible</code>, кнопки <code>rangeselector</code>, <code>make_subplots</code>.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=sbp-next">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_10">Далі<a class="anchor-link headerlink" href="#_10">¶</a></h2>
+<p>Відповідь Ірині надіслано, а її нові питання — про зарплати, порти й ціни у світі — приносять файли, які зовсім не схожі на акуратну таблицю WFP. Наступний розділ — <a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">«Реальні дані, реальні проблеми»</a>: брудні файли Держстату, порти й ціни у світі.</p>
+<p>А з Plotly-графіків цього розділу виростає дашборд на Dash: вебзастосунок із фільтрами, випадними списками й оновленням графіків за діями користувача. Готовий дашборд книги описано в розділі «Dash-застосунок» на сторінці <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/#architecture">«Аналіз даних з pandas»</a> (вона йде одразу після розділу 4), а як зібрати такий з порожньої папки — у частині <a href="https://nikoriak.dev/data-science-visualization/dashboards/">«Дашборди: Streamlit і Dash»</a>.</p>
 </div>
 </div>
 </div>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Диспетчерська «Смачно + Таксі» вже має PostgreSQL — для замовлень, що відбуваються просто зараз, і Redis — для кешу, лічильників і черг. Але власниця…">
+        <meta name="description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../duckdb_parquet_datalake/">
+        <link rel="prev" href="../05_duckdb_data_lake/">
       
       
-        <link rel="next" href="../intro_pandas/">
+        <link rel="next" href="../duckdb_parquet_datalake/">
       
       
         
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="DuckDB і data lake: патерни зберігання та аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Диспетчерська «Смачно + Таксі» вже має PostgreSQL — для замовлень, що відбуваються просто зараз, і Redis — для кешу, лічильників і черг. Але власниця…">
+<meta property="og:description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/intro_duckdb/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DuckDB і data lake: патерни зберігання та аналізу даних - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Диспетчерська «Смачно + Таксі» вже має PostgreSQL — для замовлень, що відбуваються просто зараз, і Redis — для кешу, лічильників і черг. Але власниця…">
+<meta name="twitter:description" content="Розділ 5 позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий…">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
   </head>
@@ -322,10 +322,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+      <a href="../intro_pandas/" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -338,10 +338,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -372,10 +372,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../intro_pandas/" class="md-tabs__link">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -666,14 +666,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      <a href="../intro_pandas/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -692,14 +692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+      <a href="../05_duckdb_data_lake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
     
   </span>
@@ -1362,14 +1362,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../intro_pandas/" class="md-nav__link">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -3697,6 +3697,7 @@
 
 
 <h1 id="duckdb-і-data-lake-патерни-зберігання-та-аналізу-даних">DuckDB і data lake: патерни зберігання та аналізу даних<a class="headerlink" href="#duckdb-і-data-lake-патерни-зберігання-та-аналізу-даних" title="Permanent link">&para;</a></h1>
+<p><a href="../05_duckdb_data_lake/">Розділ 5</a> позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий шлях одним оглядом, з боку партнера фонду, служби «Смачно»: порівняльні таблиці, підсумок і самоперевірка, щоб закріпити розділ. Нового коду тут немає — усі приклади й результати з ноутбука розділу 5.</p>
 <p>Диспетчерська «Смачно + Таксі» вже має <strong>PostgreSQL</strong> — для замовлень, що відбуваються просто зараз, і <strong>Redis</strong> — для кешу, лічильників і черг. Але власниця питає вже інше:</p>
 <ul>
 <li>«Який виторг по кожному району за два місяці? А як він змінювався день у день?»</li>
@@ -3705,7 +3706,7 @@
 <li>«І щоб звіт не гальмував базу, через яку зараз приймають замовлення».</li>
 </ul>
 <p>Це <strong>аналітика</strong>: мало запитів, але кожен проходить сотні тисяч рядків. Для неї є окремий клас інструментів — <strong>стовпцеві</strong> (колонкові) рушії, серед яких <strong>DuckDB</strong> — найпростіший для старту: <code>pip install duckdb</code>, і все. А зберігати історію дешевше не в таблицях на сервері, а у <strong>файлах</strong>: так з'являється <strong>data lake</strong> (озеро даних) зі своїми патернами — Parquet, розбиття на папки, шари bronze / silver / gold, ідемпотентні завантаження, зіркова схема.</p>
-<p><strong>Що потрібно знати заздалегідь:</strong> SQL, <code>GROUP BY</code>, <code>JOIN</code>, транзакції й параметри замість f-рядків, Redis і «що де зберігати», pandas: <code>groupby</code>, <code>merge</code>, <code>pivot</code> (частина <a href="../intro_pandas/">«Аналіз даних з pandas»</a>), модулі й пакети, pytest.</p>
+<p><strong>Що потрібно знати заздалегідь:</strong> SQL, <code>GROUP BY</code>, <code>JOIN</code>, транзакції й параметри замість f-рядків, Redis і «що де зберігати», pandas: <code>groupby</code>, <code>merge</code>, <code>pivot</code> (частина <a href="../intro_pandas/">«Аналіз даних з pandas»</a>), модулі й пакети, pytest. У цій книзі SQL з'являється в розділі 5 (таблиця «SQL однією таблицею» зіставляє його з pandas); PostgreSQL і Redis — лише сусіди DuckDB в архітектурі, окремо їх книга не розбирає.</p>
 <p><strong>Після цієї частини ти зможеш:</strong></p>
 <ul>
 <li>пояснити різницю між OLTP і OLAP, рядковим і стовпцевим зберіганням — і показати її вимірюванням;</li>
@@ -5982,9 +5983,9 @@
 </ol>
 </details>
 <h3 id="що-далі">Що далі<a class="headerlink" href="#що-далі" title="Permanent link">&para;</a></h3>
+<p>Далі — <a href="../duckdb_parquet_datalake/">DuckDB, Apache Parquet та архітектура Data Lake</a>: довідковий розділ про DuckDB, Parquet і озеро даних — як DuckDB виконує запит усередині, як улаштований файл Parquet, lakehouse і масштаб від гігабайтів до петабайтів. Після нього — <a href="../dashboards/">«Дашборди: Streamlit і Dash»</a>.</p>
 <ul>
 <li>Ноутбук: <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a> — 50 прикладів, три задачі з перевірками, пакет конвеєра з тестами.</li>
-<li><a href="../duckdb_parquet_datalake/">DuckDB, Apache Parquet та архітектура Data Lake</a> — довідковий розділ про DuckDB, Parquet і озеро даних.</li>
 <li><a href="../intro_pandas/">Аналіз даних з pandas</a> — графіки й Dash-застосунок, які можна будувати прямо з gold-вітрин (<code>pd.read_parquet</code> або <code>duckdb.sql(...).df()</code>).</li>
 <li>Якщо бекенд на FastAPI пише замовлення в PostgreSQL, нічне вивантаження в озеро — природне продовження конвеєра з цієї сторінки.</li>
 </ul>
@@ -6047,7 +6048,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../duckdb_parquet_datalake/" class="md-footer__link md-footer__link--prev" aria-label="Назад: DuckDB, Apache Parquet та архітектура Data Lake">
+          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Розділ 5. DuckDB і data lake: коли даних стає забагато">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -6057,20 +6058,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                DuckDB, Apache Parquet та архітектура Data Lake
+                Розділ 5. DuckDB і data lake: коли даних стає забагато
               </div>
             </div>
           </a>
         
         
           
-          <a href="../intro_pandas/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Аналіз даних з pandas: графіки, сторітелінг і Dash">
+          <a href="../duckdb_parquet_datalake/" class="md-footer__link md-footer__link--next" aria-label="Вперед: DuckDB, Apache Parquet та архітектура Data Lake">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Аналіз даних з pandas: графіки, сторітелінг і Dash
+                DuckDB, Apache Parquet та архітектура Data Lake
               </div>
             </div>
             <div class="md-footer__button md-icon">

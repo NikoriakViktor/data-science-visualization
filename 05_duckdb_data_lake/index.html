@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Восени 2026 року «Хлібний кошик» отримує двох партнерів у Києві. Служба доставки «Смачно» віддає фонду відсоток з кожного доставленого замовлення, а її…">
+        <meta name="description" content="Перша частина книги позаду: Ліна відповідає Марті Петрівні цифрами з pandas і графіками. У розділі 4 вона вже підійшла до межі: файл світових цін на 245…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../04_real_datasets/">
+        <link rel="prev" href="../intro_pandas/">
       
       
-        <link rel="next" href="../duckdb_parquet_datalake/">
+        <link rel="next" href="../intro_duckdb/">
       
       
         
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Розділ 5. DuckDB і data lake: коли даних стає забагато - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Восени 2026 року «Хлібний кошик» отримує двох партнерів у Києві. Служба доставки «Смачно» віддає фонду відсоток з кожного доставленого замовлення, а її…">
+<meta property="og:description" content="Перша частина книги позаду: Ліна відповідає Марті Петрівні цифрами з pandas і графіками. У розділі 4 вона вже підійшла до межі: файл світових цін на 245…">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Розділ 5. DuckDB і data lake: коли даних стає забагато - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Восени 2026 року «Хлібний кошик» отримує двох партнерів у Києві. Служба доставки «Смачно» віддає фонду відсоток з кожного доставленого замовлення, а її…">
+<meta name="twitter:description" content="Перша частина книги позаду: Ліна відповідає Марті Петрівні цифрами з pandas і графіками. У розділі 4 вона вже підійшла до межі: файл світових цін на 245…">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
   </head>
@@ -320,14 +320,12 @@
   
   
   
-    
   
-  
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="././" class="md-tabs__link">
+    <li class="md-tabs__item">
+      <a href="../intro_pandas/" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -338,12 +336,14 @@
   
   
   
+    
   
-    <li class="md-tabs__item">
-      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -372,10 +372,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../intro_pandas/" class="md-tabs__link">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -663,6 +663,32 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -754,6 +780,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Чому не «просто PostgreSQL»: OLTP і OLAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SQL однією таблицею
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1249,7 +1292,7 @@
   <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -1260,7 +1303,7 @@
   <a href="#_23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🧭 Перевір розуміння
+        Практика
       </span>
     </span>
   </a>
@@ -1271,7 +1314,7 @@
   <a href="#_24" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Документація
       </span>
     </span>
   </a>
@@ -1282,7 +1325,7 @@
   <a href="#_25" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація
+        Далі
       </span>
     </span>
   </a>
@@ -1293,32 +1336,6 @@
   
 </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  DuckDB, Apache Parquet та архітектура Data Lake
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1356,14 +1373,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../intro_pandas/" class="md-nav__link">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -3113,6 +3130,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Чому не «просто PostgreSQL»: OLTP і OLAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SQL однією таблицею
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3607,7 +3641,7 @@
   <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -3618,7 +3652,7 @@
   <a href="#_23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🧭 Перевір розуміння
+        Практика
       </span>
     </span>
   </a>
@@ -3629,7 +3663,7 @@
   <a href="#_24" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Документація
       </span>
     </span>
   </a>
@@ -3640,7 +3674,7 @@
   <a href="#_25" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація
+        Далі
       </span>
     </span>
   </a>
@@ -4173,6 +4207,12 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="5-duckdb-data-lake">Розділ 5. DuckDB і data lake: коли даних стає забагато<a class="anchor-link headerlink" href="#5-duckdb-data-lake">¶</a></h1>
+<p>Перша частина книги позаду: Ліна відповідає Марті Петрівні цифрами з pandas і
+графіками. У розділі 4 вона вже підійшла до межі: файл світових цін на 245 тисяч
+рядків читала лише п'ятьма стовпцями з 17, щоб не тримати в пам'яті зайве, бо
+pandas, як ти пам'ятаєш з розділу 1, тримає всю таблицю в оперативній пам'яті.
+Що додає цей розділ: <strong>DuckDB</strong> для запитів і <strong>озеро даних</strong> для зберігання —
+коли рядків стає не сотні тисяч, а мільйони.</p>
 <p>Восени 2026 року «Хлібний кошик» отримує двох партнерів у Києві. Служба
 доставки <strong>«Смачно»</strong> віддає фонду відсоток з кожного доставленого замовлення,
 а її кур'єри по дорозі завозять продуктові набори. Кооператив <strong>«Таксі»</strong> у
@@ -4204,8 +4244,8 @@
 <p>Час виконання в тебе буде іншим, ніж у тексті, — важливе <strong>співвідношення</strong>
 («у 30 разів швидше»), а не «0,004 с». Усі файли ноутбук створює сам у папці
 <code>duckdb_lab/</code> поруч із собою, мережа не потрібна; кожен запуск стирає цю папку і
-починає з чистого озера. Теорія, схеми й таблиці порівнянь — у частині
-<a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake</a>. Задачі для самостійної роботи — у розділі
+починає з чистого озера. Огляд розділу на одній сторінці — теорія, схеми й таблиці порівнянь — у частині
+<a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake</a> одразу після цього розділу. Задачі для самостійної роботи — у розділі
 «Практика» наприкінці.</p>
 </div>
 </div>
@@ -4834,6 +4874,67 @@ pytest 9.2.0
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=sql-pandas">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="sql">SQL однією таблицею<a class="anchor-link headerlink" href="#sql">¶</a></h3>
+<p>У розділах 1–4 Ліна писала такі звіти в pandas. SQL каже те саме іншими словами:
+одним запитом-реченням, яке база виконує цілком. Ось кожна частина першого звіту
+(він нижче) поруч зі своїм pandas-двійником:</p>
+<table>
+<thead>
+<tr>
+<th>SQL</th>
+<th>що робить</th>
+<th>pandas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT r.district, count(*) AS orders</code></td>
+<td>які стовпці й вирази повернути, <code>AS</code> — назва</td>
+<td><code>df[[...]]</code>, іменована <code>agg</code></td>
+</tr>
+<tr>
+<td><code>FROM orders AS o</code></td>
+<td>з якої таблиці; <code>o</code> — коротке ім'я</td>
+<td><code>orders</code></td>
+</tr>
+<tr>
+<td><code>JOIN restaurants AS r USING (restaurant_id)</code></td>
+<td>з'єднати за спільним ключем</td>
+<td><code>merge(..., on="restaurant_id")</code></td>
+</tr>
+<tr>
+<td><code>WHERE o.status = 'delivered'</code></td>
+<td>лишити рядки за умовою</td>
+<td><code>df[df["status"] == "delivered"]</code></td>
+</tr>
+<tr>
+<td><code>GROUP BY r.district</code></td>
+<td>розбити на групи</td>
+<td><code>groupby("district")</code></td>
+</tr>
+<tr>
+<td><code>count(*)</code>, <code>sum(...)</code>, <code>avg(...)</code></td>
+<td>порахувати в кожній групі</td>
+<td><code>size()</code>, <code>sum()</code>, <code>mean()</code></td>
+</tr>
+<tr>
+<td><code>ORDER BY revenue DESC</code></td>
+<td>відсортувати</td>
+<td><code>sort_values(..., ascending=False)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Складніші конструкції (<code>CREATE TABLE</code>, параметри <code>?</code>, віконні функції, <code>QUALIFY</code>)
+з'являються далі в розділі — кожна тоді, коли без неї Ліна не відповість Марті.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccee13ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -5191,7 +5292,7 @@ replacement scan). Її pandas-таблиці з журналами одразу
 <tr>
 <td><code>.fetchall()</code></td>
 <td>список кортежів</td>
-<td>як <code>cursor.fetchall()</code> у psycopg</td>
+<td>як <code>cursor.fetchall()</code> у psycopg (бібліотека Python для PostgreSQL)</td>
 </tr>
 <tr>
 <td><code>.fetchall()[0][0]</code></td>
@@ -5662,8 +5763,8 @@ replacement scan). Її pandas-таблиці з журналами одразу
 унікальних на мільйонах рядків дорогий, а для огляду досить «близько 40 тисяч
 клієнтів».</p>
 <p>Марта просить табличку «кількість замовлень: райони в рядках, кухні в
-стовпцях». У pandas це <code>pivot_table</code> (частина
-<a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>),
+стовпцях». У pandas це <code>pivot_table</code> (розділ 4,
+<a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">«Реальні дані, реальні проблеми»</a>),
 у DuckDB — <code>PIVOT … ON … USING …</code>.</p>
 </div>
 </div>
@@ -6373,8 +6474,8 @@ Snowflake, BigQuery; у PostgreSQL його немає, там лишаєтьс�
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="pandas-duckdb">pandas і DuckDB разом<a class="anchor-link headerlink" href="#pandas-duckdb">¶</a></h2>
-<p>До цього розділу всі звіти Ліни були на pandas
-(<a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>).
+<p>До цього розділу всі звіти Ліни були на pandas (розділи 1–4, огляд —
+<a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>).
 DuckDB не заміняє pandas, а <strong>доповнює</strong>: важке групування й з'єднання — SQL у
 DuckDB, графік і дрібна обробка — pandas. Дані між ними ходять без копіювання.</p>
 <p>Ліна порівнює свій старий звіт по районах (pandas: <code>merge</code> → <code>groupby</code> → <code>agg</code>)
@@ -10317,31 +10418,12 @@ Dagster, GitHub Actions за розкладом.</li>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aee9edb">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_22">Далі<a class="anchor-link headerlink" href="#_22">¶</a></h2>
-<ul>
-<li>Теорія, схеми й порівняльні таблиці: <a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake</a>;
-довідник — <a href="https://nikoriak.dev/data-science-visualization/duckdb_parquet_datalake/">DuckDB, Apache Parquet та архітектура Data Lake</a>.</li>
-<li>PostgreSQL (транзакції, параметри й індекси) і Redis — сусіди DuckDB в
-архітектурі; <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a> — графіки й Dash,
-які можна будувати прямо з gold-вітрин.</li>
-<li>Великий приклад озера даних: дашборд NYC Taxi на DuckDB —
-<a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/nyc_taxi_dashboard"><code>projects/nyc_taxi_dashboard</code></a>.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fcaedc2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_23">🧭 Перевір розуміння<a class="anchor-link headerlink" href="#_23">¶</a></h2>
+<h2 id="_22">🧭 Перевір розуміння<a class="anchor-link headerlink" href="#_22">¶</a></h2>
 <p>Наступного понеділка Ліна показує озеро Марті Петрівні, Ігорю й Тарасу, і в
 кожного є своє «чому». Спробуй відповісти сама або сам, а потім розгорни
 відповідь.</p>
@@ -10405,7 +10487,7 @@ Dagster, GitHub Actions за розкладом.</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_24">Практика<a class="anchor-link headerlink" href="#_24">¶</a></h2>
+<h2 id="_23">Практика<a class="anchor-link headerlink" href="#_23">¶</a></h2>
 <p>Три найкращі кур'єри району, silver-шар із карантином, ідемпотентний запис дня,
 gold-вітрина й ще три десятки задач на тих самих журналах «Смачно» і «Таксі» —
 у <a href="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/">7 коротких ноутбуках до цього розділу</a>:
@@ -10419,7 +10501,7 @@ gold-вітрина й ще три десятки задач на тих сам�
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_25">Документація<a class="anchor-link headerlink" href="#_25">¶</a></h2>
+<h2 id="_24">Документація<a class="anchor-link headerlink" href="#_24">¶</a></h2>
 <ul>
 <li><a href="https://duckdb.org/docs/stable/clients/python/overview">DuckDB Python API</a> —
 <code>duckdb.sql</code>, <code>connect</code>, relation, <code>.df()</code> і читання DataFrame за іменем змінної.</li>
@@ -10433,6 +10515,30 @@ gold-вітрина й ще три десятки задач на тих сам�
 <code>rank</code>, <code>row_number</code>, <code>lag</code>, рамки вікна і <code>QUALIFY</code>.</li>
 <li><a href="https://duckdb.org/docs/stable/connect/concurrency">Concurrency</a> —
 хто може писати у файл <code>.duckdb</code>, <code>read_only</code> і чому один процес на запис.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aee9edb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_25">Далі<a class="anchor-link headerlink" href="#_25">¶</a></h2>
+<p>Озеро працює, і звіт для Марти рахується за секунди. Наступна сторінка —
+<a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">DuckDB і data lake: патерни зберігання та аналізу даних</a>:
+той самий шлях одним оглядом, з порівняльними таблицями, підсумком і самоперевіркою,
+щоб закріпити розділ. Після неї — довідник
+<a href="https://nikoriak.dev/data-science-visualization/duckdb_parquet_datalake/">DuckDB, Apache Parquet та архітектура Data Lake</a>,
+а потім <a href="https://nikoriak.dev/data-science-visualization/dashboards/">«Дашборди: Streamlit і Dash»</a>, де відповіді Ліни
+стають одним екраном для Марти Петрівни.</p>
+<ul>
+<li>PostgreSQL (транзакції, параметри й індекси) і Redis — сусіди DuckDB в
+архітектурі; <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a> — графіки й Dash,
+які можна будувати прямо з gold-вітрин.</li>
+<li>Великий приклад озера даних: дашборд NYC Taxi на DuckDB —
+<a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/nyc_taxi_dashboard"><code>projects/nyc_taxi_dashboard</code></a>.</li>
 </ul>
 </div>
 </div>
@@ -10619,7 +10725,7 @@ gold-вітрина й ще три десятки задач на тих сам�
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../04_real_datasets/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Розділ 4. Реальні дані, реальні проблеми">
+          <a href="../intro_pandas/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Аналіз даних з pandas: графіки, сторітелінг і Dash">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -10629,20 +10735,20 @@ gold-вітрина й ще три десятки задач на тих сам�
                 Назад
               </span>
               <div class="md-ellipsis">
-                Розділ 4. Реальні дані, реальні проблеми
+                Аналіз даних з pandas: графіки, сторітелінг і Dash
               </div>
             </div>
           </a>
         
         
           
-          <a href="../duckdb_parquet_datalake/" class="md-footer__link md-footer__link--next" aria-label="Вперед: DuckDB, Apache Parquet та архітектура Data Lake">
+          <a href="../intro_duckdb/" class="md-footer__link md-footer__link--next" aria-label="Вперед: DuckDB і data lake: патерни зберігання та аналізу даних">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                DuckDB, Apache Parquet та архітектура Data Lake
+                DuckDB і data lake: патерни зберігання та аналізу даних
               </div>
             </div>
             <div class="md-footer__button md-icon">

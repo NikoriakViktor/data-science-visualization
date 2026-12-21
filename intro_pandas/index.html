@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Python сьогодні — насамперед data science: більшість вакансій і задач, де його обирають, — це аналіз даних, графіки, дашборди й машинне навчання. Тому…">
+        <meta name="description" content="Чотири розділи позаду. Ліна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../intro_duckdb/">
+        <link rel="prev" href="../04_real_datasets/">
       
       
-        <link rel="next" href="../dashboards/">
+        <link rel="next" href="../05_duckdb_data_lake/">
       
       
         
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta property="og:description" content="Python сьогодні — насамперед data science: більшість вакансій і задач, де його обирають, — це аналіз даних, графіки, дашборди й машинне навчання. Тому…">
+<meta property="og:description" content="Чотири розділи позаду. Ліна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/intro_pandas/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Python сьогодні — насамперед data science: більшість вакансій і задач, де його обирають, — це аналіз даних, графіки, дашборди й машинне навчання. Тому…">
+<meta name="twitter:description" content="Чотири розділи позаду. Ліна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
   </head>
@@ -320,12 +320,14 @@
   
   
   
+    
   
-    <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -338,10 +340,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -368,14 +370,12 @@
   
   
   
-    
   
-  
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="././" class="md-tabs__link">
+    <li class="md-tabs__item">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -663,84 +663,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  DuckDB, Apache Parquet та архітектура Data Lake
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../intro_duckdb/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  DuckDB і data lake: патерни зберігання та аналізу даних
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -906,7 +828,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Додаткові датасети
+        Ноутбук 4. Реальні дані, реальні проблеми
       </span>
     </span>
   </a>
@@ -1039,6 +961,84 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_duckdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DuckDB і data lake: патерни зберігання та аналізу даних
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DuckDB, Apache Parquet та архітектура Data Lake
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2854,7 +2854,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Додаткові датасети
+        Ноутбук 4. Реальні дані, реальні проблеми
       </span>
     </span>
   </a>
@@ -3021,6 +3021,7 @@
 
 
 <h1 id="аналіз-даних-з-pandas-графіки-сторітелінг-і-dash">Аналіз даних з pandas: графіки, сторітелінг і Dash<a class="headerlink" href="#аналіз-даних-з-pandas-графіки-сторітелінг-і-dash" title="Permanent link">&para;</a></h1>
+<p>Чотири розділи позаду. Ліна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс» у Seaborn і Plotly (розділ 3) і вилікувала брудні файли Держстату, портів і світових цін (розділ 4). Ця сторінка збирає ту саму частину книги в один огляд: маршрут, ключові результати, підсумкова таблиця прийомів — і <strong>Dash-застосунок</strong>, у якому історія Ліни стає одним екраном для Марти Петрівни. Якщо розділи 1–4 ще попереду, почни з <a href="../01_pandas_foundation/">розділу 1</a> і повертайся сюди після розділу 4.</p>
 <p>Python сьогодні — насамперед <strong>data science</strong>: більшість вакансій і задач, де його обирають, — це аналіз даних, графіки, дашборди й машинне навчання. Тому книга починається з аналізу: до того як класти дані в базу чи data lake, навчимося їх <strong>розуміти</strong>.</p>
 <p>Ця частина — на справжніх даних про Україну: ціни на продукти WFP за 2014–2026 роки (112 тис. записів по 27 ринках — обласних центрах і Києву), курс гривні, зовнішній борг, показники Світового банку, зарплати Держстату, щоденна робота портів і ціни у 71 країні. Матеріал: три ноутбуки й Dash-застосунок; до них — четвертий ноутбук на додаткових датасетах.</p>
 <div class="admonition note">
@@ -3444,7 +3445,7 @@
 <p class="admonition-title">Висновок розділу</p>
 <p>Відповідь Тарасу: <strong>«Курс пояснює свинину краще, ніж олію: після 2022 року свинина ходить за доларом тісніше (r = 0,78), а олія — слабше (0,43). Тож "це все курс" — правда лише наполовину».</strong> Хороша історія з даними не підтверджує першу гіпотезу, яка спала на думку, а перевіряє її.</p>
 </div>
-<h2 id="extra">Ноутбук 4. Додаткові датасети<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
+<h2 id="extra">Ноутбук 4. Реальні дані, реальні проблеми<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · перевірка з різних боків</p>
 <p>Перед зустріччю з Мартою Петрівною Ліна ставить собі незручні питання. «Олія ×6» — це багато чи мало, якщо зарплати теж росли? Чи справді 2022 рік — злам, чи лише збіг? Чи дешева їжа в Україні порівняно зі світом? Тарас приносить нові файли — і кожен зі своєю «хворобою».</p>
@@ -3715,8 +3716,9 @@
 </ol>
 </details>
 <h3 id="що-далі">Що далі<a class="headerlink" href="#що-далі" title="Permanent link">&para;</a></h3>
+<p>Далі — <a href="../05_duckdb_data_lake/">Розділ 5. DuckDB і data lake: коли даних стає забагато</a>. Фонд отримує партнерів, і їхні щоденні журнали за два місяці виростають до сотень тисяч рядків: pandas, що тримає все в пам'яті й перераховує звіт із сирих CSV, тут уже не впорається сам.</p>
 <ul>
-<li><a href="../intro_duckdb/">DuckDB і data lake</a> — куди класти дані, коли CSV стає замало: Parquet, SQL поверх файлів, шари bronze / silver / gold. Для класичних баз даних (PostgreSQL) <code>pd.read_sql</code> поєднує обидва світи.</li>
+<li><a href="../intro_duckdb/">DuckDB і data lake</a> — огляд розділу 5: куди класти дані, коли CSV стає замало: Parquet, SQL поверх файлів, шари bronze / silver / gold. Для класичних баз даних (PostgreSQL) <code>pd.read_sql</code> поєднує обидва світи.</li>
 <li>Довідники: <a href="../reference/data_analytics/">аналіз даних — патерни й мислення</a>, <a href="../reference/dash_architecture/">архітектура Dash</a>.</li>
 </ul>
 <h2 id="документація-і-джерела">Документація і джерела<a class="headerlink" href="#документація-і-джерела" title="Permanent link">&para;</a></h2>
@@ -3777,7 +3779,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../intro_duckdb/" class="md-footer__link md-footer__link--prev" aria-label="Назад: DuckDB і data lake: патерни зберігання та аналізу даних">
+          <a href="../04_real_datasets/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Розділ 4. Реальні дані, реальні проблеми">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3787,20 +3789,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                DuckDB і data lake: патерни зберігання та аналізу даних
+                Розділ 4. Реальні дані, реальні проблеми
               </div>
             </div>
           </a>
         
         
           
-          <a href="../dashboards/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Дашборди: Streamlit і Dash">
+          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Розділ 5. DuckDB і data lake: коли даних стає забагато">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Дашборди: Streamlit і Dash
+                Розділ 5. DuckDB і data lake: коли даних стає забагато
               </div>
             </div>
             <div class="md-footer__button md-icon">

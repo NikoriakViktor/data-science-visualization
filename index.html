@@ -342,10 +342,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="./05_duckdb_data_lake/" class="md-tabs__link">
+      <a href="./intro_pandas/" class="md-tabs__link">
         
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
       </a>
     </li>
@@ -358,10 +358,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="./duckdb_parquet_datalake/" class="md-tabs__link">
+      <a href="./05_duckdb_data_lake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
       </a>
     </li>
@@ -390,10 +390,10 @@
   
   
     <li class="md-tabs__item">
-      <a href="./intro_pandas/" class="md-tabs__link">
+      <a href="./duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
       </a>
     </li>
@@ -635,6 +635,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#з-чого-почати" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        З чого почати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#знайшли-помилку" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -775,14 +786,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./05_duckdb_data_lake/" class="md-nav__link">
+      <a href="./intro_pandas/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Розділ 5. DuckDB і data lake: коли даних стає забагато
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
 
     
   </span>
@@ -801,14 +812,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./duckdb_parquet_datalake/" class="md-nav__link">
+      <a href="./05_duckdb_data_lake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
 
     
   </span>
@@ -853,14 +864,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./intro_pandas/" class="md-nav__link">
+      <a href="./duckdb_parquet_datalake/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  DuckDB, Apache Parquet та архітектура Data Lake
 
     
   </span>
@@ -2602,6 +2613,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#з-чого-почати" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        З чого почати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#знайшли-помилку" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2668,13 +2690,17 @@
 <p>Кожен розділ — це ноутбук Jupyter: читай його тут або відкрий у Google Colab кнопкою
 <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> на початку сторінки.
 Перша клітинка ноутбука сама завантажує потрібні дані.</p>
+<p><strong>Що потрібно знати заздалегідь:</strong> Python на рівні книги <a href="https://nikoriak.dev/python-fundamentals/">«Основи Python»</a> — списки й словники, функції та <code>lambda</code>, файли й CSV, модулі й <code>pip</code>. Pandas, графіки й SQL книга пояснює з нуля.</p>
 <p>Після кожного розділу — <a href="practice/"><strong>Практика</strong></a>: 31 короткий ноутбук і 172 задачі з автоматичною перевіркою і розв'язками, по одному ноутбуку на тему.</p>
 <h2 id="історія-яка-веде-книгою">Історія, яка веде книгою<a class="headerlink" href="#історія-яка-веде-книгою" title="Permanent link">&para;</a></h2>
 <p>Книга — не набір прикладів, а історія. <strong>Ліна</strong> приходить аналітикинею в благодійний фонд «Хлібний кошик», який
 розвозить продуктові набори по Україні. Керівниця фонду <strong>Марта Петрівна</strong> щодня вирішує, куди їде вантажівка, і
 питає не «що в таблиці», а «куди везти і чому». Волонтер <strong>Тарас</strong> надсилає ціни з ринків — з пропусками, нулями й
-дублікатами. Кожен розділ починається з нового питання до Ліни і закінчується відповіддю на нього.</p>
+дублікатами. Кожен розділ починається з нового питання до Ліни і закінчується відповіддю на нього.
+Згодом у історії з'являються ще двоє: <strong>Ірина</strong>, координаторка організації-донора, яка фінансує закупівлі фонду
+(розділи 2–4), і <strong>Ігор</strong>, технічний директор служби доставки «Смачно», що стає партнером фонду (розділ 5).</p>
 <h2 id="що-всередині">Що всередині<a class="headerlink" href="#що-всередині" title="Permanent link">&para;</a></h2>
+<p>Порядок — як у меню: кожна сторінка спирається на попередні, тому вперше краще читати підряд.</p>
 <table>
 <thead>
 <tr>
@@ -2684,32 +2710,40 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="intro_pandas/">Аналіз даних з pandas</a></td>
-<td>огляд частини: від таблиці до висновку</td>
-</tr>
-<tr>
-<td>pandas: основи</td>
+<td><a href="01_pandas_foundation/">1. pandas: основи</a></td>
 <td><code>DataFrame</code> і типи даних, завантаження CSV, <code>loc</code> і <code>query</code>, групування, дати, <code>merge</code> і <code>concat</code></td>
 </tr>
 <tr>
-<td>Matplotlib</td>
+<td><a href="02_matplotlib/">2. Matplotlib</a></td>
 <td>Figure і Axes, лінійні графіки, стовпчикові діаграми, гістограми, subplots, стилі</td>
 </tr>
 <tr>
-<td>Seaborn і Plotly</td>
+<td><a href="03_seaborn_plotly/">3. Seaborn і Plotly</a></td>
 <td>boxplot, heatmap кореляцій, pairplot, інтерактивні графіки</td>
 </tr>
 <tr>
-<td>Реальні датасети</td>
+<td><a href="04_real_datasets/">4. Реальні датасети</a></td>
 <td>параметри <code>read_csv</code>, очищення брудних файлів, <code>groupby</code>/<code>transform</code>, <code>pivot</code>/<code>melt</code>, часові ряди, великі файли</td>
 </tr>
 <tr>
-<td><a href="intro_duckdb/">DuckDB і data lake</a></td>
-<td>SQL поверх Parquet, патерни зберігання та аналізу</td>
+<td><a href="intro_pandas/">Аналіз даних з pandas</a></td>
+<td>огляд розділів 1–4: від таблиці до висновку, і Dash-застосунок книги</td>
+</tr>
+<tr>
+<td><a href="05_duckdb_data_lake/">5. DuckDB і data lake</a></td>
+<td>SQL поверх DataFrame і Parquet, озеро даних bronze → silver → gold</td>
+</tr>
+<tr>
+<td><a href="intro_duckdb/">DuckDB і data lake: огляд</a> і <a href="duckdb_parquet_datalake/">довідник про Parquet і Data Lake</a></td>
+<td>огляд розділу 5, патерни зберігання та аналізу</td>
 </tr>
 <tr>
 <td><a href="dashboards/">Дашборди: Streamlit і Dash</a></td>
 <td>два дашборди для Марти Петрівни крок за кроком: від порожньої папки до тестів і деплою</td>
+</tr>
+<tr>
+<td><a href="practice/">Практика</a></td>
+<td>короткі ноутбуки із задачами до розділів 1–5</td>
 </tr>
 <tr>
 <td>Довідник</td>
@@ -2719,6 +2753,8 @@
 </table>
 <p>Дані лежать у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>,
 код дашбордів — у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects"><code>projects/</code></a>: <code>dash_api/</code> (дашборд історії книги), <code>streamlit_bread/</code> і <code>dash_bread/</code> (покрокові інструкції), <code>nyc_taxi_dashboard/</code> (озеро даних на DuckDB).</p>
+<h2 id="з-чого-почати">З чого почати<a class="headerlink" href="#з-чого-почати" title="Permanent link">&para;</a></h2>
+<p>Далі — <a href="01_pandas_foundation/">Розділ 1. Pandas: фундамент аналізу даних</a>: понеділок, Ліна щойно прийшла у фонд, і Марта Петрівна питає, чи подорожчав хліб.</p>
 <h2 id="знайшли-помилку">Знайшли помилку?<a class="headerlink" href="#знайшли-помилку" title="Permanent link">&para;</a></h2>
 <p>Відкрийте <a href="https://github.com/NikoriakViktor/data-science-visualization/issues">issue на GitHub</a> або натисніть ✏️ угорі сторінки.</p>
 <h2 id="ліцензія-і-цитування">Ліцензія і цитування<a class="headerlink" href="#ліцензія-і-цитування" title="Permanent link">&para;</a></h2>
