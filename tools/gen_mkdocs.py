@@ -127,8 +127,10 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/notebooks.css
+  - stylesheets/share.css
 extra_javascript:
   - javascripts/sidebars.js
+  - javascripts/share.js
 
 # Two builders read this file. Zensical (main) ignores `hooks:` and the search options below:
 # after `zensical build` run tools/postbuild_links.py (it does notebook_links.py's job).
