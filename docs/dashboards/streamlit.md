@@ -9,7 +9,7 @@
 
 Анна не знає відповіді одразу. На кожному кроці нижче її веде одне питання — від Тараса, від Марти Петрівни або її власне, — і лише потім з'являється код, який на нього відповідає.
 
-На цій сторінці ми з порожньої папки збираємо дашборд «Хліб по областях» на даних книги (`data/wfp_food_prices_ukr.csv`) і доводимо його до деплою. Кожен крок — окремий робочий файл у [`projects/streamlit_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/streamlit_bread): запусти його, подивись, що змінилось, і лише тоді читай пояснення.
+На цій сторінці ми з порожньої папки збираємо дашборд «Хліб по областях» на даних книги (`data/wfp_food_prices_ukr.csv`) і доводимо його до деплою. Кожен крок — окремий робочий файл у репозиторії [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard): запусти його, подивись, що змінилось, і лише тоді читай пояснення.
 
 Ось що вийде наприкінці:
 
@@ -72,13 +72,13 @@ flowchart TD
 
 ## Оточення { #setup }
 
-Потрібні Python 3.12, як у всій книзі, і клон репозиторію: застосунок читає дані з папки `data/` у корені.
+Потрібні Python 3.12, як у всій книзі, і клон репозиторію дашборда. Він самодостатній: код, дані в папці `data/`, тести й `Dockerfile` лежать разом, тож усю книгу завантажувати не треба.
 
 === "Linux / macOS"
 
     ```bash
-    git clone https://github.com/NikoriakViktor/data-science-visualization.git
-    cd data-science-visualization/projects/streamlit_bread
+    git clone https://github.com/NikoriakViktor/streamlit-bread-dashboard.git
+    cd streamlit-bread-dashboard
     python3 -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
@@ -87,8 +87,8 @@ flowchart TD
 === "Windows (PowerShell)"
 
     ```powershell
-    git clone https://github.com/NikoriakViktor/data-science-visualization.git
-    cd data-science-visualization\projects\streamlit_bread
+    git clone https://github.com/NikoriakViktor/streamlit-bread-dashboard.git
+    cd streamlit-bread-dashboard
     py -m venv .venv
     .venv\Scripts\Activate.ps1
     pip install -r requirements.txt
@@ -97,19 +97,19 @@ flowchart TD
 === "Windows (cmd)"
 
     ```bat
-    git clone https://github.com/NikoriakViktor/data-science-visualization.git
-    cd data-science-visualization\projects\streamlit_bread
+    git clone https://github.com/NikoriakViktor/streamlit-bread-dashboard.git
+    cd streamlit-bread-dashboard
     py -m venv .venv
     .venv\Scripts\activate.bat
     pip install -r requirements.txt
     ```
 
-`requirements.txt` — три бібліотеки, більше застосунку не треба:
+`requirements.txt` — три бібліотеки, більше застосунку не треба. Версії точні (`==`), щоб на сервері стояло те саме, що перевірили тести:
 
 ```text
-streamlit>=1.68,<2
-pandas>=2.2
-plotly>=6.0
+streamlit==1.69.0
+plotly==7.3.0
+pandas==3.1.2
 ```
 
 Перевір встановлення:
@@ -119,7 +119,7 @@ streamlit version
 ```
 
 ```text
-Streamlit, version 1.68.0
+Streamlit, version 1.69.0
 ```
 
 Якщо оболонка каже, що команди `streamlit` немає, — віртуальне оточення не активоване. Те саме можна запустити через інтерпретатор: `python -m streamlit run ...` (у Windows — `py -m streamlit run ...` або `.venv\Scripts\python -m streamlit run ...`).
@@ -127,12 +127,13 @@ Streamlit, version 1.68.0
 Структура проєкту, до якої ми прийдемо:
 
 ```text
-streamlit_bread/
+streamlit-bread-dashboard/
 ├── .streamlit/config.toml   ← тема (крок 11)
 ├── app_pages/               ← сторінки (крок 10)
 │   ├── regions.py
 │   ├── trend.py
 │   └── table.py
+├── data/                    ← ціни WFP
 ├── tests/                   ← тести (крок 12)
 ├── app_data.py              ← кеш і фільтри для всіх сторінок
 ├── bread_data.py            ← дані: без Streamlit
@@ -301,7 +302,7 @@ def find_data_dir(start: Path | None = None) -> Path:
             return candidate
     raise FileNotFoundError(
         f"Не знайшов data/{PRICES_FILE} вище за {here}. "
-        "Запускай застосунок із клону репозиторію книги."
+        "Файл лежить у папці data/ цього репозиторію."
     )
 
 
@@ -385,13 +386,13 @@ st.dataframe(prices.head(10), hide_index=True)
 Правило з довідника, розділ [«Кешування»](../reference/streamlit.md#cache): кешуй дороге **джерело** (читання файлу), а дешеві фільтри роби вже поза кешованою функцією. Тоді кеш має один запис, а не по запису на кожну комбінацію фільтрів.
 
 !!! warning "Типова помилка: `FileNotFoundError` через відносний шлях"
-    Найпростіший код читання — `pd.read_csv("data/wfp_food_prices_ukr.csv")`. Шлях `data/...` рахується від **поточної папки терміналу**, а не від файлу зі скриптом. Запустили з `projects/streamlit_bread/` — і на сторінці червоний блок:
+    Найпростіший код читання — `pd.read_csv("data/wfp_food_prices_ukr.csv")`. Шлях `data/...` рахується від **поточної папки терміналу**, а не від файлу зі скриптом. З папки проєкту це працює. Запустили з папки вище, `streamlit run streamlit-bread-dashboard/streamlit_app.py`, — і на сторінці червоний блок:
 
     ```text
     FileNotFoundError: [Errno 2] No such file or directory: 'data/wfp_food_prices_ukr.csv'
     ```
 
-    Виправлення — будувати шлях від `__file__`, як `find_data_dir()` вище. Тоді застосунок працює з будь-якої папки: `streamlit run streamlit_app.py` у `projects/streamlit_bread/` і `streamlit run projects/streamlit_bread/streamlit_app.py` з кореня репозиторію.
+    Виправлення — будувати шлях від `__file__`, як `find_data_dir()` вище. Тоді застосунок працює з будь-якої папки: `streamlit run streamlit_app.py` у папці проєкту і `streamlit run streamlit-bread-dashboard/streamlit_app.py` з папки вище.
 
 ---
 
@@ -981,7 +982,7 @@ st.plotly_chart(trend, alt=trend.layout.title.text)
 st.caption("Наведи на сіру лінію, щоб побачити область. Подвійний клік — повернути масштаб.")
 ```
 
-`app_pages/regions.py` — KPI і стовпчики з кроків 5–6, `app_pages/table.py` — таблиця й кнопка з кроку 7; повні файли — у [репозиторії](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/streamlit_bread/app_pages).
+`app_pages/regions.py` — KPI і стовпчики з кроків 5–6, `app_pages/table.py` — таблиця й кнопка з кроку 7; повні файли — у [репозиторії](https://github.com/NikoriakViktor/streamlit-bread-dashboard/tree/main/app_pages).
 
 ```bash
 streamlit run streamlit_app.py
@@ -1014,7 +1015,7 @@ secondaryBackgroundColor = "#f5f5f5"
 textColor = "#1a1a1a"
 ```
 
-- **Де Streamlit шукає файл.** Streamlit 1.68 читає `.streamlit/config.toml` з домашньої папки, з поточної папки терміналу і з папки головного скрипта; пізніший перекриває раніший. Ми перевірили запуском з кореня репозиторію (`streamlit run projects/streamlit_bread/streamlit_app.py`): тема застосувалась.
+- **Де Streamlit шукає файл.** Streamlit 1.68 читає `.streamlit/config.toml` з домашньої папки, з поточної папки терміналу і з папки головного скрипта; пізніший перекриває раніший. Тому тема застосується, навіть якщо запустити застосунок з папки вище (`streamlit run streamlit-bread-dashboard/streamlit_app.py`).
 - **Контраст.** Акцент графіків `#e07b39` з розділу Matplotlib на білому має контраст 2,97 : 1 — для білого тексту на кнопці цього замало. Для теми взято `#b5541c` (4,94 : 1), для графіків — `#d46b2b` (3,54 : 1, достатньо для стовпчиків і ліній).
 - Сервер перезапускати не треба: Streamlit стежить за `config.toml`. Ми змінили `primaryColor` при запущеному сервері — після оновлення сторінки в браузері (`F5`) слайдер перефарбувався.
 
@@ -1111,13 +1112,13 @@ pytest
 
 Безкоштовний хостинг від розробників Streamlit. Він бере код просто з GitHub-репозиторію, тож Марта Петрівна отримає посилання, а Анна оновлюватиме дашборд звичайним `git push`.
 
-1. Зроби **fork** репозиторію книги у свій GitHub-акаунт (або поклади свій проєкт у власний репозиторій разом із папкою `data/`).
+1. Зроби **fork** репозиторію [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) у свій GitHub-акаунт. Дані вже всередині.
 2. Зайди на [share.streamlit.io](https://share.streamlit.io) і увійди через GitHub.
 3. **Create app** → розгорнути застосунок з GitHub-репозиторію (покроково з картинками — у [документації Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)).
 4. Заповни форму:
-    - **Repository** — `<твій-акаунт>/data-science-visualization`;
+    - **Repository** — `<твій-акаунт>/streamlit-bread-dashboard`;
     - **Branch** — `main`;
-    - **Entrypoint file path** (шлях до головного файлу) — `projects/streamlit_bread/streamlit_app.py`;
+    - **Entrypoint file path** (шлях до головного файлу) — `streamlit_app.py`;
     - **App URL** — коротка адреса, наприклад `bread-by-oblast`.
 5. **Advanced settings** → **Python version** — `3.12`, як у книзі. Секретів застосунок не потребує.
 6. **Deploy**. Перший запуск встановлює залежності з `requirements.txt`, тож перші хвилини замість дашборда буде екран збірки з логом.
@@ -1126,12 +1127,14 @@ pytest
 
 | Файл | Навіщо |
 |---|---|
-| `projects/streamlit_bread/streamlit_app.py`, `app_pages/`, `app_data.py`, `bread_data.py`, `charts.py` | сам застосунок |
-| `projects/streamlit_bread/requirements.txt` | залежності: Community Cloud шукає файл залежностей у папці головного файлу, потім у корені репозиторію ([документація](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)) |
-| `projects/streamlit_bread/.streamlit/config.toml` | тема |
-| `data/wfp_food_prices_ukr.csv` | дані; `find_data_dir()` знайде їх, бо хостинг клонує весь репозиторій |
+| `streamlit_app.py`, `app_pages/`, `app_data.py`, `bread_data.py`, `charts.py` | сам застосунок |
+| `requirements.txt` | залежності: Community Cloud шукає файл залежностей у папці головного файлу, потім у корені репозиторію ([документація](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)) |
+| `.streamlit/config.toml` | тема; хостинг читає її лише з кореня репозиторію ([документація](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization)) |
+| `data/wfp_food_prices_ukr.csv` | дані |
 
 Файли `step_*.py`, `tests/` і `Dockerfile` хостинг не використовує — вони не заважають.
+
+Марта Петрівна відкриває посилання в понеділок зранку, а там замість дашборда — сторінка з кнопкою. Нічого не зламалось: після 12 годин без відвідувачів застосунок **засинає**, і розбудити його може будь-хто, хто має посилання ([документація](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)). Для навчального проєкту це нормально. Якщо екран має відкриватися миттєво щоразу, потрібен власний сервер і Docker.
 
 !!! warning "Що перевірити перед деплоєм"
     - Шляхи до даних будуються від `__file__`, а не від поточної папки ([крок 3](#step-3)): на сервері робоча папка інша, ніж у тебе.
@@ -1140,42 +1143,38 @@ pytest
 
 ### Docker
 
-Якщо дашборд має жити на власному сервері, збираємо образ. Контекст збірки — **корінь репозиторію**, бо дані лежать у `data/`, вище за папку проєкту:
+Якщо дашборд має жити на власному сервері, збираємо образ. Дані лежать поруч із кодом, тому контекст збірки — сама папка проєкту:
 
 ```dockerfile
-# Збирати з кореня репозиторію (там лежить data/):
-#   docker build -f projects/streamlit_bread/Dockerfile -t bread-dashboard .
-#   docker run --rm -p 8501:8501 bread-dashboard
+# docker build -t bread-dashboard .
+# docker run --rm -p 8501:8501 bread-dashboard      → http://localhost:8501
 FROM python:3.12-slim
 
 WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-COPY projects/streamlit_bread/requirements.txt projects/streamlit_bread/requirements.txt
-RUN pip install --no-cache-dir -r projects/streamlit_bread/requirements.txt
-
-COPY data/wfp_food_prices_ukr.csv data/wfp_food_prices_ukr.csv
-COPY projects/streamlit_bread projects/streamlit_bread
+COPY . .
 
 EXPOSE 8501
 HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
-CMD ["streamlit", "run", "projects/streamlit_bread/streamlit_app.py", \
-     "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+CMD ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
 ```
 
-Поруч лежить `Dockerfile.dockerignore`: BuildKit читає його замість `.dockerignore` у корені і не відправляє в збірку решту репозиторію (52 МБ даних, ноутбуки, сайт книги):
+Поруч лежить `.dockerignore`: те, що в ньому названо, не потрапляє в образ.
 
 ```text
-# Контекст збірки — корінь репозиторію; в образ потрібні лише ці файли.
-*
-!data/wfp_food_prices_ukr.csv
-!projects/streamlit_bread/
-projects/streamlit_bread/tests/
-**/__pycache__/
+.git
+.venv
+__pycache__
+.pytest_cache
+tests
+docs
 ```
 
 ```bash
-cd data-science-visualization        # корінь репозиторію
-docker build -f projects/streamlit_bread/Dockerfile -t bread-dashboard .
+cd streamlit-bread-dashboard
+docker build -t bread-dashboard .
 docker run --rm -p 8501:8501 bread-dashboard
 ```
 
@@ -1252,7 +1251,7 @@ docker run --rm -p 8501:8501 bread-dashboard
 
 ## Практика { #practice }
 
-Окремого практичного ноутбука до цього розділу немає: практика тут — змінити сам дашборд у `projects/streamlit_bread/`.
+Окремого практичного ноутбука до цього розділу немає: практика тут — змінити сам дашборд у своєму fork репозиторію `streamlit-bread-dashboard`.
 
 **Завдання.** Марта Петрівна просить четверту картку на сторінці «Куди везти»: **де товар подорожчав найменше** — туди вантажівка може почекати. Додай її поруч із трьома наявними і тест у `tests/test_bread_data.py`, що для хліба першого ґатунку 2021 → 2025 найменше зростання — у Сумській області, +55,2 %.
 

@@ -2,12 +2,12 @@
 
 На цій сторінці ми з нуля збираємо дашборд ресторану — **Bistro Analytics** (проєкт із книги «Основи Python», розділ про функції). Логіка вже готова: чисті функції в `pipeline.py` (predicates, transformers, reducers). Ми додаємо лише інтерфейс — по одній темі Streamlit на крок.
 
-Кожен крок — окремий робочий файл у папці [`restaurant_dashboard`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/restaurant_dashboard). Запусти його, подивись результат, порівняй з попереднім кроком — і лише тоді читай пояснення.
+Кожен крок — окремий робочий файл у репозиторії [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard). Запусти його, подивись результат, порівняй з попереднім кроком — і лише тоді читай пояснення.
 
 ```bash
-git clone https://github.com/NikoriakViktor/python-fundamentals.git
-cd python-fundamentals/projects/restaurant_dashboard
-pip install -r requirements.txt          # streamlit, plotly, seaborn
+git clone https://github.com/NikoriakViktor/streamlit-restaurant-dashboard.git
+cd streamlit-restaurant-dashboard
+pip install -r requirements.txt          # streamlit, plotly, pandas
 streamlit run step_01_run.py
 ```
 
@@ -372,7 +372,7 @@ with st.sidebar:
 ```python
 # step_09_forms_files.py — головне
 def read_csv(uploaded_file):
-    """UploadedFile → list[Order]: той самий transformer orders_from_rows(), що й для seaborn."""
+    """UploadedFile → list[Order]: той самий transformer orders_from_rows(), що й для набору tips."""
     text = uploaded_file.getvalue().decode("utf-8")
     return orders_from_rows(csv.DictReader(io.StringIO(text)))
 
@@ -402,7 +402,7 @@ st.download_button("⬇️ Завантажити чеки (CSV)", data=to_csv(o
 
 **Що сталося.**
 
-- **Файл.** `st.file_uploader` повертає `None` або `UploadedFile` — об'єкт, схожий на відкритий файл. Далі — **той самий** transformer `orders_from_rows()`, що перетворює рядки seaborn на `Order`. Логіку не довелось змінювати: вона приймає будь-які рядки з потрібними ключами.
+- **Файл.** `st.file_uploader` повертає `None` або `UploadedFile` — об'єкт, схожий на відкритий файл. Далі — **той самий** transformer `orders_from_rows()`, що перетворює рядки набору tips на `Order`. Логіку не довелось змінювати: вона приймає будь-які рядки з потрібними ключами.
 - **Форма.** Поки користувач заповнює сім полів, скрипт не перезапускається жодного разу. Перезапуск — лише після «Додати». Без форми кожне поле перераховувало б сторінку.
 - **Стан.** Додані чеки живуть у `st.session_state.added` — інакше зникли б на наступному кліку.
 - **Звіт.** `st.download_button` віддає рядок CSV як файл.
@@ -463,7 +463,7 @@ streamlit run app.py
 
 ![Крок 11: повний дашборд Bistro Analytics](img/streamlit_steps/app.png)
 
-Відкрий [`app.py`](https://github.com/NikoriakViktor/python-fundamentals/blob/main/projects/restaurant_dashboard/app.py) і знайди в ньому кожен із кроків 1–8. Нового там майже немає — лише більше графіків тим самим способом.
+Відкрий [`app.py`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard/blob/main/app.py) і знайди в ньому кожен із кроків 1–8. Нового там майже немає — лише більше графіків тим самим способом.
 
 **Архітектура.** Подивись, на чому тримається весь дашборд:
 
@@ -517,9 +517,13 @@ flowchart LR
 
 ```python
 # test_app.py
+from pathlib import Path
+
+import pytest
 from streamlit.testing.v1 import AppTest
 
-TIMEOUT = 60   # перший запуск завантажує дані
+TIMEOUT = 60
+STEPS = sorted(Path(__file__).parent.glob("step_*.py"))
 
 
 def run_app():
@@ -560,6 +564,12 @@ def test_reset_button_restores_defaults():
 
     assert at.multiselect(key="f_day").value == ["Thur", "Fri", "Sat", "Sun"]
     assert "244 з 244 чеків" in at.caption[0].value
+
+
+@pytest.mark.parametrize("step", STEPS, ids=[s.name for s in STEPS])
+def test_every_step_runs(step):
+    at = AppTest.from_file(str(step), default_timeout=TIMEOUT).run()
+    assert not at.exception
 ```
 
 ```bash
@@ -567,11 +577,11 @@ pytest test_app.py test_pipeline.py
 ```
 
 ```text
-.........                                                                [100%]
-9 passed
+...................                                                      [100%]
+19 passed
 ```
 
-Чотири тести інтерфейсу і п'ять тестів логіки. Більшість перевірок — на логіку (`test_pipeline.py`): вони швидкі й не потребують інтернету. Тести інтерфейсу лише переконуються, що віджети правильно пов'язані з `run_pipeline()`.
+Чотири тести інтерфейсу, десять запусків кроків `step_*.py` (чи жоден не падає) і п'ять тестів логіки. Більшість перевірок — на логіку (`test_pipeline.py`): вони швидкі й не потребують інтернету. Тести інтерфейсу лише переконуються, що віджети правильно пов'язані з `run_pipeline()`.
 
 ### Docker
 
@@ -599,7 +609,11 @@ docker run -p 8501:8501 bistro      # → http://localhost:8501
 - `HEALTHCHECK` звертається до `/_stcore/health`: Docker бачить, чи сервер живий.
 - У контейнер потрапляють лише `pipeline.py` і `app.py` — кроки й тести там не потрібні.
 
-Секрети, `config.toml`, Streamlit Community Cloud і nginx — [довідник, розділи 17 і 20](streamlit.md#config).
+### Streamlit Community Cloud
+
+Без власного сервера: зроби fork репозиторію [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard), на [share.streamlit.io](https://share.streamlit.io) натисни **Create app** і вкажи свій fork, гілку `main` і файл `app.py`. Дані йдуть разом із plotly, секретів не потрібно. Після 12 годин без відвідувачів застосунок засинає, розбудити його можна кнопкою на сторінці ([документація](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)).
+
+Секрети, `config.toml` і nginx — [довідник, розділи 17 і 20](streamlit.md#config).
 
 ---
 

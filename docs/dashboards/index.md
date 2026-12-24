@@ -6,10 +6,17 @@
 
 | Інструкція | Що будуємо | Кроків | Код |
 |---|---|---|---|
-| [Streamlit крок за кроком](streamlit.md) | «Хліб по областях»: фільтри, KPI, графіки Plotly, таблиця з CSV, три сторінки | 13 | [`projects/streamlit_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/streamlit_bread) |
+| [Streamlit крок за кроком](streamlit.md) | «Хліб по областях»: фільтри, KPI, графіки Plotly, таблиця з CSV, три сторінки | 13 | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
 | [Dash і Plotly крок за кроком](dash.md) | «Огляд» і «Ціни і курс»: callbacks, ланцюжок фільтрів, KPI, вкладки, дві сторінки | 12 | [`projects/dash_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread) |
 
 Кожен крок — окремий робочий файл: запусти його, подивись, що змінилось, потім читай пояснення. В обох інструкціях є тести (pytest) і деплой: Streamlit Community Cloud або Docker для Streamlit, gunicorn, Render або Docker для Dash.
+
+Дашборди на Streamlit живуть в окремих репозиторіях. Кожен має дані, тести й `requirements.txt`, тож його можна клонувати, запустити або розмістити в хмарі без решти книги:
+
+| Дашборд | Дані | Розділ | Код |
+|---|---|---|---|
+| **Хліб по областях** | ціни WFP, 24 області | [Streamlit крок за кроком](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
+| **Bistro Analytics** | 244 чеки ресторану | [Streamlit від нуля](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
 
 ## Чим вони відрізняються
 
