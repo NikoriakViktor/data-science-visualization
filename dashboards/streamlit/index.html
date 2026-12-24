@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -902,6 +902,17 @@
       Зміст
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Які інструменти і чому саме вони
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#plan" class="md-nav__link">
@@ -2782,6 +2793,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Які інструменти і чому саме вони
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#plan" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3142,11 +3164,67 @@
 <p><strong>Головне питання розділу</strong> (питає Марта Петрівна): «Чи можна мені один екран, де я сама оберу товар і за хвилину побачу, куди везти першим, — і щоб цим цифрам можна було вірити, хоч би що я там наклацала?»</p>
 </blockquote>
 <p>Анна не знає відповіді одразу. На кожному кроці нижче її веде одне питання — від Тараса, від Марти Петрівни або її власне, — і лише потім з'являється код, який на нього відповідає.</p>
-<p>На цій сторінці ми з порожньої папки збираємо дашборд «Хліб по областях» на даних книги (<code>data/wfp_food_prices_ukr.csv</code>) і доводимо його до деплою. Кожен крок — окремий робочий файл у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/streamlit_bread"><code>projects/streamlit_bread/</code></a>: запусти його, подивись, що змінилось, і лише тоді читай пояснення.</p>
+<p>На цій сторінці ми з порожньої папки збираємо дашборд «Хліб по областях» на даних книги (<code>data/wfp_food_prices_ukr.csv</code>) і доводимо його до деплою. Кожен крок — окремий робочий файл у репозиторії <a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a>: запусти його, подивись, що змінилось, і лише тоді читай пояснення.</p>
 <p>Ось що вийде наприкінці:</p>
 <p><img alt="Фінальний застосунок: фільтри зліва, три KPI і стовпчики зміни ціни хліба за областями, Херсонська +149,7%" src="../img/st_app_regions.png" /></p>
 <p>Відповідь, яку дашборд дає Марті Петрівні з налаштуваннями за замовчуванням (хліб із борошна першого ґатунку, 2021 → 2025): <strong>хліб подорожчав у середньому на 93,6 %, найшвидше — у Херсонській (+149,7 %), Хмельницькій (+148,1 %) і Львівській (+133,7 %) областях</strong>. Донецька, Луганська й Одеська випадають з порівняння: за 2025 рік у WFP немає їхніх цін.</p>
 <p>Теорію не повторюємо — для неї є довідники: <a href="../../reference/streamlit/">Streamlit: усі функції</a> і <a href="../../reference/streamlit_zero_to_hero/">Streamlit від нуля</a> на іншому датасеті. Тут — практика на даних книги.</p>
+<h2 id="tools">Які інструменти і чому саме вони<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Інструмент</th>
+<th>Що робить у дашборді</th>
+<th>Чому Анна взяла його</th>
+<th>Коли взяти інше</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pandas</strong></td>
+<td>читає ціни WFP, фільтрує, рахує середні й зміну у %</td>
+<td>уже знайомий з розділів 1–4, і саме в ньому пораховано відповіді</td>
+<td>файл не влазить у пам'ять — DuckDB з <a href="../../05_duckdb_data_lake/">розділу 5</a></td>
+</tr>
+<tr>
+<td><strong>Streamlit</strong></td>
+<td>робить зі скрипту сторінку з фільтрами</td>
+<td>інтерфейс на Python, без HTML; перший екран — за кілька рядків</td>
+<td>багато залежних фільтрів — <a href="../dash/">Dash</a></td>
+</tr>
+<tr>
+<td><strong>Plotly</strong></td>
+<td>малює лінії та стовпчики</td>
+<td>Марта Петрівна наводить курсор і бачить область та ціну</td>
+<td>графік для друку — Matplotlib</td>
+</tr>
+<tr>
+<td><strong><code>st.cache_data</code></strong></td>
+<td>читає CSV один раз</td>
+<td>без нього файл на 112 259 рядків читається на кожен клік</td>
+<td>з'єднання з базою — <code>st.cache_resource</code></td>
+</tr>
+<tr>
+<td><strong><code>st.session_state</code></strong></td>
+<td>тримає фільтри між кліками й сторінками</td>
+<td>звичайні змінні зникають після перезапуску</td>
+<td>дані на роки — база</td>
+</tr>
+<tr>
+<td><strong>pytest і <code>AppTest</code></strong></td>
+<td>перевіряють розрахунки й сторінки</td>
+<td>помилка у відсотках відправить вантажівку не туди</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Community Cloud</strong> або <strong>Docker</strong></td>
+<td>дають посилання</td>
+<td>хмара — без власного сервера; Docker — коли сервер є</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Код розкладено за тим самим принципом: <code>bread_data.py</code> рахує і нічого не знає про екран, <code>charts.py</code> малює, а файли Streamlit лише з'єднують їх. Тому розрахунок можна перевірити без браузера, а графік — змінити, не чіпаючи чисел.</p>
 <h2 id="plan">Що будуємо<a class="headerlink" href="#plan" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3267,28 +3345,28 @@
     class UI,BR step</code></pre>
 <p>Логіка (<code>bread_data.py</code>, <code>charts.py</code>) не знає про Streamlit — її перевіряє звичайний <code>pytest</code>. Streamlit-файли лише читають віджети й показують результат. Цей поділ — та сама ідея, що в довіднику, розділ <a href="../../reference/streamlit/#architecture">«Архітектура: інтерфейс окремо від логіки»</a>.</p>
 <h2 id="setup">Оточення<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
-<p>Потрібні Python 3.12, як у всій книзі, і клон репозиторію: застосунок читає дані з папки <code>data/</code> у корені.</p>
+<p>Потрібні Python 3.12, як у всій книзі, і клон репозиторію дашборда. Він самодостатній: код, дані в папці <code>data/</code>, тести й <code>Dockerfile</code> лежать разом, тож усю книгу завантажувати не треба.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label><label for="__tabbed_1_3">Windows (cmd)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NikoriakViktor/data-science-visualization.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>data-science-visualization/projects/streamlit_bread
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NikoriakViktor/streamlit-bread-dashboard.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>streamlit-bread-dashboard
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">NikoriakViktor</span><span class="p">/</span><span class="n">data-science-visualization</span><span class="p">.</span><span class="n">git</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd </span><span class="n">data-science-visualization</span><span class="p">\</span><span class="n">projects</span><span class="p">\</span><span class="n">streamlit_bread</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">NikoriakViktor</span><span class="p">/</span><span class="n">streamlit-bread-dashboard</span><span class="p">.</span><span class="n">git</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd </span><span class="n">streamlit-bread-dashboard</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git clone https://github.com/NikoriakViktor/data-science-visualization.git
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">cd</span> data-science-visualization\projects\streamlit_bread
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git clone https://github.com/NikoriakViktor/streamlit-bread-dashboard.git
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">cd</span> streamlit-bread-dashboard
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>py -m venv .venv
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>.venv\Scripts\activate.bat
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>pip install -r requirements.txt
@@ -3296,32 +3374,33 @@
 </div>
 </div>
 </div>
-<p><code>requirements.txt</code> — три бібліотеки, більше застосунку не треба:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>streamlit&gt;=1.68,&lt;2
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pandas&gt;=2.2
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>plotly&gt;=6.0
+<p><code>requirements.txt</code> — три бібліотеки, більше застосунку не треба. Версії точні (<code>==</code>), щоб на сервері стояло те саме, що перевірили тести:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>streamlit==1.69.0
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>plotly==7.3.0
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pandas==3.1.2
 </code></pre></div>
 <p>Перевір встановлення:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>streamlit<span class="w"> </span>version
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Streamlit, version 1.68.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Streamlit, version 1.69.0
 </code></pre></div>
 <p>Якщо оболонка каже, що команди <code>streamlit</code> немає, — віртуальне оточення не активоване. Те саме можна запустити через інтерпретатор: <code>python -m streamlit run ...</code> (у Windows — <code>py -m streamlit run ...</code> або <code>.venv\Scripts\python -m streamlit run ...</code>).</p>
 <p>Структура проєкту, до якої ми прийдемо:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>streamlit_bread/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>streamlit-bread-dashboard/
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>├── .streamlit/config.toml   ← тема (крок 11)
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>├── app_pages/               ← сторінки (крок 10)
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>│   ├── regions.py
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>│   ├── trend.py
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>│   └── table.py
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>├── tests/                   ← тести (крок 12)
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>├── app_data.py              ← кеш і фільтри для всіх сторінок
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>├── bread_data.py            ← дані: без Streamlit
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>├── charts.py                ← графіки Plotly
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>├── step_01_hello.py … step_09_state.py
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>├── streamlit_app.py         ← фінальний застосунок
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>├── requirements.txt
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>└── Dockerfile
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>├── data/                    ← ціни WFP
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>├── tests/                   ← тести (крок 12)
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>├── app_data.py              ← кеш і фільтри для всіх сторінок
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>├── bread_data.py            ← дані: без Streamlit
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>├── charts.py                ← графіки Plotly
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>├── step_01_hello.py … step_09_state.py
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>├── streamlit_app.py         ← фінальний застосунок
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>├── requirements.txt
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>└── Dockerfile
 </code></pre></div>
 <hr />
 <h2 id="step-1">Крок 1. Перший запуск<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h2>
@@ -3442,7 +3521,7 @@
 <a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>            <span class="k">return</span> <span class="n">candidate</span>
 <a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
 <a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="sa">f</span><span class="s2">"Не знайшов data/</span><span class="si">{</span><span class="n">PRICES_FILE</span><span class="si">}</span><span class="s2"> вище за </span><span class="si">{</span><span class="n">here</span><span class="si">}</span><span class="s2">. "</span>
-<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>        <span class="s2">"Запускай застосунок із клону репозиторію книги."</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>        <span class="s2">"Файл лежить у папці data/ цього репозиторію."</span>
 <a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>    <span class="p">)</span>
 <a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>
 <a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
@@ -3529,10 +3608,10 @@
 <p>Правило з довідника, розділ <a href="../../reference/streamlit/#cache">«Кешування»</a>: кешуй дороге <strong>джерело</strong> (читання файлу), а дешеві фільтри роби вже поза кешованою функцією. Тоді кеш має один запис, а не по запису на кожну комбінацію фільтрів.</p>
 <div class="admonition warning">
 <p class="admonition-title">Типова помилка: <code>FileNotFoundError</code> через відносний шлях</p>
-<p>Найпростіший код читання — <code>pd.read_csv("data/wfp_food_prices_ukr.csv")</code>. Шлях <code>data/...</code> рахується від <strong>поточної папки терміналу</strong>, а не від файлу зі скриптом. Запустили з <code>projects/streamlit_bread/</code> — і на сторінці червоний блок:</p>
+<p>Найпростіший код читання — <code>pd.read_csv("data/wfp_food_prices_ukr.csv")</code>. Шлях <code>data/...</code> рахується від <strong>поточної папки терміналу</strong>, а не від файлу зі скриптом. З папки проєкту це працює. Запустили з папки вище, <code>streamlit run streamlit-bread-dashboard/streamlit_app.py</code>, — і на сторінці червоний блок:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>FileNotFoundError: [Errno 2] No such file or directory: 'data/wfp_food_prices_ukr.csv'
 </code></pre></div>
-<p>Виправлення — будувати шлях від <code>__file__</code>, як <code>find_data_dir()</code> вище. Тоді застосунок працює з будь-якої папки: <code>streamlit run streamlit_app.py</code> у <code>projects/streamlit_bread/</code> і <code>streamlit run projects/streamlit_bread/streamlit_app.py</code> з кореня репозиторію.</p>
+<p>Виправлення — будувати шлях від <code>__file__</code>, як <code>find_data_dir()</code> вище. Тоді застосунок працює з будь-якої папки: <code>streamlit run streamlit_app.py</code> у папці проєкту і <code>streamlit run streamlit-bread-dashboard/streamlit_app.py</code> з папки вище.</p>
 </div>
 <hr />
 <h2 id="step-4">Крок 4. Фільтри в бічній панелі<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h2>
@@ -4060,7 +4139,7 @@
 <a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="n">st</span><span class="o">.</span><span class="n">plotly_chart</span><span class="p">(</span><span class="n">trend</span><span class="p">,</span> <span class="n">alt</span><span class="o">=</span><span class="n">trend</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
 <a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="n">st</span><span class="o">.</span><span class="n">caption</span><span class="p">(</span><span class="s2">"Наведи на сіру лінію, щоб побачити область. Подвійний клік — повернути масштаб."</span><span class="p">)</span>
 </code></pre></div>
-<p><code>app_pages/regions.py</code> — KPI і стовпчики з кроків 5–6, <code>app_pages/table.py</code> — таблиця й кнопка з кроку 7; повні файли — у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/streamlit_bread/app_pages">репозиторії</a>.</p>
+<p><code>app_pages/regions.py</code> — KPI і стовпчики з кроків 5–6, <code>app_pages/table.py</code> — таблиця й кнопка з кроку 7; повні файли — у <a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard/tree/main/app_pages">репозиторії</a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>streamlit<span class="w"> </span>run<span class="w"> </span>streamlit_app.py
 </code></pre></div>
 <p><img alt="Сторінка «Динаміка»: меню вгорі, сірі лінії областей і помаранчева середня, заголовок «Середня ціна зросла з 22 до 48 грн/кг (×2,2)»" src="../img/st_app_trend.png" /></p>
@@ -4074,6 +4153,7 @@
 <p>Інший приклад багатосторінкового застосунку і <code>st.query_params</code> — у довіднику, розділ <a href="../../reference/streamlit/#pages">«Кілька сторінок»</a>.</p>
 <hr />
 <h2 id="step-11">Крок 11. Тема й <code>.streamlit/config.toml</code><a class="headerlink" href="#step-11" title="Permanent link">&para;</a></h2>
+<p>Марта Петрівна відкриває дашборд і питає: «А чому кнопки такого кольору, як у всіх?» Анна хоче, щоб колір у дашборді працював так само, як у графіках: помаранчевий означає «хліб» і «дивись сюди». Можна вписати CSS у сторінку, але він зламається, щойно Streamlit змінить розмітку. Тому вона бере вбудовану тему: п'ять рядків у файлі, жодного коду.</p>
 <p>Кольори застосунку задає файл <code>.streamlit/config.toml</code> поруч зі <code>streamlit_app.py</code>. Він уже лежить у папці проєкту, тому тему ти бачив на всіх скриншотах — помаранчеві слайдер і вкладки:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="c1"># Тема застосунку. Streamlit читає цей файл з .streamlit/ поруч зі streamlit_app.py.</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="k">[theme]</span>
@@ -4084,7 +4164,7 @@
 <a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="n">textColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#1a1a1a"</span>
 </code></pre></div>
 <ul>
-<li><strong>Де Streamlit шукає файл.</strong> Streamlit 1.68 читає <code>.streamlit/config.toml</code> з домашньої папки, з поточної папки терміналу і з папки головного скрипта; пізніший перекриває раніший. Ми перевірили запуском з кореня репозиторію (<code>streamlit run projects/streamlit_bread/streamlit_app.py</code>): тема застосувалась.</li>
+<li><strong>Де Streamlit шукає файл.</strong> Streamlit 1.68 читає <code>.streamlit/config.toml</code> з домашньої папки, з поточної папки терміналу і з папки головного скрипта; пізніший перекриває раніший. Тому тема застосується, навіть якщо запустити застосунок з папки вище (<code>streamlit run streamlit-bread-dashboard/streamlit_app.py</code>).</li>
 <li><strong>Контраст.</strong> Акцент графіків <code>#e07b39</code> з розділу Matplotlib на білому має контраст 2,97 : 1 — для білого тексту на кнопці цього замало. Для теми взято <code>#b5541c</code> (4,94 : 1), для графіків — <code>#d46b2b</code> (3,54 : 1, достатньо для стовпчиків і ліній).</li>
 <li>Сервер перезапускати не треба: Streamlit стежить за <code>config.toml</code>. Ми змінили <code>primaryColor</code> при запущеному сервері — після оновлення сторінки в браузері (<code>F5</code>) слайдер перефарбувався.</li>
 </ul>
@@ -4165,13 +4245,13 @@
 <h3 id="streamlit-community-cloud">Streamlit Community Cloud<a class="headerlink" href="#streamlit-community-cloud" title="Permanent link">&para;</a></h3>
 <p>Безкоштовний хостинг від розробників Streamlit. Він бере код просто з GitHub-репозиторію, тож Марта Петрівна отримає посилання, а Анна оновлюватиме дашборд звичайним <code>git push</code>.</p>
 <ol>
-<li>Зроби <strong>fork</strong> репозиторію книги у свій GitHub-акаунт (або поклади свій проєкт у власний репозиторій разом із папкою <code>data/</code>).</li>
+<li>Зроби <strong>fork</strong> репозиторію <a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a> у свій GitHub-акаунт. Дані вже всередині.</li>
 <li>Зайди на <a href="https://share.streamlit.io">share.streamlit.io</a> і увійди через GitHub.</li>
 <li><strong>Create app</strong> → розгорнути застосунок з GitHub-репозиторію (покроково з картинками — у <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy">документації Community Cloud</a>).</li>
 <li>Заповни форму:<ul>
-<li><strong>Repository</strong> — <code>&lt;твій-акаунт&gt;/data-science-visualization</code>;</li>
+<li><strong>Repository</strong> — <code>&lt;твій-акаунт&gt;/streamlit-bread-dashboard</code>;</li>
 <li><strong>Branch</strong> — <code>main</code>;</li>
-<li><strong>Entrypoint file path</strong> (шлях до головного файлу) — <code>projects/streamlit_bread/streamlit_app.py</code>;</li>
+<li><strong>Entrypoint file path</strong> (шлях до головного файлу) — <code>streamlit_app.py</code>;</li>
 <li><strong>App URL</strong> — коротка адреса, наприклад <code>bread-by-oblast</code>.</li>
 </ul>
 </li>
@@ -4188,24 +4268,25 @@
 </thead>
 <tbody>
 <tr>
-<td><code>projects/streamlit_bread/streamlit_app.py</code>, <code>app_pages/</code>, <code>app_data.py</code>, <code>bread_data.py</code>, <code>charts.py</code></td>
+<td><code>streamlit_app.py</code>, <code>app_pages/</code>, <code>app_data.py</code>, <code>bread_data.py</code>, <code>charts.py</code></td>
 <td>сам застосунок</td>
 </tr>
 <tr>
-<td><code>projects/streamlit_bread/requirements.txt</code></td>
+<td><code>requirements.txt</code></td>
 <td>залежності: Community Cloud шукає файл залежностей у папці головного файлу, потім у корені репозиторію (<a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies">документація</a>)</td>
 </tr>
 <tr>
-<td><code>projects/streamlit_bread/.streamlit/config.toml</code></td>
-<td>тема</td>
+<td><code>.streamlit/config.toml</code></td>
+<td>тема; хостинг читає її лише з кореня репозиторію (<a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization">документація</a>)</td>
 </tr>
 <tr>
 <td><code>data/wfp_food_prices_ukr.csv</code></td>
-<td>дані; <code>find_data_dir()</code> знайде їх, бо хостинг клонує весь репозиторій</td>
+<td>дані</td>
 </tr>
 </tbody>
 </table>
 <p>Файли <code>step_*.py</code>, <code>tests/</code> і <code>Dockerfile</code> хостинг не використовує — вони не заважають.</p>
+<p>Марта Петрівна відкриває посилання в понеділок зранку, а там замість дашборда — сторінка з кнопкою. Нічого не зламалось: після 12 годин без відвідувачів застосунок <strong>засинає</strong>, і розбудити його може будь-хто, хто має посилання (<a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app">документація</a>). Для навчального проєкту це нормально. Якщо екран має відкриватися миттєво щоразу, потрібен власний сервер і Docker.</p>
 <div class="admonition warning">
 <p class="admonition-title">Що перевірити перед деплоєм</p>
 <ul>
@@ -4215,35 +4296,31 @@
 </ul>
 </div>
 <h3 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h3>
-<p>Якщо дашборд має жити на власному сервері, збираємо образ. Контекст збірки — <strong>корінь репозиторію</strong>, бо дані лежать у <code>data/</code>, вище за папку проєкту:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c"># Збирати з кореня репозиторію (там лежить data/):</span>
-<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="c">#   docker build -f projects/streamlit_bread/Dockerfile -t bread-dashboard .</span>
-<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="c">#   docker run --rm -p 8501:8501 bread-dashboard</span>
-<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
-<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>
-<a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-<a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>
-<a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a><span class="k">COPY</span><span class="w"> </span>projects/streamlit_bread/requirements.txt<span class="w"> </span>projects/streamlit_bread/requirements.txt
-<a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a><span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>-r<span class="w"> </span>projects/streamlit_bread/requirements.txt
+<p>Якщо дашборд має жити на власному сервері, збираємо образ. Дані лежать поруч із кодом, тому контекст збірки — сама папка проєкту:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c"># docker build -t bread-dashboard .</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="c"># docker run --rm -p 8501:8501 bread-dashboard      → http://localhost:8501</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a><span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
+<a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a><span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a>
+<a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
 <a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a>
-<a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a><span class="k">COPY</span><span class="w"> </span>data/wfp_food_prices_ukr.csv<span class="w"> </span>data/wfp_food_prices_ukr.csv
-<a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a><span class="k">COPY</span><span class="w"> </span>projects/streamlit_bread<span class="w"> </span>projects/streamlit_bread
-<a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a>
-<a id="__codelineno-39-14" name="__codelineno-39-14" href="#__codelineno-39-14"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8501</span>
-<a id="__codelineno-39-15" name="__codelineno-39-15" href="#__codelineno-39-15"></a><span class="k">HEALTHCHECK</span><span class="w"> </span><span class="k">CMD</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"</span>
-<a id="__codelineno-39-16" name="__codelineno-39-16" href="#__codelineno-39-16"></a><span class="k">CMD</span><span class="w"> </span><span class="o">[</span><span class="s2">"streamlit"</span>,<span class="w"> </span><span class="s2">"run"</span>,<span class="w"> </span><span class="s2">"projects/streamlit_bread/streamlit_app.py"</span>,<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-39-17" name="__codelineno-39-17" href="#__codelineno-39-17"></a><span class="w">     </span><span class="s2">"--server.address=0.0.0.0"</span>,<span class="w"> </span><span class="s2">"--server.port=8501"</span>,<span class="w"> </span><span class="s2">"--server.headless=true"</span><span class="o">]</span>
+<a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8501</span>
+<a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a><span class="k">HEALTHCHECK</span><span class="w"> </span><span class="k">CMD</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"</span>
+<a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"streamlit"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="s2">"streamlit_app.py"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--server.address=0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--server.port=8501"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--server.headless=true"</span><span class="p">]</span>
 </code></pre></div>
-<p>Поруч лежить <code>Dockerfile.dockerignore</code>: BuildKit читає його замість <code>.dockerignore</code> у корені і не відправляє в збірку решту репозиторію (52 МБ даних, ноутбуки, сайт книги):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a># Контекст збірки — корінь репозиторію; в образ потрібні лише ці файли.
-<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>*
-<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>!data/wfp_food_prices_ukr.csv
-<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>!projects/streamlit_bread/
-<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>projects/streamlit_bread/tests/
-<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>**/__pycache__/
+<p>Поруч лежить <code>.dockerignore</code>: те, що в ньому названо, не потрапляє в образ.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>.git
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>.venv
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>__pycache__
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>.pytest_cache
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>tests
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>docs
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="nb">cd</span><span class="w"> </span>data-science-visualization<span class="w">        </span><span class="c1"># корінь репозиторію</span>
-<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>projects/streamlit_bread/Dockerfile<span class="w"> </span>-t<span class="w"> </span>bread-dashboard<span class="w"> </span>.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="nb">cd</span><span class="w"> </span>streamlit-bread-dashboard
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>bread-dashboard<span class="w"> </span>.
 <a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8501</span>:8501<span class="w"> </span>bread-dashboard
 </code></pre></div>
 <p>Ми зібрали образ і запустили контейнер: <code>/_stcore/health</code> відповів <code>ok</code>, сторінка «Куди везти» відкрилась з тими самими числами. <code>--server.address=0.0.0.0</code> обов'язковий: без нього сервер слухає лише всередині контейнера.</p>
@@ -4360,7 +4437,7 @@
 <p>Код усіх вкладок виконується на кожному перезапуску (у кроці 8 <code>AppTest</code> бачить два графіки, хоча відкрита одна вкладка) — вкладка лише ховає результат. Зі сторінок <code>st.navigation</code> виконує тільки обрану (<code>page.run()</code>), тож важкий код на іншій сторінці не працює, доки на неї не перейдуть.</p>
 </details>
 <h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<p>Окремого практичного ноутбука до цього розділу немає: практика тут — змінити сам дашборд у <code>projects/streamlit_bread/</code>.</p>
+<p>Окремого практичного ноутбука до цього розділу немає: практика тут — змінити сам дашборд у своєму fork репозиторію <code>streamlit-bread-dashboard</code>.</p>
 <p><strong>Завдання.</strong> Марта Петрівна просить четверту картку на сторінці «Куди везти»: <strong>де товар подорожчав найменше</strong> — туди вантажівка може почекати. Додай її поруч із трьома наявними і тест у <code>tests/test_bread_data.py</code>, що для хліба першого ґатунку 2021 → 2025 найменше зростання — у Сумській області, +55,2 %.</p>
 <details class="tip">
 <summary>Підказка</summary>
@@ -4514,7 +4591,7 @@
     
     
 
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../javascripts/sidebars.js"></script>
