@@ -6,7 +6,7 @@ Streamlit перетворює звичайний Python-скрипт на ве�
 
 | Тема | Застосунок | Що там видно зі Streamlit |
 |---|---|---|
-| Функції | [`restaurant_dashboard`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/restaurant_dashboard) — Bistro Analytics | фільтри в бічній панелі, `session_state`, `cache_data`, KPI, графіки Plotly |
+| Функції | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) — Bistro Analytics | фільтри в бічній панелі, `session_state`, `cache_data`, KPI, графіки Plotly |
 | Практичні лабораторії | `taxi_lab` | вкладки, прогрес довгих дослідів, порівняння алгоритмів |
 | Модулі | `calculator_project/streamlit_calculator.py` | той самий модуль-калькулятор з новим інтерфейсом |
 | REST API | `weather_map` | інтерфейс — лише клієнт API, карта погоди |
@@ -1120,7 +1120,7 @@ test_app.py ..                                                     [100%]
 Безкоштовний хостинг застосунків з репозиторію GitHub:
 
 1. Застосунок лежить у репозиторії разом з `requirements.txt` (`streamlit`, `plotly`, …).
-2. На [share.streamlit.io](https://share.streamlit.io) — *Create app* → репозиторій, гілка, шлях до файлу (`projects/restaurant_dashboard/app.py`).
+2. На [share.streamlit.io](https://share.streamlit.io) — *Create app* → репозиторій, гілка, шлях до файлу (`app.py`).
 3. Секрети — у *Settings → Secrets* (той самий формат TOML, що й `secrets.toml`).
 4. Кожен `git push` у гілку оновлює застосунок.
 
@@ -1275,7 +1275,7 @@ streamlit run app.py --server.port 8502    streamlit cache clear
 
 ## Маршрут: від першого скрипта до вебзастосунку { #roadmap }
 
-Вчити Streamlit з нуля найкраще не по розділах цієї сторінки, а на одному проєкті. Сторінка [Streamlit від нуля: будуємо Bistro Analytics](streamlit_zero_to_hero.md) веде через 12 кроків: від `streamlit run` з одним заголовком до дашборда з фільтрами, графіками, кількома сторінками, тестами й Docker. Кожен крок — окремий робочий файл у `restaurant_dashboard/` і одна тема звідси:
+Вчити Streamlit з нуля найкраще не по розділах цієї сторінки, а на одному проєкті. Сторінка [Streamlit від нуля: будуємо Bistro Analytics](streamlit_zero_to_hero.md) веде через 12 кроків: від `streamlit run` з одним заголовком до дашборда з фільтрами, графіками, кількома сторінками, тестами й Docker. Кожен крок — окремий робочий файл у репозиторії `streamlit-restaurant-dashboard` і одна тема звідси:
 
 | Крок | Тема | Розділ довідника |
 |---|---|---|

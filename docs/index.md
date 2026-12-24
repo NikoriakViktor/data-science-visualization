@@ -44,7 +44,7 @@
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 
 Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
-код дашбордів — у [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (дашборд історії книги), `streamlit_bread/` і `dash_bread/` (покрокові інструкції), `nyc_taxi_dashboard/` (озеро даних на DuckDB).
+код дашбордів — у [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (дашборд історії книги), `dash_bread/` (покрокова інструкція), `nyc_taxi_dashboard/` (озеро даних на DuckDB). Дашборди на Streamlit — в окремих репозиторіях: [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) і [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard).
 
 ## З чого почати
 
