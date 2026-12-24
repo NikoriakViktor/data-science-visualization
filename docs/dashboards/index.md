@@ -13,10 +13,12 @@
 
 Дашборди на Streamlit живуть в окремих репозиторіях. Кожен має дані, тести й `requirements.txt`, тож його можна клонувати, запустити або розмістити в хмарі без решти книги:
 
-| Дашборд | Дані | Розділ | Код |
-|---|---|---|---|
-| **Хліб по областях** | ціни WFP, 24 області | [Streamlit крок за кроком](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
-| **Bistro Analytics** | 244 чеки ресторану | [Streamlit від нуля](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
+У кожному розділі видно весь шлях: чиє питання, перша спроба й де вона зламалась, код, як він працює, чому зроблено саме так і яким інструментом.
+
+| Дашборд | Для кого Анна його робить | Дані | Розділ | Код |
+|---|---|---|---|---|
+| **Хліб по областях** | Марта Петрівна, керівниця фонду: куди везти хліб першим | ціни WFP, 24 області | [Streamlit крок за кроком](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
+| **Bistro Analytics** | Ірина, власниця кафе «Смачно»: скільки приносить субота | 244 чеки ресторану | [Streamlit від нуля](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
 
 ## Чим вони відрізняються
 
