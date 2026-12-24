@@ -3145,16 +3145,16 @@
 
 
 <h1 id="dash-і-plotly-дашборд-для-марти-петрівни-крок-за-кроком">Dash і Plotly: дашборд для Марти Петрівни крок за кроком<a class="headerlink" href="#dash-і-plotly-дашборд-для-марти-петрівни-крок-за-кроком" title="Permanent link">&para;</a></h1>
-<p>У ноутбуках Ліна вже знайшла відповіді: як дорожчали продукти, де злам 2022 року, наскільки ціни ходять за курсом. На цій сторінці ми перетворимо ці відповіді на <strong>вебзастосунок</strong>: від порожньої теки до дашборду з фільтрами, KPI, вкладками, двома сторінками, тестами й деплоєм. Дані ті самі — ціни WFP і курс FAO з теки <code>data/</code>.</p>
+<p>У ноутбуках Анна вже знайшла відповіді: як дорожчали продукти, де злам 2022 року, наскільки ціни ходять за курсом. На цій сторінці ми перетворимо ці відповіді на <strong>вебзастосунок</strong>: від порожньої теки до дашборду з фільтрами, KPI, вкладками, двома сторінками, тестами й деплоєм. Дані ті самі — ціни WFP і курс FAO з теки <code>data/</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · один екран для Марти Петрівни</p>
 <p>Марта Петрівна не відкриватиме ноутбуки. Перед рейсом вона хоче глянути на <strong>один екран</strong> і за хвилину зрозуміти три речі: скільки зараз коштує хліб і як швидко дорожчає; <strong>де він найдорожчий</strong>, тобто куди везти хліб першим; і чи правий Тарас, що «це все курс долара». А якщо цікаво — самій обрати інший товар, наприклад молоко чи олію.</p>
-<p>Ліна збирає такий екран на <strong>Dash</strong>: інтерфейс описується Python-об'єктами, графіки малює <strong>Plotly</strong>, а на дії користувача відповідають <strong>callbacks</strong> — звичайні Python-функції.</p>
+<p>Анна збирає такий екран на <strong>Dash</strong>: інтерфейс описується Python-об'єктами, графіки малює <strong>Plotly</strong>, а на дії користувача відповідають <strong>callbacks</strong> — звичайні Python-функції.</p>
 </div>
 <blockquote>
 <p><strong>Головне питання розділу</strong> (питає Марта Петрівна, а Тарас додає своє): «Куди везти хліб першим — де він найдорожчий і як швидко дорожчає? І чи правда, що це все через курс долара, як каже Тарас?»</p>
 </blockquote>
-<p>Ліна відповідає не одразу. На кожному кроці нижче є одне питання — від Марти Петрівни, від Тараса або її власне, — і лише потім код, який на нього відповідає.</p>
+<p>Анна відповідає не одразу. На кожному кроці нижче є одне питання — від Марти Петрівни, від Тараса або її власне, — і лише потім код, який на нього відповідає.</p>
 <p>Ось що вийде наприкінці (сторінка «Огляд» після того, як обрали молоко в літрах):</p>
 <p><img alt="Фінальний дашборд: меню товару «Молоко», одиниця L, чотири KPI-картки, вкладка «Динаміка цін» із сірими лініями ринків і помаранчевою медіаною" src="../img/dash_final_milk.png" /></p>
 <div class="admonition note">
@@ -3367,7 +3367,7 @@
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    └── Dockerfile
 </code></pre></div>
 <h2 id="step-1">Крок 1. Перший застосунок<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h2>
-<p>Ліна питає себе: «Що найменше має з'явитися в браузері, щоб я знала, що Dash і оточення працюють?» Відповідь — один заголовок.</p>
+<p>Анна питає себе: «Що найменше має з'явитися в браузері, щоб я знала, що Dash і оточення працюють?» Відповідь — один заголовок.</p>
 <p>Найменший Dash-застосунок — три рядки: створити <code>Dash</code>, покласти щось у <code>app.layout</code> і запустити сервер. <code>Dash(__name__)</code> — це Flask-сервер плюс React-сторінка в браузері; <code>__name__</code> підказує Dash, де шукати теку <code>assets/</code> (крок 8).</p>
 <div class="highlight"><span class="filename">step_01_hello.py</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sd">"""Крок 1. Найменший Dash-застосунок: один заголовок у браузері."""</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dash</span><span class="p">,</span> <span class="n">html</span>
@@ -3396,7 +3396,7 @@
 <p>Пиши <code>app.run(...)</code>. Параметри ті самі: <code>debug</code>, <code>port</code>, <code>host</code>.</p>
 </div>
 <h2 id="step-2">Крок 2. Layout: дерево компонентів<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h2>
-<p>Наступне питання Ліни: «Як callback потім знайде саме це меню і саме цей графік, якщо на сторінці їх буде кілька?»</p>
+<p>Наступне питання Анни: «Як callback потім знайде саме це меню і саме цей графік, якщо на сторінці їх буде кілька?»</p>
 <p><code>app.layout</code> — це <strong>дерево</strong> Python-об'єктів. Модуль <code>html</code> дає звичайні HTML-теги (<code>html.Div</code>, <code>html.H1</code>, <code>html.P</code>, <code>html.Label</code>), модуль <code>dcc</code> (Dash Core Components) — інтерактивні елементи: меню, слайдери, графіки. Вкладеність задає <code>children</code>: перший аргумент <code>html.Div([...])</code> — це його <code>children</code>.</p>
 <p>Кожен компонент, з яким потім працюватиме callback, отримує <strong><code>id</code></strong> — за ним Dash знайде, що читати і куди писати.</p>
 <div class="highlight"><span class="filename">step_02_layout.py</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="sd">"""Крок 2. Layout — дерево компонентів: html.* для розмітки, dcc.* для інтерактиву."""</span>
@@ -3557,7 +3557,7 @@
 <h2 id="step-4">Крок 4. Графік Plotly у <code>dcc.Graph</code><a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h2>
 <p><code>dcc.Graph</code> показує фігуру Plotly — об'єкт <code>plotly.graph_objects.Figure</code>. Найшвидше її отримати через <strong>Plotly Express</strong> (<code>px.line</code>, <code>px.bar</code>): одна функція — готовий графік із hover і zoom. Але графік «з коробки» — дослідницький: блакитна лінія на сірому тлі, підписи осей <code>date</code> і <code>price</code>, заголовок-опис. Для Марти Петрівни його треба довести до пояснювального, за тими самими <a href="../../intro_pandas/#swd">принципами SWD</a>, що й у ноутбуці 2.</p>
 <p>Спершу дві функції <code>data.py</code>, на яких стоїть увесь дашборд: ціни одного товару в одній одиниці і медіана по ринках на кожну дату. Медіана, а не середнє: один ринок із дивною ціною (на кроці 5 побачимо такий для цукру у 2022 році) її майже не зсуває.</p>
-<p><strong>Наївна спроба.</strong> Спершу Ліна рахувала середнє, бо воно перше спадає на думку. Тарас, який сам збирає ці ціни, питає: «А якщо один ринок надіслав дивну ціну — твоє середнє це помітить?» Ліна перевіряє на цукрі у квітні 2022:</p>
+<p><strong>Наївна спроба.</strong> Спершу Анна рахувала середнє, бо воно перше спадає на думку. Тарас, який сам збирає ці ціни, питає: «А якщо один ринок надіслав дивну ціну — твоє середнє це помітить?» Анна перевіряє на цукрі у квітні 2022:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">sugar</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">select_prices</span><span class="p">(</span><span class="s2">"Sugar"</span><span class="p">,</span> <span class="s2">"KG"</span><span class="p">)</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">april</span> <span class="o">=</span> <span class="n">sugar</span><span class="p">[</span><span class="n">sugar</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2022-04-15"</span><span class="p">][</span><span class="s2">"price"</span><span class="p">]</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ринків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">april</span><span class="p">)</span><span class="si">}</span><span class="s2">, середнє: </span><span class="si">{</span><span class="n">april</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, медіана: </span><span class="si">{</span><span class="n">april</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, максимум: </span><span class="si">{</span><span class="n">april</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -3729,7 +3729,7 @@
 <p>Більше про налаштування фігур: <a href="https://plotly.com/python/styling-plotly-express/">Plotly — Styling Plotly Express</a>, <a href="https://plotly.com/python/hover-text-and-formatting/">hover text</a>, <a href="https://plotly.com/python/text-and-annotations/">text and annotations</a>.</p>
 <h2 id="step-5">Крок 5. Перший callback<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h2>
 <p>Якщо запис <code>@app.callback(...)</code> ще не очевидний, повтори <a href="https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/">декоратори як архітектурний інструмент</a>. Тут декоратор реєструє залежності між компонентами, а Python-функція обчислює результат.</p>
-<p>Марта Петрівна питає: «Я обрала цукор, а графік досі про хліб. Він сам не зміниться?» Ліна ставить питання точніше: «Як сказати Dash: коли змінилося <em>це</em> меню, перерахуй <em>той</em> графік?»</p>
+<p>Марта Петрівна питає: «Я обрала цукор, а графік досі про хліб. Він сам не зміниться?» Анна ставить питання точніше: «Як сказати Dash: коли змінилося <em>це</em> меню, перерахуй <em>той</em> графік?»</p>
 <p><strong>Callback</strong> — функція, яку Dash викликає, коли змінюється властивість компонента. Декоратор описує зв'язок: <code>Input("commodity", "value")</code> — слухати властивість <code>value</code> меню <code>commodity</code>, <code>Output("trend", "figure")</code> — результат функції покласти у властивість <code>figure</code> графіка <code>trend</code>. Значення <code>Input</code> приходять у функцію <strong>як аргументи в тому самому порядку</strong>, що й у декораторі.</p>
 <div class="highlight"><span class="filename">step_05_callback.py</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="sd">"""Крок 5. Перший callback: обрав товар у меню → графік перемалювався."""</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dash</span><span class="p">,</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">dcc</span><span class="p">,</span> <span class="n">html</span>
@@ -3802,7 +3802,7 @@
 <p>Без <code>debug=True</code> графік просто мовчки не оновлюється — тому під час розробки завжди запускай з <code>debug=True</code>.</p>
 </div>
 <h2 id="step-6">Крок 6. Кілька входів, State і кнопка<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h2>
-<p>Марта Петрівна хоче подивитись лише «воєнні» роки. Додаємо <code>dcc.RangeSlider</code> з роками. Ліна питає себе: «Якщо слайдер стане <code>Input</code>, скільки разів перерахується графік, поки Марта Петрівна тягне повзунок з 2014 до 2022?» Відповідь — на кожен проміжний рік, вісім перерахунків замість одного. Тому:</p>
+<p>Марта Петрівна хоче подивитись лише «воєнні» роки. Додаємо <code>dcc.RangeSlider</code> з роками. Анна питає себе: «Якщо слайдер стане <code>Input</code>, скільки разів перерахується графік, поки Марта Петрівна тягне повзунок з 2014 до 2022?» Відповідь — на кожен проміжний рік, вісім перерахунків замість одного. Тому:</p>
 <ul>
 <li><strong><code>Input("show", "n_clicks")</code></strong> — тригер: callback спрацьовує лише від натискання кнопки (<code>n_clicks</code> — лічильник натискань);</li>
 <li><strong><code>State("commodity", "value")</code>, <code>State("years", "value")</code></strong> — значення читаються в момент виклику, але їхня зміна <strong>не</strong> запускає callback;</li>
@@ -3878,7 +3878,7 @@
 <p><code>raise PreventUpdate</code> скасовує <strong>весь</strong> callback: жоден <code>Output</code> не зміниться. Якщо треба оновити лише частину виходів — поверни <code>dash.no_update</code> на місці тих, які лишаються як були.</p>
 </div>
 <h2 id="step-7">Крок 7. Ланцюжок callbacks<a class="headerlink" href="#step-7" title="Permanent link">&para;</a></h2>
-<p>Марта Петрівна обирає молоко і дивується: «Чому графік починається з 2018 року? Молоко ж продавали й раніше». Ліна дивиться в дані і питає себе: «У чому вимірювали молоко до 2018 року?»</p>
+<p>Марта Петрівна обирає молоко і дивується: «Чому графік починається з 2018 року? Молоко ж продавали й раніше». Анна дивиться в дані і питає себе: «У чому вимірювали молоко до 2018 року?»</p>
 <p>У молока й сметани ціни є у двох одиницях: до 2017 року — за літр (<code>L</code>), з 2018 — за кілограм (<code>KG</code>). Змішати їх в одному графіку — та сама помилка, що й з хлібом у <a href="../../intro_pandas/#national-average-після-2017-року">розділі про National Average</a>. Тому додаємо меню одиниць, і його варіанти залежать від обраного товару:</p>
 <div class="highlight"><span class="filename">data.py — одиниці товару</span><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">units_for</span><span class="p">(</span><span class="n">commodity</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="sd">"""Одиниці, в яких є ціни цього товару (у молока й сметани їх дві)."""</span>
@@ -3988,7 +3988,7 @@
 <p><img alt="Крок 7: обрано «Молоко», розкрите меню одиниць із варіантами KG і L; графік молока в KG з 2018 року" src="../img/dash_step_07_chain.png" /></p>
 <p><code>State("unit", "value")</code> в <code>update_units</code> потрібен, щоб не скидати одиницю без потреби: обрав молоко в <code>L</code>, перейшов на сметану — лишаєшся в <code>L</code>, бо вона там теж є.</p>
 <h2 id="step-8">Крок 8. KPI-картки і стилі<a class="headerlink" href="#step-8" title="Permanent link">&para;</a></h2>
-<p>Марта Петрівна дивиться на лінії і каже: «Гарно, але скільки хліб коштує <em>зараз</em>? Мені на нараду треба число». Ліна питає себе: «Які чотири числа Марта Петрівна прочитає за п'ять секунд — і чи можна порахувати їх з тієї самої вибірки, що й графік?»</p>
+<p>Марта Петрівна дивиться на лінії і каже: «Гарно, але скільки хліб коштує <em>зараз</em>? Мені на нараду треба число». Анна питає себе: «Які чотири числа Марта Петрівна прочитає за п'ять секунд — і чи можна порахувати їх з тієї самої вибірки, що й графік?»</p>
 <p>Марті Петрівні потрібні <strong>числа</strong>, а не лише лінії: скільки коштує зараз, скільки додав рік, де найдорожче. Рахуємо їх у <code>data.py</code> — звичайна функція pandas, без Dash:</p>
 <div class="highlight"><span class="filename">data.py — KPI</span><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">latest_by_market</span><span class="p">(</span><span class="n">prices</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="sd">"""Ціни на останню дату, від найдешевшого ринку до найдорожчого."""</span>
@@ -4258,7 +4258,7 @@
 <p>Найпростіше — як у кроці 9: один callback-«записувач» з кількома <code>Input</code>, а хто саме його запустив, за потреби видно з <code>dash.ctx.triggered_id</code>.</p>
 </div>
 <h2 id="step-10">Крок 10. Кілька сторінок<a class="headerlink" href="#step-10" title="Permanent link">&para;</a></h2>
-<p>Питання Тараса — «це все курс?» — заслуговує окремого екрана. Ліна питає себе: «Як порівняти ціну в гривнях за кілограм і курс у гривнях за долар, якщо в них різні одиниці й різні масштаби?» Звідси ідея індексу нижче. Dash уміє кілька сторінок «з коробки»: <code>Dash(__name__, use_pages=True)</code> імпортує всі модулі з теки <code>pages/</code>, а кожен модуль реєструє себе через <code>dash.register_page</code>. Застосунок стає таким:</p>
+<p>Питання Тараса — «це все курс?» — заслуговує окремого екрана. Анна питає себе: «Як порівняти ціну в гривнях за кілограм і курс у гривнях за долар, якщо в них різні одиниці й різні масштаби?» Звідси ідея індексу нижче. Dash уміє кілька сторінок «з коробки»: <code>Dash(__name__, use_pages=True)</code> імпортує всі модулі з теки <code>pages/</code>, а кожен модуль реєструє себе через <code>dash.register_page</code>. Застосунок стає таким:</p>
 <div class="highlight"><span class="filename">app.py</span><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="sd">"""Фінальний дашборд «Хлібний кошик»: дві сторінки, спільний вибір товару в dcc.Store.</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="sd">Запуск для розробки:   python app.py              → http://127.0.0.1:8050</span>
@@ -4431,7 +4431,7 @@
 <p>У <code>exchange-rates_ukr.csv</code> дві серії FAO (<code>Local currency units per USD</code> і <code>Standard local currency units per USD</code>) і річні рядки <code>Annual value</code>, у яких <code>StartDate</code> — 1 січня, як у січневого рядка. Без фільтра за <code>Element</code> і <code>Months</code> 33 місяці трапляються у файлі двічі або тричі (63 зайві рядки), і <code>merge</code> за місяцем роздуває таблицю — на графіку з'являються стрибки-«пилки» в січні. Ми перевірили на хлібі: наївний <code>merge</code> медіанних цін із сирим файлом курсу дає <strong>100 рядків замість 86</strong> — 14 місяців хліба мовчки задвоїлись, без жодної помилки. Тому <code>load_rates()</code> відкидає і другу серію, і <code>Annual value</code>, а тест <code>test_rates_have_one_row_per_month</code> стежить, щоб так і лишалось.</p>
 </div>
 <h2 id="step-11">Крок 11. Тести<a class="headerlink" href="#step-11" title="Permanent link">&para;</a></h2>
-<p>Тарас питає: «Ти щойно змінила <code>data.py</code>. Як ти знаєш, що сторінка "Ціни і курс" досі показує 86 місяців, — знову відкриваєш браузер і клацаєш?» Ліна питає себе: «А чи потрібен браузер, щоб перевірити callback?»</p>
+<p>Тарас питає: «Ти щойно змінила <code>data.py</code>. Як ти знаєш, що сторінка "Ціни і курс" досі показує 86 місяців, — знову відкриваєш браузер і клацаєш?» Анна питає себе: «А чи потрібен браузер, щоб перевірити callback?»</p>
 <p>Callback — звичайна Python-функція: декоратор Dash реєструє її, але викликати її можна напряму, з будь-якими аргументами. Тому більшість тестів — без браузера й сервера:</p>
 <div class="highlight"><span class="filename">tests/test_callbacks.py</span><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="sd">"""Callbacks — це звичайні функції: викликаємо їх напряму, без браузера."""</span>
 <a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
@@ -4581,7 +4581,7 @@
 <p>Помічник <code>dash_duo.select_dcc_dropdown("#commodity", value="Молоко")</code> клікає варіант у розкритому меню. У меню з 33 товарів «Молоко» нижче видимої частини, і Selenium падає з <code>ElementClickInterceptedException: element click intercepted</code>. Тому тест спершу вводить назву в поле пошуку меню (<code>.dash-dropdown-search</code>) і клікає єдиний варіант, що лишився.</p>
 </div>
 <h2 id="step-12">Крок 12. Деплой<a class="headerlink" href="#step-12" title="Permanent link">&para;</a></h2>
-<p>Марта Петрівна питає: «А можна посилання, щоб я відкрила це з телефона перед рейсом?» Ліна питає себе: «Чим сервер, що працює в мене в терміналі, відрізняється від сервера, якому можна довірити інтернет?»</p>
+<p>Марта Петрівна питає: «А можна посилання, щоб я відкрила це з телефона перед рейсом?» Анна питає себе: «Чим сервер, що працює в мене в терміналі, відрізняється від сервера, якому можна довірити інтернет?»</p>
 <p><code>python app.py</code> — сервер для розробки: один процес, <code>debug=True</code>, не для інтернету. На сервері Dash запускають через <strong>gunicorn</strong> — WSGI-сервер із кількома процесами-воркерами. Йому потрібен Flask-об'єкт, тому в <code>app.py</code> є рядок <code>server = app.server</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>gunicorn<span class="w"> </span>app:server<span class="w"> </span>--bind<span class="w"> </span><span class="m">0</span>.0.0.0:8050<span class="w"> </span>--workers<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
@@ -4823,7 +4823,7 @@
 <summary>Відповідь</summary>
 <p>Сервер Dash один на всіх. Глобальна змінна спільна для всіх користувачів і всіх воркерів gunicorn: Тарас обрав би олію — і в Марти Петрівни теж стала б олія. А з кількома воркерами gunicorn у кожного процесу своя копія змінної, тож відповідь залежала б ще й від того, який процес прийняв запит. <code>dcc.Store</code> тримає вибір у браузері кожного користувача і надсилає його з кожним запитом.</p>
 </details>
-<p><strong>4. Ліна сама себе:</strong> «Чому <code>update_trend</code> спрацював, хоча одиниця лишилась <code>KG</code>?»</p>
+<p><strong>4. Анна сама себе:</strong> «Чому <code>update_trend</code> спрацював, хоча одиниця лишилась <code>KG</code>?»</p>
 <details class="success">
 <summary>Відповідь</summary>
 <p>Dash не порівнює старе й нове значення: якщо callback <strong>записав</strong> <code>unit.value</code>, усі, хто від нього залежить, запускаються. У браузері на зміну «Цукор» → «Рис» — два запити, і заголовок змінився на рис. Тому ланцюжок і працює: графік завжди отримує свіжий товар, навіть коли одиниця та сама.</p>

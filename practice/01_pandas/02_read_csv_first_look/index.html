@@ -3418,7 +3418,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
-<p><code>usecols</code> — лише потрібні колонки, <code>parse_dates</code> — дати одразу як <code>datetime64</code>. Після завантаження Ліна дописує середнє по країні, як у розділі, і дивиться на таблицю.</p>
+<p><code>usecols</code> — лише потрібні колонки, <code>parse_dates</code> — дати одразу як <code>datetime64</code>. Після завантаження Анна дописує середнє по країні, як у розділі, і дивиться на таблицю.</p>
 </div>
 </div>
 </div>
@@ -3562,7 +3562,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="1">Завдання 1. Скільки всього колонок у файлі<a class="anchor-link headerlink" href="#1">¶</a></h3>
-<p>Ліна завантажила 8 колонок. Скільки їх у самому файлі? Прочитай кілька рядків без <code>usecols</code> (<code>nrows=</code>) і запиши кількість колонок у <code>n_cols</code> (<code>int</code>).</p>
+<p>Анна завантажила 8 колонок. Скільки їх у самому файлі? Прочитай кілька рядків без <code>usecols</code> (<code>nrows=</code>) і запиши кількість колонок у <code>n_cols</code> (<code>int</code>).</p>
 </div>
 </div>
 </div>
@@ -3598,7 +3598,7 @@ Name: price, dtype: float64</pre>
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n_cols</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)),</span> <span class="s2">"n_cols має бути цілим числом"</span>
 <span class="k">assert</span> <span class="n">n_cols</span> <span class="o">==</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">FOOD_CSV</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"порахуй колонки повного файлу"</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Правильно: у файлі"</span><span class="p">,</span> <span class="n">n_cols</span><span class="p">,</span> <span class="s2">"колонок, Ліна взяла"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">FOOD_COLS</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Правильно: у файлі"</span><span class="p">,</span> <span class="n">n_cols</span><span class="p">,</span> <span class="s2">"колонок, Анна взяла"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">FOOD_COLS</span><span class="p">))</span>
 </code></pre></div>
 </div>
 </div>

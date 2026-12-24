@@ -3678,7 +3678,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="1-pandas-sql">Завдання 1. З pandas у SQL<a class="anchor-link headerlink" href="#1-pandas-sql">¶</a></h3>
-<p>Ліна має старий pandas-код: доставлені замовлення за типом транспорту кур'єра.</p>
+<p>Анна має старий pandas-код: доставлені замовлення за типом транспорту кур'єра.</p>
 <div class="highlight"><pre><span></span><span class="n">done</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"delivered"</span><span class="p">]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"driver_id"</span><span class="p">)</span>
 <span class="p">(</span><span class="n">done</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"vehicle"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">orders</span><span class="o">=</span><span class="p">(</span><span class="s2">"order_id"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span> <span class="n">avg_check</span><span class="o">=</span><span class="p">(</span><span class="s2">"total"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">))</span>
  <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
@@ -3838,7 +3838,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="3-register">Завдання 3. Окреме з'єднання і register<a class="anchor-link headerlink" href="#3-register">¶</a></h3>
-<p>Ліна відкриває окрему базу <code>con = duckdb.connect()</code> і хоче, щоб таблиця замовлень там звалася <code>smachno_orders</code>. Зареєструй DataFrame <code>orders</code> під цим ім'ям і порахуй у <code>con</code> кількість доставлених замовлень: <code>n_delivered</code> (<code>int</code>).</p>
+<p>Анна відкриває окрему базу <code>con = duckdb.connect()</code> і хоче, щоб таблиця замовлень там звалася <code>smachno_orders</code>. Зареєструй DataFrame <code>orders</code> під цим ім'ям і порахуй у <code>con</code> кількість доставлених замовлень: <code>n_delivered</code> (<code>int</code>).</p>
 </div>
 </div>
 </div>
