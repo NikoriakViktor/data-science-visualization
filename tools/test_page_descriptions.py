@@ -16,7 +16,7 @@ SAMPLE = '''<!doctype html><html lang="uk"><head>
 <meta name="twitter:title" content="Old">
 <meta name="twitter:description" content="Old">
 <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/">
-</head><body><article><h1>Історія Ліни</h1><p>Текст книги.</p>
+</head><body><article><h1>Історія Анни</h1><p>Текст книги.</p>
 <svg><title>Keep this title</title></svg></article></body></html>'''
 
 
@@ -57,7 +57,7 @@ class SEOMetadataTests(unittest.TestCase):
             for route, meta in manifest.items():
                 page = site / route / "index.html"
                 self.assertIn("<title>", page.read_text(encoding="utf-8"))
-                self.assertIn("Історія Ліни", page.read_text(encoding="utf-8"))
+                self.assertIn("Історія Анни", page.read_text(encoding="utf-8"))
 
     def test_stale_route_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
