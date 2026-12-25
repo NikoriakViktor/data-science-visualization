@@ -304,7 +304,7 @@ DataFrame (3, 3)
 
 ### База у файлі і CREATE TABLE AS
 
-`duckdb.connect("шлях.duckdb")` відкриває або створює базу в одному файлі; таблиці переживають перезапуск. `CREATE TABLE … AS SELECT` (CTAS) створює таблицю одразу з даними, а типи бере з DataFrame. Гроші в DataFrame — `float`, тому в базі підмінимо їх точним `DECIMAL(10, 2)` (як `numeric` в уроці 30): `SELECT * REPLACE (вираз AS стовпець)` бере всі стовпці, але один замінює.
+`duckdb.connect("шлях.duckdb")` відкриває або створює базу в одному файлі; таблиці переживають перезапуск. `CREATE TABLE … AS SELECT` (CTAS) створює таблицю одразу з даними, а типи бере з DataFrame. Гроші в DataFrame — `float`, тому в базі підмінимо їх точним `DECIMAL(10, 2)` (як `numeric` у PostgreSQL): `SELECT * REPLACE (вираз AS стовпець)` бере всі стовпці, але один замінює.
 
 ```python
 DB_PATH = LAB / "smachno.duckdb"
@@ -1485,7 +1485,7 @@ status                      str
 
 ### Тест для перетворення
 
-Чисту функцію перевіряємо **маленьким** DataFrame, де відомий кожен рядок, — як в уроці 26:
+Чисту функцію перевіряємо **маленьким** DataFrame, де відомий кожен рядок:
 
 ```python title="tests/test_transform.py"
 import pandas as pd
