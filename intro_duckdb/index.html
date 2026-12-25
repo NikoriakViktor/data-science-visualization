@@ -81,6 +81,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="DuckDB і Data Lake: OLAP, Parquet, SQL та патерни — Viktor Nikoriak">
 <meta property="og:description" content="Огляд архітектури аналітики з DuckDB: OLTP проти OLAP, віконні функції, Pandas, формати даних, зберігання історії та вітрини.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/intro_duckdb/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2209,7 +2210,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2225,6 +2225,8 @@
 
 
 <h1 id="duckdb-і-data-lake-патерни-зберігання-та-аналізу-даних">DuckDB і data lake: патерни зберігання та аналізу даних<a class="headerlink" href="#duckdb-і-data-lake-патерни-зберігання-та-аналізу-даних" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+
 <p><a href="../05_duckdb_data_lake/">Розділ 5</a> позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий шлях одним оглядом, з боку партнера фонду, служби «Смачно»: порівняльні таблиці, підсумок і самоперевірка, щоб закріпити розділ. Нового коду тут немає — усі приклади й результати з ноутбука розділу 5.</p>
 <p>Диспетчерська «Смачно + Таксі» вже має <strong>PostgreSQL</strong> — для замовлень, що відбуваються просто зараз, і <strong>Redis</strong> — для кешу, лічильників і черг. Але власниця питає вже інше:</p>
 <ul>
