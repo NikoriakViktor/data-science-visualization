@@ -2404,7 +2404,7 @@
 
 <h1 id="довідник-streamlit--веб-інтерфейс-на-python">Довідник: Streamlit — веб-інтерфейс на Python<a class="headerlink" href="#довідник-streamlit--веб-інтерфейс-на-python" title="Permanent link">&para;</a></h1>
 <p>Streamlit перетворює звичайний Python-скрипт на веб-сторінку: фільтри, кнопки, таблиці, графіки. Без HTML, CSS і JavaScript. Ти пишеш <code>st.slider(...)</code>, а в браузері з'являється повзунок, і його значення одразу повертається у твою змінну.</p>
-<p>На Streamlit зроблені інтерфейси кількох навчальних проєктів:</p>
+<p>На Streamlit зроблені інтерфейси кількох проєктів цієї книги та сусідніх:</p>
 <table>
 <thead>
 <tr>
@@ -2420,29 +2420,29 @@
 <td>фільтри в бічній панелі, <code>session_state</code>, <code>cache_data</code>, KPI, графіки Plotly</td>
 </tr>
 <tr>
-<td>Практичні лабораторії</td>
-<td><code>taxi_lab</code></td>
+<td>Дашборд для фонду</td>
+<td><a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a> — «Хліб по областях»</td>
+<td>кілька сторінок, спільні фільтри, вивантаження CSV, тести через <code>AppTest</code></td>
+</tr>
+<tr>
+<td>Алгоритми</td>
+<td><a href="https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_big_o"><code>taxi_big_o</code></a>, <a href="https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_search"><code>taxi_search</code></a>, <a href="https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_hashing"><code>taxi_hashing</code></a></td>
 <td>вкладки, прогрес довгих дослідів, порівняння алгоритмів</td>
 </tr>
 <tr>
 <td>Модулі</td>
-<td><code>calculator_project/streamlit_calculator.py</code></td>
+<td><a href="https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/calculator"><code>streamlit_calculator.py</code></a></td>
 <td>той самий модуль-калькулятор з новим інтерфейсом</td>
 </tr>
 <tr>
 <td>REST API</td>
-<td><code>weather_map</code></td>
+<td><a href="https://github.com/NikoriakViktor/news_hub/tree/main/examples/meteo_api/weather_map"><code>weather_map</code></a></td>
 <td>інтерфейс — лише клієнт API, карта погоди</td>
 </tr>
 <tr>
 <td>FastAPI</td>
-<td><code>fastapi_demo/streamlit_demo.py</code></td>
+<td><a href="https://github.com/NikoriakViktor/news_hub/tree/main/examples/fastapi_demo"><code>fastapi_demo/streamlit_demo.py</code></a></td>
 <td>Streamlit ходить у власний FastAPI</td>
-</tr>
-<tr>
-<td>AI-інструменти</td>
-<td><code>depression_dashboard</code></td>
-<td>багатосторінковий застосунок, тести через <code>AppTest</code></td>
 </tr>
 </tbody>
 </table>
@@ -2574,7 +2574,7 @@
 <li>Віджет повертає <strong>поточне</strong> значення: <code>st.slider(...)</code> — число на повзунку зараз, <code>st.button(...)</code> — <code>True</code> лише в запуску після кліку.</li>
 <li>Через це дорогі операції (читання файлу, запит до API) виконувались би на кожен клік. Від цього рятує <a href="#cache">кеш</a>.</li>
 </ul>
-<p>Модель перезапуску — водночас і найсильніша сторона Streamlit: інтерфейс описано як звичайний скрипт згори донизу, без обробників подій. В уроці 8 саме тому весь дашборд — одна «рамка» навколо одного виклику:</p>
+<p>Модель перезапуску — водночас і найсильніша сторона Streamlit: інтерфейс описано як звичайний скрипт згори донизу, без обробників подій. У Bistro Analytics саме тому весь дашборд — одна «рамка» навколо одного виклику:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">run_pipeline</span><span class="p">(</span><span class="n">ALL_ORDERS</span><span class="p">,</span> <span class="n">days</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">smoker</span><span class="p">,</span> <span class="n">size_range</span><span class="p">,</span> <span class="n">bill_range</span><span class="p">,</span> <span class="n">sexes</span><span class="p">)</span>
 </code></pre></div>
 <p>Змінив фільтр → файл перезапустився → <code>run_pipeline</code> отримав нові аргументи → сторінку намальовано з новим результатом.</p>
@@ -2809,7 +2809,7 @@
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">st</span><span class="o">.</span><span class="n">sidebar</span><span class="o">.</span><span class="n">header</span><span class="p">(</span><span class="s2">"Фільтри"</span><span class="p">)</span>   <span class="c1"># 2) метод контейнера — для одного елемента</span>
 <a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">k1</span><span class="p">,</span> <span class="n">k2</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">k1</span><span class="o">.</span><span class="n">metric</span><span class="p">(</span><span class="s2">"Виручка"</span><span class="p">,</span> <span class="s2">"$4 827"</span><span class="p">)</span> <span class="c1"># так зроблено KPI в уроці 8</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">k1</span><span class="o">.</span><span class="n">metric</span><span class="p">(</span><span class="s2">"Виручка"</span><span class="p">,</span> <span class="s2">"$4 827"</span><span class="p">)</span> <span class="c1"># так зроблено KPI у Bistro Analytics</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2853,7 +2853,7 @@
 </tr>
 </tbody>
 </table>
-<p>Колонки можна вкладати одна в одну, але сітку легше читати як кілька рядів <code>st.columns</code> один під одним. Так зроблено три ряди графіків в уроці 8.</p>
+<p>Колонки можна вкладати одна в одну, але сітку легше читати як кілька рядів <code>st.columns</code> один під одним. Так зроблено три ряди графіків у Bistro Analytics.</p>
 <hr />
 <h3 id="data">6. Дані й графіки<a class="headerlink" href="#data" title="Permanent link">&para;</a></h3>
 <h4 id="таблиці">Таблиці<a class="headerlink" href="#таблиці" title="Permanent link">&para;</a></h4>
@@ -2869,7 +2869,7 @@
 <a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="n">st</span><span class="o">.</span><span class="n">dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">hide_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># інтерактивна: сортування, пошук, прокрутка</span>
 <a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="n">st</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>                            <span class="c1"># статична, вся одразу</span>
 </code></pre></div>
-<p><code>st.dataframe</code> приймає не лише <code>DataFrame</code>, а й список словників (так зроблено в уроці 8, без pandas), словник списків, NumPy-масив.</p>
+<p><code>st.dataframe</code> приймає не лише <code>DataFrame</code>, а й список словників (так зроблено у Bistro Analytics, без pandas), словник списків, NumPy-масив.</p>
 <p><strong>Формат колонок</strong> — <code>column_config</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
@@ -2950,7 +2950,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title"><code>use_container_width</code> застарів</p>
-<p>У старому коді (і поки що в уроці 8) трапляється <code>st.plotly_chart(fig, use_container_width=True)</code>. Streamlit 1.67 друкує:</p>
+<p>У старому коді трапляється <code>st.plotly_chart(fig, use_container_width=True)</code>. Streamlit 1.67 друкує:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Please replace `use_container_width` with `width`.
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
 </code></pre></div>
@@ -3000,7 +3000,7 @@
 <p><strong>2. Початкове значення задавай в одному місці.</strong> Якщо значення є і в <code>session_state</code>, і в <code>default=</code> / <code>value=</code>, перемагає <code>session_state</code>, а в терміналі з'являється попередження:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>The widget with key "days" was created with a default value but also had its value set via the Session State API.
 </code></pre></div>
-<p>Тому в уроці 8 усі початкові значення зібрано в словнику <code>DEFAULTS</code>, а віджети створюються без <code>default=</code>.</p>
+<p>Тому в Bistro Analytics усі початкові значення зібрано в словнику <code>DEFAULTS</code>, а віджети створюються без <code>default=</code>.</p>
 <h4 id="callbacks">Колбеки: <code>on_click</code> і <code>on_change</code><a class="headerlink" href="#callbacks" title="Permanent link">&para;</a></h4>
 <p>Колбек — функція, яку Streamlit викликає <strong>перед</strong> наступним перезапуском скрипту. Тому в колбеку можна змінювати значення віджетів. Кнопка «Скинути фільтри» з Bistro Analytics:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
@@ -3109,7 +3109,7 @@
 <tr>
 <td>Приклад</td>
 <td><code>cached_orders()</code> у Bistro Analytics</td>
-<td>клієнт API, модель у <code>depression_dashboard</code></td>
+<td>клієнт API, завантажена ML-модель</td>
 </tr>
 </tbody>
 </table>
@@ -3179,7 +3179,7 @@
     class W warning</code></pre>
 <hr />
 <h3 id="flow">9. Керування виконанням: <code>st.stop</code> і <code>st.rerun</code><a class="headerlink" href="#flow" title="Permanent link">&para;</a></h3>
-<p><code>st.stop()</code> — зупинити скрипт тут. Решта сторінки не малюється. Так в уроці 8 обробляється порожній результат фільтрів:</p>
+<p><code>st.stop()</code> — зупинити скрипт тут. Решта сторінки не малюється. Так у Bistro Analytics обробляється порожній результат фільтрів:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
 <a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>
 <a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="n">days</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">multiselect</span><span class="p">(</span><span class="s2">"День"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Fri"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="p">[])</span>
@@ -3371,7 +3371,7 @@
 <p><code>session_state</code> спільний для всіх сторінок однієї сесії: кошик, обраний на одній сторінці, видно на іншій.</p>
 <div class="admonition warning">
 <p class="admonition-title">Стара схема: папка <code>pages/</code></p>
-<p>Без <code>st.navigation</code> Streamlit сам робить меню з файлів у папці <code>pages/</code> поруч із головним файлом (<code>pages/1_catalog.py</code>, <code>pages/2_analyzer.py</code> — так у проєкті <code>ecommerce_analytics</code>). Пастка з <code>depression_dashboard</code>: будь-яка папка з назвою <code>pages/</code> поруч із точкою входу стає меню, навіть якщо там допоміжні модулі. Тому допоміжний код клади в <code>views/</code> чи <code>components/</code>, а сторінки описуй явно через <code>st.navigation</code>.</p>
+<p>Без <code>st.navigation</code> Streamlit сам робить меню з файлів у папці <code>pages/</code> поруч із головним файлом (<code>pages/1_catalog.py</code>, <code>pages/2_analyzer.py</code> — так у проєкті <code>ecommerce_analytics</code>). Пастка: будь-яка папка з назвою <code>pages/</code> поруч із точкою входу стає меню, навіть якщо там допоміжні модулі. Тому допоміжний код клади в <code>views/</code> чи <code>components/</code>, а сторінки описуй явно через <code>st.navigation</code>.</p>
 </div>
 <h4 id="параметри-в-адресі-stquery_params">Параметри в адресі: <code>st.query_params</code><a class="headerlink" href="#параметри-в-адресі-stquery_params" title="Permanent link">&para;</a></h4>
 <p><code>http://localhost:8501/?day=Sun</code> → <code>st.query_params["day"] == "Sun"</code>. Так можна поділитися посиланням на сторінку з уже обраним фільтром:</p>
@@ -3510,7 +3510,7 @@
 <p>Що це дає:</p>
 <ul>
 <li><strong>Тести без браузера.</strong> <code>pipeline.py</code> перевіряється звичайним <code>python test_pipeline.py</code> чи pytest.</li>
-<li><strong>Інший інтерфейс без переписування.</strong> Та сама логіка працює в ноутбуці, Telegram-боті, FastAPI. В уроці 33 Streamlit-карта — лише один із клієнтів Meteo API.</li>
+<li><strong>Інший інтерфейс без переписування.</strong> Та сама логіка працює в ноутбуці, Telegram-боті, FastAPI. Наприклад, <a href="https://github.com/NikoriakViktor/news_hub/tree/main/examples/meteo_api/weather_map">Streamlit-карта погоди</a> — лише один із клієнтів свого API.</li>
 <li><strong>Кеш на межі.</strong> <code>@st.cache_data</code> обгортає виклик логіки в <code>app.py</code> (<code>cached_orders()</code> → <code>load_orders()</code>), а сама логіка про Streamlit не знає.</li>
 </ul>
 <hr />

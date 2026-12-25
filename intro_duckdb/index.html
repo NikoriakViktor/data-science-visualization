@@ -2558,7 +2558,7 @@
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>усього замовлень: 329894
 </code></pre></div>
 <h3 id="база-у-файлі-і-create-table-as">База у файлі і CREATE TABLE AS<a class="headerlink" href="#база-у-файлі-і-create-table-as" title="Permanent link">&para;</a></h3>
-<p><code>duckdb.connect("шлях.duckdb")</code> відкриває або створює базу в одному файлі; таблиці переживають перезапуск. <code>CREATE TABLE … AS SELECT</code> (CTAS) створює таблицю одразу з даними, а типи бере з DataFrame. Гроші в DataFrame — <code>float</code>, тому в базі підмінимо їх точним <code>DECIMAL(10, 2)</code> (як <code>numeric</code> в уроці 30): <code>SELECT * REPLACE (вираз AS стовпець)</code> бере всі стовпці, але один замінює.</p>
+<p><code>duckdb.connect("шлях.duckdb")</code> відкриває або створює базу в одному файлі; таблиці переживають перезапуск. <code>CREATE TABLE … AS SELECT</code> (CTAS) створює таблицю одразу з даними, а типи бере з DataFrame. Гроші в DataFrame — <code>float</code>, тому в базі підмінимо їх точним <code>DECIMAL(10, 2)</code> (як <code>numeric</code> у PostgreSQL): <code>SELECT * REPLACE (вираз AS стовпець)</code> бере всі стовпці, але один замінює.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">DB_PATH</span> <span class="o">=</span> <span class="n">LAB</span> <span class="o">/</span> <span class="s2">"smachno.duckdb"</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
@@ -3744,7 +3744,7 @@
 </code></pre></div>
 <p>З 5135 сирих рядків — 5035 унікальних замовлень: 4955 чистих і 80 у карантин з причиною. <code>total</code> у pandas — <code>float64</code> (DuckDB так перетворює <code>DECIMAL</code> для pandas), тому під час запису в silver повернемо <code>DECIMAL(10, 2)</code>.</p>
 <h3 id="тест-для-перетворення">Тест для перетворення<a class="headerlink" href="#тест-для-перетворення" title="Permanent link">&para;</a></h3>
-<p>Чисту функцію перевіряємо <strong>маленьким</strong> DataFrame, де відомий кожен рядок, — як в уроці 26:</p>
+<p>Чисту функцію перевіряємо <strong>маленьким</strong> DataFrame, де відомий кожен рядок:</p>
 <div class="highlight"><span class="filename">tests/test_transform.py</span><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a>
 <a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_orders</span>
