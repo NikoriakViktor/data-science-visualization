@@ -2,16 +2,16 @@
 
 Streamlit перетворює звичайний Python-скрипт на веб-сторінку: фільтри, кнопки, таблиці, графіки. Без HTML, CSS і JavaScript. Ти пишеш `st.slider(...)`, а в браузері з'являється повзунок, і його значення одразу повертається у твою змінну.
 
-На Streamlit зроблені інтерфейси кількох навчальних проєктів:
+На Streamlit зроблені інтерфейси кількох проєктів цієї книги та сусідніх:
 
 | Тема | Застосунок | Що там видно зі Streamlit |
 |---|---|---|
 | Функції | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) — Bistro Analytics | фільтри в бічній панелі, `session_state`, `cache_data`, KPI, графіки Plotly |
-| Практичні лабораторії | `taxi_lab` | вкладки, прогрес довгих дослідів, порівняння алгоритмів |
-| Модулі | `calculator_project/streamlit_calculator.py` | той самий модуль-калькулятор з новим інтерфейсом |
-| REST API | `weather_map` | інтерфейс — лише клієнт API, карта погоди |
-| FastAPI | `fastapi_demo/streamlit_demo.py` | Streamlit ходить у власний FastAPI |
-| AI-інструменти | `depression_dashboard` | багатосторінковий застосунок, тести через `AppTest` |
+| Дашборд для фонду | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) — «Хліб по областях» | кілька сторінок, спільні фільтри, вивантаження CSV, тести через `AppTest` |
+| Алгоритми | [`taxi_big_o`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_big_o), [`taxi_search`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_search), [`taxi_hashing`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/taxi_hashing) | вкладки, прогрес довгих дослідів, порівняння алгоритмів |
+| Модулі | [`streamlit_calculator.py`](https://github.com/NikoriakViktor/python-fundamentals/tree/main/projects/calculator) | той самий модуль-калькулятор з новим інтерфейсом |
+| REST API | [`weather_map`](https://github.com/NikoriakViktor/news_hub/tree/main/examples/meteo_api/weather_map) | інтерфейс — лише клієнт API, карта погоди |
+| FastAPI | [`fastapi_demo/streamlit_demo.py`](https://github.com/NikoriakViktor/news_hub/tree/main/examples/fastapi_demo) | Streamlit ходить у власний FastAPI |
 
 Перша частина сторінки — **основа**, без якої не працює жоден застосунок: запуск, модель перезапуску, віджети, макет, стан і кеш. Друга — **поглиблення**: форми, фрагменти, діалоги, кілька сторінок, файли, чат, секрети, тести, деплой і [як Streamlit влаштований усередині](#internals). Читай друге, коли воно знадобиться. Якщо вчиш Streamlit з нуля — почни з [покрокового маршруту на прикладі Bistro Analytics](streamlit_zero_to_hero.md).
 
@@ -150,7 +150,7 @@ flowchart TD
 - Віджет повертає **поточне** значення: `st.slider(...)` — число на повзунку зараз, `st.button(...)` — `True` лише в запуску після кліку.
 - Через це дорогі операції (читання файлу, запит до API) виконувались би на кожен клік. Від цього рятує [кеш](#cache).
 
-Модель перезапуску — водночас і найсильніша сторона Streamlit: інтерфейс описано як звичайний скрипт згори донизу, без обробників подій. В уроці 8 саме тому весь дашборд — одна «рамка» навколо одного виклику:
+Модель перезапуску — водночас і найсильніша сторона Streamlit: інтерфейс описано як звичайний скрипт згори донизу, без обробників подій. У Bistro Analytics саме тому весь дашборд — одна «рамка» навколо одного виклику:
 
 ```python
 data = run_pipeline(ALL_ORDERS, days, times, smoker, size_range, bill_range, sexes)
@@ -352,7 +352,7 @@ with st.sidebar:            # 1) блок with — для кількох еле�
 
 st.sidebar.header("Фільтри")   # 2) метод контейнера — для одного елемента
 k1, k2 = st.columns(2)
-k1.metric("Виручка", "$4 827") # так зроблено KPI в уроці 8
+k1.metric("Виручка", "$4 827") # так зроблено KPI у Bistro Analytics
 ```
 
 | Контейнер | Що це |
@@ -366,7 +366,7 @@ k1.metric("Виручка", "$4 827") # так зроблено KPI в уроц�
 | `st.container(border=True)` | група елементів, рамка; `height=300` — з прокруткою |
 | `st.empty()` | місце для **одного** елемента, який можна замінювати ([приклад](#progress)) |
 
-Колонки можна вкладати одна в одну, але сітку легше читати як кілька рядів `st.columns` один під одним. Так зроблено три ряди графіків в уроці 8.
+Колонки можна вкладати одна в одну, але сітку легше читати як кілька рядів `st.columns` один під одним. Так зроблено три ряди графіків у Bistro Analytics.
 
 ---
 
@@ -388,7 +388,7 @@ st.dataframe(df, hide_index=True)       # інтерактивна: сортув
 st.table(df)                            # статична, вся одразу
 ```
 
-`st.dataframe` приймає не лише `DataFrame`, а й список словників (так зроблено в уроці 8, без pandas), словник списків, NumPy-масив.
+`st.dataframe` приймає не лише `DataFrame`, а й список словників (так зроблено у Bistro Analytics, без pandas), словник списків, NumPy-масив.
 
 **Формат колонок** — `column_config`:
 
@@ -468,7 +468,7 @@ st.plotly_chart(fig)
 | PyDeck (3D-карти) | `st.pydeck_chart(deck)` |
 
 !!! warning "`use_container_width` застарів"
-    У старому коді (і поки що в уроці 8) трапляється `st.plotly_chart(fig, use_container_width=True)`. Streamlit 1.67 друкує:
+    У старому коді трапляється `st.plotly_chart(fig, use_container_width=True)`. Streamlit 1.67 друкує:
 
     ```text
     Please replace `use_container_width` with `width`.
@@ -545,7 +545,7 @@ StreamlitWidgetAlreadyInstantiatedError: `st.session_state['name']` cannot be mo
 The widget with key "days" was created with a default value but also had its value set via the Session State API.
 ```
 
-Тому в уроці 8 усі початкові значення зібрано в словнику `DEFAULTS`, а віджети створюються без `default=`.
+Тому в Bistro Analytics усі початкові значення зібрано в словнику `DEFAULTS`, а віджети створюються без `default=`.
 
 #### Колбеки: `on_click` і `on_change` { #callbacks }
 
@@ -654,7 +654,7 @@ cache_resource той самий об'єкт: True
 | Для чого | **дані**: результат читання CSV, запиту до API, обчислень | **ресурси**: з'єднання з БД, клієнт API, ML-модель |
 | Що повертає | копію (результат серіалізується через pickle) | той самий об'єкт |
 | Змінив результат | кеш не постраждав | змінив для **всіх** користувачів |
-| Приклад | `cached_orders()` у Bistro Analytics | клієнт API, модель у `depression_dashboard` |
+| Приклад | `cached_orders()` у Bistro Analytics | клієнт API, завантажена ML-модель |
 
 Кеш прив'язаний до **аргументів**: `load_city("Київ")` і `load_city("Львів")` — два різні записи. Тому функція під кешем має залежати лише від своїх аргументів, як чиста функція.
 
@@ -708,7 +708,7 @@ flowchart TD
 
 ### 9. Керування виконанням: `st.stop` і `st.rerun` { #flow }
 
-`st.stop()` — зупинити скрипт тут. Решта сторінки не малюється. Так в уроці 8 обробляється порожній результат фільтрів:
+`st.stop()` — зупинити скрипт тут. Решта сторінки не малюється. Так у Bistro Analytics обробляється порожній результат фільтрів:
 
 ```python
 import streamlit as st
@@ -898,7 +898,7 @@ if st.button("До огляду"):
 `session_state` спільний для всіх сторінок однієї сесії: кошик, обраний на одній сторінці, видно на іншій.
 
 !!! warning "Стара схема: папка `pages/`"
-    Без `st.navigation` Streamlit сам робить меню з файлів у папці `pages/` поруч із головним файлом (`pages/1_catalog.py`, `pages/2_analyzer.py` — так у проєкті `ecommerce_analytics`). Пастка з `depression_dashboard`: будь-яка папка з назвою `pages/` поруч із точкою входу стає меню, навіть якщо там допоміжні модулі. Тому допоміжний код клади в `views/` чи `components/`, а сторінки описуй явно через `st.navigation`.
+    Без `st.navigation` Streamlit сам робить меню з файлів у папці `pages/` поруч із головним файлом (`pages/1_catalog.py`, `pages/2_analyzer.py` — так у проєкті `ecommerce_analytics`). Пастка: будь-яка папка з назвою `pages/` поруч із точкою входу стає меню, навіть якщо там допоміжні модулі. Тому допоміжний код клади в `views/` чи `components/`, а сторінки описуй явно через `st.navigation`.
 
 #### Параметри в адресі: `st.query_params`
 
@@ -1053,7 +1053,7 @@ flowchart LR
 Що це дає:
 
 - **Тести без браузера.** `pipeline.py` перевіряється звичайним `python test_pipeline.py` чи pytest.
-- **Інший інтерфейс без переписування.** Та сама логіка працює в ноутбуці, Telegram-боті, FastAPI. В уроці 33 Streamlit-карта — лише один із клієнтів Meteo API.
+- **Інший інтерфейс без переписування.** Та сама логіка працює в ноутбуці, Telegram-боті, FastAPI. Наприклад, [Streamlit-карта погоди](https://github.com/NikoriakViktor/news_hub/tree/main/examples/meteo_api/weather_map) — лише один із клієнтів свого API.
 - **Кеш на межі.** `@st.cache_data` обгортає виклик логіки в `app.py` (`cached_orders()` → `load_orders()`), а сама логіка про Streamlit не знає.
 
 ---
