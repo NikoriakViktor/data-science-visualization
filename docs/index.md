@@ -1,5 +1,7 @@
 # Data Science і візуалізація
 
+![Аналітика даних з Dash і pandas: діаграми, таблиця й дашборд](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
+
 **Data Science на Python українською: Pandas, DuckDB, Matplotlib, Streamlit і Dash**
 
 **Автор:** Viktor Nikoriak · **Видання:** 1.0 · **Python:** 3.12 · **Оновлено:** 18.12.2026
