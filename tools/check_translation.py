@@ -24,7 +24,7 @@ CYRILLIC = re.compile(r"[А-Яа-яІіЇїЄєҐґ]+")
 
 
 def blocks(text: str) -> list[tuple[str, str]]:
-    return [(m[3].split()[0] if m[3].split() else "", m[4]) for m in FENCE.finditer(text)]
+    return [(m[3].split()[0] if m[3].split() else "text", m[4]) for m in FENCE.finditer(text)]
 
 
 def shape(code: str) -> str:

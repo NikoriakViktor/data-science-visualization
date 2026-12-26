@@ -154,5 +154,21 @@
   "dashboards/": {
     "title": "Python Dashboards: Streamlit or Dash?",
     "description": "How Streamlit and Dash differ, how to choose between them, and step-by-step guides to two dashboards on real data."
+  },
+  "01_pandas_foundation/": {
+    "title": "pandas Tutorial: Series, DataFrame, CSV, groupby and merge",
+    "description": "Learn pandas on real Ukrainian food prices: Series and DataFrame, read_csv, data types, filters, groupby, dates and merge."
+  },
+  "02_matplotlib/": {
+    "title": "Matplotlib Tutorial: Figure, Axes and Subplots on Real Data",
+    "description": "Line plots, bar charts, histograms and subplots in Matplotlib, each one drawn to answer a question about real food prices."
+  },
+  "03_seaborn_plotly/": {
+    "title": "Seaborn and Plotly Tutorial: Correlations and Interactive Charts",
+    "description": "Box plots, heatmaps, pairplot and interactive Plotly charts test one question: does the exchange rate drive food prices?"
+  },
+  "04_real_datasets/": {
+    "title": "Cleaning Real Data in pandas: merge, pivot, Time Series",
+    "description": "Fix messy Ukrainian files with pandas: encodings, broken headers, melt, merge, pivot, time zones and a big CSV."
   }
 }
