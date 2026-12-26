@@ -1,0 +1,65 @@
+# Data Science and Visualization
+
+![Data analysis with Dash and pandas: charts, a table and a dashboard](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
+
+**Data science in Python: pandas, DuckDB, Matplotlib, Streamlit and Dash**
+
+**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 26 December 2026
+
+An open book about data analysis and visualization in Python: the way from a table in pandas, through charts in Matplotlib, Seaborn and Plotly and SQL in DuckDB, to your own interactive dashboards in Streamlit and Dash.
+All of it on real open datasets about Ukraine: food prices, salaries, exchange rates, ports, climate.
+
+Every chapter is a Jupyter notebook: read it here, or open it in Google Colab with the button
+<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> at the top of the page.
+The first cell of the notebook downloads the data it needs.
+
+**What you need to know first:** Python at the level of the book [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/): lists and dictionaries, functions and `lambda`, files and CSV, modules and `pip`. The book explains pandas, charts and SQL from zero.
+
+After every chapter there is [**Practice**](practice/index.md): 31 short notebooks and 172 tasks with automatic checks and solutions, one notebook per topic.
+
+## The story that runs through the book
+
+The book is not a set of examples, it is a story. You may have met **Anna** in the book [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/):
+she learned to program at the till of the cafe "Smachno" and brought her project from the first line to a delivery dispatch office.
+Now she goes to work in the charity fund "Bread Basket", and there she starts to learn pandas and data analysis. The fund
+delivers food parcels all over Ukraine. The head of the fund, **Marta Petrivna**, decides every day where the truck goes, and
+she asks not "what is in the table" but "where do we go, and why". The volunteer **Taras** sends prices from the markets, with gaps, zeros and
+duplicates. Every chapter starts with a new question for Anna and ends with the answer to it.
+Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
+(chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
+
+## What is inside
+
+The order is the same as in the menu: every page builds on the previous ones, so the first time it is better to read them in a row.
+
+| Technology | Theory and learning path | Practice and reference |
+|---|---|---|
+| **Pandas** | [Series, DataFrame, CSV, filters, groupby](01_pandas_foundation.ipynb) | [7 practice notebooks](practice/01_pandas/index.md) |
+| **Matplotlib** | [Figure, Axes, charts and histograms](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
+| **Seaborn and Plotly** | [Distributions, correlations, interactive charts](03_seaborn_plotly.ipynb) | [5 practice notebooks](practice/03_seaborn_plotly/index.md) |
+| **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |
+| **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
+| **DuckDB and the data lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [DuckDB overview](intro_duckdb.md) | [7 practice notebooks](practice/05_duckdb/index.md) · [Parquet and data lake reference](duckdb_parquet_datalake.md) |
+| **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
+| **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Streamlit and Dash compared](dashboards/index.md) |
+
+Do you want to refresh your Python before the dashboards? [Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/) explains the syntax that caching in Streamlit is built on; [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) will help you understand how callbacks are registered.
+
+The data is in [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
+the code of the dashboards in [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (the dashboard of the book's story), `dash_bread/` (the step-by-step guide), `nyc_taxi_dashboard/` (a data lake on DuckDB). The Streamlit dashboards live in their own repositories: [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) and [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard).
+
+## Where to start
+
+Next: [Chapter 1. Pandas: the foundation of data analysis](01_pandas_foundation.ipynb). It is Monday, Anna has just come to the fund, and Marta Petrivna asks whether bread has become more expensive.
+
+## Found a mistake?
+
+Open an [issue on GitHub](https://github.com/NikoriakViktor/data-science-visualization/issues) or click ✏️ at the top of the page.
+
+## License and citation
+
+The text is under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license: you may use it with a reference to the author (Viktor Nikoriak) and the book. The code is MIT.
+
+```text
+Nikoriak, V. (2026). Data Science and Visualization: from pandas to a Dash dashboard. https://nikoriak.dev/data-science-visualization/en/
+```

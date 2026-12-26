@@ -1,6 +1,7 @@
 """Post-build step: fix relative links that the site generator does not rewrite.
 
-Usage (from the repo root, after `zensical build`):  python3 tools/postbuild_links.py [site]
+Usage: tools/build_site.py calls fix_links() for each language. After a MkDocs build, from the repo root:
+    python3 tools/postbuild_links.py [site]
 * notebook pages: the Colab-only lines «📖 Відкрити … у книзі» / «Повернутися до …» are removed (see COLAB_ONLY).
 
 Zensical does not run MkDocs hooks, so this script does the job of the MkDocs hook
@@ -39,6 +40,11 @@ COLAB_ONLY = re.compile(
     r'(?:<hr\s*/?>\s*)?<p>📖 <a href="https://nikoriak\.dev/[^"]*">'
     r'(?:Відкрити (?:цей розділ|цю сторінку) [ув] книзі|Повернутися до (?:розділу [ув] книзі|книги))</a>'
     r' · <a href="https://nikoriak\.dev/[^"]*">Зміст книги</a></p>\s*')
+COLAB_ONLY_EN = re.compile(
+    r'(?:<hr\s*/?>\s*)?<p>📖 <a href="https://nikoriak\.dev/[^"]*">'
+    r'(?:Open this (?:chapter|page) in the book|Back to the (?:chapter in the )?book)</a>'
+    r' · <a href="https://nikoriak\.dev/[^"]*">Table of contents</a></p>\s*')
+ROOT = Path(__file__).resolve().parent.parent
 MARK = "<!-- postbuild_links -->"
 
 
@@ -60,7 +66,7 @@ def page_url(src: str) -> str:
 
 
 def _github(repo: str, docs: Path, repo_path: str, target: str, frag: str, attr: str) -> str:
-    full = docs.parent / repo_path
+    full = ROOT / repo_path     # not docs.parent: the build gives a temporary copy of docs/
     kind = "tree" if full.is_dir() or target.endswith("/") else "blob"
     return f'{attr}="{repo}/{kind}/main/{repo_path}{frag}"'
 
@@ -103,10 +109,8 @@ def outside_to_github(html: str, base_url: str, docs: Path, repo: str) -> str:
     return LINK.sub(sub, html)
 
 
-def main() -> None:
-    root = Path.cwd()
-    site = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "site"
-    docs = root / "docs"
+def fix_links(site: Path, docs: Path, root: Path) -> None:
+    """site: the built pages of one language, docs: the sources they were built from."""
     repo = repo_url(root)
     if not site.is_dir():
         sys.exit(f"postbuild_links: {site} not found, build the site first")
@@ -133,7 +137,7 @@ def main() -> None:
             body = outside_to_github(body, base, docs, repo)
         else:  # MkDocs + mkdocs-jupyter: the body is as in the notebook
             body = rewrite(body, src_dir, base, docs, repo)
-        body = COLAB_ONLY.sub("", body)
+        body = COLAB_ONLY_EN.sub("", COLAB_ONLY.sub("", body))
         out.write_text(head + body + tail + MARK + "\n", encoding="utf-8")
         done += 1
 
@@ -153,4 +157,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    fix_links(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site", ROOT / "docs", ROOT)

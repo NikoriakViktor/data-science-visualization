@@ -34,7 +34,7 @@ def commit_dates(root: Path) -> dict[str, str]:
 
 
 def sources(route: str) -> list[str]:
-    """Where the page of a route may come from. English pages live in docs/en/x.md or beside the original as x.en.md."""
+    """Where the page of a route may come from. English pages live in docs/en/x.md or beside the original as x.en.md / x.en.ipynb."""
     def files(path: str, suffixes: tuple[str, ...]) -> list[str]:
         path = path.rstrip("/")
         stems = [f"{path}/index", f"{path}/README"] if path else ["index", "README"]
@@ -44,7 +44,7 @@ def sources(route: str) -> list[str]:
         return [f"docs/{route}"]
     found = files(route, (".md", ".ipynb"))
     if route.startswith("en/"):
-        found += files(route.removeprefix("en/"), (".en.md",))
+        found += files(route.removeprefix("en/"), (".en.md", ".en.ipynb"))
     return found
 
 

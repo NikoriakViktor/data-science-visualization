@@ -89,6 +89,29 @@ plugins:
       include_source: true
       execute: false
       include_requirejs: true
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: uk
+          default: true
+          name: Українська
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: "Data Science and Visualization: from pandas to Dash — Viktor Nikoriak"
+          site_description: "A free book on data analysis with pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, Streamlit and Dash dashboards, with practice in Colab."
+          copyright: '© 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT'
+          nav_translations:
+            "Про книгу": "About the book"
+            "Довідник": "Reference"
+            "Практика": "Practice"
+            "Дашборди: Streamlit і Dash": "Dashboards: Streamlit and Dash"
+            "pandas: основи": "pandas basics"
+            "Seaborn і Plotly": "Seaborn and Plotly"
+            "Реальні дані": "Real data"
+            "DuckDB і data lake": "DuckDB and the data lake"
 
 extra:
   homepage: https://nikoriak.dev/
@@ -164,4 +187,3 @@ nav:
     - "Основи Data Analytics: Патерни, Мислення та Структура": reference/data_analytics.md
     - "Довідник: Streamlit — веб-інтерфейс на Python": reference/streamlit.md
     - "Streamlit від нуля: будуємо Bistro Analytics крок за кроком": reference/streamlit_zero_to_hero.md
-

@@ -14,6 +14,8 @@ BOOKS = {
  "data-science-visualization": dict(
    name="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak",
    desc="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.",
+   en=dict(name="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak",
+           desc="A free book on data analysis with pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, Streamlit and Dash dashboards, with practice in Colab."),
    parts=None),
 }
 cfg = BOOKS[root.name]
@@ -21,6 +23,10 @@ SUB = {"projects": "Практичні завдання", "patterns": "Пате�
        "python_core": "Python Core", "reference": "Довідник", "interactive": "Інтерактивні схеми",
        "practice": "Практика", "dashboards": "Дашборди: Streamlit і Dash", "01_pandas": "pandas: основи", "02_matplotlib": "Matplotlib",
        "03_seaborn_plotly": "Seaborn і Plotly", "04_real_datasets": "Реальні дані", "05_duckdb": "DuckDB і data lake"}
+
+LABELS = {"Про книгу": "About the book", "Довідник": "Reference", "Практика": "Practice", "Дашборди: Streamlit і Dash": "Dashboards: Streamlit and Dash",
+          "pandas: основи": "pandas basics", "Seaborn і Plotly": "Seaborn and Plotly", "Реальні дані": "Real data",
+          "DuckDB і data lake": "DuckDB and the data lake"}   # menu label -> English; the titles of x.en.md / x.en.ipynb are added below
 
 def title(p: Path) -> str:
     if p.suffix == ".ipynb":
@@ -47,7 +53,9 @@ def entries(folder: Path, indent: int):
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
     for p in sorted(folder.iterdir(), key=key):
-        if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md":
+        if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md" and ".en." not in p.name:
+            en = p.with_name(f"{p.stem}.en{p.suffix}")
+            if en.exists(): LABELS[title(p)] = title(en)
             out.append(f'{pad}- "{title(p)}": {p.relative_to(docs).as_posix()}')
     for p in sorted(folder.iterdir()):
         if p.is_dir() and any(q.suffix in (".md", ".ipynb") for q in p.rglob("*")) and p.name not in ("img", "stylesheets", "javascripts", "classes"):
@@ -61,6 +69,29 @@ if cfg["parts"]:
 else:
     nav += [l for l in entries(docs, 2) if not l.strip().startswith("- index.md")]
 repo = root.name
+
+def i18n(cfg) -> str:
+    """English edition: x.en.md / x.en.ipynb beside the original. tools/build_site.py reads this block."""
+    en = cfg.get("en")
+    if not en: return ""
+    labels = "".join(f'            {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}\n' for k, v in LABELS.items())
+    return f"""  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: uk
+          default: true
+          name: Українська
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: {json.dumps(en["name"], ensure_ascii=False)}
+          site_description: {json.dumps(en["desc"])}
+          copyright: '© 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT'
+          nav_translations:
+{labels}"""
+
 yml = f"""site_name: "{cfg['name']}"
 site_description: "{cfg['desc']}"
 site_author: Viktor Nikoriak
@@ -152,7 +183,7 @@ plugins:
       include_source: true
       execute: false
       include_requirejs: true
-
+{i18n(cfg)}
 extra:
   homepage: https://nikoriak.dev/
   social:

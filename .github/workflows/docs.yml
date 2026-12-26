@@ -1,7 +1,8 @@
 # Build the book and publish it to GitHub Pages (gh-pages branch). Pull requests only build, to check the site.
 # Main builder: Zensical (successor of Material for MkDocs, reads the same mkdocs.yml).
 # Fallback: run the workflow by hand with builder = mkdocs (MkDocs + Material, runs tools/mkdocs_hooks/).
-# Both builders finish with tools/postbuild_links.py (fixes notebook/HTML links; after MkDocs it changes nothing).
+# tools/build_site.py builds both languages with Zensical: x.en.md / x.en.ipynb replace the originals under /en/.
+# The MkDocs fallback builds the Ukrainian edition only.
 
 name: Docs — Build & Deploy
 
@@ -45,19 +46,26 @@ jobs:
 
       - name: Build with Zensical
         if: env.BUILDER == 'zensical'
-        run: zensical build --clean --strict
+        run: python tools/build_site.py
 
       - name: Build with MkDocs
         if: env.BUILDER == 'mkdocs'
         env:
           NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build --clean
+        run: |
+          find docs -name "*.en.md" -delete -o -name "*.en.ipynb" -delete
+          python -c "import pathlib, re; p = pathlib.Path('mkdocs.yml'); p.write_text(re.sub(r'(?ms)^  - i18n:\n.*?(?=^\S|^$)', '', p.read_text(encoding='utf-8')), encoding='utf-8')"
+          mkdocs build --clean
 
       - name: Fix notebook and HTML links
+        if: env.BUILDER == 'mkdocs'
         run: python tools/postbuild_links.py site
 
-      - name: Test curated SEO metadata
-        run: python -m unittest discover -s tools -p test_page_descriptions.py
+      - name: Test the SEO tools
+        run: python -m unittest discover -s tools
+
+      - name: Compare the English pages with the originals
+        run: python tools/check_translation.py
 
       - name: Apply page-specific SEO titles and descriptions
         run: python tools/page_descriptions.py site
