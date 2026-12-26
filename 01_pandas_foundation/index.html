@@ -26,6 +26,10 @@
       
       
         
+          
+        
+          
+        
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -194,6 +198,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Обрати мову">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/01_pandas_foundation/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -4378,10 +4408,10 @@ dtype: int64</pre>
 <p>Чотири види хліба і три одиниці: кілограм, батон (<code>Loaf</code>) і 500 г. Порівнювати ціну батона з ціною кілограма не можна. Анна обирає житній хліб за кілограм (<code>Bread (rye)</code>, <code>KG</code>): це той самий житній хліб, про який писав Тарас, і в кілограмах його записують по областях з грудня 2018 року.</p>
 <h3 id="loc">loc: маска рядків і список стовпців<a class="anchor-link headerlink" href="#loc">¶</a></h3>
 <div class="highlight"><pre><span></span><span class="c1"># Series: один аргумент, рядки</span>
-<span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">умова</span><span class="p">]</span>
+<span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">condition</span><span class="p">]</span>
 
 <span class="c1"># DataFrame: рядки і стовпці</span>
-<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">умова</span><span class="p">,</span> <span class="p">[</span><span class="s2">"col1"</span><span class="p">,</span> <span class="s2">"col2"</span><span class="p">]]</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">condition</span><span class="p">,</span> <span class="p">[</span><span class="s2">"col1"</span><span class="p">,</span> <span class="s2">"col2"</span><span class="p">]]</span>
 
 <span class="c1"># лише .loc дозволяє змінювати дані</span>
 <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"flag"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"low"</span>
@@ -4606,12 +4636,12 @@ dtype: int64</pre>
 </tr>
 <tr>
 <td>Вибір стовпців</td>
-<td>так: <code>df.loc[умова, ["a", "b"]]</code></td>
+<td>так: <code>df.loc[condition, ["a", "b"]]</code></td>
 <td>ні, завжди всі</td>
 </tr>
 <tr>
 <td>Зміна даних</td>
-<td>так: <code>df.loc[умова, "col"] = v</code></td>
+<td>так: <code>df.loc[condition, "col"] = v</code></td>
 <td>ні, лише читання</td>
 </tr>
 </tbody>
@@ -6563,7 +6593,7 @@ transform:      0.4 мс
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Перші два рядки — грудень 1992 і січень 1993 року, а далі одразу лютий 1996-го: між ними три роки порожнечі. І значення в тисячі разів менші: 0,006 замість 1,9. Це ще не гривня — гривню ввели у вересні 1996 року, і FAO перерахувало старий курс у нових одиницях. Якщо такі рядки лишити, <code>pct_change()</code> покаже «стрибок» на десятки тисяч відсотків там, де його не було. Ціни хліба в Анни починаються з 2014 року, тож вона просто бере курс від 1996-го:</p>
+<p>Перші два рядки — грудень 1992 і січень 1993 року, а далі одразу лютий 1996-го: між ними три роки порожнечі. І значення майже в 300 разів менші: 0,006 замість 1,9. Це ще не гривня — гривню ввели у вересні 1996 року, і FAO перерахувало старий курс у нових одиницях. Якщо такі рядки лишити, <code>pct_change()</code> покаже «стрибок» на десятки тисяч відсотків там, де його не було. Ціни хліба в Анни починаються з 2014 року, тож вона просто бере курс від 1996-го:</p>
 </div>
 </div>
 </div>

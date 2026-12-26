@@ -1,0 +1,14 @@
+/* Code blocks inside notebook markdown cells (```python … ``` in a text cell).
+   Zensical's notebook HTML leaves them with overflow: visible, so a long line pushes the whole
+   page wider than a phone screen. Scroll the block sideways instead, as MkDocs did. */
+.jupyter-wrapper .jp-RenderedHTMLCommon pre,
+.jp-RenderedHTMLCommon pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* practice notebooks: the task/check/setup/solution tags are for tools/practice.py, not for readers */
+.jp-Cell .celltoolbar:has(> .cell-tag) { display: none !important; }
+
+/* Colab-only setup cells (tag «setup»: download data/, install packages) are not shown on the book's pages */
+.jp-Cell.celltag_setup { display: none !important; }

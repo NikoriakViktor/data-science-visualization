@@ -26,6 +26,10 @@
       
       
         
+          
+        
+          
+        
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -194,6 +198,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Обрати мову">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/02_matplotlib/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2863,7 +2893,7 @@ Name: count, dtype: int64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <details><summary>Перевір себе</summary>
-<p>Правильна відповідь — 2, хліб: індекс 241 проти 232 в олії та 190 у картоплі. Висота лінії в гривнях показувала ціну одиниці, а не темп. Картопля справді майже подвоїлась у 2024 році, але до того три роки дешевшала (84 у 2022-му), тож за весь період вона позаду.</p>
+<p>Правильна відповідь — 2, хліб: індекс 241 проти 232 в олії та 190 у картоплі. Висота лінії в гривнях показувала ціну одиниці, а не темп. Картопля у 2024 році справді подорожчала більш ніж удвічі, але до того чотири роки коштувала менше, ніж у 2019-му (84 у 2022-му), тож за весь період вона позаду.</p>
 </details>
 </div>
 </div>
@@ -3125,7 +3155,7 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Відповідь на друге питання: <strong>найдорожчий хліб у 2025 році — у Хмельницькому (60,1 грн/кг), Києві (54,3) і Львові (53,4); найдешевший — у Дніпрі (32,7 грн/кг), у 1,84 раза дешевше.</strong> Для фонду це означає, що та сама сума грошей купує в Дніпрі майже вдвічі більше хліба, ніж у Хмельницькому.</p>
-<p><code>Kyiv</code> і <code>Kyiv city</code> — два різні ринки WFP: Київська область і місто Київ.</p>
+<p><code>Kyiv</code> і <code>Kyiv city</code> — два різні ринки WFP: Київська область і місто Київ. А Дніпро на графіку підписаний так, як його ринок зветься у WFP: <code>Dnipropetrovsk</code>.</p>
 <p><strong>Стовпчаста діаграма</strong> (bar chart) порівнює <strong>дискретні категорії</strong>. Вісь категорій не має числової неперервності: це набір незалежних підписів. <code>ax.bar(x, height)</code> фізично малює набір прямокутників (<strong><code>patches</code></strong>), і кожен з них можна налаштувати:</p>
 <table>
 <thead>
