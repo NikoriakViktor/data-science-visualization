@@ -2,5 +2,157 @@
   "": {
     "title": "Data Science in Python: pandas, DuckDB, Matplotlib, Dash — a free book",
     "description": "A free book on data analysis in Python: pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, Streamlit and Dash dashboards, tasks in Colab."
+  },
+  "practice/": {
+    "title": "Data Science Practice in Python: 31 Notebooks with Checked Tasks",
+    "description": "31 short notebooks and 172 tasks on pandas, Matplotlib, Seaborn, Plotly, real data and DuckDB. Every task checks itself and has a solution."
+  },
+  "practice/01_pandas/": {
+    "title": "pandas Practice: 7 Notebooks with Solutions",
+    "description": "Seven pandas notebooks on real food price data from Ukraine: Series, CSV, dtypes, filters, groupby, dates and merge, with automatic checks."
+  },
+  "practice/01_pandas/01_series_dataframe/": {
+    "title": "pandas Series and DataFrame: Exercises with Solutions",
+    "description": "Practise creating a Series and a DataFrame, selecting with [] and .loc, and label alignment. Checked tasks in Colab."
+  },
+  "practice/01_pandas/02_read_csv_first_look/": {
+    "title": "pandas read_csv, info and describe: Exercises",
+    "description": "Load a CSV with usecols and parse_dates, then explore the table with info, describe and value_counts. Checked tasks."
+  },
+  "practice/01_pandas/03_dtypes_memory/": {
+    "title": "pandas dtypes and Memory Usage: Exercises",
+    "description": "Measure how much memory a DataFrame takes and reduce it with category, float32 and downcasting. Checked tasks."
+  },
+  "practice/01_pandas/04_filtering/": {
+    "title": "pandas Filtering: loc, isin and query Exercises",
+    "description": "Select and change rows with boolean masks, .loc, .isin and .query on real food price data. Checked tasks with solutions."
+  },
+  "practice/01_pandas/05_groupby/": {
+    "title": "pandas groupby: Exercises with Solutions",
+    "description": "Split, apply, combine: practise size, mean, named agg, filter and transform on prices from Ukrainian markets."
+  },
+  "practice/01_pandas/06_dates/": {
+    "title": "pandas Dates: .dt, resample and pct_change Exercises",
+    "description": "Work with dates in pandas: .dt, resample, pct_change and duplicate dates in exchange rates. Checked tasks in Colab."
+  },
+  "practice/01_pandas/07_merge_concat/": {
+    "title": "pandas merge and concat: Exercises with Solutions",
+    "description": "Join bread prices with the dollar rate, compare inner, left and outer joins, and stack tables with concat."
+  },
+  "practice/02_matplotlib/": {
+    "title": "Matplotlib Practice: 5 Notebooks with Checked Tasks",
+    "description": "Line plots, bar charts, histograms, subplots, styles and annotations: five Matplotlib notebooks with automatic checks."
+  },
+  "practice/02_matplotlib/01_line_plot/": {
+    "title": "Matplotlib Line Plot: Exercises in Python",
+    "description": "Draw a line plot, label the axes and the legend, and compare prices with an index where 2019 = 100. Checked tasks."
+  },
+  "practice/02_matplotlib/02_bar_chart/": {
+    "title": "Matplotlib Bar Chart: Exercises in Python",
+    "description": "Compare categories with horizontal, grouped and stacked bar charts, and put them in a useful order. Checked tasks."
+  },
+  "practice/02_matplotlib/03_histogram/": {
+    "title": "Matplotlib Histogram: Bins, Density and Outliers",
+    "description": "Show a distribution with a histogram: choose bins, find outliers, compare densities and see skewed data. Checked tasks."
+  },
+  "practice/02_matplotlib/04_subplots/": {
+    "title": "Matplotlib Subplots: Figure, Axes and GridSpec Exercises",
+    "description": "Build several charts in one figure with Figure, Axes, sharex and GridSpec. Checked tasks with solutions."
+  },
+  "practice/02_matplotlib/05_styles_annotate_save/": {
+    "title": "Matplotlib Styles, Annotations and savefig: Exercises",
+    "description": "Set colors and styles, annotate the main point of a chart and save it to a file with savefig. Checked tasks."
+  },
+  "practice/03_seaborn_plotly/": {
+    "title": "Seaborn and Plotly Practice: 5 Notebooks",
+    "description": "Distributions, correlations, pairplot and interactive Plotly charts on real prices and exchange rates, with automatic checks."
+  },
+  "practice/03_seaborn_plotly/01_distributions/": {
+    "title": "Seaborn boxplot, violinplot and histplot: Exercises",
+    "description": "Compare price distributions with boxplot, violinplot and histplot: medians, quartiles and spread. Checked tasks."
+  },
+  "practice/03_seaborn_plotly/02_heatmaps/": {
+    "title": "Seaborn heatmap: Correlation Exercises",
+    "description": "Calculate a correlation matrix, draw it as a heatmap and find seasons in prices. Checked tasks with solutions."
+  },
+  "practice/03_seaborn_plotly/03_pairplot/": {
+    "title": "Seaborn pairplot: Exchange Rate and Prices",
+    "description": "Use pairplot to see pairs of variables, groups and distributions in data about the exchange rate and food prices."
+  },
+  "practice/03_seaborn_plotly/04_plotly_express/": {
+    "title": "Plotly Express: Interactive Charts in Python",
+    "description": "Build interactive line, scatter and bar charts from a DataFrame with Plotly Express. Checked tasks in Colab."
+  },
+  "practice/03_seaborn_plotly/05_plotly_layout/": {
+    "title": "Plotly Layout: Hover, Facets and Subplots",
+    "description": "Set hover text, facets, titles and the layout of interactive Plotly charts. Checked tasks with solutions."
+  },
+  "practice/04_real_datasets/": {
+    "title": "pandas on Real Data: 7 Practice Notebooks",
+    "description": "Real Ukrainian data with real problems: formats, cleaning, merge, pivot, time zones and big files. Checked pandas tasks."
+  },
+  "practice/04_real_datasets/01_read_formats/": {
+    "title": "pandas read_csv: Separators, Decimal Commas, Encodings",
+    "description": "Read CSV files that do not open the easy way: separators, decimal commas, dates, thousands and encodings. Checked tasks."
+  },
+  "practice/04_real_datasets/02_salary_cleaning/": {
+    "title": "Data Cleaning in pandas: Salaries and melt",
+    "description": "Parse a broken official salary file, turn it from wide to long with melt and fix the types. Checked tasks."
+  },
+  "practice/04_real_datasets/03_explore_filters/": {
+    "title": "Exploring a pandas Table: value_counts, Masks, query",
+    "description": "Get to know a new table: value_counts, masks, isin, between, query and assign on real data. Checked tasks."
+  },
+  "practice/04_real_datasets/04_groupby/": {
+    "title": "pandas groupby on Real Data: agg, transform, rank",
+    "description": "Practise named aggregation, transform, rank and grouping by two keys on real Ukrainian data."
+  },
+  "practice/04_real_datasets/05_merge/": {
+    "title": "pandas merge: Bread for a Salary",
+    "description": "Join salaries and prices, and catch the traps of merge with indicator and validate. Checked tasks with solutions."
+  },
+  "practice/04_real_datasets/06_reshape/": {
+    "title": "pandas pivot, pivot_table and melt: Exercises",
+    "description": "Reshape World Bank and food price data between the long and the wide form. Checked tasks with solutions."
+  },
+  "practice/04_real_datasets/07_ports_big_file/": {
+    "title": "pandas Time Zones, resample and Big CSV Files",
+    "description": "Dates with time zones, resample, and a big CSV read with usecols, dtype and chunksize. Checked tasks."
+  },
+  "practice/05_duckdb/": {
+    "title": "DuckDB Practice: 7 Notebooks on SQL and the Data Lake",
+    "description": "SQL, window functions, Parquet, data lake layers and a star schema: seven DuckDB notebooks with automatic checks."
+  },
+  "practice/05_duckdb/01_first_queries/": {
+    "title": "DuckDB First Queries: SQL over pandas",
+    "description": "Run SQL over pandas DataFrames with DuckDB: count, find maximums and pass parameters. Checked tasks."
+  },
+  "practice/05_duckdb/02_group_by/": {
+    "title": "DuckDB GROUP BY, HAVING and PIVOT: Exercises",
+    "description": "Practise GROUP BY, HAVING and PIVOT in DuckDB on food delivery orders, with automatic checks and solutions."
+  },
+  "practice/05_duckdb/03_window_functions/": {
+    "title": "DuckDB Window Functions: Exercises",
+    "description": "Running totals, rank, QUALIFY, lag and moving averages in DuckDB SQL. Checked tasks with solutions."
+  },
+  "practice/05_duckdb/04_pandas_duckdb/": {
+    "title": "pandas and DuckDB Together: Exercises",
+    "description": "Move a report between pandas and SQL, register DataFrames and use Arrow tables. Checked tasks in Colab."
+  },
+  "practice/05_duckdb/05_formats/": {
+    "title": "CSV or Parquet? Partitioning with DuckDB",
+    "description": "Compare CSV and Parquet, set column types, look at row groups and partition data with DuckDB. Checked tasks."
+  },
+  "practice/05_duckdb/06_lake_layers/": {
+    "title": "Data Lake Bronze, Silver, Gold: DuckDB Exercises",
+    "description": "Clean raw logs with TRY_CAST, remove duplicates, write partitions safely and build a gold table with DuckDB."
+  },
+  "practice/05_duckdb/07_star_schema/": {
+    "title": "Star Schema and Data Marts in DuckDB",
+    "description": "Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks."
+  },
+  "dashboards/": {
+    "title": "Python Dashboards: Streamlit or Dash?",
+    "description": "How Streamlit and Dash differ, how to choose between them, and step-by-step guides to two dashboards on real data."
   }
 }

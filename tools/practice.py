@@ -54,6 +54,8 @@ print("дані:", os.path.abspath("data"))'''
 
 BOOK = "https://nikoriak.dev/data-science-visualization/"
 
+COLAB_ROOT = "/content/data-science-visualization"
+
 SOLUTION = re.compile(r"```python\n(.*?)```", re.S)
 
 
@@ -148,7 +150,8 @@ def main() -> int:
                 else:
                     cell.outputs, cell.execution_count = done.outputs, done.execution_count
             nb.metadata.setdefault("colab", {})["provenance"] = []
-            nbformat.write(nb, path)
+            text = nbformat.writes(nb).replace(str(ROOT), COLAB_ROOT)       # no local folders in the book
+            path.write_text(text.rstrip("\n") + "\n", encoding="utf-8")
     return 0
 
 

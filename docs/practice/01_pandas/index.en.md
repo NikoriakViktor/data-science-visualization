@@ -1,0 +1,15 @@
+# Practice: pandas, the foundation of data analysis
+
+Short notebooks for [Chapter 1](../../01_pandas_foundation.ipynb): each one has a quick reminder, an example on WFP data and 5–6 tasks with an automatic check and a hidden solution. Open them in Colab or run them locally.
+
+- [Series and DataFrame](01_series_dataframe.ipynb): creating a Series and a DataFrame, `[]` vs `.loc`, alignment by labels. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/01_series_dataframe.en.ipynb)
+- [read_csv and a first look](02_read_csv_first_look.ipynb): `usecols`, `parse_dates`, `nrows`, `info`, `describe`, `value_counts`, `isna`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/02_read_csv_first_look.en.ipynb)
+- [Data types and memory](03_dtypes_memory.ipynb): `memory_usage(deep=True)`, `category`, `float32`, downcasting. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/03_dtypes_memory.en.ipynb)
+- [Filtering: loc, query and boolean masks](04_filtering.ipynb): masks with `&`/`~`, `.loc[rows, columns]`, `.isin`, `.query`, changing data through `.loc`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/04_filtering.en.ipynb)
+- [groupby and aggregations](05_groupby.ipynb): `size`, `mean`, named `agg`, `filter`, `transform`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/05_groupby.en.ipynb)
+- [Dates: .dt, resample and the dollar rate](06_dates.ipynb): `.dt`, `resample`, `pct_change`, duplicate dates. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.en.ipynb)
+- [merge and concat](07_merge_concat.ipynb): `merge` (inner/left/outer), the price in dollars, `concat`, correlation by product. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/07_merge_concat.en.ipynb)
+
+## Next
+
+The notebooks go from simple to complex, so start with the first one, [Series and DataFrame](01_series_dataframe.ipynb). After the last one comes the [practice for Chapter 2](../02_matplotlib/index.md).
