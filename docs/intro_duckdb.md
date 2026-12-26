@@ -171,7 +171,7 @@ def oltp_inserts(execute, n=2000):
 
 def oltp_lookups(execute, n=2000):
     for i in range(n):
-        execute("SELECT total FROM tiny WHERE id = ?", (i,)).fetchone()
+        execute("SELECT total FROM tiny WHERE id = ?", (i,)).fetchall()
 
 lite.execute("CREATE TABLE tiny (id INTEGER PRIMARY KEY, total REAL)")
 mem.execute("CREATE TABLE tiny (id INTEGER PRIMARY KEY, total DOUBLE)")
@@ -231,7 +231,7 @@ flowchart LR
     pip install duckdb pyarrow pandas
     ```
 
-    Перевірка: `python -c "import duckdb; print(duckdb.__version__)"`. Приклади сторінки виконано на DuckDB 1.5.
+    Перевірка: `python -c "import duckdb; print(duckdb.__version__)"`. Приклади сторінки виконано на DuckDB 1.5 і перевірено на 2.0.
 
 === "Google Colab"
 
@@ -281,14 +281,16 @@ duckdb.sql(STATUS_SQL)
 |---|---|---|
 | `.df()` | pandas DataFrame | далі аналіз чи графік у pandas |
 | `.fetchall()` | список кортежів | як `cursor.fetchall()` у psycopg |
-| `.fetchone()` | один кортеж | одне число: `count(*)`, `max(...)` |
+| `.fetchall()[0][0]` | одне значення | одне число: `count(*)`, `max(...)` |
 | `.to_arrow_table()` | `pyarrow.Table` | передати в інший стовпцевий інструмент |
+
+Одне число беремо як `.fetchall()[0][0]`: перший рядок, його перший стовпець. У DuckDB 1.x результат мав ще `.fetchone()`, але у 2.0 його прибрали; `.fetchall()` працює в обох версіях.
 
 ```python
 status_rel = duckdb.sql(STATUS_SQL)
 status_df = status_rel.df()
 status_rows = status_rel.fetchall()
-total_orders = duckdb.sql("SELECT count(*) FROM orders").fetchone()[0]
+total_orders = duckdb.sql("SELECT count(*) FROM orders").fetchall()[0][0]
 
 print(type(status_df).__name__, status_df.shape)
 print(status_rows)
@@ -370,8 +372,8 @@ GROUP BY order_date, district
 
 con.sql(DELIVERED_VIEW)
 con.sql(DAILY_TABLE)
-print("доставлених:", con.sql("SELECT count(*) FROM delivered").fetchone()[0])
-print("рядків у daily (61 день × 6 районів):", con.sql("SELECT count(*) FROM daily").fetchone()[0])
+print("доставлених:", con.sql("SELECT count(*) FROM delivered").fetchall()[0][0])
+print("рядків у daily (61 день × 6 районів):", con.sql("SELECT count(*) FROM daily").fetchall()[0][0])
 ```
 
 ```text
@@ -386,12 +388,12 @@ print("рядків у daily (61 день × 6 районів):", con.sql("SELEC
 ```python
 def restaurant_orders_unsafe(con, name):
     """❌ Текст користувача стає частиною SQL."""
-    return con.sql(f"SELECT count(*) FROM delivered WHERE restaurant = '{name}'").fetchone()[0]
+    return con.sql(f"SELECT count(*) FROM delivered WHERE restaurant = '{name}'").fetchall()[0][0]
 
 
 def restaurant_orders(con, name):
     """✅ Значення йде окремо від SQL — базі все одно, які в ньому лапки."""
-    return con.execute("SELECT count(*) FROM delivered WHERE restaurant = ?", [name]).fetchone()[0]
+    return con.execute("SELECT count(*) FROM delivered WHERE restaurant = ?", [name]).fetchall()[0][0]
 
 attack = "x' OR '1'='1"
 print("чесний запит:     ", restaurant_orders(con, "Суші Оболонь"))
@@ -977,9 +979,9 @@ explain(con, ONE_DAY_SQL)
 ```
 
 ```python
-all_groups = con.sql(f"SELECT count(*) FROM ({ROW_GROUPS_SQL})").fetchone()[0]
-groups = con.sql(f"SELECT count(*) FROM ({ROW_GROUPS_SQL}) WHERE min_date <= '2026-10-15' AND max_date >= '2026-10-15'").fetchone()[0]
-day_orders, day_revenue = con.sql(ONE_DAY_SQL).fetchone()
+all_groups = con.sql(f"SELECT count(*) FROM ({ROW_GROUPS_SQL})").fetchall()[0][0]
+groups = con.sql(f"SELECT count(*) FROM ({ROW_GROUPS_SQL}) WHERE min_date <= '2026-10-15' AND max_date >= '2026-10-15'").fetchall()[0][0]
+day_orders, day_revenue = con.sql(ONE_DAY_SQL).fetchall()[0]
 print(f"15 жовтня: {day_orders} замовлень, {day_revenue} грн | груп рядків, де може бути цей день: {groups} з {all_groups}")
 ```
 
@@ -1228,7 +1230,7 @@ FROM read_parquet('{BY_MONTH}/**/*.parquet', hive_partitioning = true)
 WHERE year = 2026 AND month = 10 AND status = 'delivered'
 """
 
-pruned_orders, pruned_revenue = con.sql(PRUNING_SQL).fetchone()
+pruned_orders, pruned_revenue = con.sql(PRUNING_SQL).fetchall()[0]
 print(f"доставлено в жовтні: {pruned_orders} замовлень на {pruned_revenue} грн")
 explain(con, PRUNING_SQL)
 ```
@@ -1642,12 +1644,12 @@ print("повторний запуск:", pipeline.run_pending(LAKE, KNOWN_RESTA
 
 
 def check_not_null(con, table, column):
-    bad = con.sql(f"SELECT count(*) FROM {table} WHERE {column} IS NULL").fetchone()[0]
+    bad = con.sql(f"SELECT count(*) FROM {table} WHERE {column} IS NULL").fetchall()[0][0]
     return f"{table}.{column}: {bad} порожніх" if bad else None
 
 
 def check_unique(con, table, column):
-    bad = con.sql(f"SELECT count({column}) - count(DISTINCT {column}) FROM {table}").fetchone()[0]
+    bad = con.sql(f"SELECT count({column}) - count(DISTINCT {column}) FROM {table}").fetchall()[0][0]
     return f"{table}.{column}: {bad} повторів" if bad else None
 # …
 def run_checks(con, checks):
@@ -1899,14 +1901,14 @@ def publish_day(wh, day):
     except Exception:
         wh.execute("ROLLBACK")
         raise
-    return wh.execute("SELECT count(*) FROM mart_daily_district").fetchone()[0]
+    return wh.execute("SELECT count(*) FROM mart_daily_district").fetchall()[0][0]
 
 wh.sql(MART_TABLE)
 for run in (1, 2):
     print(f"запуск {run}: рядків у вітрині — {publish_day(wh, date(2026, 10, 3))}")
 for day in ALL_DAYS:
     publish_day(wh, day)
-print("після всіх 61 днів:", wh.sql("SELECT count(*) FROM mart_daily_district").fetchone()[0])
+print("після всіх 61 днів:", wh.sql("SELECT count(*) FROM mart_daily_district").fetchall()[0][0])
 ```
 
 ```text
@@ -1944,7 +1946,7 @@ def describe_dataset(con, name, layer, pattern, fmt, partition):
     files = sorted(Path().glob(pattern))
     return {
         "dataset": name, "layer": layer, "path": pattern, "format": fmt, "partitioned_by": partition,
-        "files": len(files), "rows": con.execute(f"SELECT count(*) FROM {reader}", [pattern]).fetchone()[0],
+        "files": len(files), "rows": con.execute(f"SELECT count(*) FROM {reader}", [pattern]).fetchall()[0][0],
         "size_mb": round(sum(f.stat().st_size for f in files) / 1e6, 2),
         "columns": dict(zip(relation.columns, map(str, relation.types))),
         "updated_at": time.strftime("%Y-%m-%d %H:%M", time.localtime(max(f.stat().st_mtime for f in files))),
@@ -2021,7 +2023,7 @@ duckdb.connect({str(WAREHOUSE)!r}).sql("INSERT INTO dim_date SELECT * FROM dim_d
 """
 READER = f"""
 import duckdb
-print(duckdb.connect({str(WAREHOUSE)!r}, read_only=True).sql("SELECT count(*) FROM dim_date").fetchone()[0])
+print(duckdb.connect({str(WAREHOUSE)!r}, read_only=True).sql("SELECT count(*) FROM dim_date").fetchall()[0][0])
 """
 
 print("поки wh відкрите, другий процес пише:  ", run_python(WRITER))
@@ -2178,7 +2180,7 @@ print(wh.sql("SELECT count(*) AS silver_rows FROM fact_orders"))
 | OLTP / OLAP | багато дрібних транзакцій (PostgreSQL) / мало великих сканувань (DuckDB) |
 | рядкове / стовпцеве сховище | читати запис цілком / лише потрібні стовпці, стискати, обробляти векторами |
 | DuckDB | вбудована аналітична база: `duckdb.sql`, `duckdb.connect('файл.duckdb')`, DataFrame за іменем |
-| результат | `.df()`, `.fetchall()`, `.fetchone()`, `.to_arrow_table()` |
+| результат | `.df()`, `.fetchall()`, `.to_arrow_table()` |
 | параметри | `?` і список значень; імена таблиць — лише з власного коду |
 | зручний SQL | `GROUP BY ALL`, `EXCLUDE`, `REPLACE`, `SUMMARIZE`, `PIVOT`; план — `EXPLAIN ANALYZE` |
 | віконні функції, `QUALIFY` | рахувати по групі, не згортаючи рядки; фільтр після вікон |
