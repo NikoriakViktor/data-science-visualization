@@ -174,5 +174,41 @@
   "05_duckdb_data_lake/": {
     "title": "DuckDB Tutorial: SQL, Parquet and a Data Lake in Python",
     "description": "DuckDB SQL, window functions, Parquet and a bronze, silver, gold data lake in Python, with a pipeline that is safe to run twice and a star schema."
+  },
+  "dashboards/streamlit/": {
+    "title": "Streamlit Dashboard Tutorial: Bread Prices Step by Step",
+    "description": "Build a Streamlit dashboard in 13 steps: reruns, caching, filters, KPIs, Plotly charts, pages, tests and deployment on real price data."
+  },
+  "dashboards/dash/": {
+    "title": "Plotly Dash Tutorial: A Dashboard Step by Step",
+    "description": "Build a Plotly Dash app in 12 steps: layout, callbacks, KPIs, tabs, dcc.Store, multiple pages, tests and deployment with gunicorn or Docker."
+  },
+  "intro_duckdb/": {
+    "title": "DuckDB and Data Lake: Storage and Analysis Patterns",
+    "description": "OLTP vs OLAP, DuckDB, window functions, Parquet and a bronze, silver, gold data lake with a star schema, tests and a self-check."
+  },
+  "duckdb_parquet_datalake/": {
+    "title": "DuckDB, Apache Parquet and Data Lake Architecture",
+    "description": "Reference: how DuckDB runs queries, inside a Parquet file, partitioning, Medallion layers, Lakehouse, scaling and anti-patterns."
+  },
+  "intro_pandas/": {
+    "title": "Data Analysis with pandas: Charts, Storytelling, Dash",
+    "description": "Analyse real Ukrainian food price data with pandas, turn charts into a story and see it as a Dash dashboard."
+  },
+  "reference/dash_architecture/": {
+    "title": "Dash Architecture: Layout, Callbacks and Data Flow",
+    "description": "How Dash works: layout, callbacks, project structure, data flow, caching with dcc.Store and anti-patterns."
+  },
+  "reference/streamlit/": {
+    "title": "Streamlit Reference: Widgets, State, Cache, Deployment",
+    "description": "Streamlit explained with examples: reruns, widgets, layout, session state, caching, pages, tests and deployment."
+  },
+  "reference/streamlit_zero_to_hero/": {
+    "title": "Streamlit Tutorial: Build a Dashboard in 12 Steps",
+    "description": "Build a restaurant analytics dashboard step by step: filters, charts, state, cache, forms, tests and Docker."
+  },
+  "reference/data_analytics/": {
+    "title": "Data Analytics Basics: Patterns, Thinking and Structure",
+    "description": "Learn to think like a data analyst: four levels of analytics, signal and noise, aggregation and other core patterns, with pandas code and a story."
   }
 }

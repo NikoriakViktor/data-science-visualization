@@ -151,7 +151,7 @@ con.execute(f"""
     CREATE OR REPLACE TABLE trips_cube AS
     SELECT * FROM read_parquet('{CUBE_PATH.as_posix()}')
 """)
-print(f"[startup] Cube ready: {con.execute('SELECT count(*) FROM trips_cube').fetchone()[0]:,} rows")
+print(f"[startup] Cube ready: {con.execute('SELECT count(*) FROM trips_cube').fetchall()[0][0]:,} rows")
 
 # Dash обробляє колбеки ПАРАЛЕЛЬНО в різних потоках, а одне з'єднання DuckDB не потокобезпечне:
 # дві одночасні `execute().df()` перемішують результати (KeyError, None, чужі дані).
@@ -214,7 +214,7 @@ def get_kpi(year: int | None = None, month: int | None = None) -> dict:
             SUM(tip_sum)                                    AS total_tips
         FROM trips_cube
         {where_clause(year, month)}
-    """).fetchone()
+    """).fetchall()[0]
 
     keys = ["total_trips", "total_revenue", "avg_revenue", "avg_distance", "avg_tip", "total_tips"]
 
