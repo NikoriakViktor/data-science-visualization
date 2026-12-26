@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from page_descriptions import MANIFEST, SITE_URL, SM, apply_curated, rewrite_head
+from page_descriptions import MANIFEST, MANIFEST_EN, SITE_URL, SM, apply_curated, rewrite_head
 
 SAMPLE = '''<!doctype html><html lang="uk"><head>
 <title>Old story title</title>
@@ -36,14 +36,14 @@ class SEOMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing SEO meta tags"):
             rewrite_head(SAMPLE.replace('<meta name="twitter:title" content="Old">', ''), "Title", "Description")
 
-    def fixture(self, site, routes):
+    def fixture(self, site, routes, base=SITE_URL):
         sitemap = ET.Element(SM + "urlset")
         for route in routes:
             page = site / route / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(SAMPLE, encoding="utf-8")
             entry = ET.SubElement(sitemap, SM + "url")
-            ET.SubElement(entry, SM + "loc").text = SITE_URL + route
+            ET.SubElement(entry, SM + "loc").text = base + route
         ET.ElementTree(sitemap).write(site / "sitemap.xml", encoding="utf-8")
 
     def test_manifest_unique_and_applies_to_all_declared_routes(self):
@@ -58,6 +58,14 @@ class SEOMetadataTests(unittest.TestCase):
                 page = site / route / "index.html"
                 self.assertIn("<title>", page.read_text(encoding="utf-8"))
                 self.assertIn("Історія Анни", page.read_text(encoding="utf-8"))
+
+    def test_english_manifest_applies_under_en(self):
+        manifest = json.loads(MANIFEST_EN.read_text(encoding="utf-8"))
+        self.assertLessEqual(set(manifest), set(json.loads(MANIFEST.read_text(encoding="utf-8"))))
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            self.fixture(site, manifest, SITE_URL + "en/")
+            self.assertEqual(len(apply_curated(site, manifest, SITE_URL + "en/")), len(manifest))
 
     def test_stale_route_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

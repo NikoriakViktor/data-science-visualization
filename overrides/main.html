@@ -29,7 +29,7 @@
 {#- The @id of the book and of its author, and the book's title, are those of nikoriak.dev (tools/brand-graph.json in
     NikoriakViktor.github.io) and geohydroai.org: change them together. -#}
 {%- if home %}
-{%- set book = "Data Science і візуалізація: від pandas до дашборда на Dash" -%}
+{%- set book = "Data Science and Visualization: from pandas to a Dash dashboard" if en else "Data Science і візуалізація: від pandas до дашборда на Dash" -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,6 +42,9 @@
   "inLanguage": "{{ 'en' if en else 'uk' }}",
   "bookFormat": "https://schema.org/EBook",
   "isAccessibleForFree": true,
+  {%- if en %}
+  "translationOfWork": { "@id": "https://nikoriak.dev/data-science-visualization/#book" },
+  {%- endif %}
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "author": {
     "@type": "Person",

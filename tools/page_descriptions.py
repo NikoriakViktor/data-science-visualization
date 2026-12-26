@@ -1,7 +1,7 @@
 """Give each built page a search-oriented title and description.
 
 Curated Ukrainian metadata for existing chapters, notebooks and topic hubs lives in
-page_seo.json. Apply it only to the HTML head (including social preview tags).
+page_seo.json, English in page_seo.en.json. Apply it only to the HTML head (including social preview tags).
 New pages without an entry retain the original first-paragraph fallback.
 
 Zensical and MkDocs fall back to the book's site_description on pages that set none, so all
@@ -69,6 +69,7 @@ HEAD = re.compile(r"(<head\b[^>]*>)(.*?)(</head\s*>)", re.I | re.S)
 TITLE = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.I | re.S)
 META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
 MANIFEST = Path(__file__).with_name("page_seo.json")
+MANIFEST_EN = Path(__file__).with_name("page_seo.en.json")
 SITE_URL = "https://nikoriak.dev/data-science-visualization/"
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -119,7 +120,7 @@ def rewrite_head(page: str, title: str, description: str) -> str:
     return page[:match.start(2)] + head + page[match.end(2):]
 
 
-def apply_curated(site: Path, manifest: dict) -> set[Path]:
+def apply_curated(site: Path, manifest: dict, base: str = SITE_URL) -> set[Path]:
     sitemap = ET.parse(site / "sitemap.xml").getroot()
     if sitemap.tag != SM + "urlset":
         raise ValueError("Expected URL set in sitemap.xml")
@@ -135,7 +136,7 @@ def apply_curated(site: Path, manifest: dict) -> set[Path]:
             raise ValueError(f"Repeated curated metadata for {route}")
         titles.add(title)
         descriptions.add(description)
-        if SITE_URL + route not in urls:
+        if base + route not in urls:
             raise ValueError(f"Curated route missing from sitemap: {route}")
         path = site / route / "index.html"
         if not path.is_file():
@@ -154,6 +155,8 @@ def apply_curated(site: Path, manifest: dict) -> set[Path]:
 
 def main(site: Path) -> None:
     curated = apply_curated(site, json.loads(MANIFEST.read_text(encoding="utf-8")))
+    if (site / "en").is_dir() and MANIFEST_EN.is_file():
+        curated |= apply_curated(site / "en", json.loads(MANIFEST_EN.read_text(encoding="utf-8")), SITE_URL + "en/")
     pages = [p for p in site.rglob('*.html') if p.name != '404.html']
     found = {p: DESC.search(p.read_text(encoding='utf-8')) for p in pages}
     counts = Counter(m.group(1) for m in found.values() if m)

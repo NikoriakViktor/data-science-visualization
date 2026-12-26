@@ -1,0 +1,24 @@
+# Practice
+
+You went through the theory with Anna in five chapters, and through dashboards in the “Dashboards” part. Here you find short notebooks for each chapter: a minimum of text, a maximum of code. Each one has a quick reminder, one example on the same data as in the chapter, and 5–6 tasks.
+
+How a task works:
+
+1. An empty cell with `...` is for your answer.
+2. The check cell below it prints “✅ Correct” or explains what is wrong.
+3. The solution is hidden under “Solution”. Open it after you have tried.
+
+Each notebook works on its own: in Colab, the first cell downloads the book's data. The Colab button is at the top of each page, and the links back to the book are at the start and at the end of the notebook.
+
+| Chapter | Notebooks | Tasks |
+|---|---|---|
+| [pandas: the basics](01_pandas/index.md) | 7 | 41 |
+| [Matplotlib](02_matplotlib/index.md) | 5 | 26 |
+| [Seaborn and Plotly](03_seaborn_plotly/index.md) | 5 | 27 |
+| [Real data](04_real_datasets/index.md) | 7 | 41 |
+| [DuckDB and the data lake](05_duckdb/index.md) | 7 | 37 |
+| **Total** | **31** | **172** |
+
+## Next
+
+Start with [pandas: the basics](01_pandas/index.md), the notebooks for Chapter 1: all the later tasks build on `read_csv`, filters and `groupby` from there. The last notebook of each part leads to the practice for the next chapter.

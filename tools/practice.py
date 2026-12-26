@@ -54,6 +54,8 @@ print("дані:", os.path.abspath("data"))'''
 
 BOOK = "https://nikoriak.dev/data-science-visualization/"
 
+COLAB_ROOT = "/content/data-science-visualization"
+
 SOLUTION = re.compile(r"```python\n(.*?)```", re.S)
 
 
@@ -63,19 +65,27 @@ def badge(path: Path) -> str:
             '<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>')
 
 
+def is_english(path: Path) -> bool:
+    return path.name.endswith(".en.ipynb")
+
+
 def book_url(path: Path) -> str:
-    """This notebook's page in the book on nikoriak.dev (docs/a/b.ipynb → …/a/b/)."""
+    """This notebook's page in the book on nikoriak.dev (docs/a/b.ipynb → …/a/b/, docs/a/b.en.ipynb → …/en/a/b/)."""
     rel = path.resolve().relative_to(ROOT / "docs").with_suffix("").as_posix()
-    return BOOK + rel + "/"
+    return BOOK + ("en/" + rel.removesuffix(".en") if is_english(path) else rel) + "/"
 
 
 def header(path: Path) -> str:
     """First cell: the Colab badge and the way back to the book (Colab has no other link to it)."""
+    if is_english(path):
+        return f"{badge(path)}\n\n📖 [Open this page in the book]({book_url(path)}) · [Table of contents]({BOOK}en/)"
     return f"{badge(path)}\n\n📖 [Відкрити цю сторінку в книзі]({book_url(path)}) · [Зміст книги]({BOOK})"
 
 
 def footer(path: Path) -> str:
     """Last cell: back to the book."""
+    if is_english(path):
+        return f"---\n\n📖 [Back to the book]({book_url(path)}) · [Table of contents]({BOOK}en/)"
     return f"---\n\n📖 [Повернутися до книги]({book_url(path)}) · [Зміст книги]({BOOK})"
 
 
@@ -140,7 +150,8 @@ def main() -> int:
                 else:
                     cell.outputs, cell.execution_count = done.outputs, done.execution_count
             nb.metadata.setdefault("colab", {})["provenance"] = []
-            nbformat.write(nb, path)
+            text = nbformat.writes(nb).replace(str(ROOT), COLAB_ROOT)       # no local folders in the book
+            path.write_text(text.rstrip("\n") + "\n", encoding="utf-8")
     return 0
 
 
