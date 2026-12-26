@@ -41,7 +41,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
 | **DuckDB and the data lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [DuckDB overview](intro_duckdb.md) | [7 practice notebooks](practice/05_duckdb/index.md) · [Parquet and data lake reference](duckdb_parquet_datalake.md) |
 | **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
-| **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Streamlit and Dash compared](dashboards/index.md) |
+| **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
 
 Do you want to refresh your Python before the dashboards? [Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/) explains the syntax that caching in Streamlit is built on; [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) will help you understand how callbacks are registered.
 

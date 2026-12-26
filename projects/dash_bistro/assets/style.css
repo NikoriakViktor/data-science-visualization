@@ -1,0 +1,11 @@
+/* Dash сам підключає всі .css з теки assets/. */
+:root { --Dash-Fill-Interactive-Strong: #b84a1c; }   /* акцент елементів Dash 4 */
+body { margin: 0; background: #faf9f7; color: #2f2e2b; font-family: system-ui, sans-serif; }
+#react-entry-point { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button { background: #b84a1c; color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; cursor: pointer; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { background: #fff; border: 1px solid #e3e2de; border-radius: 8px; padding: 12px 16px; }
+.kpi small { display: block; color: #6b6a66; }
+.kpi strong { font-size: 26px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 12px; }

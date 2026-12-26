@@ -11,14 +11,18 @@ Notebooks are Anna's desk. Marta Petrivna needs **one screen**: how much bread c
 
 Each step is a separate working file: run it, look at what changed, then read the explanation. Both guides have tests (pytest) and deployment: Streamlit Community Cloud or Docker for Streamlit; gunicorn, Render or Docker for Dash.
 
-The Streamlit dashboards live in separate repositories. Each one has its data, tests and `requirements.txt`, so you can clone it, run it or host it in the cloud without the rest of the book.
+The Streamlit dashboards live in separate repositories: you can clone, run or host each one in the cloud without the rest of the book. The Dash dashboards are in the `projects/` folder of the book's repository. All of them have tests and `requirements.txt`.
 
 Each chapter shows the whole path: whose question it is, the first attempt and where it broke, the code, how it works, why it is done exactly this way and with which tool.
 
 | Dashboard | Who Anna builds it for | Data | Chapter | Code |
 |---|---|---|---|---|
 | **Bread by region** | Marta Petrivna, head of the fund: where to take bread first | WFP prices, 24 oblasts | [Streamlit step by step](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
-| **Bistro Analytics** | Iryna, owner of the “Smachno” café: how much Saturday brings | 244 restaurant receipts | [Streamlit from zero](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
+| **Bistro Analytics** in Streamlit | Iryna, owner of the “Smachno” café: how much Saturday brings | 244 restaurant receipts | [Streamlit from zero](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
+| **Bistro Analytics** in Dash | Iryna too: press Friday and see its bills | the same 244 receipts | [Dash from zero](../reference/dash_zero_to_hero.md) | [`projects/dash_bistro/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro) |
+| **Bread basket** | Marta Petrivna: the price of a product over the years and next to the dollar rate | WFP prices, FAO exchange rate | [Dash step by step](dash.md) | [`projects/dash_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread) |
+
+**Bistro Analytics is built twice, with both tools and the same `pipeline.py`.** Go through the two stories one after the other, and you will see the difference in code, not in a description.
 
 ## How they differ
 
@@ -89,7 +93,7 @@ flowchart TD
 
 Start with Streamlit if you have not built web apps yet: your first working screen will be ready in a few steps. Move to Dash when running the whole script again becomes slow, or when you need complex dependencies between elements. This is why the book's dashboard with eight tabs ([“Dash application”](../intro_pandas.md#architecture)) is built with Dash.
 
-Reference pages to go deeper: [Streamlit: all functions](../reference/streamlit.md), [Streamlit from zero](../reference/streamlit_zero_to_hero.md), [Dash architecture](../reference/dash_architecture.md).
+Reference pages to go deeper: [Streamlit: all functions](../reference/streamlit.md), [Streamlit from zero](../reference/streamlit_zero_to_hero.md), [Dash from zero](../reference/dash_zero_to_hero.md), [Dash architecture](../reference/dash_architecture.md).
 
 ## Next
 
