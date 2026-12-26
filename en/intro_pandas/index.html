@@ -8,13 +8,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Чотири розділи позаду. Анна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
+        <meta name="description" content="Analyse real Ukrainian food price data with pandas, turn charts into a story and see it as a Dash dashboard.">
       
       
         <meta name="author" content="Viktor Nikoriak">
       
       
-        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/intro_pandas/">
+        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/en/intro_pandas/">
       
       
       
@@ -37,7 +37,7 @@
     
     
       
-        <title>Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science and Visualization: from pandas to Dash — Viktor Nikoriak</title>
+        <title>Data Analysis with pandas: Charts, Storytelling, Dash</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
-<meta property="og:description" content="Чотири розділи позаду. Анна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
+<meta property="og:title" content="Data Analysis with pandas: Charts, Storytelling, Dash">
+<meta property="og:description" content="Analyse real Ukrainian food price data with pandas, turn charts into a story and see it as a Dash dashboard.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/intro_pandas/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,8 +92,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Аналіз даних з pandas: графіки, сторітелінг і Dash - Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
-<meta name="twitter:description" content="Чотири розділи позаду. Анна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс»…">
+<meta name="twitter:title" content="Data Analysis with pandas: Charts, Storytelling, Dash">
+<meta name="twitter:description" content="Analyse real Ukrainian food price data with pandas, turn charts into a story and see it as a Dash dashboard.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
   </head>
@@ -162,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Аналіз даних з pandas: графіки, сторітелінг і Dash
+              Data analysis with pandas: charts, storytelling and Dash
             
           </span>
         </div>
@@ -358,7 +358,7 @@
       <a href="././" class="md-tabs__link">
         
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  Data analysis with pandas: charts, storytelling and Dash
 
       </a>
     </li>
@@ -390,7 +390,7 @@
       <a href="../intro_duckdb/" class="md-tabs__link">
         
   
-  DuckDB і data lake: патерни зберігання та аналізу даних
+  DuckDB and the data lake: patterns for storing and analyzing data
 
       </a>
     </li>
@@ -406,7 +406,7 @@
       <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
         
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  DuckDB, Apache Parquet and Data Lake architecture
 
       </a>
     </li>
@@ -713,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  Data analysis with pandas: charts, storytelling and Dash
 
     
   </span>
@@ -730,7 +730,7 @@
   <span class="md-ellipsis">
     
   
-  Аналіз даних з pandas: графіки, сторітелінг і Dash
+  Data analysis with pandas: charts, storytelling and Dash
 
     
   </span>
@@ -756,10 +756,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#пригадай" class="md-nav__link">
+  <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Пригадай
+        Quick reminder
       </span>
     </span>
   </a>
@@ -770,7 +770,7 @@
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        The data
       </span>
     </span>
   </a>
@@ -778,10 +778,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#конвеєр-аналітика" class="md-nav__link">
+  <a href="#the-analysts-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Конвеєр аналітика
+        The analyst's pipeline
       </span>
     </span>
   </a>
@@ -792,19 +792,19 @@
   <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 1. pandas
+        Notebook 1. pandas
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 1. pandas">
+    <nav class="md-nav" aria-label="Notebook 1. pandas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#national-average-після-2017-року" class="md-nav__link">
+  <a href="#national-average-after-2017" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        «National Average» після 2017 року
+        “National Average” after 2017
       </span>
     </span>
   </a>
@@ -820,19 +820,19 @@
   <a href="#matplotlib" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 2. matplotlib
+        Notebook 2. matplotlib
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 2. matplotlib">
+    <nav class="md-nav" aria-label="Notebook 2. matplotlib">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#swd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Від графіка до історії: принципи SWD
+        From a chart to a story: SWD principles
       </span>
     </span>
   </a>
@@ -848,7 +848,7 @@
   <a href="#seaborn-plotly" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 3. seaborn і Plotly
+        Notebook 3. seaborn and Plotly
       </span>
     </span>
   </a>
@@ -859,7 +859,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Реальні дані, реальні проблеми
+        Notebook 4. Real data, real problems
       </span>
     </span>
   </a>
@@ -870,7 +870,7 @@
   <a href="#architecture" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Dash-застосунок
+        The Dash application
       </span>
     </span>
   </a>
@@ -881,19 +881,19 @@
   <a href="#practice" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Practice
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Практика">
+    <nav class="md-nav" aria-label="Practice">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#розібраний-приклад-індекс-замість-двох-осей" class="md-nav__link">
+  <a href="#a-worked-example-an-index-instead-of-two-axes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Розібраний приклад: індекс замість двох осей
+        A worked example: an index instead of two axes
       </span>
     </span>
   </a>
@@ -901,10 +901,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#зміни-приклад" class="md-nav__link">
+  <a href="#change-the-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Зміни приклад
+        Change the example
       </span>
     </span>
   </a>
@@ -912,10 +912,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#спробуй-самостійно" class="md-nav__link">
+  <a href="#try-it-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Спробуй самостійно
+        Try it yourself
       </span>
     </span>
   </a>
@@ -926,7 +926,7 @@
   <a href="#find-bug" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Знайди помилку
+        Find the bug
       </span>
     </span>
   </a>
@@ -939,22 +939,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#підсумок" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Підсумок
+        Summary
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Підсумок">
+    <nav class="md-nav" aria-label="Summary">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#самоперевірка" class="md-nav__link">
+  <a href="#check-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Самоперевірка
+        Check yourself
       </span>
     </span>
   </a>
@@ -962,10 +962,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#що-далі" class="md-nav__link">
+  <a href="#whats-next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Що далі
+        What's next
       </span>
     </span>
   </a>
@@ -978,10 +978,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#документація-і-джерела" class="md-nav__link">
+  <a href="#documentation-and-sources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація і джерела
+        Documentation and sources
       </span>
     </span>
   </a>
@@ -1036,7 +1036,7 @@
   <span class="md-ellipsis">
     
   
-  DuckDB і data lake: патерни зберігання та аналізу даних
+  DuckDB and the data lake: patterns for storing and analyzing data
 
     
   </span>
@@ -1062,7 +1062,7 @@
   <span class="md-ellipsis">
     
   
-  DuckDB, Apache Parquet та архітектура Data Lake
+  DuckDB, Apache Parquet and Data Lake architecture
 
     
   </span>
@@ -1310,10 +1310,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#пригадай" class="md-nav__link">
+  <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Пригадай
+        Quick reminder
       </span>
     </span>
   </a>
@@ -1324,7 +1324,7 @@
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        The data
       </span>
     </span>
   </a>
@@ -1332,10 +1332,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#конвеєр-аналітика" class="md-nav__link">
+  <a href="#the-analysts-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Конвеєр аналітика
+        The analyst's pipeline
       </span>
     </span>
   </a>
@@ -1346,19 +1346,19 @@
   <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 1. pandas
+        Notebook 1. pandas
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 1. pandas">
+    <nav class="md-nav" aria-label="Notebook 1. pandas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#national-average-після-2017-року" class="md-nav__link">
+  <a href="#national-average-after-2017" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        «National Average» після 2017 року
+        “National Average” after 2017
       </span>
     </span>
   </a>
@@ -1374,19 +1374,19 @@
   <a href="#matplotlib" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 2. matplotlib
+        Notebook 2. matplotlib
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 2. matplotlib">
+    <nav class="md-nav" aria-label="Notebook 2. matplotlib">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#swd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Від графіка до історії: принципи SWD
+        From a chart to a story: SWD principles
       </span>
     </span>
   </a>
@@ -1402,7 +1402,7 @@
   <a href="#seaborn-plotly" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 3. seaborn і Plotly
+        Notebook 3. seaborn and Plotly
       </span>
     </span>
   </a>
@@ -1413,7 +1413,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Реальні дані, реальні проблеми
+        Notebook 4. Real data, real problems
       </span>
     </span>
   </a>
@@ -1424,7 +1424,7 @@
   <a href="#architecture" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Dash-застосунок
+        The Dash application
       </span>
     </span>
   </a>
@@ -1435,19 +1435,19 @@
   <a href="#practice" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Практика
+        Practice
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Практика">
+    <nav class="md-nav" aria-label="Practice">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#розібраний-приклад-індекс-замість-двох-осей" class="md-nav__link">
+  <a href="#a-worked-example-an-index-instead-of-two-axes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Розібраний приклад: індекс замість двох осей
+        A worked example: an index instead of two axes
       </span>
     </span>
   </a>
@@ -1455,10 +1455,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#зміни-приклад" class="md-nav__link">
+  <a href="#change-the-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Зміни приклад
+        Change the example
       </span>
     </span>
   </a>
@@ -1466,10 +1466,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#спробуй-самостійно" class="md-nav__link">
+  <a href="#try-it-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Спробуй самостійно
+        Try it yourself
       </span>
     </span>
   </a>
@@ -1480,7 +1480,7 @@
   <a href="#find-bug" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Знайди помилку
+        Find the bug
       </span>
     </span>
   </a>
@@ -1493,22 +1493,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#підсумок" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Підсумок
+        Summary
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Підсумок">
+    <nav class="md-nav" aria-label="Summary">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#самоперевірка" class="md-nav__link">
+  <a href="#check-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Самоперевірка
+        Check yourself
       </span>
     </span>
   </a>
@@ -1516,10 +1516,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#що-далі" class="md-nav__link">
+  <a href="#whats-next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Що далі
+        What's next
       </span>
     </span>
   </a>
@@ -1532,10 +1532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#документація-і-джерела" class="md-nav__link">
+  <a href="#documentation-and-sources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Документація і джерела
+        Documentation and sources
       </span>
     </span>
   </a>
@@ -1578,32 +1578,32 @@
   
 
 
-<h1 id="аналіз-даних-з-pandas-графіки-сторітелінг-і-dash">Аналіз даних з pandas: графіки, сторітелінг і Dash<a class="headerlink" href="#аналіз-даних-з-pandas-графіки-сторітелінг-і-dash" title="Permanent link">&para;</a></h1>
+<h1 id="data-analysis-with-pandas-charts-storytelling-and-dash">Data analysis with pandas: charts, storytelling and Dash<a class="headerlink" href="#data-analysis-with-pandas-charts-storytelling-and-dash" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p>Чотири розділи позаду. Анна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс» у Seaborn і Plotly (розділ 3) і вилікувала брудні файли Держстату, портів і світових цін (розділ 4). Ця сторінка збирає ту саму частину книги в один огляд: маршрут, ключові результати, підсумкова таблиця прийомів — і <strong>Dash-застосунок</strong>, у якому історія Анни стає одним екраном для Марти Петрівни. Якщо розділи 1–4 ще попереду, почни з <a href="../01_pandas_foundation/">розділу 1</a> і повертайся сюди після розділу 4.</p>
-<p>Python сьогодні — насамперед <strong>data science</strong>: більшість вакансій і задач, де його обирають, — це аналіз даних, графіки, дашборди й машинне навчання. Тому книга починається з аналізу: до того як класти дані в базу чи data lake, навчимося їх <strong>розуміти</strong>.</p>
-<p>Ця частина — на справжніх даних про Україну: ціни на продукти WFP за 2014–2026 роки (112 тис. записів по 27 ринках — обласних центрах і Києву), курс гривні, зовнішній борг, показники Світового банку, зарплати Держстату, щоденна робота портів і ціни у 71 країні. Матеріал: три ноутбуки й Dash-застосунок; до них — четвертий ноутбук на додаткових датасетах.</p>
+<p>Four chapters are behind you. Anna read the WFP and FAO files with pandas (Chapter 1), showed the answers in Matplotlib charts (Chapter 2), checked “is the exchange rate to blame?” in Seaborn and Plotly (Chapter 3) and cured the dirty files from the State Statistics Service, the ports and world prices (Chapter 4). This page brings that part of the book together in one overview: the route, the key results, a summary table of techniques — and a <strong>Dash app</strong> where Anna's story becomes a single screen for Marta Petrivna. If Chapters 1–4 are still ahead of you, start with <a href="../01_pandas_foundation/">Chapter 1</a> and come back here after Chapter 4.</p>
+<p>Python today is first of all about <strong>data science</strong>: most jobs and tasks that choose it are about data analysis, charts, dashboards and machine learning. So the book starts with analysis: before we put data into a database or a data lake, we learn to <strong>understand</strong> it.</p>
+<p>This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries. The material: three notebooks and a Dash app; plus a fourth notebook on extra datasets.</p>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія</p>
-<p><strong>Анна</strong> зробила програму для кафе «Смачно» (книга <a href="https://nikoriak.dev/python-fundamentals/">«Основи Python»</a>) і перейшла аналітикинею в благодійний фонд <strong>«Хлібний кошик»</strong>, який розвозить продуктові набори по Україні. У понеділок керівниця фонду <strong>Марта Петрівна</strong> ставить їй два питання:</p>
+<p class="admonition-title">📖 The story</p>
+<p><strong>Anna</strong> wrote a program for the “Smachno” cafe (the book <a href="https://nikoriak.dev/python-fundamentals/en/">“Python Fundamentals”</a>) and moved on to work as an analyst at the <strong>“Bread Basket”</strong> charity fund, which delivers food parcels across Ukraine. On Monday the head of the fund, <strong>Marta Petrivna</strong>, asks her two questions:</p>
 <blockquote>
-<p>«Що сталося з цінами на їжу в Україні за ці роки? І куди везти допомогу першою?»</p>
+<p>“What happened to food prices in Ukraine over these years? And where should we take help first?”</p>
 </blockquote>
-<p>У Марти Петрівни є п'ять хвилин між дзвінками. Таблиця на 112 тисяч рядків їй не потрібна — їй потрібен <strong>висновок</strong>, якому можна довіряти, і <strong>дія</strong>. Анна має файли WFP, курс гривні й волонтера <strong>Тараса</strong>, який приносить «сирі» таблиці з сюрпризами.</p>
-<p>Уся частина — це шлях Анни від питання до відповіді. Кожен ноутбук — розділ її історії.</p>
+<p>Marta Petrivna has five minutes between phone calls. She does not need a table of 112 thousand rows — she needs a <strong>conclusion</strong> she can trust, and an <strong>action</strong>. Anna has the WFP files, the hryvnia rate and a volunteer, <strong>Taras</strong>, who brings “raw” tables full of surprises.</p>
+<p>This whole part is Anna's way from a question to an answer. Each notebook is a chapter of her story.</p>
 </div>
-<p>Ідея сторітелінгу взята з книги Cole Nussbaumer Knaflic <em>«Storytelling with Data: Let's Practice!»</em> (SWD). Спершу аналітик <strong>досліджує</strong> дані (exploratory: перебирає сотню «устриць», щоб знайти дві «перлини»), потім <strong>пояснює</strong> (explanatory: показує аудиторії лише перлини). Ноутбуки 1–4 — дослідження, дашборд і фінальний висновок для Марти Петрівни — пояснення. Сюжет побудовано за <strong>наративною дугою</strong>:</p>
+<p>The idea of storytelling comes from Cole Nussbaumer Knaflic's book <em>“Storytelling with Data: Let's Practice!”</em> (SWD). First the analyst <strong>explores</strong> the data (exploratory: opens a hundred “oysters” to find two “pearls”), then <strong>explains</strong> (explanatory: shows the audience only the pearls). Notebooks 1–4 are exploration; the dashboard and the final conclusion for Marta Petrivna are explanation. The plot follows a <strong>narrative arc</strong>:</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
-    P["сюжет&lt;br&gt;питання Марти,&lt;br&gt;файли WFP&lt;br&gt;(ноутбук 1)"] --&gt; T["напруга&lt;br&gt;National Average&lt;br&gt;зникає після 2017,&lt;br&gt;одиниці різні"]
-    T --&gt; C["кульмінація&lt;br&gt;олія ×6, злам 2022,&lt;br&gt;курс тягне ціни&lt;br&gt;(ноутбуки 2–3)"]
-    C --&gt; F["спад&lt;br&gt;зарплати, порти,&lt;br&gt;світ — перевіряємо&lt;br&gt;(ноутбук 4)"]
-    F --&gt; R["розв'язка&lt;br&gt;дашборд і Big Idea&lt;br&gt;для Марти&lt;br&gt;(Dash)"]
+    P["plot&lt;br&gt;Marta's question,&lt;br&gt;WFP files&lt;br&gt;(notebook 1)"] --&gt; T["tension&lt;br&gt;National Average&lt;br&gt;disappears after 2017,&lt;br&gt;units differ"]
+    T --&gt; C["climax&lt;br&gt;oil ×6, the break of 2022,&lt;br&gt;the rate pulls prices&lt;br&gt;(notebooks 2–3)"]
+    C --&gt; F["falling action&lt;br&gt;salaries, ports,&lt;br&gt;the world — we check&lt;br&gt;(notebook 4)"]
+    F --&gt; R["resolution&lt;br&gt;dashboard and Big Idea&lt;br&gt;for Marta&lt;br&gt;(Dash)"]
 
     class P step
     class T warning
@@ -1613,74 +1613,74 @@
 <table>
 <thead>
 <tr>
-<th>Крок</th>
-<th>Матеріал</th>
-<th>Що вчимо</th>
+<th>Step</th>
+<th>Material</th>
+<th>What we learn</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td><a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/01_pandas_foundation.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
-<td>DataFrame, типи й пам'ять, <code>read_csv</code>, <code>loc</code>/<code>query</code>, <code>groupby</code>, дати й <code>resample</code>, <code>merge</code>/<code>concat</code></td>
+<td><a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/01_pandas_foundation.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td>DataFrame, types and memory, <code>read_csv</code>, <code>loc</code>/<code>query</code>, <code>groupby</code>, dates and <code>resample</code>, <code>merge</code>/<code>concat</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
-<td>Figure і Axes, line / bar / histogram, subplots, стилі</td>
+<td><a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td>Figure and Axes, line / bar / histogram, subplots, styles</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
-<td>boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly</td>
+<td><a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td>boxplot, correlation heatmap, “exchange rate ↔ prices” pairplot, the break of 2022, interactive Plotly</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
-<td>«брудний» CSV Держстату, зарплата проти хліба, <code>pivot</code>, порти й <code>resample</code>, ціни у світі</td>
+<td><a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></td>
+<td>a “dirty” State Statistics CSV, salary versus bread, <code>pivot</code>, ports and <code>resample</code>, world prices</td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>projects/dash_api/</code></td>
-<td>дашборд на Dash: вкладка «📖 Історія даних» + 7 аналітичних вкладок, фільтри, карта ринків, кореляції</td>
+<td>a Dash dashboard: a “📖 Data story” tab + 7 analysis tabs, filters, a market map, correlations</td>
 </tr>
 </tbody>
 </table>
-<p>Теорія — у двох довідниках: <a href="../reference/data_analytics/"><strong>аналіз даних: патерни й мислення</strong></a> (рівні аналітики, «дані = інформація + шум», вісім патернів — агрегація, фільтрація, групування, порівняння, час, простір, зв'язки, розподіл — повний цикл, типові помилки, метрики) і <a href="../reference/dash_architecture/"><strong>архітектура Dash</strong></a>. На цій сторінці — маршрут частини й ключові результати на справжніх даних.</p>
-<p><strong>Що потрібно знати заздалегідь:</strong> списки й словники, функції та <code>lambda</code>, класи й методи, файли й CSV, модулі й pip.</p>
-<p><strong>Після цієї частини ти зможеш:</strong></p>
+<p>The theory is in two reference guides: <a href="../reference/data_analytics/"><strong>data analysis: patterns and thinking</strong></a> (levels of analytics, “data = information + noise”, eight patterns — aggregation, filtering, grouping, comparison, time, space, relationships, distribution — the full cycle, typical mistakes, metrics) and <a href="../reference/dash_architecture/"><strong>Dash architecture</strong></a>. This page gives the route through the part and the key results on real data.</p>
+<p><strong>What you should already know:</strong> lists and dictionaries, functions and <code>lambda</code>, classes and methods, files and CSV, modules and pip.</p>
+<p><strong>After this part you will be able to:</strong></p>
 <ul>
-<li>завантажити CSV у pandas, оглянути (<code>info</code>, <code>describe</code>) і відфільтрувати дані;</li>
-<li>групувати й агрегувати (<code>groupby</code> → Split-Apply-Combine), працювати з датами (<code>resample</code>);</li>
-<li>об'єднувати джерела (<code>merge</code>, <code>concat</code>) і перетворювати форму таблиці (<code>melt</code>, <code>pivot</code>);</li>
-<li>очистити «брудний» файл: кодування, роздільники, пропуски;</li>
-<li>побудувати графік у matplotlib, seaborn і Plotly й обрати, яку бібліотеку для чого;</li>
-<li>перетворити графік на історію: заголовок-висновок, сірий контекст і один акцентний колір, Big Idea одним реченням;</li>
-<li>запустити й прочитати Dash-застосунок: layout, callbacks, шар даних.</li>
+<li>load a CSV into pandas, look it over (<code>info</code>, <code>describe</code>) and filter the data;</li>
+<li>group and aggregate (<code>groupby</code> → Split-Apply-Combine), work with dates (<code>resample</code>);</li>
+<li>join sources (<code>merge</code>, <code>concat</code>) and reshape a table (<code>melt</code>, <code>pivot</code>);</li>
+<li>clean a “dirty” file: encoding, separators, missing values;</li>
+<li>build a chart in matplotlib, seaborn and Plotly, and choose which library fits which job;</li>
+<li>turn a chart into a story: a takeaway title, a grey context with one accent colour, a Big Idea in one sentence;</li>
+<li>run and read a Dash app: layout, callbacks, the data layer.</li>
 </ul>
 <div class="admonition info">
-<p class="admonition-title">Звідки дані</p>
-<p>Файли в <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a> завантажено у вересні 2026 року: <strong>HDX</strong> (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; <strong>data.gov.ua</strong> — зарплати Держстату. Ліцензії й описи — у <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md"><code>data/README.md</code></a>. У Colab перша клітинка кожного ноутбука завантажує папку <code>data/</code> з репозиторію книги.</p>
+<p class="admonition-title">Where the data comes from</p>
+<p>The files in <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a> were downloaded in September 2026: <strong>HDX</strong> (Humanitarian Data Exchange) — WFP prices and markets, FAO exchange rates, World Bank indicators, port activity; <strong>data.gov.ua</strong> — State Statistics salaries. Licences and descriptions are in <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md"><code>data/README.md</code></a>. In Colab, the first cell of each notebook downloads the <code>data/</code> folder from the book's repository.</p>
 </div>
-<p><strong>Практичний маршрут:</strong> <a href="../practice/01_pandas/">вправи Pandas</a> → <a href="../practice/02_matplotlib/">Matplotlib</a> → <a href="../practice/03_seaborn_plotly/">Seaborn і Plotly</a> → <a href="../practice/04_real_datasets/">реальні датасети</a>. Далі — порівняй <a href="../dashboards/">Streamlit і Dash</a>.</p>
-<h2 id="пригадай">Пригадай<a class="headerlink" href="#пригадай" title="Permanent link">&para;</a></h2>
+<p><strong>Practical route:</strong> <a href="../practice/01_pandas/">Pandas exercises</a> → <a href="../practice/02_matplotlib/">Matplotlib</a> → <a href="../practice/03_seaborn_plotly/">Seaborn and Plotly</a> → <a href="../practice/04_real_datasets/">real datasets</a>. Then compare <a href="../dashboards/">Streamlit and Dash</a>.</p>
+<h2 id="quick-reminder">Quick reminder<a class="headerlink" href="#quick-reminder" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Як прочитати CSV модулем <code>csv</code> і що він повертає для кожного рядка?</li>
-<li>Як порахувати середнє значень словника «місто → ціна» без pandas?</li>
-<li>Що робить <code>sorted(items, key=lambda x: x[1], reverse=True)</code>?</li>
+<li>How do you read a CSV with the <code>csv</code> module, and what does it return for each row?</li>
+<li>How do you calculate the average of the values in a “city → price” dictionary without pandas?</li>
+<li>What does <code>sorted(items, key=lambda x: x[1], reverse=True)</code> do?</li>
 </ol>
 <details class="success">
-<summary>Відповіді</summary>
+<summary>Answers</summary>
 <ol>
-<li><code>csv.reader</code> → список рядків-рядків; <code>csv.DictReader</code> → словник на рядок. Усі значення — рядки, числа доводиться перетворювати самому.</li>
-<li><code>sum(prices.values()) / len(prices)</code>. На 112 тис. записах і десятках полів таких циклів стає багато — pandas робить це однією операцією над стовпцем.</li>
-<li>Сортує пари за другим елементом, від більшого до меншого — у pandas це <code>sort_values(ascending=False)</code>.</li>
+<li><code>csv.reader</code> → a list of strings for each row; <code>csv.DictReader</code> → a dictionary per row. All values are strings, so you have to convert numbers yourself.</li>
+<li><code>sum(prices.values()) / len(prices)</code>. With 112 thousand records and dozens of fields you would need many such loops — pandas does it with one operation on a column.</li>
+<li>It sorts the pairs by their second element, from largest to smallest — in pandas this is <code>sort_values(ascending=False)</code>.</li>
 </ol>
 </details>
-<h2 id="data">Дані<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<h2 id="data">The data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія</p>
-<p>Перш ніж щось рахувати, Анна відкриває папку <code>data/</code> і робить те, що робить будь-який детектив на місці події: <strong>оглядає, що є</strong>. Скільки файлів, скільки рядків, що з чого. Питання Марти Петрівни — про ціни, але щоб відповісти «чому», знадобляться й курс, і порти, і зарплати.</p>
+<p class="admonition-title">📖 The story</p>
+<p>Before calculating anything, Anna opens the <code>data/</code> folder and does what any detective does at the scene: she <strong>looks at what is there</strong>. How many files, how many rows, what is what. Marta Petrivna's question is about prices, but to answer “why” we will also need the exchange rate, the ports and the salaries.</p>
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -1688,34 +1688,34 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">DATA_DIR</span> <span class="o">=</span> <span class="s2">"data"</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">files</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"wfp_food_prices_ukr.csv"</span><span class="p">:</span> <span class="s2">"ціни WFP, Україна"</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"wfp_markets_ukr.csv"</span><span class="p">:</span> <span class="s2">"ринки WFP з координатами"</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"exchange-rates_ukr.csv"</span><span class="p">:</span> <span class="s2">"курс UAH/USD (FAO)"</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"external-debt_ukr.csv"</span><span class="p">:</span> <span class="s2">"зовнішній борг (Світовий банк)"</span><span class="p">,</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"poverty_ukr.csv"</span><span class="p">:</span> <span class="s2">"бідність і соціальні показники (Світовий банк)"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"wfp_food_prices_ukr.csv"</span><span class="p">:</span> <span class="s2">"WFP prices, Ukraine"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"wfp_markets_ukr.csv"</span><span class="p">:</span> <span class="s2">"WFP markets with coordinates"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"exchange-rates_ukr.csv"</span><span class="p">:</span> <span class="s2">"UAH/USD rate (FAO)"</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"external-debt_ukr.csv"</span><span class="p">:</span> <span class="s2">"external debt (World Bank)"</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"poverty_ukr.csv"</span><span class="p">:</span> <span class="s2">"poverty and social indicators (World Bank)"</span><span class="p">,</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s2">"global-market-monitor.csv"</span><span class="p">:</span> <span class="s2">"Global Market Monitor (WFP)"</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">"climate-change_ukr.csv"</span><span class="p">:</span> <span class="s2">"показники Світового банку"</span><span class="p">,</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="s2">"ukraine-daily-port-activity-data-and-shipment-estimates.csv"</span><span class="p">:</span> <span class="s2">"активність портів"</span><span class="p">,</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="s2">"wfp_food_prices_global_2026.csv"</span><span class="p">:</span> <span class="s2">"ціни WFP, 71 країна, 2026"</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">"climate-change_ukr.csv"</span><span class="p">:</span> <span class="s2">"World Bank indicators"</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="s2">"ukraine-daily-port-activity-data-and-shipment-estimates.csv"</span><span class="p">:</span> <span class="s2">"port activity"</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="s2">"wfp_food_prices_global_2026.csv"</span><span class="p">:</span> <span class="s2">"WFP prices, 71 countries, 2026"</span><span class="p">,</span>
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">}</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">what</span> <span class="ow">in</span> <span class="n">files</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">size_mb</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span> <span class="o">/</span> <span class="mf">1e6</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">what</span><span class="si">:</span><span class="s2">48</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">rows</span><span class="si">:</span><span class="s2">&gt;8,</span><span class="si">}</span><span class="s2"> рядків  </span><span class="si">{</span><span class="n">size_mb</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> МБ"</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">what</span><span class="si">:</span><span class="s2">48</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">rows</span><span class="si">:</span><span class="s2">&gt;8,</span><span class="si">}</span><span class="s2"> rows  </span><span class="si">{</span><span class="n">size_mb</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ціни WFP, Україна                                 112,259 рядків   14.1 МБ
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ринки WFP з координатами                              268 рядків    0.0 МБ
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>курс UAH/USD (FAO)                                    431 рядків    0.1 МБ
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>зовнішній борг (Світовий банк)                      1,650 рядків    0.2 МБ
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>бідність і соціальні показники (Світовий банк)        382 рядків    0.0 МБ
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Global Market Monitor (WFP)                        11,957 рядків    3.0 МБ
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>показники Світового банку                           1,405 рядків    0.1 МБ
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>активність портів                                  42,288 рядків    4.8 МБ
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>ціни WFP, 71 країна, 2026                         245,288 рядків   32.0 МБ
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>WFP prices, Ukraine                               112,259 rows   14.1 MB
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>WFP markets with coordinates                          268 rows    0.0 MB
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>UAH/USD rate (FAO)                                    431 rows    0.1 MB
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>external debt (World Bank)                          1,650 rows    0.2 MB
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>poverty and social indicators (World Bank)            382 rows    0.0 MB
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Global Market Monitor (WFP)                        11,957 rows    3.0 MB
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>World Bank indicators                               1,405 rows    0.1 MB
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>port activity                                      42,288 rows    4.8 MB
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>WFP prices, 71 countries, 2026                    245,288 rows   32.0 MB
 </code></pre></div>
-<p>Плюс таблиця зарплат Держстату (<code>101-…-pr.csv</code> і <code>.xlsx</code>) — з нею працюємо в ноутбуці 4, бо вона «брудна».</p>
-<h2 id="конвеєр-аналітика">Конвеєр аналітика<a class="headerlink" href="#конвеєр-аналітика" title="Permanent link">&para;</a></h2>
-<p>Кожен ноутбук — крок одного процесу: від сирого файлу до рішення. Зверни увагу: конвеєр починається не з <code>read_csv</code>, а з <strong>питання</strong> — і закінчується не графіком, а <strong>рішенням</strong>. За SWD, спершу з'ясуй контекст: <em>хто</em> аудиторія (Марта Петрівна), <em>що</em> їй треба вирішити (куди везти набори), <em>як</em> ти їй це покажеш (одна сторінка дашборду, 3 хвилини розмови). Детально, з прикладами кожного кроку — у довіднику <a href="../reference/data_analytics/">«Аналіз даних»</a> (розділи «Повний цикл аналізу даних» і «Як мислить аналітик»).</p>
+<p>Plus the State Statistics salary table (<code>101-…-pr.csv</code> and <code>.xlsx</code>) — we work with it in notebook 4, because it is “dirty”.</p>
+<h2 id="the-analysts-pipeline">The analyst's pipeline<a class="headerlink" href="#the-analysts-pipeline" title="Permanent link">&para;</a></h2>
+<p>Each notebook is a step of one process: from a raw file to a decision. Note that the pipeline does not start with <code>read_csv</code> but with a <strong>question</strong> — and it ends not with a chart but with a <strong>decision</strong>. Following SWD, first find out the context: <em>who</em> the audience is (Marta Petrivna), <em>what</em> they need to decide (where to take the parcels), <em>how</em> you will show it to them (a one-page dashboard, a 3-minute talk). For details and examples of each step, see the <a href="../reference/data_analytics/">“Data analysis”</a> reference guide (the sections on the full data analysis cycle and on how an analyst thinks).</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -1723,12 +1723,12 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    Q["питання&lt;br&gt;як війна змінила ціни?"] --&gt; L["завантажити&lt;br&gt;read_csv, типи"]
-    L --&gt; C["очистити&lt;br&gt;пропуски, кодування, одиниці"]
-    C --&gt; T["перетворити&lt;br&gt;filter, groupby, merge, resample"]
-    T --&gt; V["візуалізувати&lt;br&gt;matplotlib, seaborn, Plotly"]
-    V --&gt; D["дашборд&lt;br&gt;Dash: фільтри й вкладки"]
-    D --&gt; R["рішення&lt;br&gt;висновок з обмеженнями"]
+    Q["question&lt;br&gt;how did the war change prices?"] --&gt; L["load&lt;br&gt;read_csv, types"]
+    L --&gt; C["clean&lt;br&gt;missing values, encoding, units"]
+    C --&gt; T["transform&lt;br&gt;filter, groupby, merge, resample"]
+    T --&gt; V["visualize&lt;br&gt;matplotlib, seaborn, Plotly"]
+    V --&gt; D["dashboard&lt;br&gt;Dash: filters and tabs"]
+    D --&gt; R["decision&lt;br&gt;a conclusion with its limits"]
     R -.-&gt; Q
 
     class Q decision
@@ -1736,14 +1736,14 @@
     class C warning
     class V,D step
     class R success</code></pre>
-<p>Найдовший крок у реальному житті — <strong>очищення</strong>. У цій частині воно трапилось не у вправі, а в самих даних — див. наступний розділ.</p>
-<h2 id="pandas">Ноутбук 1. pandas<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
+<p>In real life the longest step is <strong>cleaning</strong>. In this part it did not happen in an exercise but in the data itself — see the next section.</p>
+<h2 id="pandas">Notebook 1. pandas<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · сюжет</p>
-<p>Перше, що хоче знати Марта Петрівна, — найпростіше: «Цукор цього місяця дорожчий, ніж минулого?» Анна могла б відкрити CSV в Excel і рахувати середнє калькулятором по кожному місту. Але міст 27, товарів десятки, місяців — понад сто. Їй потрібен інструмент, який рахує «по групах» однією командою.</p>
+<p class="admonition-title">📖 The story · the plot</p>
+<p>The first thing Marta Petrivna wants to know is the simplest: “Is sugar more expensive this month than last month?” Anna could open the CSV in Excel and calculate the average for each city on a calculator. But there are 27 cities, dozens of products and more than a hundred months. She needs a tool that calculates “by group” with one command.</p>
 </div>
-<p>Ноутбук починається з моделі: <strong>DataFrame</strong> — таблиця, де кожен стовпець — <code>Series</code> одного типу, а рядки вирівняні за індексом. Далі — пам'ять і типи (<code>category</code>, PyArrow), читання CSV, огляд, фільтрація, групування, дати, об'єднання. Головна операція аналітика — <strong>Split-Apply-Combine</strong>: розбити дані на групи, застосувати функцію до кожної, зібрати результат.</p>
-<p>Ось вона в роботі — середня ціна цукру по чотирьох обласних центрах на дві дати:</p>
+<p>The notebook starts with a model: a <strong>DataFrame</strong> is a table where every column is a <code>Series</code> of one type, and the rows are aligned by an index. Then come memory and types (<code>category</code>, PyArrow), reading CSV, inspection, filtering, grouping, dates and joining. The analyst's main operation is <strong>Split-Apply-Combine</strong>: split the data into groups, apply a function to each one, combine the result.</p>
+<p>Here it is at work — the average sugar price in four oblast capitals on two dates:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">food</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"wfp_food_prices_ukr.csv"</span><span class="p">),</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">sample</span> <span class="o">=</span> <span class="n">food</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -1776,17 +1776,17 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    subgraph SPLIT ["1. split: groupby('date') — дві групи"]
+    subgraph SPLIT ["1. split: groupby('date') — two groups"]
         direction LR
         G1["2026-07-15&lt;br&gt;29.08 · 31.38 · 30.30 · 30.09"]
         G2["2026-08-15&lt;br&gt;29.44 · 32.81 · 31.37 · 30.72"]
     end
-    subgraph APPLY ["2. apply: mean() у кожній групі"]
+    subgraph APPLY ["2. apply: mean() in each group"]
         direction LR
         A1["120.85 / 4&lt;br&gt;= 30.21"]
         A2["124.34 / 4&lt;br&gt;= 31.08"]
     end
-    subgraph COMBINE ["3. combine: одна Series з індексом date"]
+    subgraph COMBINE ["3. combine: one Series indexed by date"]
         direction LR
         C1["2026-07-15 → 30.21&lt;br&gt;2026-08-15 → 31.08"]
     end
@@ -1795,37 +1795,37 @@
     class G1,G2 step
     class A1,A2 warning
     class C1 success</code></pre>
-<p><code>groupby</code> — ліниве: поки не викликано агрегацію (<code>mean</code>, <code>sum</code>, <code>agg</code>), він лише запам'ятовує, як розбити дані. Докладно — у ноутбуці (розділ 7) і в довіднику, <a href="../reference/data_analytics/#-33-grouping-групування">патерн «Групування»</a>.</p>
+<p><code>groupby</code> is lazy: until you call an aggregation (<code>mean</code>, <code>sum</code>, <code>agg</code>), it only remembers how to split the data. There are more details in the notebook (section 7) and in the reference guide, <a href="../reference/data_analytics/#-33-grouping">the “Grouping” pattern</a>.</p>
 <div class="admonition tip">
-<p class="admonition-title">Як Анна сказала б це Марті Петрівні</p>
-<p>Не «середнє <code>price</code> по <code>date</code> дорівнює 30.21 і 31.08», а: <strong>«Цукор за місяць подорожчав у середньому на 87 копійок — з 30,21 до 31,08 грн/кг; найдорожчий — у Києві».</strong> Число з одиницею, напрямок і одна деталь, яку можна запам'ятати.</p>
+<p class="admonition-title">How Anna would say it to Marta Petrivna</p>
+<p>Not “the mean of <code>price</code> by <code>date</code> is 30.21 and 31.08”, but: <strong>“Sugar went up by 87 kopiikas on average in a month — from 30.21 to 31.08 UAH/kg; it is most expensive in Kyiv.”</strong> A number with a unit, a direction and one detail that is easy to remember.</p>
 </div>
-<h3 id="national-average-після-2017-року">«National Average» після 2017 року<a class="headerlink" href="#national-average-після-2017-року" title="Permanent link">&para;</a></h3>
+<h3 id="national-average-after-2017">“National Average” after 2017<a class="headerlink" href="#national-average-after-2017" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · напруга</p>
-<p>Окрилена першим успіхом, Анна хоче показати «ціни по Україні» за всі роки — WFP публікує їх як ринок <strong>National Average</strong>. Вона будує графік… і лінія обривається на 2017 році. Саме тоді, коли найцікавіше (2022) ще попереду. Це перший сюжетний поворот: <strong>дані не такі, якими здаються</strong>.</p>
+<p class="admonition-title">📖 The story · tension</p>
+<p>Inspired by her first success, Anna wants to show “prices across Ukraine” for all the years — WFP publishes them as the <strong>National Average</strong> market. She builds a chart… and the line stops in 2017. Exactly when the most interesting part (2022) is still ahead. This is the first twist: <strong>the data is not what it seems</strong>.</p>
 </div>
-<p>«Ціну по Україні» WFP публікує як ринок <strong>National Average</strong> — це рядки без області, <code>admin1.isna()</code>. Подивимось, які роки вони покривають:</p>
+<p>WFP publishes the “price across Ukraine” as the <strong>National Average</strong> market — these are the rows without an oblast, <code>admin1.isna()</code>. Let's see which years they cover:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">national</span> <span class="o">=</span> <span class="n">food</span><span class="p">[</span><span class="n">food</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">regional</span> <span class="o">=</span> <span class="n">food</span><span class="p">[</span><span class="n">food</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"National Average:"</span><span class="p">,</span> <span class="n">national</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"—"</span><span class="p">,</span> <span class="n">national</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">national</span><span class="p">)</span><span class="si">}</span><span class="s2"> рядків)"</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"регіональні ринки:"</span><span class="p">,</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"—"</span><span class="p">,</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">regional</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> рядків)"</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Bread (wheat) на рівні країни:"</span><span class="p">,</span> <span class="p">(</span><span class="n">national</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Bread (wheat)"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"National Average:"</span><span class="p">,</span> <span class="n">national</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"—"</span><span class="p">,</span> <span class="n">national</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">national</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows)"</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"regional markets:"</span><span class="p">,</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"—"</span><span class="p">,</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">regional</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> rows)"</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Bread (wheat) at country level:"</span><span class="p">,</span> <span class="p">(</span><span class="n">national</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Bread (wheat)"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>National Average: 2014-03-15 — 2017-12-15 (986 рядків)
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>регіональні ринки: 2014-03-15 — 2026-08-15 (111,273 рядків)
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Bread (wheat) на рівні країни: 0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>National Average: 2014-03-15 — 2017-12-15 (986 rows)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>regional markets: 2014-03-15 — 2026-08-15 (111,273 rows)
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Bread (wheat) at country level: 0
 </code></pre></div>
-<p>З 2018 року WFP публікує ціни <strong>лише по регіональних ринках</strong>. Графік по рядках National Average обривався б на 2017 році — і «зламу 2022» просто не було б видно.</p>
-<p>Тому в ноутбуках 1–3 одразу після завантаження національне середнє дораховується як <strong>просте середнє по всіх ринках</strong> — тим самим Split-Apply-Combine:</p>
-<div class="highlight"><span class="filename">клітинка «🆕 National Average» у ноутбуках 1–3</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">add_national_average</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">official_dates</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span> <span class="s2">"date"</span><span class="p">])</span>       <span class="c1"># де WFP сам дав National Average</span>
+<p>Since 2018 WFP publishes prices <strong>for regional markets only</strong>. A chart built on the National Average rows would stop in 2017 — and you would simply not see “the break of 2022”.</p>
+<p>So in notebooks 1–3, right after loading, the national average is calculated as a <strong>simple mean over all markets</strong> — with the same Split-Apply-Combine:</p>
+<div class="highlight"><span class="filename">the “🆕 National Average” cell in notebooks 1–3</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">add_national_average</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">official_dates</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span> <span class="s2">"date"</span><span class="p">])</span>       <span class="c1"># where WFP itself gave a National Average</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">regional</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">official_dates</span><span class="p">)]</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">computed</span> <span class="o">=</span> <span class="p">(</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="n">regional</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">],</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"National Average (розрахунок)"</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"National Average (calculated)"</span><span class="p">)</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="p">)</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df</span><span class="p">,</span> <span class="n">computed</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
@@ -1836,7 +1836,7 @@
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="n">regional</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">],</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"National Average (розрахунок)"</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"National Average (calculated)"</span><span class="p">)</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="p">)</span>
 <a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df</span><span class="p">,</span> <span class="n">computed</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
@@ -1847,38 +1847,38 @@
 <a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">national</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>National Average: 2014-03-15 — 2026-08-15
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>{'National Average': 986, 'National Average (розрахунок)': 3787}
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>{'National Average': 986, 'National Average (calculated)': 3787}
 </code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Обмеження розрахунку</p>
-<p><strong>Одиниці.</strong> Офіційний «National Average» житнього хліба (2014–2017) — ціна <strong>буханки</strong> (<code>Loaf</code>), регіональні ринки з 2018 — ціна <strong>кілограма</strong> (<code>KG</code>). Графіки хліба в ноутбуках, що беруть <code>commodity.str.contains('Bread')</code>, після 2017 року порівнюють різні одиниці й різні сорти — перш ніж робити висновок, фільтруй за <code>unit</code>. Так само молоко й сметана трапляються і в <code>L</code>, і в <code>KG</code>.</p>
-<p><strong>Вага ринків.</strong> Просте середнє по ринках — не те саме, що офіційний індекс: Київ і Чернівці важать однаково, а склад ринків змінюється — для цукру це 27 ринків у 2014, 25 у 2015–2022 і 23 з 2023 року (ряди окупованих і прифронтових областей обриваються). Для навчального аналізу динаміки цього досить; для висновків «на рівні країни» — зважуй ринки або бери дані Держстату. Це і є «Pattern → Модель → Обмеження» з <a href="../reference/data_analytics/#-24-pattern--модель">довідника</a>.</p>
+<p class="admonition-title">Limits of this calculation</p>
+<p><strong>Units.</strong> The official “National Average” for rye bread (2014–2017) is the price of a <strong>loaf</strong> (<code>Loaf</code>), while regional markets since 2018 give the price of a <strong>kilogram</strong> (<code>KG</code>). The bread charts in the notebooks that take <code>commodity.str.contains('Bread')</code> compare different units and different kinds of bread after 2017 — before you draw a conclusion, filter by <code>unit</code>. In the same way, milk and sour cream appear both in <code>L</code> and in <code>KG</code>.</p>
+<p><strong>Market weights.</strong> A simple mean over markets is not the same as an official index: Kyiv and Chernivtsi weigh the same, and the set of markets changes — for sugar it is 27 markets in 2014, 25 in 2015–2022 and 23 since 2023 (the series of occupied and front-line oblasts stop). This is enough for learning to analyse trends; for “country-level” conclusions, weight the markets or take State Statistics data. This is the “Pattern → Model → Limitation” chain from the <a href="../reference/data_analytics/#-24-pattern--model">reference guide</a>.</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">Висновок розділу</p>
-<p><strong>Big Idea для себе (не для Марти):</strong> «Ряд "по Україні" після 2017 року — наш розрахунок, а не офіційне число; висновки по країні роблю з цією приміткою». Аналітик, який знає межі своїх даних, викликає довіру — а довіра в історії важить більше за красивий графік.</p>
+<p class="admonition-title">Section takeaway</p>
+<p><strong>A Big Idea for yourself (not for Marta):</strong> “The 'across Ukraine' series after 2017 is our own calculation, not an official number; I add this note to country-level conclusions.” An analyst who knows the limits of their data earns trust — and in a story, trust matters more than a beautiful chart.</p>
 </div>
-<h2 id="matplotlib">Ноутбук 2. matplotlib<a class="headerlink" href="#matplotlib" title="Permanent link">&para;</a></h2>
+<h2 id="matplotlib">Notebook 2. matplotlib<a class="headerlink" href="#matplotlib" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · кульмінація</p>
-<p>Тепер у Анни є безперервний ряд 2014–2026. Марта Петрівна питає: «Що подорожчало найбільше?» Порівняти картоплю (грн/кг) з олією (грн/л) напряму не можна — різні одиниці. Анна згадує простий прийом із життя: ніхто не порівнює зарплату 2014 і 2026 років у гривнях — кажуть «виросла у 3 рази». Так само й тут: <strong>індекс, 2014 = 100</strong>.</p>
+<p class="admonition-title">📖 The story · climax</p>
+<p>Now Anna has a continuous series for 2014–2026. Marta Petrivna asks: “What went up the most?” You cannot compare potatoes (UAH/kg) with oil (UAH/L) directly — the units differ. Anna remembers a simple trick from everyday life: nobody compares a 2014 salary with a 2026 salary in hryvnias — people say “it grew 3 times”. The same works here: an <strong>index, 2014 = 100</strong>.</p>
 </div>
-<p>Matplotlib — «низькорівневий рушій»: <strong>Figure</strong> (полотно) містить одну чи кілька <strong>Axes</strong> (систем координат), і все малюється методами <code>ax.plot</code>, <code>ax.bar</code>, <code>ax.hist</code>. Ноутбук проходить line, bar, histogram, subplots і стилі на тих самих цінах.</p>
-<p>Приклад: як змінились ціни трьох базових продуктів відносно 2014 року. Ціни мають різні одиниці (кг, л), тож порівнюємо <strong>індекси</strong> (2014 = 100) — одна вісь, одна шкала. Товари обрано з <strong>незмінною одиницею</strong> за всі роки (про хліб — нижче):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">basket</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Potatoes"</span><span class="p">:</span> <span class="s2">"Картопля"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">:</span> <span class="s2">"Олія соняшникова"</span><span class="p">,</span> <span class="s2">"Meat (pork)"</span><span class="p">:</span> <span class="s2">"Свинина"</span><span class="p">}</span>
+<p>Matplotlib is a “low-level engine”: a <strong>Figure</strong> (the canvas) holds one or several <strong>Axes</strong> (coordinate systems), and everything is drawn with the methods <code>ax.plot</code>, <code>ax.bar</code>, <code>ax.hist</code>. The notebook goes through line, bar, histogram, subplots and styles on the same prices.</p>
+<p>An example: how the prices of three basic products changed compared with 2014. The prices have different units (kg, L), so we compare <strong>indexes</strong> (2014 = 100) — one axis, one scale. The products are chosen so that their <strong>unit stays the same</strong> in all years (more about bread below):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">basket</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Potatoes"</span><span class="p">:</span> <span class="s2">"Potatoes"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">:</span> <span class="s2">"Sunflower oil"</span><span class="p">,</span> <span class="s2">"Meat (pork)"</span><span class="p">:</span> <span class="s2">"Pork"</span><span class="p">}</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">yearly</span> <span class="o">=</span> <span class="p">(</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">food</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"admin1.isna() and currency == 'UAH' and commodity in @basket"</span><span class="p">)</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">рік</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">місяць</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"рік"</span><span class="p">])</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">ціна</span><span class="o">=</span><span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="n">місяців</span><span class="o">=</span><span class="p">(</span><span class="s2">"місяць"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">))</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"місяців &gt;= 6"</span><span class="p">)</span>                                    <span class="c1"># 2018: лише грудень — пропускаємо</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"місяців &gt;= 6"</span><span class="p">)</span>                                    <span class="c1"># 2018: December only — skip it</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">)</span>
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">yearly</span><span class="p">[</span><span class="s2">"індекс"</span><span class="p">]</span> <span class="o">=</span> <span class="n">yearly</span><span class="p">[</span><span class="s2">"ціна"</span><span class="p">]</span> <span class="o">/</span> <span class="n">yearly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"commodity"</span><span class="p">)[</span><span class="s2">"ціна"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"first"</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">yearly</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"рік"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"індекс"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>commodity  Meat (pork)  Oil (sunflower)  Potatoes
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>рік
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>рік                                              
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>2014             100.0            100.0     100.0
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>2015             125.0            179.0     101.0
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>2016             123.0            203.0     113.0
@@ -1892,7 +1892,11 @@
 <a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>2025             408.0            523.0     513.0
 <a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>2026             412.0            608.0     380.0
 </code></pre></div>
-<div class="highlight"><span class="filename">графік (у ноутбуці — plt.show(), тут — збережено в PNG)</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<!-- en-only -->
+<p>The column names in this code stay in Ukrainian: <code>рік</code> = year, <code>місяць</code> = month, <code>ціна</code> = price, <code>місяців</code> = number of months, <code>індекс</code> = index. The charts below were saved from the Ukrainian page, so their labels are in Ukrainian too: the lines are potatoes, sunflower oil and pork.</p>
+<!-- /en-only -->
+
+<div class="highlight"><span class="filename">the chart (plt.show() in the notebook, saved to PNG here)</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Potatoes"</span><span class="p">:</span> <span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">:</span> <span class="s2">"#eb6834"</span><span class="p">,</span> <span class="s2">"Meat (pork)"</span><span class="p">:</span> <span class="s2">"#1baf7a"</span><span class="p">}</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
@@ -1902,84 +1906,84 @@
 <a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">basket</span><span class="p">[</span><span class="n">commodity</span><span class="p">],</span> <span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"рік"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"індекс"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>                <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#52514e"</span><span class="p">)</span>
 <a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#9e9e9e"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Ціни базових продуктів в Україні, 2014 = 100 (середнє за рік, WFP)"</span><span class="p">)</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"індекс, 2014 = 100"</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Prices of basic products in Ukraine, 2014 = 100 (yearly average, WFP)"</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"index, 2014 = 100"</span><span class="p">)</span>
 <a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </code></pre></div>
-<p><img alt="Індекс цін на картоплю, олію соняшникову і свинину в Україні 2014–2026, 2014 = 100" src="../img/bonus_pandas_price_index.png" /></p>
-<p>За 2014–2026 олія подорожчала у 6 разів, свинина — у 4, картопля — у 3,8 (у 2025 — у 5,1: 2026 рік ще неповний, а картопля дешевшає влітку). Прискорення видно після 2021–2022, але різна швидкість — це вже питання для діагностичної аналітики («чому?»), не для графіка. Пропуск 2018 — не збій графіка: того року в даних лише грудень, і фільтр <code>місяців &gt;= 6</code> його прибрав.</p>
-<h3 id="swd">Від графіка до історії: принципи SWD<a class="headerlink" href="#swd" title="Permanent link">&para;</a></h3>
-<p>Графік вище — <strong>дослідницький</strong>: три кольори однакової яскравості, назва описує, <em>що</em> показано, а не <em>що з цього випливає</em>. Анні він допоміг знайти перлину. Але Марта Петрівна, глянувши на нього, спитає: «І що?». Книга SWD пропонує кілька кроків:</p>
+<p><img alt="Price index for potatoes, sunflower oil and pork in Ukraine 2014–2026, 2014 = 100" src="../img/bonus_pandas_price_index.png" /></p>
+<p>Over 2014–2026 oil became 6 times more expensive, pork 4 times, potatoes 3.8 times (5.1 times in 2025: 2026 is not complete yet, and potatoes get cheaper in summer). The rise speeds up after 2021–2022, but the different speeds are a question for diagnostic analytics (“why?”), not for the chart. The gap in 2018 is not a chart bug: that year the data has only December, and the filter <code>місяців &gt;= 6</code> removed it.</p>
+<h3 id="swd">From a chart to a story: SWD principles<a class="headerlink" href="#swd" title="Permanent link">&para;</a></h3>
+<p>The chart above is an <strong>exploratory</strong> one: three colours of equal brightness, and a title that describes <em>what</em> is shown, not <em>what follows from it</em>. It helped Anna find the pearl. But Marta Petrivna will look at it and ask: “So what?” The SWD book suggests a few steps:</p>
 <table>
 <thead>
 <tr>
-<th>Принцип SWD</th>
-<th>Що робимо з графіком</th>
+<th>SWD principle</th>
+<th>What we do with the chart</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>обери ефективний візуал</td>
-<td>час → лінія; різні одиниці → індекс на одній осі (не дві осі)</td>
+<td>choose an effective visual</td>
+<td>time → line; different units → an index on one axis (not two axes)</td>
 </tr>
 <tr>
-<td>прибери зайве</td>
-<td>без рамки зверху й справа, без легенди — підписи прямо біля ліній</td>
+<td>remove clutter</td>
+<td>no top and right frame, no legend — labels right next to the lines</td>
 </tr>
 <tr>
-<td>сфокусуй увагу</td>
-<td>один акцентний колір для головного, решта — сірий контекст</td>
+<td>focus attention</td>
+<td>one accent colour for the main thing, the rest is grey context</td>
 </tr>
 <tr>
-<td>думай як дизайнер</td>
-<td>заголовок-висновок (takeaway title) замість опису</td>
+<td>think like a designer</td>
+<td>a takeaway title instead of a description</td>
 </tr>
 </tbody>
 </table>
-<p>Заголовок рахуємо з даних, а не пишемо «з голови» — тоді він не збреше, коли дані оновляться:</p>
+<p>We calculate the title from the data instead of writing it “from memory” — then it will not lie when the data is updated:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">last</span> <span class="o">=</span> <span class="n">yearly</span><span class="p">[</span><span class="n">yearly</span><span class="p">[</span><span class="s2">"рік"</span><span class="p">]</span> <span class="o">==</span> <span class="n">yearly</span><span class="p">[</span><span class="s2">"рік"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"commodity"</span><span class="p">)[</span><span class="s2">"індекс"</span><span class="p">]</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">leader</span> <span class="o">=</span> <span class="n">last</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>                                  <span class="c1"># товар, що подорожчав найбільше</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basket</span><span class="p">[</span><span class="n">leader</span><span class="p">]</span><span class="si">}</span><span class="s2"> подорожчала у </span><span class="si">{</span><span class="n">last</span><span class="p">[</span><span class="n">leader</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> разів з 2014 року — найбільше в кошику"</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">leader</span> <span class="o">=</span> <span class="n">last</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>                                  <span class="c1"># the product whose price rose the most</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basket</span><span class="p">[</span><span class="n">leader</span><span class="p">]</span><span class="si">}</span><span class="s2"> became </span><span class="si">{</span><span class="n">last</span><span class="p">[</span><span class="n">leader</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> times more expensive since 2014 — the most in the basket"</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
 <a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">for</span> <span class="n">commodity</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">yearly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"commodity"</span><span class="p">):</span>
 <a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">is_hero</span> <span class="o">=</span> <span class="n">commodity</span> <span class="o">==</span> <span class="n">leader</span>
 <a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"рік"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"індекс"</span><span class="p">],</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>            <span class="n">color</span><span class="o">=</span><span class="s2">"#eb6834"</span> <span class="k">if</span> <span class="n">is_hero</span> <span class="k">else</span> <span class="s2">"#b0b0b0"</span><span class="p">,</span>      <span class="c1"># один акцент, решта — сірий контекст</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>            <span class="n">color</span><span class="o">=</span><span class="s2">"#eb6834"</span> <span class="k">if</span> <span class="n">is_hero</span> <span class="k">else</span> <span class="s2">"#b0b0b0"</span><span class="p">,</span>      <span class="c1"># one accent, the rest is grey context</span>
 <a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>            <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span> <span class="k">if</span> <span class="n">is_hero</span> <span class="k">else</span> <span class="mf">1.5</span><span class="p">)</span>
 <a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basket</span><span class="p">[</span><span class="n">commodity</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">group</span><span class="p">[</span><span class="s1">'індекс'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>                <span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"рік"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"індекс"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
 <a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>                <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>                <span class="n">color</span><span class="o">=</span><span class="s2">"#eb6834"</span> <span class="k">if</span> <span class="n">is_hero</span> <span class="k">else</span> <span class="s2">"#808080"</span><span class="p">)</span>
 <a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#d0d0d0"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>                          <span class="c1"># заголовок-висновок, а не опис</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>           <span class="c1"># прибираємо зайве</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"індекс, 2014 = 100"</span><span class="p">)</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>                          <span class="c1"># a takeaway title, not a description</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>           <span class="c1"># remove the clutter</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"index, 2014 = 100"</span><span class="p">)</span>
 <a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Олія соняшникова подорожчала у 6 разів з 2014 року — найбільше в кошику
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Sunflower oil became 6 times more expensive since 2014 — the most in the basket
 </code></pre></div>
-<p><img alt="Індекс цін 2014–2026: олія соняшникова виділена помаранчевим, картопля і свинина — сірим; заголовок-висновок" src="../img/bonus_pandas_price_index_swd.png" /></p>
-<p>Ті самі дані, але тепер око спершу падає на помаранчеву лінію, а заголовок уже каже, що з нею не так. Сірі лінії не зникли — вони дають контекст: «олія — не єдина, що дорожчала, але лідер».</p>
+<p><img alt="Price index 2014–2026: sunflower oil highlighted in orange, potatoes and pork in grey; a takeaway title" src="../img/bonus_pandas_price_index_swd.png" /></p>
+<p>It is the same data, but now the eye goes first to the orange line, and the title already says what is wrong with it. The grey lines have not disappeared — they give context: “oil was not the only thing that got more expensive, but it is the leader”.</p>
 <details class="question">
-<summary>Перевір себе</summary>
-<p>Марта Петрівна хоче зрозуміти, <strong>коли</strong> саме олія відірвалась від інших. Що змінити в графіку, не додаючи нових кольорів?</p>
+<summary>Check yourself</summary>
+<p>Marta Petrivna wants to understand <strong>when</strong> exactly oil broke away from the others. What would you change in the chart without adding new colours?</p>
 <details class="success">
-<summary>Відповідь</summary>
-<p>Підписати один момент прямо на графіку (<code>ax.annotate</code>) — наприклад, стрибок 2020 → 2021 (індекс 231 → 380) — і згадати його в заголовку. Новий колір лише розпорошить увагу; текстова анотація веде око туди, куди треба.</p>
+<summary>Answer</summary>
+<p>Label one moment right on the chart (<code>ax.annotate</code>) — for example, the jump from 2020 to 2021 (index 231 → 380) — and mention it in the title. A new colour would only scatter attention; a text annotation leads the eye where it needs to go.</p>
 </details>
 </details>
-<h2 id="seaborn-plotly">Ноутбук 3. seaborn і Plotly<a class="headerlink" href="#seaborn-plotly" title="Permanent link">&para;</a></h2>
+<h2 id="seaborn-plotly">Notebook 3. seaborn and Plotly<a class="headerlink" href="#seaborn-plotly" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · «а чому?»</p>
-<p>Марта Петрівна дивиться на помаранчеву лінію олії й ставить головне питання: «А чому?» Тарас із порога: «Та це все курс долара!» Звучить переконливо — але Анна вже знає, що «звучить переконливо» і «підтверджено даними» — різні речі. Час перейти від описової аналітики («що сталося») до діагностичної («чому»).</p>
+<p class="admonition-title">📖 The story · “but why?”</p>
+<p>Marta Petrivna looks at the orange oil line and asks the main question: “But why?” Taras says from the doorway: “It's all the dollar rate!” It sounds convincing — but Anna already knows that “sounds convincing” and “confirmed by data” are different things. It is time to move from descriptive analytics (“what happened”) to diagnostic analytics (“why”).</p>
 </div>
-<p>Три рівні візуалізації: <strong>matplotlib</strong> — повний контроль, <strong>seaborn</strong> — статистика й стиль одним викликом (boxplot, heatmap, pairplot), <strong>Plotly</strong> — інтерактивність (hover, zoom, RangeSlider). Центральна частина ноутбука — pairplot «ціни ↔ курс UAH/USD» до і після 2022 року. Ось кореляція, яку він показує, на свіжих даних:</p>
+<p>Three levels of visualization: <strong>matplotlib</strong> — full control, <strong>seaborn</strong> — statistics and style in one call (boxplot, heatmap, pairplot), <strong>Plotly</strong> — interactivity (hover, zoom, RangeSlider). The central part of the notebook is the “prices ↔ UAH/USD rate” pairplot before and after 2022. Here is the correlation it shows, on fresh data:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"exchange-rates_ukr.csv"</span><span class="p">),</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">"StartDate"</span><span class="p">,</span> <span class="s2">"Months"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">],</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"StartDate"</span><span class="p">])</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"Months != 'Annual value' and StartDate &gt;= '1996-01-01'"</span><span class="p">)</span>  <span class="c1"># без річних рядків і курсу до гривні</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"Months != 'Annual value' and StartDate &gt;= '1996-01-01'"</span><span class="p">)</span>  <span class="c1"># drop the yearly rows and the pre-hryvnia rate</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"StartDate"</span><span class="p">:</span> <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">:</span> <span class="s2">"uah_per_usd"</span><span class="p">})</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">rates</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
@@ -1990,95 +1994,95 @@
 <a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 <a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">rates</span><span class="p">[[</span><span class="s2">"month"</span><span class="p">,</span> <span class="s2">"uah_per_usd"</span><span class="p">]],</span> <span class="n">on</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
 <a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="p">)</span>
-<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="n">monthly</span><span class="p">[</span><span class="s2">"епоха"</span><span class="p">]</span> <span class="o">=</span> <span class="n">monthly</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="s2">"до 2022"</span> <span class="k">if</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">2022</span> <span class="k">else</span> <span class="s2">"з 2022"</span><span class="p">)</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="n">monthly</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="n">monthly</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="s2">"before 2022"</span> <span class="k">if</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">2022</span> <span class="k">else</span> <span class="s2">"since 2022"</span><span class="p">)</span>
 <a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="n">corr</span> <span class="o">=</span> <span class="p">{</span><span class="n">epoch</span><span class="p">:</span> <span class="n">part</span><span class="p">[[</span><span class="s2">"Meat (pork)"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">]]</span><span class="o">.</span><span class="n">corrwith</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">])</span>
-<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="k">for</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">monthly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"епоха"</span><span class="p">)}</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="k">for</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">monthly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"era"</span><span class="p">)}</span>
 <a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">corr</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
-<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">monthly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"епоха"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"місяців"</span><span class="p">)</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">monthly</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"era"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"months"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>         Meat (pork)  Oil (sunflower)
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>до 2022         0.68             0.69
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>з 2022          0.78             0.43
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>{'до 2022': 82, 'з 2022': 49} місяців
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>             Meat (pork)  Oil (sunflower)
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>before 2022         0.68             0.69
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>since 2022          0.78             0.43
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>{'before 2022': 82, 'since 2022': 49} months
 </code></pre></div>
-<p>Після 2022 року ціна свинини ходить за курсом тісніше (0,68 → 0,78), а олії — слабше (0,69 → 0,43): на олію сильніше вплинули власні фактори ринку. Кореляція — не причинність: і ціни, і курс ростуть з часом, тож частина зв'язку — спільний тренд (див. довідник, <a href="../reference/data_analytics/#-37-relationship-analysis-звязки">«Relationship Analysis»</a>).</p>
+<p>After 2022 the price of pork follows the rate more closely (0.68 → 0.78), and the price of oil more weakly (0.69 → 0.43): oil was affected more strongly by its own market factors. Correlation is not causation: both prices and the rate grow over time, so part of the link is a shared trend (see the reference guide, <a href="../reference/data_analytics/#-37-relationship-analysis">“Relationship Analysis”</a>).</p>
 <div class="admonition tip">
-<p class="admonition-title">Висновок розділу</p>
-<p>Відповідь Тарасу: <strong>«Курс пояснює свинину краще, ніж олію: після 2022 року свинина ходить за доларом тісніше (r = 0,78), а олія — слабше (0,43). Тож "це все курс" — правда лише наполовину».</strong> Хороша історія з даними не підтверджує першу гіпотезу, яка спала на думку, а перевіряє її.</p>
+<p class="admonition-title">Section takeaway</p>
+<p>The answer to Taras: <strong>“The exchange rate explains pork better than oil: after 2022 pork follows the dollar more closely (r = 0.78) and oil more weakly (0.43). So 'it's all the exchange rate' is only half true.”</strong> A good data story does not confirm the first hypothesis that comes to mind — it tests it.</p>
 </div>
-<h2 id="extra">Ноутбук 4. Реальні дані, реальні проблеми<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
+<h2 id="extra">Notebook 4. Real data, real problems<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · перевірка з різних боків</p>
-<p>Перед зустріччю з Мартою Петрівною Анна ставить собі незручні питання. «Олія ×6» — це багато чи мало, якщо зарплати теж росли? Чи справді 2022 рік — злам, чи лише збіг? Чи дешева їжа в Україні порівняно зі світом? Тарас приносить нові файли — і кожен зі своєю «хворобою».</p>
+<p class="admonition-title">📖 The story · checking from different sides</p>
+<p>Before the meeting with Marta Petrivna, Anna asks herself uncomfortable questions. “Oil ×6” — is that a lot or a little, if salaries grew too? Is 2022 really a break, or just a coincidence? Is food in Ukraine cheap compared with the world? Taras brings new files — each with its own “illness”.</p>
 </div>
-<p>Чотири нових джерела — кожне зі своєю «хворобою» і своїм прийомом pandas:</p>
+<p>Four new sources — each with its own “illness” and its own pandas technique:</p>
 <table>
 <thead>
 <tr>
-<th>Датасет</th>
-<th>Проблема</th>
-<th>Прийом</th>
-<th>Результат на справжніх даних</th>
+<th>Dataset</th>
+<th>Problem</th>
+<th>Technique</th>
+<th>Result on real data</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>зарплати Держстату, 2000–2018</td>
-<td>cp1251, <code>;</code> навколо рядка, тисячі через пробіл, <code>…</code> і <code>х</code></td>
+<td>State Statistics salaries, 2000–2018</td>
+<td>cp1251, <code>;</code> around the line, thousands separated by a space, <code>…</code> and <code>х</code></td>
 <td><code>encoding</code>, <code>str.split</code>, <code>melt</code>, <code>to_numeric(errors="coerce")</code></td>
-<td>Київ 2018 — 13 542 грн, у 1,94 раза більше за Тернопільську</td>
+<td>Kyiv 2018 — UAH 13,542, 1.94 times more than Ternopil oblast</td>
 </tr>
 <tr>
-<td>зарплата проти хліба</td>
-<td>два джерела, різна частота</td>
-<td><code>groupby</code> за роком + <code>merge</code></td>
-<td>2014 — 619 буханок на зарплату, 2015 — 458, 2017 — 595</td>
+<td>salary versus bread</td>
+<td>two sources, different frequency</td>
+<td><code>groupby</code> by year + <code>merge</code></td>
+<td>2014 — 619 loaves per salary, 2015 — 458, 2017 — 595</td>
 </tr>
 <tr>
-<td>показники Світового банку</td>
-<td>«довгий» формат (показник, рік, значення)</td>
+<td>World Bank indicators</td>
+<td>“long” format (indicator, year, value)</td>
 <td><code>pivot</code></td>
-<td>населення: пік 52,35 млн у 1993, 37,86 млн у 2024</td>
+<td>population: peak of 52.35 million in 1993, 37.86 million in 2024</td>
 </tr>
 <tr>
-<td>порти, щоденно 2019–2026</td>
-<td>42 тис. рядків по 16 портах</td>
+<td>ports, daily 2019–2026</td>
+<td>42 thousand rows for 16 ports</td>
 <td><code>resample("YE")</code>, <code>resample("ME")</code></td>
-<td>експорт 2022 — на 63% менше за 2021</td>
+<td>exports in 2022 — 63% lower than in 2021</td>
 </tr>
 <tr>
-<td>ціни WFP у 71 країні, 32 МБ</td>
-<td>великий файл</td>
-<td><code>usecols</code>, фільтр, <code>median</code>, рейтинг</td>
-<td>цукор: Україна — 4-те місце з 40 за дешевизною ($0,66/кг)</td>
+<td>WFP prices in 71 countries, 32 MB</td>
+<td>a big file</td>
+<td><code>usecols</code>, filter, <code>median</code>, ranking</td>
+<td>sugar: Ukraine is 4th of 40 for cheapness ($0.66/kg)</td>
 </tr>
 </tbody>
 </table>
-<p>Дані портів за місяцями — тим самим <code>resample</code>:</p>
-<p><img alt="Експорт через порти України, млн т на місяць, 2019–2026, з позначкою 24.02.2022" src="../img/bonus_pandas_ports_export.png" /></p>
-<p>Остання точка — березень 2026 року неповний: дані закінчуються 27.03.</p>
+<p>The port data by month — with the same <code>resample</code>:</p>
+<p><img alt="Exports through Ukrainian ports, million tonnes per month, 2019–2026, with a mark at 24.02.2022" src="../img/bonus_pandas_ports_export.png" /></p>
+<p>The last point, March 2026, is incomplete: the data ends on 27.03.</p>
 <div class="admonition tip">
-<p class="admonition-title">Висновок розділу</p>
-<p>Три незалежні джерела розповідають одну історію: експорт через порти у 2022 впав на 63%, ціни після 2022 прискорились, а купівельна сила зарплати «в буханках» коливається роками (619 → 458 → 595). Коли різні дані сходяться в одному висновку, історії можна довіряти більше, ніж будь-якому окремому графіку.</p>
+<p class="admonition-title">Section takeaway</p>
+<p>Three independent sources tell one story: exports through the ports fell by 63% in 2022, prices rose faster after 2022, and the buying power of a salary “in loaves” goes up and down over the years (619 → 458 → 595). When different data points to the same conclusion, you can trust the story more than any single chart.</p>
 </div>
-<h2 id="architecture">Dash-застосунок<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<h2 id="architecture">The Dash application<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія · розв'язка</p>
-<p>Ноутбуки — робочий стіл Анни: там безлад, спроби, глухі кути. Марті Петрівні їх не покажеш. Їй потрібен <strong>один екран</strong>, де історія розказана від початку до кінця, а за потреби можна «копнути глибше» — вибрати свій товар чи область. Це і є дашборд: explanatory-шар поверх exploratory-роботи.</p>
+<p class="admonition-title">📖 The story · resolution</p>
+<p>The notebooks are Anna's desk: there is a mess there, attempts, dead ends. You cannot show them to Marta Petrivna. She needs <strong>one screen</strong> where the story is told from start to finish, and where she can “dig deeper” if needed — choose her own product or oblast. That is a dashboard: an explanatory layer on top of the exploratory work.</p>
 </div>
-<p><strong>Dash</strong> — фреймворк для аналітичних вебзастосунків на Python: інтерфейс описується Python-об'єктами (<code>html.Div</code>, <code>dcc.Graph</code>, <code>dcc.Dropdown</code>), а реакція на дії користувача — <strong>callbacks</strong>: функції, які Dash викликає, коли змінюється вхід. Під капотом — Flask (сервер) і React (браузер). Теорія — у довіднику <a href="../reference/dash_architecture/">«Архітектура Dash»</a>. Як зібрати такий застосунок з нуля, крок за кроком, — в інструкціях <a href="../dashboards/dash/">Dash і Plotly</a> і <a href="../dashboards/streamlit/">Streamlit</a>.</p>
+<p><strong>Dash</strong> is a framework for analytical web apps in Python: the interface is described with Python objects (<code>html.Div</code>, <code>dcc.Graph</code>, <code>dcc.Dropdown</code>), and reactions to the user's actions are <strong>callbacks</strong>: functions that Dash calls when an input changes. Under the hood there are Flask (the server) and React (the browser). The theory is in the reference guide <a href="../reference/dash_architecture/">“Dash architecture”</a>. How to build such an app from scratch, step by step, is described in the <a href="../dashboards/dash/">Dash and Plotly</a> and <a href="../dashboards/streamlit/">Streamlit</a> instructions.</p>
 <div class="admonition note">
-<p class="admonition-title">Код застосунку</p>
-<p>Повний код лежить у <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_api"><code>projects/dash_api/</code></a>. Дані він бере з теки <code>data/</code> у корені репозиторію.</p>
+<p class="admonition-title">The app's code</p>
+<p>The full code is in <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_api"><code>projects/dash_api/</code></a>. It takes its data from the <code>data/</code> folder in the root of the repository.</p>
 </div>
-<p>Запуск:</p>
+<p>How to run it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git clone https://github.com/NikoriakViktor/data-science-visualization.git
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>cd data-science-visualization
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>pip install -r requirements.txt
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>cd projects/dash_api
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>python app.py            # → http://localhost:8055
 </code></pre></div>
-<p>Структура <code>projects/dash_api/</code>:</p>
+<p>The structure of <code>projects/dash_api/</code>:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2086,14 +2090,14 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    APP["app.py&lt;br&gt;Dash(), layout, запуск"] --&gt; LAY["layouts/&lt;br&gt;main_layout, sidebar, tabs"]
+    APP["app.py&lt;br&gt;Dash(), layout, start-up"] --&gt; LAY["layouts/&lt;br&gt;main_layout, sidebar, tabs"]
     APP --&gt; CB["callbacks/tabs_callbacks.py&lt;br&gt;3 callbacks"]
-    CB --&gt; REG["data_utils/registry.py&lt;br&gt;get_dataset: кеш lru_cache"]
+    CB --&gt; REG["data_utils/registry.py&lt;br&gt;get_dataset: lru_cache cache"]
     LAY --&gt; REG
-    REG --&gt; LOAD["data_utils/loader.py&lt;br&gt;read_csv, перевірка колонок"]
-    CB --&gt; PRE["data_utils/preprocessing.py&lt;br&gt;фільтри, групування, кореляція"]
+    REG --&gt; LOAD["data_utils/loader.py&lt;br&gt;read_csv, column checks"]
+    CB --&gt; PRE["data_utils/preprocessing.py&lt;br&gt;filters, grouping, correlation"]
     LOAD --&gt; DATA[("data/*.csv")]
-    CFG["config.py&lt;br&gt;шляхи, порт, стиль"] -.-&gt; APP
+    CFG["config.py&lt;br&gt;paths, port, style"] -.-&gt; APP
     CFG -.-&gt; LOAD
 
     class APP decision
@@ -2103,44 +2107,44 @@
     class DATA step
     class CFG step</code></pre>
 <ul>
-<li><strong>Дані завантажуються один раз</strong> — <code>get_dataset</code> кешує DataFrame (<code>functools.lru_cache</code>), callbacks лише фільтрують і групують (anti-pattern «читати CSV у callback» розібрано в довіднику, розділ «Data Flow у Dash»).</li>
-<li><strong>Три callbacks на весь застосунок:</strong> <code>update_unit_options</code> (товар → доступні одиниці), <code>render_tab</code> (активна вкладка + усі фільтри → вміст вкладки) і в <code>callbacks/story.py</code> — кнопки «Перевір сам» в історії, що перемикають вкладку.</li>
+<li><strong>The data is loaded once</strong> — <code>get_dataset</code> caches the DataFrame (<code>functools.lru_cache</code>), and callbacks only filter and group it (the “read the CSV inside a callback” anti-pattern is explained in the reference guide, in the section on data flow in Dash).</li>
+<li><strong>Three callbacks for the whole app:</strong> <code>update_unit_options</code> (product → available units), <code>render_tab</code> (the active tab + all filters → the tab content) and, in <code>callbacks/story.py</code>, the “Check it yourself” buttons in the story, which switch tabs.</li>
 </ul>
 <pre class="mermaid"><code>sequenceDiagram
-    participant U as користувач
-    participant B as браузер (React)
-    participant S as сервер Dash (Flask)
+    participant U as user
+    participant B as browser (React)
+    participant S as Dash server (Flask)
     participant R as render_tab
     participant P as preprocessing
-    U-&gt;&gt;B: вкладка «Ціни на товари», товар Sugar
-    B-&gt;&gt;S: POST /_dash-update-component (tabs, фільтри)
+    U-&gt;&gt;B: the “Product prices” tab, product Sugar
+    B-&gt;&gt;S: POST /_dash-update-component (tabs, filters)
     S-&gt;&gt;R: render_tab("food", "Sugar", "KG", …)
     R-&gt;&gt;P: get_food_timeseries(df, …)
-    P--&gt;&gt;R: DataFrame по місяцях
-    R--&gt;&gt;S: html.Div з dcc.Graph
-    S--&gt;&gt;B: JSON компонентів
-    B--&gt;&gt;U: графік</code></pre>
-<p>Перша вкладка — <strong>«📖 Історія даних»</strong> (<code>value="story"</code>): дашборд відкривається не фільтрами, а розповіддю. Угорі — Big Idea для Марти Петрівни, далі чотири кроки наративної дуги (сюжет → наростання → кульмінація → розв'язка): 4 графіки, у кожного — <strong>заголовок-висновок</strong>, порахований із даних, стиль SWD (сірий контекст, один акцентний колір, без легенди й сітки) і блок «Так що?». Наприкінці — рекомендації Анни й кнопки на аналітичні вкладки, де кожен висновок можна перевірити самому. Решта вкладок — <strong>дослідницькі</strong>: там користувач сам обирає товар, область і період.</p>
-<p>Вкладка «Ціни на товари» — медіана й середнє по всіх ринках, 2014–2026:</p>
-<p><img alt="Dash, вкладка «Ціни на товари»: динаміка ціни цукру 2014–2026 і медіанна ціна по областях" src="../img/bonus_pandas_dash_food.png" /></p>
-<p>Вкладка «Ціни та курс валюти» — ціна товару поруч із курсом UAH/USD і коефіцієнт кореляції:</p>
-<p><img alt="Dash, вкладка «Ціни та курс валюти»: цукор проти курсу UAH/USD, r = 0,863" src="../img/bonus_pandas_dash_correlation.png" /></p>
+    P--&gt;&gt;R: DataFrame by month
+    R--&gt;&gt;S: html.Div with dcc.Graph
+    S--&gt;&gt;B: JSON of components
+    B--&gt;&gt;U: chart</code></pre>
+<p>The first tab is <strong>“📖 Data story”</strong> (<code>value="story"</code>): the dashboard opens not with filters but with a narrative. At the top is the Big Idea for Marta Petrivna, then the four steps of the narrative arc (plot → rising action → climax → resolution): 4 charts, each with a <strong>takeaway title</strong> calculated from the data, the SWD style (grey context, one accent colour, no legend and no grid) and a “So what?” block. At the end come Anna's recommendations and buttons to the analysis tabs, where you can check every conclusion yourself. The other tabs are <strong>exploratory</strong>: there the user chooses the product, oblast and period.</p>
+<p>The “Product prices” tab — the median and mean over all markets, 2014–2026:</p>
+<p><img alt="Dash, the “Product prices” tab: sugar price over 2014–2026 and the median price by oblast" src="../img/bonus_pandas_dash_food.png" /></p>
+<p>The “Prices and exchange rate” tab — the product price next to the UAH/USD rate and the correlation coefficient:</p>
+<p><img alt="Dash, the “Prices and exchange rate” tab: sugar versus the UAH/USD rate, r = 0.863" src="../img/bonus_pandas_dash_correlation.png" /></p>
 <div class="admonition tip">
-<p class="admonition-title">Big Idea для Марти Петрівни</p>
-<p>Після всіх ноутбуків Анна вміщує відповідь в одне речення — <strong>позиція + що на кону</strong>:</p>
+<p class="admonition-title">The Big Idea for Marta Petrivna</p>
+<p>After all the notebooks, Anna fits the answer into one sentence — <strong>a position + what is at stake</strong>:</p>
 <blockquote>
-<p>«З 2022 року базові продукти дорожчають швидше, ніж до війни (олія — у 6 разів від 2014), і ціни різняться між областями — тож набори варто везти насамперед туди, де ціна кошика росте найшвидше, а склад набору — зсунути в бік найдорожчих товарів.»</p>
+<p>“Since 2022 basic products have been getting more expensive faster than before the war (oil is 6 times its 2014 price), and prices differ between oblasts — so parcels should go first where the price of the basket is rising fastest, and the contents of the set should shift towards the products that have become most expensive.”</p>
 </blockquote>
-<p>Які саме області — порахуєш сам у завданні <a href="#practice">«Спробуй самостійно»</a>: це той шматок історії, якого Анні ще бракує.</p>
-<p>Перевірка SWD: чи зможе Анна розповісти це за <strong>3 хвилини</strong> без слайдів? Якщо так — історія готова. Якщо ні — ще рано малювати дашборд.</p>
+<p>Which oblasts exactly, you will work out yourself in the <a href="#practice">“Try it yourself”</a> task: that is the piece of the story Anna is still missing.</p>
+<p>The SWD check: can Anna tell this in <strong>3 minutes</strong> without slides? If yes, the story is ready. If not, it is too early to draw a dashboard.</p>
 </div>
-<h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<h3 id="розібраний-приклад-індекс-замість-двох-осей">Розібраний приклад: індекс замість двох осей<a class="headerlink" href="#розібраний-приклад-індекс-замість-двох-осей" title="Permanent link">&para;</a></h3>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<h3 id="a-worked-example-an-index-instead-of-two-axes">A worked example: an index instead of two axes<a class="headerlink" href="#a-worked-example-an-index-instead-of-two-axes" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
-<p class="admonition-title">📖 Історія</p>
-<p>Тарас показує Марті Петрівні вкладку «Ціни та курс валюти»: «Бачите, лінії йдуть разом!» Анна мовчки змінює масштаб правої осі — і лінії розходяться. Ті самі дані, протилежне враження. Час показати чесніший спосіб.</p>
+<p class="admonition-title">📖 The story</p>
+<p>Taras shows Marta Petrivna the “Prices and exchange rate” tab: “You see, the lines go together!” Anna silently changes the scale of the right axis — and the lines move apart. The same data, the opposite impression. It is time to show a more honest way.</p>
 </div>
-<p>На вкладці «Ціни та курс валюти» дашборд малює ціну й курс на <strong>двох вертикальних осях</strong>. Такий графік легко «підкрутити»: зсунь масштаб однієї осі — і лінії зійдуться чи розійдуться, хоча дані ті самі. Чесніша альтернатива — звести обидва ряди до спільної бази, як у ноутбуці 2: індекс, 2014 = 100.</p>
+<p>On the “Prices and exchange rate” tab the dashboard draws the price and the rate on <strong>two vertical axes</strong>. Such a chart is easy to “tune”: shift the scale of one axis and the lines come together or move apart, although the data is the same. A more honest alternative is to bring both series to a common base, as in notebook 2: an index, 2014 = 100.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">sugar</span> <span class="o">=</span> <span class="p">(</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="n">food</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"commodity == 'Sugar' and unit == 'KG' and currency == 'UAH' and admin1.isna()"</span><span class="p">)</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">month</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">))</span>
@@ -2148,27 +2152,27 @@
 <a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">rates</span><span class="p">[[</span><span class="s2">"month"</span><span class="p">,</span> <span class="s2">"uah_per_usd"</span><span class="p">]],</span> <span class="n">on</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
 <a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="p">)</span>
 <a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">base</span> <span class="o">=</span> <span class="n">sugar</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">sugar</span><span class="p">[</span><span class="s2">"ціна, індекс"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sugar</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">/</span> <span class="n">base</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
-<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">sugar</span><span class="p">[</span><span class="s2">"курс, індекс"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sugar</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">]</span> <span class="o">/</span> <span class="n">base</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
-<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"база:"</span><span class="p">,</span> <span class="n">base</span><span class="p">[</span><span class="s2">"month"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"| ціна </span><span class="si">{</span><span class="n">base</span><span class="p">[</span><span class="s1">'price'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> грн/кг | курс </span><span class="si">{</span><span class="n">base</span><span class="p">[</span><span class="s1">'uah_per_usd'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">sugar</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]][[</span><span class="s2">"month"</span><span class="p">,</span> <span class="s2">"ціна, індекс"</span><span class="p">,</span> <span class="s2">"курс, індекс"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"ціна, індекс"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"курс, індекс"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">sugar</span><span class="p">[</span><span class="s2">"price, index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sugar</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">/</span> <span class="n">base</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">sugar</span><span class="p">[</span><span class="s2">"rate, index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sugar</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">]</span> <span class="o">/</span> <span class="n">base</span><span class="p">[</span><span class="s2">"uah_per_usd"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"base:"</span><span class="p">,</span> <span class="n">base</span><span class="p">[</span><span class="s2">"month"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"| price </span><span class="si">{</span><span class="n">base</span><span class="p">[</span><span class="s1">'price'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> UAH/kg | rate </span><span class="si">{</span><span class="n">base</span><span class="p">[</span><span class="s1">'uah_per_usd'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">sugar</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]][[</span><span class="s2">"month"</span><span class="p">,</span> <span class="s2">"price, index"</span><span class="p">,</span> <span class="s2">"rate, index"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"price, index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rate, index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>база: 2014-03 | ціна 8.90 грн/кг | курс 9.92
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  month  ціна, індекс  курс, індекс
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>2014-03         100.0         100.0
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>2026-01         325.0         430.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>base: 2014-03 | price 8.90 UAH/kg | rate 9.92
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  month  price, index  rate, index
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>2014-03         100.0        100.0
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>2026-01         325.0        430.0
 </code></pre></div>
-<p>Тепер обидва ряди — на одній шкалі «у скільки разів від старту», і висновок не залежить від того, як налаштовано осі. Заголовок-висновок для такого графіка: <strong>«Цукор подорожчав у 3,25 раза, а долар — у 4,3: ціна цукру росла повільніше за курс»</strong>.</p>
-<h3 id="зміни-приклад">Зміни приклад<a class="headerlink" href="#зміни-приклад" title="Permanent link">&para;</a></h3>
+<p>Now both series are on one scale of “how many times since the start”, and the conclusion does not depend on how the axes are set up. A takeaway title for such a chart: <strong>“Sugar became 3.25 times more expensive, and the dollar 4.3 times: the price of sugar grew more slowly than the exchange rate”</strong>.</p>
+<h3 id="change-the-example">Change the example<a class="headerlink" href="#change-the-example" title="Permanent link">&para;</a></h3>
 <ol>
-<li>У <code>yearly</code> (ноутбук 2) заміни кошик на <code>Milk</code>, <code>Eggs</code>, <code>Sugar</code>. Пам'ятай про одиниці: <code>Eggs</code> продаються десятками — перевір <code>unit</code> перед усередненням.</li>
-<li>Поріг <code>місяців &gt;= 6</code> прибирає 2018 рік (лише грудень). Що покаже графік, якщо поріг прибрати? Чому це неправда?</li>
+<li>In <code>yearly</code> (notebook 2), replace the basket with <code>Milk</code>, <code>Eggs</code>, <code>Sugar</code>. Remember the units: <code>Eggs</code> are sold in tens — check <code>unit</code> before averaging.</li>
+<li>The threshold <code>місяців &gt;= 6</code> removes 2018 (December only). What will the chart show if you remove the threshold? Why would that be untrue?</li>
 </ol>
-<h3 id="спробуй-самостійно">Спробуй самостійно<a class="headerlink" href="#спробуй-самостійно" title="Permanent link">&para;</a></h3>
-<p>Марта Петрівна чекає останній шматок історії: <strong>куди везти набори першими</strong>. Порахуй, як змінилась <strong>ціна хліба в областях</strong> між 2021 і 2025 роками: середня ціна <code>Bread (first grade flour)</code> за рік у кожній області (<code>admin1</code>), зміна у відсотках, топ-5 областей за зростанням. Одна область — один рядок; відсортуй через <code>sort_values</code>. Підказка: <code>pivot_table(index="admin1", columns="рік", values="price")</code>.</p>
-<p><strong>Критерії перевірки:</strong> у таблиці лише області, для яких є обидва роки; відсотки — одним знаком після коми; поясни, чому прифронтові області можуть «випадати» з порівняння. Наприкінці напиши <strong>заголовок-висновок</strong> одним реченням (наприклад, «Хліб найшвидше дорожчав у …: +…% за 2021–2025») — так, ніби це перший рядок повідомлення Марті Петрівні.</p>
-<h3 id="find-bug">Знайди помилку<a class="headerlink" href="#find-bug" title="Permanent link">&para;</a></h3>
-<p>Тарас знайшов в інтернеті старий ноутбук «аналіз цін WFP» і радісно запускає його на свіжому файлі. Фрагмент на даних до 2018 року працював. А тепер:</p>
+<h3 id="try-it-yourself">Try it yourself<a class="headerlink" href="#try-it-yourself" title="Permanent link">&para;</a></h3>
+<p>Marta Petrivna is waiting for the last piece of the story: <strong>where to take the parcels first</strong>. Calculate how the <strong>price of bread in the oblasts</strong> changed between 2021 and 2025: the yearly average price of <code>Bread (first grade flour)</code> in each oblast (<code>admin1</code>), the change in percent, and the top 5 oblasts by growth. One oblast — one row; sort with <code>sort_values</code>. Hint: <code>pivot_table(index="admin1", columns="рік", values="price")</code>, where <code>рік</code> is your year column.</p>
+<p><strong>How to check yourself:</strong> the table contains only oblasts that have both years; percentages with one decimal place; explain why front-line oblasts may “drop out” of the comparison. At the end write a <strong>takeaway title</strong> in one sentence (for example, “Bread got more expensive fastest in …: +…% over 2021–2025”) — as if it were the first line of a message to Marta Petrivna.</p>
+<h3 id="find-bug">Find the bug<a class="headerlink" href="#find-bug" title="Permanent link">&para;</a></h3>
+<p>Taras found an old “WFP price analysis” notebook on the internet and happily runs it on a fresh file. The fragment worked on data up to 2018. And now:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">key_foods</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Bread (wheat)"</span><span class="p">,</span> <span class="s2">"Potatoes"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">,</span> <span class="s2">"Milk"</span><span class="p">]</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"wfp_food_prices_ukr.csv"</span><span class="p">),</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">df_pairplot</span> <span class="o">=</span> <span class="p">(</span>
@@ -2184,111 +2188,111 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>['Milk', 'Oil (sunflower)', 'Potatoes'] 2014-03-15 2017-12-15
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>KeyError: "['Bread (wheat)'] not in index"
 </code></pre></div>
-<p>Код синтаксично правильний і роками працював. Що змінилося — і чому це найнебезпечніший вид помилки в аналітиці?</p>
+<p>The code is syntactically correct and worked for years. What changed — and why is this the most dangerous kind of mistake in analytics?</p>
 <details class="success">
-<summary>Відповідь</summary>
-<p>Змінились <strong>дані</strong>, а не код: у свіжому файлі WFP «National Average» (<code>admin1</code> порожній) є лише за 2014–2017, а <code>Bread (wheat)</code> на рівні країни немає взагалі. <code>query</code> повертає менше, ніж очікує автор, <code>pivot_table</code> мовчки будує таблицю без стовпця, і помилка вибухає далеко від причини — на <code>df_pairplot[key_foods]</code>.</p>
-<p>Гірше, коли вибуху немає: графіки з <code>admin1.isna()</code> для інших товарів <strong>мовчки</strong> обриваються на 2017 році. Код «працює», висновок «ціни після 2022» — зроблено на даних без 2022 року.</p>
-<p>Захист: перевіряй дані перед аналізом — діапазон дат, наявність потрібних категорій, кількість рядків після кожного фільтра (<code>assert len(df) &gt; 0</code>, <code>df["date"].max()</code>). У ноутбуках книги — клітинка «🆕 National Average» і <code>print</code> діапазону одразу після завантаження.</p>
+<summary>Answer</summary>
+<p>The <strong>data</strong> changed, not the code: in the fresh WFP file the “National Average” (empty <code>admin1</code>) exists only for 2014–2017, and there is no <code>Bread (wheat)</code> at the country level at all. <code>query</code> returns less than the author expects, <code>pivot_table</code> silently builds a table without a column, and the error explodes far from its cause — at <code>df_pairplot[key_foods]</code>.</p>
+<p>It is worse when nothing explodes: charts with <code>admin1.isna()</code> for other products <strong>silently</strong> stop in 2017. The code “works”, and the conclusion “prices after 2022” is drawn from data without 2022.</p>
+<p>The protection: check the data before the analysis — the date range, the presence of the categories you need, the number of rows after each filter (<code>assert len(df) &gt; 0</code>, <code>df["date"].max()</code>). In the book's notebooks this is the “🆕 National Average” cell and a <code>print</code> of the range right after loading.</p>
 </details>
-<h2 id="підсумок">Підсумок<a class="headerlink" href="#підсумок" title="Permanent link">&para;</a></h2>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Поняття</th>
-<th>Що запам'ятати</th>
+<th>Concept</th>
+<th>What to remember</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>DataFrame / Series</td>
-<td>таблиця зі стовпцями одного типу, вирівняна за індексом</td>
+<td>a table with columns of one type each, aligned by an index</td>
 </tr>
 <tr>
 <td><code>read_csv</code></td>
-<td><code>usecols</code>, <code>parse_dates</code>, <code>encoding</code>, <code>sep</code> — читай лише потрібне й одразу з правильними типами</td>
+<td><code>usecols</code>, <code>parse_dates</code>, <code>encoding</code>, <code>sep</code> — read only what you need, with the right types at once</td>
 </tr>
 <tr>
-<td>Огляд</td>
-<td><code>head</code>, <code>info</code>, <code>describe</code>, <code>isna().sum()</code> — спершу зрозумій, потім рахуй</td>
+<td>Inspection</td>
+<td><code>head</code>, <code>info</code>, <code>describe</code>, <code>isna().sum()</code> — understand first, then calculate</td>
 </tr>
 <tr>
-<td>Фільтрація</td>
-<td><code>loc[маска]</code>, <code>query("…")</code>; <code>@змінна</code> у <code>query</code></td>
+<td>Filtering</td>
+<td><code>loc[mask]</code>, <code>query("…")</code>; <code>@variable</code> inside <code>query</code></td>
 </tr>
 <tr>
 <td>Split-Apply-Combine</td>
-<td><code>groupby(...)</code> → <code>mean</code>/<code>agg</code> → нова таблиця; <code>transform</code> — результат тієї ж довжини</td>
+<td><code>groupby(...)</code> → <code>mean</code>/<code>agg</code> → a new table; <code>transform</code> — a result of the same length</td>
 </tr>
 <tr>
-<td>Дати</td>
-<td><code>.dt.year</code>, <code>to_period("M")</code>, <code>resample("ME")</code> на <code>DatetimeIndex</code></td>
+<td>Dates</td>
+<td><code>.dt.year</code>, <code>to_period("M")</code>, <code>resample("ME")</code> on a <code>DatetimeIndex</code></td>
 </tr>
 <tr>
-<td>Об'єднання</td>
-<td><code>merge</code> — як SQL JOIN за ключем; <code>concat</code> — «поставити одна під одною»</td>
+<td>Joining</td>
+<td><code>merge</code> — like an SQL JOIN on a key; <code>concat</code> — “stack one under another”</td>
 </tr>
 <tr>
-<td>Форма таблиці</td>
-<td><code>melt</code> — широка → довга; <code>pivot</code> / <code>pivot_table</code> — довга → широка</td>
+<td>Table shape</td>
+<td><code>melt</code> — wide → long; <code>pivot</code> / <code>pivot_table</code> — long → wide</td>
 </tr>
 <tr>
-<td>Очищення</td>
-<td>кодування, роздільники, <code>to_numeric(errors="coerce")</code>, пропуски — <code>NaN</code></td>
+<td>Cleaning</td>
+<td>encoding, separators, <code>to_numeric(errors="coerce")</code>, missing values are <code>NaN</code></td>
 </tr>
 <tr>
-<td>Візуалізація</td>
-<td>matplotlib — контроль, seaborn — статистика, Plotly — інтерактив; одна вісь, різні одиниці — індекс</td>
+<td>Visualization</td>
+<td>matplotlib — control, seaborn — statistics, Plotly — interactivity; one axis, different units — an index</td>
 </tr>
 <tr>
 <td>Dash</td>
-<td>layout з Python-об'єктів + callbacks; дані — один раз при старті</td>
+<td>a layout of Python objects + callbacks; data — once at start-up</td>
 </tr>
 <tr>
-<td>Дані змінюються</td>
-<td>перевіряй діапазон і наявність категорій після кожного фільтра</td>
+<td>Data changes</td>
+<td>check the range and the categories after each filter</td>
 </tr>
 <tr>
-<td>Історія з даних (SWD)</td>
-<td>контекст (хто, що вирішує) → Big Idea одним реченням → заголовок-висновок, сірий контекст + один акцент</td>
+<td>A story from data (SWD)</td>
+<td>context (who, what they decide) → Big Idea in one sentence → takeaway title, grey context + one accent</td>
 </tr>
 </tbody>
 </table>
-<h3 id="самоперевірка">Самоперевірка<a class="headerlink" href="#самоперевірка" title="Permanent link">&para;</a></h3>
+<h3 id="check-yourself">Check yourself<a class="headerlink" href="#check-yourself" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Чим <code>groupby(...).mean()</code> відрізняється від <code>groupby(...).transform("mean")</code>?</li>
-<li>Навіщо <code>usecols</code> і <code>parse_dates</code> у <code>read_csv</code>?</li>
-<li>Коли <code>merge(how="inner")</code> втрачає рядки і як це помітити?</li>
-<li>Чому для цін з різними одиницями — індекс, а не дві осі?</li>
-<li>Чому в Dash дані завантажують при старті, а не в callback?</li>
-<li>Код працював роками і раптом дав «порожні» графіки. Де шукати причину?</li>
-<li>Чим заголовок «Ціни на продукти, 2014–2026» гірший за «Олія соняшникова подорожчала у 6 разів з 2014 року»?</li>
+<li>How does <code>groupby(...).mean()</code> differ from <code>groupby(...).transform("mean")</code>?</li>
+<li>Why use <code>usecols</code> and <code>parse_dates</code> in <code>read_csv</code>?</li>
+<li>When does <code>merge(how="inner")</code> lose rows, and how do you notice it?</li>
+<li>Why use an index, not two axes, for prices with different units?</li>
+<li>Why is data in Dash loaded at start-up and not inside a callback?</li>
+<li>The code worked for years and suddenly gave “empty” charts. Where do you look for the cause?</li>
+<li>Why is the title “Food prices, 2014–2026” worse than “Sunflower oil has become 6 times more expensive since 2014”?</li>
 </ol>
 <details class="success">
-<summary>Відповіді</summary>
+<summary>Answers</summary>
 <ol>
-<li><code>mean()</code> повертає одне значення на групу (коротша таблиця); <code>transform("mean")</code> — значення групи для <strong>кожного</strong> рядка (та сама довжина) — зручно для частки від групи чи індексу.</li>
-<li>Менше пам'яті й часу (лише потрібні стовпці) і одразу правильний тип дат — без окремого <code>pd.to_datetime</code>.</li>
-<li>Коли ключ є лише в одній таблиці: рядки без пари зникають. Порівнюй <code>len</code> до і після, або <code>merge(..., indicator=True)</code> і дивись на <code>left_only</code>/<code>right_only</code>.</li>
-<li>Дві осі мають два незалежні масштаби — їх можна налаштувати так, щоб лінії «збігались» або «розходились». Індекс дає одну шкалу «у скільки разів від бази».</li>
-<li>Callback викликається на кожну дію користувача; читати CSV щоразу — повільно й марно. Дані читаються один раз і кешуються, callback лише фільтрує.</li>
-<li>У даних: нова версія файлу, змінені категорії, обірваний ряд. Перевір діапазон дат і кількість рядків після кожного фільтра.</li>
-<li>Перший лише описує, <em>що</em> на графіку, — висновок читач мусить знайти сам (і може знайти не той). Другий одразу каже, <em>що з цього випливає</em>, і готує око до акцентної лінії. Заголовок — перше, що бачить аудиторія; за SWD, туди йде головний висновок.</li>
+<li><code>mean()</code> returns one value per group (a shorter table); <code>transform("mean")</code> returns the group value for <strong>every</strong> row (the same length) — handy for a share of the group or an index.</li>
+<li>Less memory and time (only the columns you need) and the right date type at once — no separate <code>pd.to_datetime</code>.</li>
+<li>When a key is present in only one table: rows without a match disappear. Compare <code>len</code> before and after, or use <code>merge(..., indicator=True)</code> and look at <code>left_only</code>/<code>right_only</code>.</li>
+<li>Two axes have two independent scales — you can set them so that the lines “match” or “move apart”. An index gives one scale: “how many times since the base”.</li>
+<li>A callback runs on every user action; reading a CSV each time is slow and pointless. The data is read once and cached, and the callback only filters.</li>
+<li>In the data: a new version of the file, changed categories, a series that stops. Check the date range and the number of rows after each filter.</li>
+<li>The first one only describes <em>what</em> is on the chart — the reader has to find the conclusion (and may find the wrong one). The second says straight away <em>what follows from it</em> and prepares the eye for the accent line. The title is the first thing the audience sees; in SWD, the main conclusion goes there.</li>
 </ol>
 </details>
-<h3 id="що-далі">Що далі<a class="headerlink" href="#що-далі" title="Permanent link">&para;</a></h3>
-<p>Далі — <a href="../05_duckdb_data_lake/">Розділ 5. DuckDB і data lake: коли даних стає забагато</a>. Фонд отримує партнерів, і їхні щоденні журнали за два місяці виростають до сотень тисяч рядків: pandas, що тримає все в пам'яті й перераховує звіт із сирих CSV, тут уже не впорається сам.</p>
+<h3 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h3>
+<p>Next comes <a href="../05_duckdb_data_lake/">Chapter 5. DuckDB and the data lake: when there is too much data</a>. The fund gets partners, and their daily logs grow to hundreds of thousands of rows in two months: pandas, which keeps everything in memory and recalculates the report from raw CSV files, can no longer cope alone.</p>
 <ul>
-<li><a href="../intro_duckdb/">DuckDB і data lake</a> — огляд розділу 5: куди класти дані, коли CSV стає замало: Parquet, SQL поверх файлів, шари bronze / silver / gold. Для класичних баз даних (PostgreSQL) <code>pd.read_sql</code> поєднує обидва світи.</li>
-<li>Довідники: <a href="../reference/data_analytics/">аналіз даних — патерни й мислення</a>, <a href="../reference/dash_architecture/">архітектура Dash</a>.</li>
+<li><a href="../intro_duckdb/">DuckDB and the data lake</a> — an overview of Chapter 5: where to put data when CSV is no longer enough: Parquet, SQL over files, bronze / silver / gold layers. For classic databases (PostgreSQL), <code>pd.read_sql</code> connects both worlds.</li>
+<li>Reference guides: <a href="../reference/data_analytics/">data analysis — patterns and thinking</a>, <a href="../reference/dash_architecture/">Dash architecture</a>.</li>
 </ul>
-<h2 id="документація-і-джерела">Документація і джерела<a class="headerlink" href="#документація-і-джерела" title="Permanent link">&para;</a></h2>
+<h2 id="documentation-and-sources">Documentation and sources<a class="headerlink" href="#documentation-and-sources" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ноутбуки: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; дані — <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>.</li>
+<li>Notebooks: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; data — <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>.</li>
 <li>pandas: <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a>, <a href="https://pandas.pydata.org/docs/user_guide/groupby.html">Group by: split-apply-combine</a>, <a href="https://pandas.pydata.org/docs/user_guide/reshaping.html">Reshaping and pivot tables</a>, <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series</a>, <a href="https://pandas.pydata.org/docs/user_guide/merging.html">Merge, join, concatenate</a></li>
-<li>Сторітелінг: Cole Nussbaumer Knaflic, <em>Storytelling with Data: Let's Practice!</em> (Wiley, 2019) — контекст і Big Idea (розд. 1), вибір візуалу (2), прибирання зайвого (3), фокус уваги (4), заголовки-висновки й наративна дуга (5–6); сайт <a href="https://www.storytellingwithdata.com/">storytellingwithdata.com</a></li>
+<li>Storytelling: Cole Nussbaumer Knaflic, <em>Storytelling with Data: Let's Practice!</em> (Wiley, 2019) — context and Big Idea (ch. 1), choosing a visual (2), removing clutter (3), focusing attention (4), takeaway titles and the narrative arc (5–6); website <a href="https://www.storytellingwithdata.com/">storytellingwithdata.com</a></li>
 <li><a href="https://matplotlib.org/stable/users/index.html">Matplotlib</a>, <a href="https://seaborn.pydata.org/tutorial.html">seaborn</a>, <a href="https://plotly.com/python/plotly-express/">Plotly Express</a>, <a href="https://dash.plotly.com/">Dash</a></li>
-<li>Дані: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-ukraine">HDX — Ukraine Food Prices (WFP)</a>, <a href="https://data.humdata.org/group/ukr">HDX — Ukraine</a>, <a href="https://data.gov.ua/">data.gov.ua — середньомісячна заробітна плата за регіонами</a></li>
+<li>Data: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-ukraine">HDX — Ukraine Food Prices (WFP)</a>, <a href="https://data.humdata.org/group/ukr">HDX — Ukraine</a>, <a href="https://data.gov.ua/">data.gov.ua — average monthly salary by region</a></li>
 </ul>
 
 
@@ -2305,14 +2309,14 @@
 
 
                 
-<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/data-science-visualization/en/intro_pandas/" data-nk-share-title="Аналіз даних з pandas: графіки, сторітелінг і Dash — Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/data-science-visualization/en/intro_pandas/" data-nk-share-title="Data analysis with pandas: charts, storytelling and Dash — Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
   <span class="nk-share__label">Share</span>
-  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/&text=%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D0%B7%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85%20%D0%B7%20pandas%3A%20%D0%B3%D1%80%D0%B0%D1%84%D1%96%D0%BA%D0%B8%2C%20%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%82%D0%B5%D0%BB%D1%96%D0%BD%D0%B3%20%D1%96%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
-  <a class="nk-share__btn" href="viber://forward?text=%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D0%B7%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85%20%D0%B7%20pandas%3A%20%D0%B3%D1%80%D0%B0%D1%84%D1%96%D0%BA%D0%B8%2C%20%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%82%D0%B5%D0%BB%D1%96%D0%BD%D0%B3%20%D1%96%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
-  <a class="nk-share__btn" href="https://wa.me/?text=%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D0%B7%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85%20%D0%B7%20pandas%3A%20%D0%B3%D1%80%D0%B0%D1%84%D1%96%D0%BA%D0%B8%2C%20%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%82%D0%B5%D0%BB%D1%96%D0%BD%D0%B3%20%D1%96%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/&text=Data%20analysis%20with%20pandas%3A%20charts%2C%20storytelling%20and%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=Data%20analysis%20with%20pandas%3A%20charts%2C%20storytelling%20and%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=Data%20analysis%20with%20pandas%3A%20charts%2C%20storytelling%20and%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
   <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
   <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
-  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/&text=%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D0%B7%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85%20%D0%B7%20pandas%3A%20%D0%B3%D1%80%D0%B0%D1%84%D1%96%D0%BA%D0%B8%2C%20%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%82%D0%B5%D0%BB%D1%96%D0%BD%D0%B3%20%D1%96%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/en/intro_pandas/&text=Data%20analysis%20with%20pandas%3A%20charts%2C%20storytelling%20and%20Dash%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
   <button class="nk-share__btn nk-share__copy" type="button" title="Copy link" aria-label="Copy link" data-nk-done="Link copied"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
   <button class="nk-share__btn nk-share__native" type="button" hidden title="Share…" aria-label="Share…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
   <span class="nk-share__status" role="status" aria-live="polite"></span>

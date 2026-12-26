@@ -8546,7 +8546,7 @@
 <p>Чому для пошуку аномалій Анна взяла медіану, а не середнє?</p>
 <details class="success">
 <summary>Відповідь</summary>
-<p>Середнє з урахуванням 9 999 дорівнює ≈ 1 455 грн. Порівняно з ним «нормальними» виглядали б і 0, і 52. Медіана (35 грн) не реагує на одиничні викиди, тому залишається чесною точкою відліку.</p>
+<p>Середнє з урахуванням 9 999 дорівнює ≈ 1 455 грн. Поділи на нього звичайні 35 грн — вийде 0,02, далеко нижче порогу 0,5: підозрілими стали б <strong>усі</strong> рядки, і перевірка втратила б сенс. Медіана (35 грн) не реагує на одиничні викиди, тому залишається чесною точкою відліку.</p>
 </details>
 </details>
 <hr />
@@ -9683,7 +9683,7 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-111-1" name="__codelineno-111-1" href="#__codelineno-111-1"></a>agg       → (2,)
 <a id="__codelineno-111-2" name="__codelineno-111-2" href="#__codelineno-111-2"></a>transform → (8,)
-<a id="__codelineno-111-3" name="__codelineno-111-3" href="#__codelineno-111-3"></a>таблиця   → (8, 3)
+<a id="__codelineno-111-3" name="__codelineno-111-3" href="#__codelineno-111-3"></a>таблиця   → (8, 5)
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-112-1" name="__codelineno-112-1" href="#__codelineno-112-1"></a>agg       = один рядок на групу      (звіт для Марти)
 <a id="__codelineno-112-2" name="__codelineno-112-2" href="#__codelineno-112-2"></a>transform = одне значення на рядок   (нова колонка для подальшого аналізу)
@@ -11037,10 +11037,10 @@
 </code></pre></div>
 <details class="question">
 <summary>Перевір себе</summary>
-<p>Чому <code>trend</code> для перших і останніх шести місяців — <code>NaN</code>?</p>
+<p>Чому <code>trend</code> на краях ряду (перші шість місяців і останні п'ять) — <code>NaN</code>?</p>
 <details class="success">
 <summary>Відповідь</summary>
-<p>Центроване вікно на 12 місяців потребує даних і до, і після точки. На краях ряду однієї зі сторін бракує.</p>
+<p>Центроване вікно на 12 місяців потребує даних і до, і після точки. На краях ряду однієї зі сторін бракує. Вікно парне, тому центру в нього немає: воно бере шість місяців до точки й п'ять після неї.</p>
 </details>
 </details>
 <hr />
@@ -11616,7 +11616,7 @@
 <a id="__codelineno-235-5" name="__codelineno-235-5" href="#__codelineno-235-5"></a>1° довготи на широті 50.5°: 71 км
 <a id="__codelineno-235-6" name="__codelineno-235-6" href="#__codelineno-235-6"></a>Справжня відстань Київ–Харків: 409 км
 </code></pre></div>
-<p>Помилка понад 200 км! На широті України градус довготи вдвічі коротший, ніж на екваторі. Тому зберігають координати в EPSG:4326 (градуси), а <strong>відстані, площі й буфери</strong> рахують або гаверсинусом, або після перепроєкції в метричну систему (наприклад, UTM).</p>
+<p>Помилка понад 200 км! На широті України градус довготи приблизно в півтора раза коротший, ніж на екваторі. Тому зберігають координати в EPSG:4326 (градуси), а <strong>відстані, площі й буфери</strong> рахують або гаверсинусом, або після перепроєкції в метричну систему (наприклад, UTM).</p>
 <h5 id="-висновок_4">🧠 Висновок<a class="headerlink" href="#-висновок_4" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-236-1" name="__codelineno-236-1" href="#__codelineno-236-1"></a>Простір легко спотворити
 </code></pre></div>
@@ -12705,7 +12705,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-298-1" name="__codelineno-298-1" href="#__codelineno-298-1"></a><span class="n">clean</span> <span class="o">=</span> <span class="p">(</span>
 <a id="__codelineno-298-2" name="__codelineno-298-2" href="#__codelineno-298-2"></a>    <span class="n">raw</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>                      <span class="c1"># двічі внесений Київ</span>
 <a id="__codelineno-298-3" name="__codelineno-298-3" href="#__codelineno-298-3"></a>       <span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"price &lt; 1000"</span><span class="p">)</span>                  <span class="c1"># 9999 — помилка вводу</span>
-<a id="__codelineno-298-4" name="__codelineno-298-4" href="#__codelineno-298-4"></a>       <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>               <span class="c1"># Дніпро без ціни в червні</span>
+<a id="__codelineno-298-4" name="__codelineno-298-4" href="#__codelineno-298-4"></a>       <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>               <span class="c1"># Дніпро без ціни; query його вже відкинув, але намір видно</span>
 <a id="__codelineno-298-5" name="__codelineno-298-5" href="#__codelineno-298-5"></a>       <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]))</span>
 <a id="__codelineno-298-6" name="__codelineno-298-6" href="#__codelineno-298-6"></a><span class="p">)</span>
 <a id="__codelineno-298-7" name="__codelineno-298-7" href="#__codelineno-298-7"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="s2">"→"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">clean</span><span class="p">),</span> <span class="s2">"рядків"</span><span class="p">)</span>
@@ -13118,7 +13118,7 @@
 </tr>
 </tbody>
 </table>
-<p>У таблиці вище заявки (<code>requests</code>) почали рости в червні — це <strong>провідний</strong> сигнал. Доставки впали <strong>після</strong> цього. Якби Анна стежила за заявками, вона б попередила Марту ще в травні.</p>
+<p>У таблиці вище заявки (<code>requests</code>) ростуть: 500 → 520 → 610. Це <strong>провідний</strong> сигнал: кожну нову заявку доведеться виконати в найближчі дні. Частка вчасних доставок — <strong>запізнілий</strong>: вона падає, коли родини вже не отримали набір. Якби Анна дивилася на заявки щотижня, а не в місячному звіті, вона попередила б Марту раніше, ніж частка впала.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-334-1" name="__codelineno-334-1" href="#__codelineno-334-1"></a>Leading → прогнозують
 <a id="__codelineno-334-2" name="__codelineno-334-2" href="#__codelineno-334-2"></a>Lagging → підтверджують
 </code></pre></div>
@@ -13235,7 +13235,7 @@
 <p>Життєвий приклад: GPS показує карту, але їхати чи ні, вирішуєш ти. Хороший GPS ще й <strong>підсвічує маршрут</strong> — не просто малює всі дороги міста. Саме цього бракувало слайду Анни.</p>
 <hr />
 <h3 id="-83-як-перетворити-графік-на-інсайт-принципи-storytelling-with-data">🎨 8.3. Як перетворити графік на інсайт: принципи Storytelling with Data<a class="headerlink" href="#-83-як-перетворити-графік-на-інсайт-принципи-storytelling-with-data" title="Permanent link">&para;</a></h3>
-<p>Анна переробляє слайд за кроками з книги Cole Nussbaumer Knaflic <em>Storytelling with Data</em>:</p>
+<p>До засідання Тарас таки привіз ціни з Дніпра, тож тепер на графіку всі п'ять міст. Анна переробляє слайд за кроками з книги Cole Nussbaumer Knaflic <em>Storytelling with Data</em>:</p>
 <ol>
 <li><strong>Контекст.</strong> Аудиторія — Марта, рішення — куди везти набори. Отже, на графіку має бути видно <strong>одне місто, яке випадає з ряду</strong>.</li>
 <li><strong>Обрати ефективний візуал.</strong> Зміна в часі → лінійний графік. (Не кругова діаграма, не 3D.)</li>

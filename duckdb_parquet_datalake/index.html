@@ -2934,7 +2934,7 @@
     style SCAN fill:#457b9d,color:#fff
     style FILTER fill:#2a9d8f,color:#fff
     style AGG fill:#f4a261,color:#000</code></pre>
-<p><strong>Пізня матеріалізація (Late Materialization):</strong> DuckDB завантажує повні рядки в пам'ять лише тоді, коли вони дійсно потрібні. До цього момент він оперує лише індексами та метаданими.</p>
+<p><strong>Пізня матеріалізація (Late Materialization):</strong> DuckDB завантажує повні рядки в пам'ять лише тоді, коли вони дійсно потрібні. До цього моменту він оперує лише індексами та метаданими.</p>
 <hr />
 <h2 id="7-apache-parquet--формат-файлів">7. Apache Parquet — формат файлів<a class="headerlink" href="#7-apache-parquet--формат-файлів" title="Permanent link">&para;</a></h2>
 <p><strong>Apache Parquet</strong> — це відкритий колонковий формат файлів, розроблений для ефективного зберігання та читання аналітичних даних.</p>
@@ -2986,7 +2986,7 @@
 </tr>
 <tr>
 <td><strong>Footer</strong></td>
-<td>Метадані: схема, статистика min/max на кожну сторінку</td>
+<td>Метадані: схема, статистика min/max для кожного стовпця в кожній Row Group</td>
 </tr>
 </tbody>
 </table>
@@ -3017,7 +3017,7 @@
 <h3 id="кодування-та-стиснення">Кодування та стиснення<a class="headerlink" href="#кодування-та-стиснення" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     RAW["Сирі дані\n[A, A, A, B, B, C]"]
-    --&gt; ENC["Кодування\nRLE: 3×A, 2×B, 1×C\nДиктонарне кодування"]
+    --&gt; ENC["Кодування\nRLE: 3×A, 2×B, 1×C\nСловникове кодування"]
     --&gt; COMP["Стиснення\nSnappy / Gzip / Zstd"]
     --&gt; STORED["💾 Зберігається\nна диску"]
 
@@ -3387,7 +3387,7 @@
         end
 
         subgraph GOLD["🥇 Gold (Curated)"]
-            G1["Агреговані дані\nGKPI, звіти\nповністю готові для BI"]
+            G1["Агреговані дані\nKPI, звіти\nповністю готові для BI"]
         end
 
         BRONZE --&gt; SILVER --&gt; GOLD

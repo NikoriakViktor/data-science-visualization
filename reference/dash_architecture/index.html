@@ -2901,7 +2901,7 @@
 
 <div class="admonition info">
 <p class="admonition-title">Довідник до частини «Аналіз даних з pandas»</p>
-<p>Теорія до частини <a href="../../intro_pandas/">«Аналіз даних з pandas»</a>. Структура файлів тут — загальний приклад Dash-проєкту; навчальний застосунок (<code>dash_API</code>: <code>app.py</code>, <code>layouts/</code>, <code>callbacks/</code>, <code>data_utils/</code>) розбирається на сторінці <a href="../../intro_pandas/#architecture">«Аналіз даних з pandas»</a>.</p>
+<p>Теорія до частини <a href="../../intro_pandas/">«Аналіз даних з pandas»</a>. Структура файлів тут — загальний приклад Dash-проєкту; навчальний застосунок (<code>dash_api</code>: <code>app.py</code>, <code>layouts/</code>, <code>callbacks/</code>, <code>data_utils/</code>) розбирається на сторінці <a href="../../intro_pandas/#architecture">«Аналіз даних з pandas»</a>.</p>
 </div>
 <blockquote>
 <p>Це не просто документація.
@@ -2975,8 +2975,8 @@
 <hr />
 <h2 id="3-layout-інтерфейс">3. Layout (інтерфейс)<a class="headerlink" href="#3-layout-інтерфейс" title="Permanent link">&para;</a></h2>
 <h3 id="html--dcc-компоненти">html / dcc компоненти<a class="headerlink" href="#html--dcc-компоненти" title="Permanent link">&para;</a></h3>
-<p>Dash надає два ключові пакети для побудови макету.</p>
-<p><strong><code>dash_html_components</code> (HTML)</strong> — структурний фундамент. Це клієнтська частина програми. Кожен клас тут є прямою Python-обгорткою над стандартним HTML-тегом. Архітектурно вони відповідають за "скелет" сторінки: розміщення блоків, абзаців, відступів та гіперпосилань:</p>
+<p>Dash надає два ключові модулі для побудови макету.</p>
+<p><strong><code>dash.html</code> (HTML)</strong> — структурний фундамент. Це клієнтська частина програми. Кожен клас тут є прямою Python-обгорткою над стандартним HTML-тегом. Архітектурно вони відповідають за "скелет" сторінки: розміщення блоків, абзаців, відступів та гіперпосилань:</p>
 <table>
 <thead>
 <tr>
@@ -3003,7 +3003,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong><code>dash_core_components</code> (DCC)</strong> — "розумні" компоненти. На відміну від простих HTML-тегів, компоненти DCC є складними React-елементами, які інкапсулюють у собі логіку обробки подій та станів:</p>
+<p><strong><code>dash.dcc</code> (Dash Core Components)</strong> — "розумні" компоненти. На відміну від простих HTML-тегів, компоненти DCC є складними React-елементами, які інкапсулюють у собі логіку обробки подій та станів:</p>
 <table>
 <thead>
 <tr>
@@ -3052,19 +3052,18 @@
 <p><strong>Головне правило:</strong> Компонент без <code>id</code> — це просто статична декорація (наприклад, заголовок тексту); компонент із <code>id</code> — це активний вузол програми, готовий до взаємодії.</p>
 </blockquote>
 <h3 id="приклад">Приклад<a class="headerlink" href="#приклад" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dash_core_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dcc</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dash_html_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">html</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s1">'Аналіз даних'</span><span class="p">),</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="nb">id</span><span class="o">=</span><span class="s1">'my-dropdown'</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">options</span><span class="o">=</span><span class="p">[{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'Варіант 1'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'1'</span><span class="p">}]</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="p">),</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'my-graph'</span><span class="p">)</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">dcc</span><span class="p">,</span> <span class="n">html</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s1">'Аналіз даних'</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="nb">id</span><span class="o">=</span><span class="s1">'my-dropdown'</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">options</span><span class="o">=</span><span class="p">[{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'Варіант 1'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'1'</span><span class="p">}]</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="p">),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'my-graph'</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">])</span>
 </code></pre></div>
 <h3 id="типові-помилки">Типові помилки<a class="headerlink" href="#типові-помилки" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3098,7 +3097,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Архітектурне обмеження <code>Output</code>:</strong> один і той самий <code>Output</code> може оновлюватися лише з одного callback-у. Це зроблено для того, щоб уникнути конфліктів і стану гонки (race conditions) під час оновлення інтерфейсу.</p>
+<p><strong>Архітектурне обмеження <code>Output</code>:</strong> один і той самий <code>Output</code> за замовчуванням може оновлюватися лише з одного callback-у (виняток треба дозволити явно: <code>allow_duplicate=True</code>). Це зроблено для того, щоб уникнути конфліктів і стану гонки (race conditions) під час оновлення інтерфейсу.</p>
 <p><strong>Геніальна архітектура <code>State</code>:</strong> уявіть, що у вас є текстове поле і кнопка "Відправити". Якщо зробити текстове поле як <code>Input</code>, то кожне натискання клавіші (кожна літера) буде генерувати мережевий запит на сервер і викликати функцію. Зробивши кнопку як <code>Input</code>, а текстове поле як <code>State</code>, ви кажете системі: <em>"Запускай функцію лише при кліку на кнопку, але під час запуску захопи поточний текст із поля"</em>.</p>
 <h3 id="як-працює-callback-магія-декораторів-та-порядок-аргументів">Як працює callback (Магія декораторів та порядок аргументів)<a class="headerlink" href="#як-працює-callback-магія-декораторів-та-порядок-аргументів" title="Permanent link">&para;</a></h3>
 <p>Callback використовує декоратор <code>@app.callback</code>, який обгортає звичайну функцію Python. Коли ви обгортаєте звичайну Python-функцію цим декоратором, Dash "реєструє" її у внутрішньому маршрутизаторі Flask.</p>
@@ -3237,7 +3236,7 @@
     P2 --&gt; Container
     P3 --&gt; Container</code></pre>
 <h3 id="чому-не-можна-робити-один-великий-callback">Чому не можна робити один великий callback<a class="headerlink" href="#чому-не-можна-робити-один-великий-callback" title="Permanent link">&para;</a></h3>
-<p>Одним із найсуворіших архітектурних обмежень Dash є те, що <strong>кожен <code>Output</code> (конкретна властивість компонента) може оновлюватися виключно з одного єдиного callback-у</strong>.</p>
+<p>Одним із найсуворіших архітектурних обмежень Dash є те, що <strong>кожен <code>Output</code> (конкретна властивість компонента) за замовчуванням оновлюється лише з одного callback-у</strong>.</p>
 <p>Новачки часто намагаються обійти це обмеження, запихаючи всі можливі <code>Input</code> (кнопки, списки, слайдери з усього додатку) в одну гігантську функцію зворотного виклику, яка керує всіма графіками одночасно. Це є серйозним антипатерном:</p>
 <ul>
 <li><strong>Некерованість коду:</strong> З додаванням нових функцій такий callback стає величезним і надзвичайно складним. Його стає майже неможливо читати, підтримувати або налагодити.</li>
@@ -3389,7 +3388,7 @@
 <h3 id="reactjs-фронтенд-та-управління-станом">React.js (Фронтенд та управління станом)<a class="headerlink" href="#reactjs-фронтенд-та-управління-станом" title="Permanent link">&para;</a></h3>
 <p>Браузер не розуміє Python — він розуміє лише HTML, CSS та JavaScript. Саме тут у гру вступає <strong>React.js</strong>.</p>
 <ul>
-<li><strong>Що він робить:</strong> Коли ви описуєте інтерфейс за допомогою модулів <code>dash_html_components</code> (наприклад, <code>html.Div</code> або <code>html.H1</code>), Dash бере ці Python-об'єкти і <strong>серіалізує</strong> їх у формат JSON.</li>
+<li><strong>Що він робить:</strong> Коли ви описуєте інтерфейс за допомогою модуля <code>dash.html</code> (наприклад, <code>html.Div</code> або <code>html.H1</code>), Dash бере ці Python-об'єкти і <strong>серіалізує</strong> їх у формат JSON.</li>
 <li><strong>Магія абстракції:</strong> React.js на стороні клієнта отримує цей JSON і "на льоту" будує з нього дерево віртуального DOM, перетворюючи на реальні HTML-теги в браузері. React також діє як "слухач": він фіксує кожну дію користувача (наприклад, вибір елемента в випадаючому списку) і готує дані для відправки назад на сервер.</li>
 </ul>
 <h3 id="plotlyjs-графічний-рушій">Plotly.js (Графічний рушій)<a class="headerlink" href="#plotlyjs-графічний-рушій" title="Permanent link">&para;</a></h3>
