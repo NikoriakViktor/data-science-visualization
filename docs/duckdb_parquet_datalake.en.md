@@ -9,6 +9,7 @@ What we already have: in [Chapter 5](05_duckdb_data_lake.ipynb) Anna built a dat
 **DuckDB** is a modern embedded (in-process) relational DBMS designed specifically for **analytical data processing (OLAP)**.
 
 Earlier, analyzing large datasets required:
+
 - heavy Apache Spark or Hadoop clusters
 - separate data warehouse servers (Snowflake, BigQuery, Redshift)
 
@@ -176,6 +177,7 @@ graph LR
 ```
 
 **Benefits of vectorization:**
+
 - Vectors fit into the CPU cache → minimal access to RAM
 - SIMD instructions process several values in one processor cycle
 - Less execution overhead compared with the row model
@@ -747,6 +749,7 @@ graph LR
 ```
 
 **Why a Data Swamp appears:**
+
 - Datasets are not catalogued or described
 - There is no metadata management
 - Access control is unclear
