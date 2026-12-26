@@ -11,14 +11,18 @@
 
 Кожен крок — окремий робочий файл: запусти його, подивись, що змінилось, потім читай пояснення. В обох інструкціях є тести (pytest) і деплой: Streamlit Community Cloud або Docker для Streamlit, gunicorn, Render або Docker для Dash.
 
-Дашборди на Streamlit живуть в окремих репозиторіях. Кожен має дані, тести й `requirements.txt`, тож його можна клонувати, запустити або розмістити в хмарі без решти книги.
+Дашборди на Streamlit живуть в окремих репозиторіях: кожен можна клонувати, запустити або розмістити в хмарі без решти книги. Дашборди на Dash лежать у теці `projects/` репозиторію книги. Усі мають тести й `requirements.txt`.
 
 У кожному розділі видно весь шлях: чиє питання, перша спроба й де вона зламалась, код, як він працює, чому зроблено саме так і яким інструментом.
 
 | Дашборд | Для кого Анна його робить | Дані | Розділ | Код |
 |---|---|---|---|---|
 | **Хліб по областях** | Марта Петрівна, керівниця фонду: куди везти хліб першим | ціни WFP, 24 області | [Streamlit крок за кроком](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
-| **Bistro Analytics** | Ірина, власниця кафе «Смачно»: скільки приносить субота | 244 чеки ресторану | [Streamlit від нуля](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
+| **Bistro Analytics** на Streamlit | Ірина, власниця кафе «Смачно»: скільки приносить субота | 244 чеки ресторану | [Streamlit від нуля](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
+| **Bistro Analytics** на Dash | вона ж: натиснути на п'ятницю й побачити її чеки | ті самі 244 чеки | [Dash від нуля](../reference/dash_zero_to_hero.md) | [`projects/dash_bistro/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro) |
+| **Хлібний кошик** | Марта Петрівна: ціна товару за роками і поруч із курсом долара | ціни WFP, курс FAO | [Dash крок за кроком](dash.md) | [`projects/dash_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread) |
+
+**Bistro Analytics зібрано двічі, на обох інструментах, з тим самим `pipeline.py`.** Пройди обидві історії поспіль, і різниця буде видна в коді, а не в описі.
 
 ## Чим вони відрізняються
 
@@ -89,7 +93,7 @@ flowchart TD
 
 Почни зі Streamlit, якщо ще не робив вебзастосунків: перший робочий екран буде за кілька кроків. Переходь на Dash, коли перезапуск усього скрипту стає повільним або потрібні складні залежності між елементами. Дашборд книги з вісьмома вкладками ([«Dash-застосунок»](../intro_pandas.md#architecture)) зроблено на Dash саме тому.
 
-Довідники для глибини: [Streamlit: усі функції](../reference/streamlit.md), [Streamlit від нуля](../reference/streamlit_zero_to_hero.md), [Архітектура Dash](../reference/dash_architecture.md).
+Довідники для глибини: [Streamlit: усі функції](../reference/streamlit.md), [Streamlit від нуля](../reference/streamlit_zero_to_hero.md), [Dash від нуля](../reference/dash_zero_to_hero.md), [Архітектура Dash](../reference/dash_architecture.md).
 
 ## Далі
 

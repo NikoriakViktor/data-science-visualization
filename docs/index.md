@@ -41,7 +41,7 @@
 | **Аналіз даних** | [Огляд розділів 1–4 та Dash-застосунок](intro_pandas.md) | [Патерни Data Analytics](reference/data_analytics.md) |
 | **DuckDB і Data Lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
 | **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
-| **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
+| **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
 
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 

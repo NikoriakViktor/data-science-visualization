@@ -799,6 +799,8 @@ Each task is a new step towards the same dashboard. Add the logic to `pipeline.p
 4. **Your own report.** A “Download report by day” button that turns `group_by_day()` into CSV.
 5. **A test.** Write an `AppTest` that checks your new filter.
 
+**Growth point.** Iryna taps the “Friday” bar, and the chart shows but does not answer. How to turn it into a button, and what changes when the script no longer reruns: [Dash from zero](dash_zero_to_hero.md), the same dashboard on a different model.
+
 ## Documentation { #docs }
 
 - [Streamlit: Basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts) — the rerun model, widgets, layout.
