@@ -500,6 +500,8 @@
       
         
       
+        
+      
     
     
     
@@ -1020,6 +1022,8 @@
       
         
       
+        
+      
     
     
     
@@ -1260,7 +1264,7 @@
 </tbody>
 </table>
 <p>Each step is a separate working file: run it, look at what changed, then read the explanation. Both guides have tests (pytest) and deployment: Streamlit Community Cloud or Docker for Streamlit; gunicorn, Render or Docker for Dash.</p>
-<p>The Streamlit dashboards live in separate repositories. Each one has its data, tests and <code>requirements.txt</code>, so you can clone it, run it or host it in the cloud without the rest of the book.</p>
+<p>The Streamlit dashboards live in separate repositories: you can clone, run or host each one in the cloud without the rest of the book. The Dash dashboards are in the <code>projects/</code> folder of the book's repository. All of them have tests and <code>requirements.txt</code>.</p>
 <p>Each chapter shows the whole path: whose question it is, the first attempt and where it broke, the code, how it works, why it is done exactly this way and with which tool.</p>
 <table>
 <thead>
@@ -1281,14 +1285,29 @@
 <td><a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a></td>
 </tr>
 <tr>
-<td><strong>Bistro Analytics</strong></td>
+<td><strong>Bistro Analytics</strong> in Streamlit</td>
 <td>Iryna, owner of the “Smachno” café: how much Saturday brings</td>
 <td>244 restaurant receipts</td>
 <td><a href="../reference/streamlit_zero_to_hero/">Streamlit from zero</a></td>
 <td><a href="https://github.com/NikoriakViktor/streamlit-restaurant-dashboard"><code>streamlit-restaurant-dashboard</code></a></td>
 </tr>
+<tr>
+<td><strong>Bistro Analytics</strong> in Dash</td>
+<td>Iryna too: press Friday and see its bills</td>
+<td>the same 244 receipts</td>
+<td><a href="../reference/dash_zero_to_hero/">Dash from zero</a></td>
+<td><a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro"><code>projects/dash_bistro/</code></a></td>
+</tr>
+<tr>
+<td><strong>Bread basket</strong></td>
+<td>Marta Petrivna: the price of a product over the years and next to the dollar rate</td>
+<td>WFP prices, FAO exchange rate</td>
+<td><a href="dash/">Dash step by step</a></td>
+<td><a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread"><code>projects/dash_bread/</code></a></td>
+</tr>
 </tbody>
 </table>
+<p><strong>Bistro Analytics is built twice, with both tools and the same <code>pipeline.py</code>.</strong> Go through the two stories one after the other, and you will see the difference in code, not in a description.</p>
 <h2 id="how-they-differ">How they differ<a class="headerlink" href="#how-they-differ" title="Permanent link">&para;</a></h2>
 <p>The main difference is what happens when the user changes a filter.</p>
 <pre class="mermaid"><code>flowchart TD
@@ -1380,7 +1399,7 @@
     class Q1,Q2,Q3 decision
     class ST,DA success</code></pre>
 <p>Start with Streamlit if you have not built web apps yet: your first working screen will be ready in a few steps. Move to Dash when running the whole script again becomes slow, or when you need complex dependencies between elements. This is why the book's dashboard with eight tabs (<a href="../intro_pandas/#architecture">“Dash application”</a>) is built with Dash.</p>
-<p>Reference pages to go deeper: <a href="../reference/streamlit/">Streamlit: all functions</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit from zero</a>, <a href="../reference/dash_architecture/">Dash architecture</a>.</p>
+<p>Reference pages to go deeper: <a href="../reference/streamlit/">Streamlit: all functions</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit from zero</a>, <a href="../reference/dash_zero_to_hero/">Dash from zero</a>, <a href="../reference/dash_architecture/">Dash architecture</a>.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Start with <a href="streamlit/">Streamlit: a dashboard for Marta Petrivna step by step</a>. You get a first working screen at the very first step. You will also need the model “the script runs again from top to bottom” later, to see what Dash changes.</p>
 

@@ -500,6 +500,8 @@
       
         
       
+        
+      
     
     
     
@@ -1020,6 +1022,8 @@
       
         
       
+        
+      
     
     
     
@@ -1260,7 +1264,7 @@
 </tbody>
 </table>
 <p>Кожен крок — окремий робочий файл: запусти його, подивись, що змінилось, потім читай пояснення. В обох інструкціях є тести (pytest) і деплой: Streamlit Community Cloud або Docker для Streamlit, gunicorn, Render або Docker для Dash.</p>
-<p>Дашборди на Streamlit живуть в окремих репозиторіях. Кожен має дані, тести й <code>requirements.txt</code>, тож його можна клонувати, запустити або розмістити в хмарі без решти книги.</p>
+<p>Дашборди на Streamlit живуть в окремих репозиторіях: кожен можна клонувати, запустити або розмістити в хмарі без решти книги. Дашборди на Dash лежать у теці <code>projects/</code> репозиторію книги. Усі мають тести й <code>requirements.txt</code>.</p>
 <p>У кожному розділі видно весь шлях: чиє питання, перша спроба й де вона зламалась, код, як він працює, чому зроблено саме так і яким інструментом.</p>
 <table>
 <thead>
@@ -1281,14 +1285,29 @@
 <td><a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a></td>
 </tr>
 <tr>
-<td><strong>Bistro Analytics</strong></td>
+<td><strong>Bistro Analytics</strong> на Streamlit</td>
 <td>Ірина, власниця кафе «Смачно»: скільки приносить субота</td>
 <td>244 чеки ресторану</td>
 <td><a href="../reference/streamlit_zero_to_hero/">Streamlit від нуля</a></td>
 <td><a href="https://github.com/NikoriakViktor/streamlit-restaurant-dashboard"><code>streamlit-restaurant-dashboard</code></a></td>
 </tr>
+<tr>
+<td><strong>Bistro Analytics</strong> на Dash</td>
+<td>вона ж: натиснути на п'ятницю й побачити її чеки</td>
+<td>ті самі 244 чеки</td>
+<td><a href="../reference/dash_zero_to_hero/">Dash від нуля</a></td>
+<td><a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro"><code>projects/dash_bistro/</code></a></td>
+</tr>
+<tr>
+<td><strong>Хлібний кошик</strong></td>
+<td>Марта Петрівна: ціна товару за роками і поруч із курсом долара</td>
+<td>ціни WFP, курс FAO</td>
+<td><a href="dash/">Dash крок за кроком</a></td>
+<td><a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread"><code>projects/dash_bread/</code></a></td>
+</tr>
 </tbody>
 </table>
+<p><strong>Bistro Analytics зібрано двічі, на обох інструментах, з тим самим <code>pipeline.py</code>.</strong> Пройди обидві історії поспіль, і різниця буде видна в коді, а не в описі.</p>
 <h2 id="чим-вони-відрізняються">Чим вони відрізняються<a class="headerlink" href="#чим-вони-відрізняються" title="Permanent link">&para;</a></h2>
 <p>Головна різниця — що відбувається, коли користувач змінює фільтр.</p>
 <pre class="mermaid"><code>flowchart TD
@@ -1380,7 +1399,7 @@
     class Q1,Q2,Q3 decision
     class ST,DA success</code></pre>
 <p>Почни зі Streamlit, якщо ще не робив вебзастосунків: перший робочий екран буде за кілька кроків. Переходь на Dash, коли перезапуск усього скрипту стає повільним або потрібні складні залежності між елементами. Дашборд книги з вісьмома вкладками (<a href="../intro_pandas/#architecture">«Dash-застосунок»</a>) зроблено на Dash саме тому.</p>
-<p>Довідники для глибини: <a href="../reference/streamlit/">Streamlit: усі функції</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit від нуля</a>, <a href="../reference/dash_architecture/">Архітектура Dash</a>.</p>
+<p>Довідники для глибини: <a href="../reference/streamlit/">Streamlit: усі функції</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit від нуля</a>, <a href="../reference/dash_zero_to_hero/">Dash від нуля</a>, <a href="../reference/dash_architecture/">Архітектура Dash</a>.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Почни зі <a href="streamlit/">Streamlit: дашборд для Марти Петрівни крок за кроком</a>: перший робочий екран з'явиться вже на першому кроці, а модель «скрипт перезапускається згори донизу» знадобиться, щоб потім оцінити, що змінює Dash.</p>
 

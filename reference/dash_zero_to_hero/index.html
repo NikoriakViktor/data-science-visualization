@@ -1,0 +1,2349 @@
+
+
+
+<!doctype html>
+<html lang="uk" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Побудуй дашборд на Dash і Plotly крок за кроком: callbacks, клік по графіку, dcc.Store, свій CSV, тести без браузера й Docker.">
+      
+      
+        <meta name="author" content="Viktor Nikoriak">
+      
+      
+        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/">
+      
+      
+      
+      
+        <link rel="prev" href="../streamlit_zero_to_hero/">
+      
+      
+      
+        
+          
+        
+          
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Dash від нуля: дашборд Bistro Analytics за 10 кроків — Viktor Nikoriak</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/notebooks.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/share.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    <meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Dash від нуля: дашборд Bistro Analytics за 10 кроків — Viktor Nikoriak">
+<meta property="og:description" content="Побудуй дашборд на Dash і Plotly крок за кроком: callbacks, клік по графіку, dcc.Store, свій CSV, тести без браузера й Docker.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
+<meta property="og:url" content="https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/">
+<meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dash від нуля: дашборд Bistro Analytics за 10 кроків — Viktor Nikoriak">
+<meta name="twitter:description" content="Побудуй дашборд на Dash і Plotly крок за кроком: callbacks, клік по графіку, dcc.Store, свій CSV, тести без браузера й Docker.">
+<meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/#chapter", "headline": "Dash від нуля: Bistro Analytics крок за кроком", "name": "Dash від нуля: Bistro Analytics крок за кроком", "description": "Побудуй дашборд на Dash і Plotly крок за кроком: callbacks, клік по графіку, dcc.Store, свій CSV, тести без браузера й Docker.", "url": "https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Dash від нуля: Bistro Analytics крок за кроком", "item": "https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/"}]}]}</script>
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти до змісту
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            <nav class="nk-sitebar" aria-label="Сайт nikoriak.dev">
+  <a class="nk-sitebar__home" href="https://nikoriak.dev/">← nikoriak.dev</a>
+  <a href="https://nikoriak.dev/projects/">Проєкти</a>
+  <a href="https://nikoriak.dev/books/">Книги</a>
+  <a href="https://nikoriak.dev/about/">Про мене</a>
+  <a href="https://nikoriak.dev/contact/">Контакти</a>
+</nav>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Хедер">
+    <a href="https://nikoriak.dev/" title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навігація</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dash від нуля: Bistro Analytics крок за кроком
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темна тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темна тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Світла тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Світла тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Обрати мову">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/reference/dash_zero_to_hero/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Шукати</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Шукати">
+  <button type="button" class="md-search__button">
+    Шукати
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Про книгу
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../01_pandas_foundation/" class="md-tabs__link">
+        
+  
+  Розділ 1. Pandas: фундамент аналізу даних
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../02_matplotlib/" class="md-tabs__link">
+        
+  
+  Розділ 2. Покажи, а не розкажи: Matplotlib
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../03_seaborn_plotly/" class="md-tabs__link">
+        
+  
+  Розділ 3. Чи винен курс? Seaborn і Plotly
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../04_real_datasets/" class="md-tabs__link">
+        
+  
+  Розділ 4. Реальні дані, реальні проблеми
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../intro_pandas/" class="md-tabs__link">
+        
+  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../05_duckdb_data_lake/" class="md-tabs__link">
+        
+  
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../intro_duckdb/" class="md-tabs__link">
+        
+  
+  DuckDB і data lake: патерни зберігання та аналізу даних
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../duckdb_parquet_datalake/" class="md-tabs__link">
+        
+  
+  DuckDB, Apache Parquet та архітектура Data Lake
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../dashboards/" class="md-tabs__link">
+          
+  
+  Дашборди: Streamlit і Dash
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practice/" class="md-tabs__link">
+          
+  
+  Практика
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../dash_architecture/" class="md-tabs__link">
+          
+  
+  Довідник
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://nikoriak.dev/" title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Про книгу
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_pandas_foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 1. Pandas: фундамент аналізу даних
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 2. Покажи, а не розкажи: Matplotlib
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_seaborn_plotly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 3. Чи винен курс? Seaborn і Plotly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04_real_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 4. Реальні дані, реальні проблеми
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Аналіз даних з pandas: графіки, сторітелінг і Dash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05_duckdb_data_lake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 5. DuckDB і data lake: коли даних стає забагато
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro_duckdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DuckDB і data lake: патерни зберігання та аналізу даних
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../duckdb_parquet_datalake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DuckDB, Apache Parquet та архітектура Data Lake
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../dashboards/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Дашборди: Streamlit і Dash
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../practice/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Практика
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Довідник
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Довідник
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dash_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dash: Архітектура, Layout і Callbacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Основи Data Analytics: Патерни, Мислення та Структура
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streamlit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Довідник: Streamlit — веб-інтерфейс на Python
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streamlit_zero_to_hero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streamlit від нуля: будуємо Bistro Analytics крок за кроком
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dash від нуля: Bistro Analytics крок за кроком
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dash від нуля: Bistro Analytics крок за кроком
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Сходи складності
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Підготовка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 1. Перша сторінка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 2. Layout: числа й графік
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 3. Перший callback
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 4. Дві функції замість однієї
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 5. Графік як кнопка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 6. Кнопка «Усі дні»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 7. Свій файл
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 8. Усе разом
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 9. Тести без браузера
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 10. Контейнер і сервер
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чим закінчилась історія
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#що-далі-зроби-сам" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що далі: зроби сам
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Документація
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Сходи складності
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Підготовка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 1. Перша сторінка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 2. Layout: числа й графік
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 3. Перший callback
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 4. Дві функції замість однієї
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 5. Графік як кнопка
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 6. Кнопка «Усі дні»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 7. Свій файл
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 8. Усе разом
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 9. Тести без браузера
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Крок 10. Контейнер і сервер
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чим закінчилась історія
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#що-далі-зроби-сам" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що далі: зроби сам
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Документація
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Навігація" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Про книгу
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../dash_architecture/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Довідник
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/reference/dash_zero_to_hero.md" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Редагувати сторінку</span>
+    </a>
+  
+  
+
+
+<h1 id="dash-від-нуля-bistro-analytics-крок-за-кроком">Dash від нуля: Bistro Analytics крок за кроком<a class="headerlink" href="#dash-від-нуля-bistro-analytics-крок-за-кроком" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+
+<div class="admonition note">
+<p class="admonition-title">📖 Історія · графік, на який можна натиснути</p>
+<p>Ірина, власниця кафе «Смачно», щоранку відкриває дашборд, який Анна зібрала на Streamlit. Сьогодні вона торкнулась стовпчика «П'ятниця» на графіку. Нічого не сталося. Торкнулась іще раз. «Анно, а чому він не натискається? Я ж хочу побачити, що було <em>саме в п'ятницю</em>».</p>
+<p>Анна звикла, що графік лише показує відповідь. Ірина сприймає його як кнопку. І має рацію: на що ще натискати, як не на те, що здивувало?</p>
+</div>
+<blockquote>
+<p><strong>Головне питання розділу</strong> (його ставить Ірина): «Чи можу я натиснути на те, що мене здивувало, і відразу побачити, що всередині?»</p>
+</blockquote>
+<p><strong>Чому Dash.</strong> У <a href="../streamlit_zero_to_hero/">Streamlit-версії</a> кожна дія запускає весь скрипт згори донизу. У Dash дія викликає лише ті функції, які на неї підписані, а графік уміє повідомляти, на що натиснули. Клік по графіку вміє й Streamlit, але тут цікаво інше: побачити, як той самий екран збирається за іншою моделлю.</p>
+<p><strong>Що вже готове.</strong> Файл <code>pipeline.py</code> узято зі Streamlit-версії без жодної зміни: <code>load_orders()</code>, <code>enrich_all()</code>, <code>calc_kpis()</code>, <code>group_by_day()</code>. Дані ті самі: 244 чеки одного ресторану з відкритого набору <code>tips</code>. Анна міняє лише екран.</p>
+<p><img alt="Готовий дашборд: клік по п'ятниці показує 19 її чеків" src="../img/dash_steps/dash_bistro_final.png" /></p>
+<h2 id="growth">Сходи складності<a class="headerlink" href="#growth" title="Permanent link">&para;</a></h2>
+<p>Кожен крок додає одну річ. І кожен починається з того, чого не зміг попередній.</p>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Що вже вміє сторінка</th>
+<th>Чого бракує</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#step-1">1</a></td>
+<td>відкривається й бачить дані</td>
+<td>одне число, а не відповідь</td>
+</tr>
+<tr>
+<td><a href="#step-2">2</a></td>
+<td>показує KPI і графік</td>
+<td>нічого не можна обрати</td>
+</tr>
+<tr>
+<td><a href="#step-3">3</a></td>
+<td>реагує на вибір днів</td>
+<td>перемалювання зачіпає все одразу</td>
+</tr>
+<tr>
+<td><a href="#step-4">4</a></td>
+<td>кожна дія оновлює лише своє</td>
+<td>графік не натискається</td>
+</tr>
+<tr>
+<td><a href="#step-5">5</a></td>
+<td>клік по дню відкриває його чеки</td>
+<td>назад до всіх днів не повернутися</td>
+</tr>
+<tr>
+<td><a href="#step-6">6</a></td>
+<td>вибір можна скасувати</td>
+<td>чеки чужі, а не Ірини</td>
+</tr>
+<tr>
+<td><a href="#step-7">7</a></td>
+<td>приймає свій CSV</td>
+<td>усе розкидано по семи файлах</td>
+</tr>
+<tr>
+<td><a href="#step-8">8</a></td>
+<td>один застосунок, один звіт</td>
+<td>перевірено лише руками</td>
+</tr>
+<tr>
+<td><a href="#step-9">9</a></td>
+<td>тести за секунду</td>
+<td>працює тільки на ноутбуці Анни</td>
+</tr>
+<tr>
+<td><a href="#step-10">10</a></td>
+<td>живе в контейнері</td>
+<td>далі вирішуєш ти</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setup">Підготовка<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>Код кожного кроку лежить у теці <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro"><code>projects/dash_bistro/</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NikoriakViktor/data-science-visualization.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>data-science-visualization/projects/dash_bistro
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">          </span><span class="c1"># Windows: .venv\Scripts\activate</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<hr />
+<h2 id="step-1">Крок 1. Перша сторінка<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h2>
+<p>Анна починає так само, як зі Streamlit: що найменше має з'явитися в браузері, щоб знати, що все працює разом?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># step_01_run.py</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dash</span><span class="p">,</span> <span class="n">html</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_orders</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">orders</span> <span class="o">=</span> <span class="n">load_orders</span><span class="p">()</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">app</span> <span class="o">=</span> <span class="n">Dash</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s2">"Bistro Analytics"</span><span class="p">),</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Чеків у базі: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">])</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>step_01_run.py
+</code></pre></div>
+<p><strong>Результат:</strong> на <code>http://127.0.0.1:8050</code> заголовок і рядок «Чеків у базі: 244».</p>
+<p><img alt="Крок 1: заголовок і кількість чеків" src="../img/dash_steps/step_01_run.png" /></p>
+<p><strong>Як це працює.</strong> Dash-застосунок запускають звичайним <code>python</code>, бо сервер створює сам файл: <code>app.run()</code>. А сторінка — це <strong>значення</strong>: дерево об'єктів, записане в <code>app.layout</code>. <code>html.H1</code> відповідає тегу <code>&lt;h1&gt;</code>, <code>html.Div</code> — контейнеру.</p>
+<p><code>debug=True</code> перезавантажує сторінку після збереження файлу й показує помилки просто в браузері. На справжньому сервері його вимикають (<a href="#step-10">крок 10</a>).</p>
+<p><strong>Точка росту.</strong> Сторінка відкрилась, але Ірині число 244 ні про що не каже. Вона питає, скільки заробили.</p>
+<hr />
+<h2 id="step-2">Крок 2. Layout: числа й графік<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h2>
+<p>Числа вже вміє рахувати <code>calc_kpis()</code>, суми за днями — <code>group_by_day()</code>. Бракує тільки вигляду. Анна виносить його у два маленькі файли: <code>components.py</code> (картки) і <code>figures.py</code> (графіки).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># step_02_layout.py</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">rich</span> <span class="o">=</span> <span class="n">enrich_all</span><span class="p">(</span><span class="n">load_orders</span><span class="p">())</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">app</span> <span class="o">=</span> <span class="n">Dash</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s2">"Bistro Analytics"</span><span class="p">),</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">kpi_cards</span><span class="p">(</span><span class="n">calc_kpis</span><span class="p">(</span><span class="n">rich</span><span class="p">)),</span> <span class="n">className</span><span class="o">=</span><span class="s2">"kpis"</span><span class="p">),</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">day_figure</span><span class="p">(</span><span class="n">group_by_day</span><span class="p">(</span><span class="n">rich</span><span class="p">))),</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">])</span>
+</code></pre></div>
+<p><img alt="Крок 2: чотири картки й стовпчики за днями" src="../img/dash_steps/step_02_layout.png" /></p>
+<p><strong>Як це працює.</strong> <code>dcc.Graph</code> показує будь-яку фігуру Plotly. <code>day_figure()</code> повертає таку фігуру зі списку словників і нічого не рахує сама. Найбільший стовпчик вона фарбує, решту лишає сірими, щоб око одразу знайшло суботу.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># figures.py, усередині day_figure()</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">rows</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">by_day</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="n">metric</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">accent</span> <span class="o">=</span> <span class="n">selected</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"day"</span><span class="p">]</span> <span class="k">if</span> <span class="n">rows</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"day_ua"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">customdata</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"day"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span>          <span class="c1"># код дня: він повернеться з кліком</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">marker_color</span><span class="o">=</span><span class="p">[</span><span class="n">ACCENT</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"day"</span><span class="p">]</span> <span class="o">==</span> <span class="n">accent</span> <span class="k">else</span> <span class="n">GREY</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span>
+</code></pre></div>
+<p>На <code>customdata</code> поки що не зважай: це місце, де Анна залишила собі підказку на <a href="#step-5">крок 5</a>.</p>
+<p>Файл <code>assets/style.css</code> підключати не треба: Dash сам бере все з теки <code>assets/</code>.</p>
+<p><strong>Точка росту.</strong> Екран гарний і нерухомий. «А без четверга?» — питає Ірина. Щоб відповісти, Анні довелося б правити код.</p>
+<hr />
+<h2 id="step-3">Крок 3. Перший callback<a class="headerlink" href="#step-3" title="Permanent link">&para;</a></h2>
+<p>У Streamlit Анна поставила б віджет і написала під ним звичайний код. Тут сторінка вже побудована. Хто її змінить?</p>
+<p>🤔 <strong>Як думаєш:</strong> Ірина прибрала четвер зі списку. Скільки разів виконається рядок <code>print("▶ файл виконано")</code> на початку файлу?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># step_03_callback.py</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"▶ файл виконано"</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">rich</span> <span class="o">=</span> <span class="n">enrich_all</span><span class="p">(</span><span class="n">load_orders</span><span class="p">())</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">app</span> <span class="o">=</span> <span class="n">Dash</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s2">"Bistro Analytics"</span><span class="p">),</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"days"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">DAY_OPTIONS</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">DAY_UA</span><span class="p">),</span> <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"kpis"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"kpis"</span><span class="p">),</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"by-day"</span><span class="p">),</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">])</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"kpis"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="p">)</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">days</span><span class="p">):</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"  update:"</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    <span class="n">chosen</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">rich</span> <span class="k">if</span> <span class="n">o</span><span class="o">.</span><span class="n">day</span> <span class="ow">in</span> <span class="p">(</span><span class="n">days</span> <span class="ow">or</span> <span class="p">[])]</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="k">return</span> <span class="n">kpi_cards</span><span class="p">(</span><span class="n">calc_kpis</span><span class="p">(</span><span class="n">chosen</span><span class="p">)),</span> <span class="n">day_figure</span><span class="p">(</span><span class="n">group_by_day</span><span class="p">(</span><span class="n">chosen</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Результат.</strong> Відкрили сторінку й прибрали четвер. У терміналі:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>▶ файл виконано
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  update: ['Thur', 'Fri', 'Sat', 'Sun']
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  update: ['Fri', 'Sat', 'Sun']
+</code></pre></div>
+<p><img alt="Крок 3: без четверга" src="../img/dash_steps/step_03_callback.png" /></p>
+<p><strong>Як це працює.</strong> Файл виконався один раз, а після вибору спрацювала тільки функція <code>update</code>. Декоратор читається як речення: «коли зміниться <code>value</code> компонента <code>days</code>, виклич функцію й поклади результати в <code>children</code> компонента <code>kpis</code> та <code>figure</code> компонента <code>by-day</code>».</p>
+<p>Перший виклик стався сам, ще до будь-якої дії: так Dash заповнює порожні місця під час відкриття сторінки.</p>
+<div class="admonition tip">
+<p class="admonition-title">Порівняй зі Streamlit</p>
+<p>На <a href="../streamlit_zero_to_hero/#step-2">такому самому кроці</a> у Streamlit рядок «скрипт стартував» друкувався після кожного кліку, а <code>load_orders()</code> щоразу читала дані. Тут читання сталося один раз, і кеш поки не потрібен.</p>
+</div>
+<p>Чому <code>days or []</code>? Якщо прибрати всі дні, поле може віддати порожнє значення. Без цієї дрібниці <code>o.day in None</code> впаде з <code>TypeError</code>.</p>
+<p><strong>Точка росту.</strong> Анна хоче додати перемикач «виручка / кількість / середній чек» для графіка. Якщо дописати його сюди, то перемикач графіка перерахує й картки, яких він не стосується.</p>
+<hr />
+<h2 id="step-4">Крок 4. Дві функції замість однієї<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h2>
+<p>Анна питає себе не «який код написати», а «що від чого залежить?» Картки залежать від днів. Графік — від днів і від показника.</p>
+<pre class="mermaid"><code>flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    D["days"]:::decision --&gt; K["update_kpis"]:::step --&gt; KP["картки"]:::success
+    D --&gt; B["update_by_day"]:::step --&gt; G["графік"]:::success
+    M["metric"]:::decision --&gt; B</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># step_04_graph.py</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"kpis"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">))</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_kpis</span><span class="p">(</span><span class="n">days</span><span class="p">):</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"  update_kpis"</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">return</span> <span class="n">kpi_cards</span><span class="p">(</span><span class="n">calc_kpis</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="n">days</span><span class="p">)))</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"metric"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">))</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_by_day</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">metric</span><span class="p">):</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"  update_by_day:"</span><span class="p">,</span> <span class="n">metric</span><span class="p">)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">return</span> <span class="n">day_figure</span><span class="p">(</span><span class="n">group_by_day</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="n">days</span><span class="p">)),</span> <span class="n">metric</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Результат.</strong> Відкрили сторінку й перемкнули показник на середній чек:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>  update_kpis
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  update_by_day: revenue
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  update_by_day: avg_bill
+</code></pre></div>
+<p><img alt="Крок 4: середній чек за днями" src="../img/dash_steps/step_04_graph.png" /></p>
+<p>Третій рядок один: картки ніхто не чіпав. І несподівана відповідь на екрані: за виручкою перша субота, а за середнім чеком — неділя.</p>
+<p><strong>Правило.</strong> Один callback — один результат на екрані. Намалюй стрілки «від чого залежить», і код повторить малюнок. Глибше про граф залежностей — <a href="../dash_architecture/">архітектура Dash</a>.</p>
+<p><strong>Точка росту.</strong> У п'ятницю виручка у п'ять разів менша, ніж у суботу. Ірина натискає на цей стовпчик. Тиша, як і в перший день.</p>
+<hr />
+<h2 id="step-5">Крок 5. Графік як кнопка<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h2>
+<p>Досі <code>Input</code> слухав списки й перемикачі. А що, як слухати сам графік? У <code>dcc.Graph</code> є властивість <code>clickData</code>: після кліку браузер кладе туди опис точки, на яку натиснули.</p>
+<p>🤔 <strong>Як думаєш:</strong> що лежить у <code>clickData</code>, коли сторінка щойно відкрилась і ніхто ще нічого не натискав?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># step_05_click.py</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">clicked_day</span><span class="p">(</span><span class="n">click</span><span class="p">):</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="sd">"""clickData → код дня. До першого кліку Dash передає None."""</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">return</span> <span class="n">click</span><span class="p">[</span><span class="s2">"points"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"customdata"</span><span class="p">]</span> <span class="k">if</span> <span class="n">click</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"bills"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"clickData"</span><span class="p">),</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">show_day</span><span class="p">(</span><span class="n">click</span><span class="p">):</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="n">day</span> <span class="o">=</span> <span class="n">clicked_day</span><span class="p">(</span><span class="n">click</span><span class="p">)</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">bills</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">total_bill</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">rich</span> <span class="k">if</span> <span class="n">day</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">day</span><span class="p">)]</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DAY_UA</span><span class="p">[</span><span class="n">day</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Усі дні'</span><span class="si">}</span><span class="s2">, чеків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bills</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="k">return</span> <span class="n">day_figure</span><span class="p">(</span><span class="n">group_by_day</span><span class="p">(</span><span class="n">rich</span><span class="p">),</span> <span class="n">selected</span><span class="o">=</span><span class="n">day</span><span class="p">),</span> <span class="n">bills_figure</span><span class="p">(</span><span class="n">bills</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="Крок 5: клік по п'ятниці показує її 19 чеків" src="../img/dash_steps/step_05_click.png" /></p>
+<p><strong>Як це працює.</strong> Ось де знадобилась <code>customdata</code> з кроку 2. На осі написано «П'ятниця», а в даних день зветься <code>Fri</code>. Анна поклала код дня в кожен стовпчик, і він повернувся разом із кліком. Без цього довелося б перекладати назву назад.</p>
+<p>Графік тут водночас і <code>Input</code>, і <code>Output</code>: клік змінює його власні кольори. Кола немає, бо це різні властивості: слухаємо <code>clickData</code>, міняємо <code>figure</code>.</p>
+<p><strong>Що побачила Ірина.</strong> П'ятниця слабка не через дешеві чеки. Їх просто 19 проти 87 у суботу. Питання змінилося з «чому мало платять?» на «чому мало приходять?» Заради цього й потрібен був клік.</p>
+<p><strong>Точка росту.</strong> «А як повернутися до всіх днів?» Ірина натискає повз стовпчик, натискає ще раз на той самий. П'ятниця не відпускає: <code>clickData</code> пам'ятає останній клік, а «кліку в нікуди» немає.</p>
+<hr />
+<h2 id="step-6">Крок 6. Кнопка «Усі дні»<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h2>
+<p>Анна додає кнопку і другу функцію, яка теж пише обраний день:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"clickData"</span><span class="p">))</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="o">...</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"reset"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">))</span>
+</code></pre></div>
+<p>Сторінка відкривається з червоною позначкою, а в ній:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Duplicate callback outputs
+</code></pre></div>
+<p>Dash не дозволяє двом функціям писати в одне місце: якби спрацювали обидві, чиє значення лишити? Отже, функція має бути одна, і вона повинна знати, <strong>хто її викликав</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># step_06_reset.py</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Store</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"day"</span><span class="p">),</span>                              <span class="c1"># обраний день; None — усі</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s2">"Bistro Analytics"</span><span class="p">),</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">html</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Усі дні"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"reset"</span><span class="p">),</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"by-day"</span><span class="p">),</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"bills"</span><span class="p">),</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="p">])</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"clickData"</span><span class="p">),</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"reset"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="p">)</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">choose_day</span><span class="p">(</span><span class="n">click</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"reset"</span><span class="p">:</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="k">return</span> <span class="n">click</span><span class="p">[</span><span class="s2">"points"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"customdata"</span><span class="p">]</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"by-day"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span> <span class="n">Output</span><span class="p">(</span><span class="s2">"bills"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"day"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">))</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="k">def</span><span class="w"> </span><span class="nf">show_day</span><span class="p">(</span><span class="n">day</span><span class="p">):</span>
+</code></pre></div>
+<p><strong>Як це працює.</strong> З'явилися три нові речі, і кожна відповідає на своє питання:</p>
+<ul>
+<li><code>dcc.Store</code> — <strong>де живе вибір?</strong> Невидимий компонент у браузері. Тепер вибір відокремлено від кліку, і скасувати його легко: записати <code>None</code>.</li>
+<li><code>ctx.triggered_id</code> — <strong>хто викликав?</strong> Тут це <code>"by-day"</code> або <code>"reset"</code>.</li>
+<li><code>prevent_initial_call=True</code> — <strong>чи викликати під час відкриття?</strong> Ні: ще ніхто нічого не обирав.</li>
+</ul>
+<p><strong>Перевірка в браузері:</strong> клік по п'ятниці → «П'ятниця, чеків: 19», кнопка → «Усі дні, чеків: 244», знову той самий стовпчик → «П'ятниця, чеків: 19».</p>
+<p><strong>Правило.</strong> Якщо кілька дій змінюють одне значення, дай значенню власне місце (<code>Store</code>) і одну функцію, яка в нього пише. Усі інші лише читають.</p>
+<p><strong>Точка росту.</strong> Ірина переконалась, що все натискається. «Тепер постав туди <em>мої</em> чеки».</p>
+<hr />
+<h2 id="step-7">Крок 7. Свій файл<a class="headerlink" href="#step-7" title="Permanent link">&para;</a></h2>
+<p>Перша думка Анни: зберегти завантажені чеки у змінну модуля, <code>ORDERS = parse_upload(contents)</code>. На її ноутбуці все працює.</p>
+<p>🤔 <strong>Як думаєш:</strong> що побачить Марта Петрівна, якщо відкриє той самий сайт за хвилину після Ірини?</p>
+<details class="success">
+<summary>Перевір себе</summary>
+<p>Чеки Ірини. Змінна модуля одна на весь сервер, а відвідувачів багато. Гірше того: якщо процесів два, як на <a href="#step-10">кроці 10</a>, то новий файл побачить лише один із них, і дашборд показуватиме то старі, то нові числа.</p>
+</details>
+<p>Чужі чеки не мають потрапляти до сусіда. Тому вони лежать там само, де й вибір дня: у <code>Store</code>, тобто в браузері кожного відвідувача.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># step_07_upload.py</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"upload"</span><span class="p">,</span> <span class="s2">"contents"</span><span class="p">),</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">State</span><span class="p">(</span><span class="s2">"upload"</span><span class="p">,</span> <span class="s2">"filename"</span><span class="p">),</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">accept_file</span><span class="p">(</span><span class="n">contents</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>        <span class="n">orders</span> <span class="o">=</span> <span class="n">parse_upload</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>                       <span class="c1"># UnicodeDecodeError теж ValueError</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="k">return</span> <span class="n">no_update</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2"> не прийнято: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="k">return</span> <span class="n">orders</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">, чеків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"kpis"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">))</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_kpis</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="n">orders</span> <span class="o">=</span> <span class="p">[</span><span class="n">Order</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span> <span class="k">if</span> <span class="n">rows</span> <span class="k">else</span> <span class="n">demo</span>   <span class="c1"># зі сховища повертаються списки</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="k">return</span> <span class="n">kpi_cards</span><span class="p">(</span><span class="n">calc_kpis</span><span class="p">(</span><span class="n">enrich_all</span><span class="p">(</span><span class="n">orders</span><span class="p">)))</span>
+</code></pre></div>
+<p><strong>Як це працює.</strong></p>
+<ul>
+<li><code>State</code> — значення, яке функції потрібне, але <strong>не</strong> викликає її. Файл завантажили — функція спрацювала й заодно дізналась його назву.</li>
+<li><code>no_update</code> залишає старе значення на місці. Поганий файл не стирає добрі чеки, а лише пояснює, що з ним не так.</li>
+<li><code>Store</code> зберігає JSON, тому кортежі <code>Order</code> повертаються звичайними списками. <code>Order(*row)</code> збирає їх назад.</li>
+</ul>
+<p>Читання файлу Анна винесла в <code>uploads.py</code>, щоб перевіряти його без браузера. Спершу вона завантажила добрий файл із двома чеками, а потім зіпсований:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>week.csv, чеків: 2
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>bad.csv не прийнято: рядок 3: не вдалося прочитати числа
+</code></pre></div>
+<p><img alt="Крок 7: зіпсований файл не стер попередні чеки" src="../img/dash_steps/step_07_upload.png" /></p>
+<p>Після помилки на екрані лишилися $66 з першого файлу. А в сусідній вкладці, яку відкрив інший відвідувач, і далі $4,828 демонстраційних даних.</p>
+<div class="admonition warning">
+<p class="admonition-title">Межа цього рішення</p>
+<p>Дані зі <code>Store</code> їдуть на сервер із кожним викликом. Для сотень чеків це непомітно, для сотень тисяч буде повільно. Тоді файл лишають на сервері, у базі чи сховищі, а в <code>Store</code> кладуть тільки його номер.</p>
+</div>
+<p><strong>Точка росту.</strong> Клік живе в кроці 6, файл — у кроці 7, показник — у кроці 4. Ірині потрібен один екран, а не сім.</p>
+<hr />
+<h2 id="step-8">Крок 8. Усе разом<a class="headerlink" href="#step-8" title="Permanent link">&para;</a></h2>
+<p>В <code>app.py</code> немає жодної нової ідеї, крім звіту. Анна виписує, хто від чого залежить, і лише потім код:</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Слухає</th>
+<th>Змінює</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accept_file</code></td>
+<td>файл</td>
+<td>чеки, повідомлення</td>
+</tr>
+<tr>
+<td><code>choose_day</code></td>
+<td>клік, кнопку, дні, чеки</td>
+<td>обраний день</td>
+</tr>
+<tr>
+<td><code>update_kpis</code></td>
+<td>чеки, дні</td>
+<td>картки</td>
+</tr>
+<tr>
+<td><code>update_by_day</code></td>
+<td>чеки, дні, показник, обраний день</td>
+<td>графік днів</td>
+</tr>
+<tr>
+<td><code>update_bills</code></td>
+<td>чеки, дні, обраний день</td>
+<td>графік чеків</td>
+</tr>
+<tr>
+<td><code>download_report</code></td>
+<td>кнопку звіту</td>
+<td>файл CSV</td>
+</tr>
+</tbody>
+</table>
+<p>Одна пастка тут таки є. Ірина натиснула на п'ятницю, а потім прибрала п'ятницю зі списку днів. Вибір лишився б на дні, якого вже немає на екрані, і другий графік був би порожній. Тому новий фільтр і новий файл теж скидають вибір:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># app.py</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">choose_day</span><span class="p">(</span><span class="n">click</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span><span class="p">):</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="sd">"""Клік обирає день; кнопка, новий фільтр і новий файл повертають «усі дні»."""</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="k">return</span> <span class="n">click</span><span class="p">[</span><span class="s2">"points"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"customdata"</span><span class="p">]</span> <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"by-day"</span> <span class="k">else</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Звіт віддає <code>dcc.Download</code>. Кнопка — <code>Input</code>, а чеки й дні — <code>State</code>: інакше файл завантажувався б після кожної зміни фільтра.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># app.py</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">Output</span><span class="p">(</span><span class="s2">"download"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">Input</span><span class="p">(</span><span class="s2">"report"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"days"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">)</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">download_report</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">days</span><span class="p">):</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"content"</span><span class="p">:</span> <span class="n">report_csv</span><span class="p">(</span><span class="n">group_by_day</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">days</span><span class="p">))),</span> <span class="s2">"filename"</span><span class="p">:</span> <span class="s2">"bistro_report.csv"</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>python<span class="w"> </span>app.py
+</code></pre></div>
+<p>Початок завантаженого <code>bistro_report.csv</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>день,виручка,чайові,чеків,середній чек
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>Субота,1778.4,260.4,87,20.44
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>Неділя,1627.16,247.39,76,21.41
+</code></pre></div>
+<p>У списку днів Dash сам дописує англійське «4 selected». В <code>app.py</code> це виправляє параметр <code>labels</code>, а тексти лежать у <code>components.py</code>.</p>
+<p>На телефоні картки й графіки стають один під одним, бо сітка в <code>style.css</code> сама рахує, скільки стовпців уміщається.</p>
+<p><img alt="Дашборд на екрані телефона" src="../img/dash_steps/mobile.png" width="320" /></p>
+<p><strong>Точка росту.</strong> Шість функцій слухають одна одну. Після кожної зміни Анна натискає все руками. Одного дня вона щось пропустить.</p>
+<hr />
+<h2 id="step-9">Крок 9. Тести без браузера<a class="headerlink" href="#step-9" title="Permanent link">&para;</a></h2>
+<p>🤔 <strong>Як думаєш:</strong> чи потрібен браузер, щоб перевірити клік по стовпчику?</p>
+<p>Callback — звичайна функція. Декоратор лише записує, коли її викликати. Тож у тесті її викликають напряму:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># tests/test_app.py</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_saturday_is_the_best_day</span><span class="p">():</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="n">fig</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">update_by_day</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">DAYS</span><span class="p">,</span> <span class="s2">"revenue"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="k">assert</span> <span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fig</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"Субота"</span><span class="p">,</span> <span class="mf">1778.4</span><span class="p">)</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_click_changes_only_the_day</span><span class="p">():</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">fig</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">update_bills</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">DAYS</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">)</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="k">assert</span> <span class="n">fig</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"П'ятниця, чеків: 19"</span>
+</code></pre></div>
+<p>Є одна функція, якій самих аргументів мало: <code>choose_day</code> питає <code>ctx</code>, хто її викликав. Тест підставляє відповідь:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># tests/test_app.py</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"source, expected"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"by-day.clickData"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"reset.n_clicks"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"days.value"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_who_changed_the_day</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">context_value</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">AttributeDict</span><span class="p">(</span><span class="n">triggered_inputs</span><span class="o">=</span><span class="p">[{</span><span class="s2">"prop_id"</span><span class="p">:</span> <span class="n">source</span><span class="p">}]))</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="k">assert</span> <span class="n">app</span><span class="o">.</span><span class="n">choose_day</span><span class="p">({</span><span class="s2">"points"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"customdata"</span><span class="p">:</span> <span class="s2">"Sat"</span><span class="p">}]},</span> <span class="mi">1</span><span class="p">,</span> <span class="n">DAYS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre></div>
+<p>Решта тестів беруть на себе невдачі: файл без стовпців, слово замість числа, нульову суму, порожній файл, жодного обраного дня.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pytest
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>pytest<span class="w"> </span>-q
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>...................                                                      [100%]
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>19 passed in 0.56s
+</code></pre></div>
+<p><strong>Чого ці тести не бачать.</strong> Чи справді браузер надішле <code>clickData</code>, чи не роз'їхалась сторінка. Для цього є <code>dash_duo</code>, який відкриває Chrome: приклад — у <a href="../../dashboards/dash/">дашборді для Марти Петрівни</a>.</p>
+<p><strong>Точка росту.</strong> Усе перевірено, а посилання Ірині дати не можна: сайт живе, доки в Анни відкритий ноутбук.</p>
+<hr />
+<h2 id="step-10">Крок 10. Контейнер і сервер<a class="headerlink" href="#step-10" title="Permanent link">&para;</a></h2>
+<p><code>app.run(debug=True)</code> — сервер для розробки. Він показує код помилки кожному, хто її побачить. Для справжніх відвідувачів потрібен інший, наприклад <code>gunicorn</code>. Йому віддають <code>app.server</code>, Flask-застосунок усередині Dash:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># app.py</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">server</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">server</span>                                   <span class="c1"># його запускає gunicorn</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="m">8050</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8050</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"sh"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-c"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gunicorn app:server --bind 0.0.0.0:${PORT} --workers 2"</span><span class="p">]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>bistro-dash<span class="w"> </span>.
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8050</span>:8050<span class="w"> </span>bistro-dash
+</code></pre></div>
+<p>Згадай крок 7. Процесів тепер два (<code>--workers 2</code>), і запити однієї людини потрапляють то в один, то в другий. Дашборд цього не помічає, бо жоден процес нічого не пам'ятає про відвідувача: усе приходить із браузера.</p>
+<p>Цей образ запустить будь-який хостинг із Docker. Порт він передасть через змінну <code>PORT</code>.</p>
+<p><strong>Точка росту.</strong> Посилання відкриє кожен, хто його має. Для демонстраційних даних це добре. Якщо сервер зберігатиме справжні чеки, перед ним потрібен вхід за паролем.</p>
+<h2 id="solution">Чим закінчилась історія<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h2>
+<p>Ірина натискає на п'ятницю і бачить 19 чеків. Не телефонує. Наступного тижня в п'ятницю в кафе з'являється жива музика.</p>
+<p>Те саме завдання — дві моделі:</p>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Streamlit</th>
+<th>Dash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Що відбувається після дії?</td>
+<td>весь скрипт знову</td>
+<td>лише підписані функції</td>
+</tr>
+<tr>
+<td>Де живе вибір?</td>
+<td><code>st.session_state</code> на сервері</td>
+<td><code>dcc.Store</code> у браузері</td>
+</tr>
+<tr>
+<td>Навіщо кеш?</td>
+<td>щоб не читати дані щоразу</td>
+<td>дані читаються один раз на старті</td>
+</tr>
+<tr>
+<td>Як скинути вибір?</td>
+<td><code>on_click</code></td>
+<td><code>Store</code> і <code>ctx.triggered_id</code></td>
+</tr>
+<tr>
+<td>Коли обирати?</td>
+<td>перший екран за вечір</td>
+<td>багато елементів, що залежать один від одного</td>
+</tr>
+</tbody>
+</table>
+<p>А <code>pipeline.py</code> в обох однаковий. Саме тому Анна змінила бібліотеку й не переписала жодного розрахунку.</p>
+<h2 id="check">🧭 Перевір розуміння<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Чому <code>day_figure()</code> кладе код дня в <code>customdata</code>, якщо назва дня вже є на осі?</p>
+<details class="success">
+<summary>Відповідь</summary>
+<p>Назва — для людини, її можна перекласти чи скоротити. Код — для програми, за ним шукають у даних. Клік повертає обидва, а покладатися варто на той, що не зміниться.</p>
+</details>
+<p><strong>2.</strong> Чим <code>State</code> відрізняється від <code>Input</code> і що станеться, якщо у звіті замінити перше на друге?</p>
+<details class="success">
+<summary>Відповідь</summary>
+<p>Обидва передають значення у функцію, але викликає її лише <code>Input</code>. Зі всіма <code>Input</code> звіт завантажувався б після кожної зміни днів.</p>
+</details>
+<p><strong>3.</strong> Чому дві функції не можуть писати в один <code>Output</code> і як це обійти?</p>
+<details class="success">
+<summary>Відповідь</summary>
+<p>Незрозуміло, чиє значення правильне. Зроби одну функцію з кількома <code>Input</code> і спитай <code>ctx.triggered_id</code>, хто її викликав.</p>
+</details>
+<p><strong>4.</strong> Глобальна змінна <code>rich</code> на кроці 3 нікому не шкодила. Чому на кроці 7 вона стала проблемою?</p>
+<details class="success">
+<summary>Відповідь</summary>
+<p>На кроці 3 її лише читали, і дані були однакові для всіх. На кроці 7 її довелося б змінювати, а дані в кожного свої.</p>
+</details>
+<h2 id="що-далі-зроби-сам">Що далі: зроби сам<a class="headerlink" href="#що-далі-зроби-сам" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Ще один клік.</strong> Нехай клік по стовпчику в <code>bills</code> показує таблицю чеків із такою сумою.</li>
+<li><strong>Обід чи вечеря.</strong> Додай <code>dcc.Checklist</code> зі змінами. Які з шести функцій мають його слухати? Спершу допиши таблицю з кроку 8.</li>
+<li><strong>Скинути файл.</strong> Кнопка «Повернути демонстраційні дані». Хто вже пише в <code>orders</code> і що з цього випливає?</li>
+<li><strong>Тест.</strong> Перевір, що новий файл скидає обраний день.</li>
+</ol>
+<p>Більший дашборд на Dash, з двома сторінками, вкладками й ланцюжком фільтрів, — <a href="../../dashboards/dash/">Dash і Plotly для Марти Петрівни</a>. Як Dash влаштований усередині — <a href="../dash_architecture/">архітектура Dash</a>.</p>
+<h2 id="docs">Документація<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://dash.plotly.com/basic-callbacks">Dash: Basic callbacks</a> — <code>Input</code>, <code>Output</code>, <code>State</code>.</li>
+<li><a href="https://dash.plotly.com/interactive-graphing">Dash: Interactive graphing</a> — <code>clickData</code>, <code>hoverData</code>, <code>selectedData</code>.</li>
+<li><a href="https://dash.plotly.com/determining-which-callback-input-changed">Dash: Determining which callback input changed</a> — <code>ctx.triggered_id</code>.</li>
+<li><a href="https://dash.plotly.com/sharing-data-between-callbacks">Dash: Sharing data between callbacks</a> — <code>dcc.Store</code> і чому не глобальні змінні.</li>
+<li><a href="https://dash.plotly.com/dash-core-components/upload">Dash: Upload</a> і <a href="https://dash.plotly.com/dash-core-components/download">Download</a>.</li>
+<li><a href="https://dash.plotly.com/testing">Dash: Testing</a> — тести функцій і <code>dash_duo</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+<aside class="nk-share" aria-label="Поділитися сторінкою" data-nk-share-url="https://nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/" data-nk-share-title="Dash від нуля: Bistro Analytics крок за кроком — Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+  <span class="nk-share__label">Поділитися</span>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/&text=Dash%20%D0%B2%D1%96%D0%B4%20%D0%BD%D1%83%D0%BB%D1%8F%3A%20Bistro%20Analytics%20%D0%BA%D1%80%D0%BE%D0%BA%20%D0%B7%D0%B0%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%BC%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=Dash%20%D0%B2%D1%96%D0%B4%20%D0%BD%D1%83%D0%BB%D1%8F%3A%20Bistro%20Analytics%20%D0%BA%D1%80%D0%BE%D0%BA%20%D0%B7%D0%B0%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%BC%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=Dash%20%D0%B2%D1%96%D0%B4%20%D0%BD%D1%83%D0%BB%D1%8F%3A%20Bistro%20Analytics%20%D0%BA%D1%80%D0%BE%D0%BA%20%D0%B7%D0%B0%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%BC%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
+  <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/reference/dash_zero_to_hero/&text=Dash%20%D0%B2%D1%96%D0%B4%20%D0%BD%D1%83%D0%BB%D1%8F%3A%20Bistro%20Analytics%20%D0%BA%D1%80%D0%BE%D0%BA%20%D0%B7%D0%B0%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%BC%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <button class="nk-share__btn nk-share__copy" type="button" title="Копіювати посилання" aria-label="Копіювати посилання" data-nk-done="Посилання скопійовано"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
+  <button class="nk-share__btn nk-share__native" type="button" hidden title="Поділитися…" aria-label="Поділитися…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
+  <span class="nk-share__status" role="status" aria-live="polite"></span>
+</aside>
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Повернутись нагору
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Футер" >
+        
+          
+          <a href="../streamlit_zero_to_hero/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Streamlit від нуля: будуємо Bistro Analytics крок за кроком">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Streamlit від нуля: будуємо Bistro Analytics крок за кроком
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.prune","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопійовано в буфер","clipboard.copy":"Скопіювати в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ще 1 збіг на цій сторінці","search.result.more.other":"Ще # збігів на цій сторінці","search.result.none":"Збігів не знайдено","search.result.one":"Знайдено 1 збіг","search.result.other":"Знайдено # збігів","search.result.placeholder":"Розпочніть писати для пошуку","search.result.term.missing":"Не знайдено запиту","select.version":"Обрати версію"},"version":null}</script>
+    
+    
+
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../../javascripts/sidebars.js"></script>
+      
+        <script src="../../javascripts/share.js"></script>
+      
+    
+<script>
+(function () {
+  function addSiteLinks() {
+    var bar = document.querySelector(".nk-sitebar");
+    var title = document.querySelector(".md-nav--primary > .md-nav__title");
+    if (!bar || !title || document.querySelector(".nk-drawer-links")) return;
+    var box = bar.cloneNode(true);
+    box.className = "nk-drawer-links";
+    title.insertAdjacentElement("afterend", box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSiteLinks);
+  else addSiteLinks();
+})();
+</script>
+
+  </body>
+</html>
