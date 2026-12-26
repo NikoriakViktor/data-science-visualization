@@ -70,7 +70,7 @@ if __name__ == "__main__":
 python step_01_run.py
 ```
 
-**Result:** at `http://127.0.0.1:8050` there is a title and the line “Чеків у базі: 244” (“Bills in the database: 244”).
+**Result:** at `http://127.0.0.1:8050` there is a title and the line `Чеків у базі: 244` (“Bills in the database: 244”).
 
 ![Step 1: the title and the number of bills](img/dash_steps/step_01_run.png)
 
@@ -248,7 +248,7 @@ def show_day(click):
 
 ![Step 5: a click on Friday shows its 19 bills](img/dash_steps/step_05_click.png)
 
-**How it works.** This is where `customdata` from step 2 is needed. The axis says “П'ятниця”, but in the data the day is called `Fri`. Anna put the code of the day into every bar, and it came back with the click. Without it she would have to translate the name back.
+**How it works.** This is where `customdata` from step 2 is needed. The axis says `П'ятниця` (Friday), but in the data the day is called `Fri`. Anna put the code of the day into every bar, and it came back with the click. Without it she would have to translate the name back.
 
 The chart is both an `Input` and an `Output` here: a click changes its own colours. There is no loop, because these are different properties: we listen to `clickData` and change `figure`.
 
@@ -309,7 +309,7 @@ def show_day(day):
 - `ctx.triggered_id`: **who called?** Here it is `"by-day"` or `"reset"`.
 - `prevent_initial_call=True`: **should it be called when the page opens?** No: nobody has chosen anything yet.
 
-**A check in the browser:** a click on Friday gives “П'ятниця, чеків: 19”, the button gives “Усі дні, чеків: 244” (“All days, bills: 244”), the same bar again gives “П'ятниця, чеків: 19”.
+**A check in the browser:** a click on Friday gives `П'ятниця, чеків: 19`, the button gives `Усі дні, чеків: 244` (“All days, bills: 244”), the same bar again gives `П'ятниця, чеків: 19`.
 
 **Rule.** If several actions change one value, give the value its own place (`Store`) and one function that writes to it. All the others only read.
 
