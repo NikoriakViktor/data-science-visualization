@@ -2722,9 +2722,11 @@
 <hr />
 <h2 id="1-що-таке-duckdb-і-яку-проблему-він-вирішує">1. Що таке DuckDB і яку проблему він вирішує<a class="headerlink" href="#1-що-таке-duckdb-і-яку-проблему-він-вирішує" title="Permanent link">&para;</a></h2>
 <p><strong>DuckDB</strong> — це сучасна вбудована (in-process) реляційна СКБД, розроблена спеціально для <strong>аналітичної обробки даних (OLAP)</strong>.</p>
-<p>Раніше для аналізу великих датасетів потрібні були:
-- важкі кластери Apache Spark або Hadoop
-- окремі сервери сховищ даних (Snowflake, BigQuery, Redshift)</p>
+<p>Раніше для аналізу великих датасетів потрібні були:</p>
+<ul>
+<li>важкі кластери Apache Spark або Hadoop</li>
+<li>окремі сервери сховищ даних (Snowflake, BigQuery, Redshift)</li>
+</ul>
 <p>DuckDB вирішує цю проблему, надаючи аналітичну потужність повноцінного сховища даних у вигляді легкої бібліотеки, яка запускається <strong>всередині вашого Python-процесу</strong>, Jupyter Notebook або CLI — без будь-якого сервера.</p>
 <pre class="mermaid"><code>graph LR
     subgraph "Традиційний підхід (до DuckDB)"
@@ -2913,10 +2915,12 @@
 
     style VEC_PROC fill:#2a9d8f,color:#fff
     style ROW_PROC fill:#e76f51,color:#fff</code></pre>
-<p><strong>Переваги векторизації:</strong>
-- Вектори вміщуються в кеш CPU → мінімум звернень до RAM
-- SIMD-інструкції обробляють кілька значень за один такт процесора
-- Менші накладні витрати на виконання порівняно з рядковою моделлю</p>
+<p><strong>Переваги векторизації:</strong></p>
+<ul>
+<li>Вектори вміщуються в кеш CPU → мінімум звернень до RAM</li>
+<li>SIMD-інструкції обробляють кілька значень за один такт процесора</li>
+<li>Менші накладні витрати на виконання порівняно з рядковою моделлю</li>
+</ul>
 <hr />
 <h2 id="6-пайплайн-виконання-запиту-scan--filter--aggregate">6. Пайплайн виконання запиту: SCAN → FILTER → AGGREGATE<a class="headerlink" href="#6-пайплайн-виконання-запиту-scan--filter--aggregate" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -3463,11 +3467,13 @@
 
     style GOOD fill:#2a9d8f,color:#fff
     style BAD fill:#e76f51,color:#fff</code></pre>
-<p><strong>Причини появи Data Swamp:</strong>
-- Відсутність каталогізації та опису датасетів
-- Немає управління метаданими
-- Нечіткий контроль доступу
-- Дані зберігаються без документації про їх походження</p>
+<p><strong>Причини появи Data Swamp:</strong></p>
+<ul>
+<li>Відсутність каталогізації та опису датасетів</li>
+<li>Немає управління метаданими</li>
+<li>Нечіткий контроль доступу</li>
+<li>Дані зберігаються без документації про їх походження</li>
+</ul>
 <p><strong>Рішення:</strong> Apache Atlas, AWS Glue Data Catalog, Delta Lake, Apache Iceberg.</p>
 <hr />
 <h2 id="18-сценарії-використання-data-lake">18. Сценарії використання Data Lake<a class="headerlink" href="#18-сценарії-використання-data-lake" title="Permanent link">&para;</a></h2>

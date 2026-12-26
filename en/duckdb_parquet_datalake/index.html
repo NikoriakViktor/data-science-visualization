@@ -2722,9 +2722,11 @@
 <hr />
 <h2 id="1-what-duckdb-is-and-what-problem-it-solves">1. What DuckDB is and what problem it solves<a class="headerlink" href="#1-what-duckdb-is-and-what-problem-it-solves" title="Permanent link">&para;</a></h2>
 <p><strong>DuckDB</strong> is a modern embedded (in-process) relational DBMS designed specifically for <strong>analytical data processing (OLAP)</strong>.</p>
-<p>Earlier, analyzing large datasets required:
-- heavy Apache Spark or Hadoop clusters
-- separate data warehouse servers (Snowflake, BigQuery, Redshift)</p>
+<p>Earlier, analyzing large datasets required:</p>
+<ul>
+<li>heavy Apache Spark or Hadoop clusters</li>
+<li>separate data warehouse servers (Snowflake, BigQuery, Redshift)</li>
+</ul>
 <p>DuckDB solves this problem. It gives you the analytical power of a full data warehouse in the form of a light library that runs <strong>inside your Python process</strong>, a Jupyter Notebook or a CLI, without any server.</p>
 <pre class="mermaid"><code>graph LR
     subgraph "Traditional approach (before DuckDB)"
@@ -2913,10 +2915,12 @@
 
     style VEC_PROC fill:#2a9d8f,color:#fff
     style ROW_PROC fill:#e76f51,color:#fff</code></pre>
-<p><strong>Benefits of vectorization:</strong>
-- Vectors fit into the CPU cache → minimal access to RAM
-- SIMD instructions process several values in one processor cycle
-- Less execution overhead compared with the row model</p>
+<p><strong>Benefits of vectorization:</strong></p>
+<ul>
+<li>Vectors fit into the CPU cache → minimal access to RAM</li>
+<li>SIMD instructions process several values in one processor cycle</li>
+<li>Less execution overhead compared with the row model</li>
+</ul>
 <hr />
 <h2 id="6-the-query-pipeline-scan--filter--aggregate">6. The query pipeline: SCAN → FILTER → AGGREGATE<a class="headerlink" href="#6-the-query-pipeline-scan--filter--aggregate" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -3463,11 +3467,13 @@
 
     style GOOD fill:#2a9d8f,color:#fff
     style BAD fill:#e76f51,color:#fff</code></pre>
-<p><strong>Why a Data Swamp appears:</strong>
-- Datasets are not catalogued or described
-- There is no metadata management
-- Access control is unclear
-- Data is stored without documentation of its origin</p>
+<p><strong>Why a Data Swamp appears:</strong></p>
+<ul>
+<li>Datasets are not catalogued or described</li>
+<li>There is no metadata management</li>
+<li>Access control is unclear</li>
+<li>Data is stored without documentation of its origin</li>
+</ul>
 <p><strong>Solutions:</strong> Apache Atlas, AWS Glue Data Catalog, Delta Lake, Apache Iceberg.</p>
 <hr />
 <h2 id="18-data-lake-use-cases">18. Data Lake use cases<a class="headerlink" href="#18-data-lake-use-cases" title="Permanent link">&para;</a></h2>
