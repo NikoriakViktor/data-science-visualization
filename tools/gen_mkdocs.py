@@ -186,6 +186,7 @@ plugins:
 {i18n(cfg)}
 extra:
   homepage: https://nikoriak.dev/
+  telegram: ""        # the readers' group; an empty value hides the button under the pages
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/NikoriakViktor
