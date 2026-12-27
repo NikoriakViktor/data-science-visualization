@@ -1,4 +1,6 @@
-# Practice: Show, don't tell — Matplotlib
+# Matplotlib Exercises: 26 Practice Tasks with Solutions
+
+**In short.** These are 26 Matplotlib tasks in five notebooks. You draw a chart, and the check looks at the chart itself: axis labels, the number of lines, the height of bars. Start with the line plot and finish by saving a ready page to a file.
 
 Short Colab notebooks for [Chapter 2](../../02_matplotlib.ipynb). Each one has a quick reminder, one example on real WFP and FAO data, and tasks with automatic checks and a hidden solution. The checks look at the chart object itself (`ax.lines`, `ax.patches`, titles, labels), not at the picture.
 

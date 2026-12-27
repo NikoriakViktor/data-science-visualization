@@ -1,7 +1,7 @@
 {
   "": {
     "title": "Data Science на Python українською: безкоштовна книга",
-    "description": "Безкоштовна книга з Data Science українською: Pandas, Matplotlib, Seaborn, Plotly, DuckDB, дашборди Streamlit і Dash, 172 задачі з перевіркою."
+    "description": "Безкоштовна книга з Data Science українською: Pandas, Matplotlib, Seaborn, Plotly, DuckDB, дашборди Streamlit і Dash, 173 задачі з перевіркою."
   },
   "01_pandas_foundation/": {
     "title": "Pandas Python: що це і як почати аналіз даних",
@@ -68,151 +68,151 @@
     "description": "Чотири види аналітики даних з прикладами в Pandas: описова, діагностична, прогностична і приписова, патерни аналізу, сигнал і шум, типові помилки."
   },
   "practice/": {
-    "title": "Практика Data Science на Python: ноутбуки і задачі — Viktor Nikoriak",
-    "description": "Тренуй аналіз даних у Jupyter і Colab: 31 короткий ноутбук та 172 задачі з автоматичною перевіркою з Pandas, графіків, реальних даних і DuckDB."
+    "title": "Задачі з Data Science на Python: 173 вправи з перевіркою",
+    "description": "Практика з Data Science на Python: 31 ноутбук і 173 задачі з Pandas, Matplotlib, Seaborn, Plotly та DuckDB з автоматичною перевіркою і розв'язками."
   },
   "practice/01_pandas/": {
-    "title": "Практика Pandas: 7 ноутбуків із задачами — Viktor Nikoriak",
-    "description": "Практичні вправи з Series, DataFrame, CSV, типів, фільтрації, groupby, дат і об’єднання таблиць у Pandas. Завдання з перевіркою."
+    "title": "Pandas практика: 41 задача з розв'язками і перевіркою",
+    "description": "Вправи з Pandas для початківців: Series, DataFrame, read_csv, типи даних, фільтри, groupby, дати, merge і concat. 7 ноутбуків, 41 задача."
   },
   "practice/01_pandas/01_series_dataframe/": {
-    "title": "Pandas Series і DataFrame: практичні задачі — Viktor Nikoriak",
-    "description": "Навчись створювати Series і DataFrame, працювати з індексами, колонками та вибірками. Розв’яжи вправи в Jupyter із перевіркою."
+    "title": "Pandas Series і DataFrame: різниця і задачі",
+    "description": "Чим Series відрізняється від DataFrame у Pandas: створення, індекс, loc, вирівнювання за мітками, NaN та idxmin. 6 задач з перевіркою і розв'язками."
   },
   "practice/01_pandas/02_read_csv_first_look/": {
-    "title": "Pandas read_csv: завантаження й первинний огляд — Viktor Nikoriak",
-    "description": "Читай CSV у Pandas, перевіряй head, info, describe та пропуски. Практичний ноутбук для першого знайомства з набором даних."
+    "title": "Pandas read_csv: як прочитати CSV і оглянути дані",
+    "description": "Як прочитати CSV у Pandas через read_csv з usecols і parse_dates та оглянути таблицю: info, describe, value_counts, isna. 6 задач з розв'язками."
   },
   "practice/01_pandas/03_dtypes_memory/": {
-    "title": "Pandas dtype: типи даних та пам’ять — Viktor Nikoriak",
-    "description": "Досліджуй типи колонок, перетворення значень і використання пам’яті DataFrame. Практичні завдання з Pandas та автоматична перевірка."
+    "title": "Pandas dtypes: типи даних і як зменшити пам'ять",
+    "description": "Типи даних у Pandas і пам'ять: memory_usage, category для повторюваного тексту, float32, int16 і downcasting. 6 задач з перевіркою і розв'язками."
   },
   "practice/01_pandas/04_filtering/": {
-    "title": "Pandas loc, query і булеві маски: фільтрація — Viktor Nikoriak",
-    "description": "Відбирай рядки й колонки DataFrame за умовами через loc, query та булеві маски; закріпи прийоми в короткому ноутбуці."
+    "title": "Pandas loc, isin і query: фільтрація рядків за умовою",
+    "description": "Як відфільтрувати рядки DataFrame за однією чи кількома умовами: булеві маски, loc, isin, query, contains і зміна даних. 6 задач з розв'язками."
   },
   "practice/01_pandas/05_groupby/": {
-    "title": "Pandas groupby: групування та агрегації — Viktor Nikoriak",
-    "description": "Практика split-apply-combine у Pandas: створи групи, порахуй статистики, порівняй результати й перевір розв’язки задач."
+    "title": "Pandas groupby: agg, size, filter і transform, задачі",
+    "description": "Групування в Pandas на прикладах: groupby з mean і size, іменовані agg, filter для рідкісних груп і transform. 6 задач з перевіркою і розв'язками."
   },
   "practice/01_pandas/06_dates/": {
-    "title": "Pandas: дати, dt, resample і часові ряди — Viktor Nikoriak",
-    "description": "Працюй із датами, dt і resample у Pandas на даних курсу долара. Практичні вправи з перетворенням і агрегацією часових рядів."
+    "title": "Pandas resample і дати: .dt, pct_change, дублікати",
+    "description": "Дати в Pandas: рік, місяць і квартал через .dt, resample для часового ряду, pct_change і дублікати дат у курсі. 6 задач з розв'язками."
   },
   "practice/01_pandas/07_merge_concat/": {
-    "title": "Pandas merge і concat: об’єднання таблиць — Viktor Nikoriak",
-    "description": "Поєднуй DataFrame за ключами та вздовж осей через merge і concat. Перевір, як об’єднання змінює структуру й кількість рядків."
+    "title": "Pandas merge чи concat: різниця і задачі",
+    "description": "Коли брати merge, а коли concat у Pandas: з'єднання за ключем, inner, left, outer, склеювання таблиць і кореляція. 5 задач з розв'язками."
   },
   "practice/02_matplotlib/": {
-    "title": "Matplotlib: 5 практичних ноутбуків — Viktor Nikoriak",
-    "description": "Створюй лінійні, стовпчасті графіки, гістограми та subplots, налаштовуй стилі й анотації. Задачі Matplotlib з автоматичною перевіркою."
+    "title": "Matplotlib практика: 26 задач на графіки в Python",
+    "description": "Вправи з Matplotlib: лінійний графік, стовпчаста діаграма, гістограма, subplots, кольори, анотації та збереження. 5 ноутбуків, 26 задач з перевіркою."
   },
   "practice/02_matplotlib/01_line_plot/": {
-    "title": "Matplotlib: лінійний графік у Python — Viktor Nikoriak",
-    "description": "Побудуй лінійний графік, підпиши осі й легенду та подивись динаміку показника в часі. Практика Matplotlib у Jupyter."
+    "title": "Лінійний графік у Python: Matplotlib plot і легенда",
+    "description": "Як побудувати лінійний графік у Python: ax.plot, кілька ліній, легенда, підписи осей та індекс до базового року. 5 задач з перевіркою і розв'язками."
   },
   "practice/02_matplotlib/02_bar_chart/": {
-    "title": "Matplotlib: стовпчаста діаграма у Python — Viktor Nikoriak",
-    "description": "Створи стовпчасту діаграму для порівняння категорій, налаштуй підписи й порядок значень. Практичні завдання з Matplotlib."
+    "title": "Стовпчаста діаграма в Python: Matplotlib bar і barh",
+    "description": "Стовпчаста діаграма в Matplotlib: горизонтальні стовпці, сортування, акцент кольором, згруповані та накопичені стовпці. 5 задач з розв'язками."
   },
   "practice/02_matplotlib/03_histogram/": {
-    "title": "Matplotlib: гістограма і розподіл даних — Viktor Nikoriak",
-    "description": "Покажи розподіл числових значень гістограмою, досліди вплив кількості bins і закріпи роботу з Matplotlib на практиці."
+    "title": "Гістограма в Python: Matplotlib hist, bins і викиди",
+    "description": "Гістограма в Matplotlib: ax.hist, кількість інтервалів bins, density, середнє й медіана, асиметрія та пошук помилок. 6 задач з розв'язками."
   },
   "practice/02_matplotlib/04_subplots/": {
-    "title": "Matplotlib Figure, Axes і subplots: практика — Viktor Nikoriak",
-    "description": "Навчись будувати кілька графіків у спільній фігурі через Figure, Axes і subplots; керуй осями та компонуванням."
+    "title": "Matplotlib subplots: кілька графіків на одному аркуші",
+    "description": "Як розмістити кілька графіків поруч у Matplotlib: plt.subplots, сітка 2×2, спільна вісь sharex, suptitle і GridSpec. 5 задач з розв'язками."
   },
   "practice/02_matplotlib/05_styles_annotate_save/": {
-    "title": "Matplotlib: стилі, анотації та збереження графіків — Viktor Nikoriak",
-    "description": "Налаштовуй кольори, стилі, маркери й анотації Matplotlib та зберігай готовий графік у файл. Практичний ноутбук."
+    "title": "Matplotlib: кольори, стилі, annotate і savefig",
+    "description": "Оформлення графіка в Matplotlib: формат-рядки, акцентний колір, plt.style.context, анотація зі стрілкою і збереження у файл. 5 задач з розв'язками."
   },
   "practice/03_seaborn_plotly/": {
-    "title": "Seaborn і Plotly: 5 практичних ноутбуків — Viktor Nikoriak",
-    "description": "Досліджуй розподіли, кореляції, pairplot і створюй інтерактивну візуалізацію Plotly. Вправи з графіками й автоматичною перевіркою."
+    "title": "Seaborn і Plotly: 27 задач із розв'язками",
+    "description": "Вправи із Seaborn і Plotly: boxplot, violinplot, heatmap кореляцій, pairplot, Plotly Express, hover і facet. 5 ноутбуків, 27 задач з перевіркою."
   },
   "practice/03_seaborn_plotly/01_distributions/": {
-    "title": "Seaborn: boxplot, violinplot і histplot — Viktor Nikoriak",
-    "description": "Порівняй розподіли через boxplot, violinplot і histplot, досліджуй медіани, варіативність та незвичні значення у Seaborn."
+    "title": "Boxplot у Python: Seaborn boxplot, violinplot, histplot",
+    "description": "Як побудувати й прочитати boxplot у Python: медіана, квартилі, викиди, violinplot для форми розподілу та histplot з hue. 5 задач з розв'язками."
   },
   "practice/03_seaborn_plotly/02_heatmaps/": {
-    "title": "Seaborn heatmap: кореляції змінних — Viktor Nikoriak",
-    "description": "Порахуй кореляційну матрицю та візуалізуй її heatmap у Seaborn. Практика інтерпретації зв’язків між числовими змінними."
+    "title": "Heatmap у Python: кореляційна матриця в Seaborn",
+    "description": "Як побудувати heatmap кореляцій у Python: df.corr, sns.heatmap, маска трикутника, таблиця рік на місяць і кореляція змін. 6 задач з розв'язками."
   },
   "practice/03_seaborn_plotly/03_pairplot/": {
-    "title": "Seaborn pairplot: курс валют і ціни — Viktor Nikoriak",
-    "description": "Використай pairplot для парних зв’язків, груп і розподілів. Досліджуй дані про курс та ціни у практичному ноутбуці."
+    "title": "Seaborn pairplot: що це, hue і кореляція по групах",
+    "description": "Seaborn pairplot на прикладі цін і курсу валют: матриця графіків, параметр hue, кореляція в кожній групі, рівні проти змін. 5 задач з розв'язками."
   },
   "practice/03_seaborn_plotly/04_plotly_express/": {
-    "title": "Plotly Express: інтерактивні графіки у Python — Viktor Nikoriak",
-    "description": "Побудуй інтерактивні графіки Plotly Express із DataFrame, додай категорії та досліджуй дані через взаємодію з візуалізацією."
+    "title": "Plotly Express: line, scatter і bar, інтерактивні графіки",
+    "description": "Інтерактивні графіки в Python з Plotly Express: px.line, px.scatter, px.bar, підписи й колір груп, що лежить у fig.data. 5 задач з розв'язками."
   },
   "practice/03_seaborn_plotly/05_plotly_layout/": {
-    "title": "Plotly: hover, facet і налаштування layout — Viktor Nikoriak",
-    "description": "Налаштуй підказки hover, фасети, заголовки та layout інтерактивних графіків Plotly. Закріпи прийоми у практичних завданнях."
+    "title": "Plotly hover, facet і update_layout: налаштування графіка",
+    "description": "Як налаштувати графік Plotly: hovertemplate, спільна підказка hovermode, панелі facet_col, повзунок часу, add_vline, make_subplots. 6 задач."
   },
   "practice/04_real_datasets/": {
-    "title": "Практика Pandas на реальних українських датасетах — Viktor Nikoriak",
-    "description": "Сім ноутбуків із реальними даними: читання форматів, очищення, фільтри, агрегації, merge, reshape, дати та великі файли."
+    "title": "Задачі на аналіз реальних даних у Pandas з розв'язками",
+    "description": "Практика аналізу даних у Pandas на справжніх файлах України: кодування, очищення, melt, groupby, merge, pivot, великий CSV. 42 задачі."
   },
   "practice/04_real_datasets/01_read_formats/": {
-    "title": "Pandas read_csv: українські формати та кодування — Viktor Nikoriak",
-    "description": "Розбирай CSV з різними роздільниками, десятковою комою, датами й кодуванням. Практика читання реальних українських даних у Pandas."
+    "title": "CSV з Excel у Pandas: кодування cp1251, sep і decimal",
+    "description": "Як прочитати український CSV у Pandas: крапка з комою, десяткова кома, дати день.місяць.рік, пробіл між тисячами, UTF-8 чи cp1251. 6 задач."
   },
   "practice/04_real_datasets/02_salary_cleaning/": {
-    "title": "Pandas: очищення даних зарплат Держстату — Viktor Nikoriak",
-    "description": "Підготуй дані зарплат Держстату до аналізу: розбір колонок, перетворення типів і melt. Вправи з реальними даними."
+    "title": "Pandas melt і to_numeric: очищення брудного файлу",
+    "description": "Очищення даних у Pandas на файлі зарплат: розбір рядків, melt із широкої таблиці в довгу, to_numeric, пропуски і перевірка. 6 задач з розв'язками."
   },
   "practice/04_real_datasets/03_explore_filters/": {
-    "title": "Pandas: дослідницький аналіз і фільтрація — Viktor Nikoriak",
-    "description": "Оглянь реальну таблицю, перевір значення та застосуй фільтри в Pandas. Практика підготовки даних до аналітичного питання."
+    "title": "Pandas value_counts, between і query: огляд таблиці",
+    "description": "Як оглянути незнайому таблицю в Pandas і відібрати потрібне: info, value_counts, isin, between, query зі змінною, assign. 6 задач з розв'язками."
   },
   "practice/04_real_datasets/04_groupby/": {
-    "title": "Pandas agg, transform і rank: групування — Viktor Nikoriak",
-    "description": "Використай groupby, agg, transform і rank для групових метрик і ранжування на реальних даних. Практичний ноутбук."
+    "title": "Pandas transform і rank: значення групи в кожному рядку",
+    "description": "Pandas transform, rank і agg на реальних зарплатах: чим відрізняються, місце в групі, групування за двома ключами. 6 задач з розв'язками."
   },
   "practice/04_real_datasets/05_merge/": {
-    "title": "Pandas merge: поєднання цін і зарплат — Viktor Nikoriak",
-    "description": "Об’єднай дані про ціни на хліб і зарплати, перевір ключі та порівняй показники. Практика join і merge у Pandas."
+    "title": "Pandas merge: how, indicator, validate і пастки ключів",
+    "description": "Як з'єднати дві таблиці в Pandas без помилок: тип ключа, ключі без пари, зайві рядки, how, indicator і validate. 6 задач з розв'язками."
   },
   "practice/04_real_datasets/06_reshape/": {
-    "title": "Pandas pivot, pivot_table і melt: reshape — Viktor Nikoriak",
-    "description": "Перетворюй таблиці між довгим і широким форматами через pivot, pivot_table і melt. Практичні вправи з реальними даними."
+    "title": "Pandas pivot, pivot_table і melt: різниця на задачах",
+    "description": "Чим pivot відрізняється від pivot_table і melt у Pandas: довга й широка таблиця, агрегація, зворотне перетворення. 5 задач з розв'язками."
   },
   "practice/04_real_datasets/07_ports_big_file/": {
-    "title": "Pandas: часові пояси, resample і великі файли — Viktor Nikoriak",
-    "description": "Обробляй дати з часовими поясами, агрегуй часові ряди через resample й працюй із великим файлом про порти."
+    "title": "Pandas і великий CSV: chunksize, usecols, часові пояси",
+    "description": "Як прочитати великий CSV у Pandas частинами: usecols, dtype, chunksize, а також дати з часовим поясом, зрізи й resample. 7 задач з розв'язками."
   },
   "practice/05_duckdb/": {
-    "title": "DuckDB і Data Lake: 7 практичних ноутбуків — Viktor Nikoriak",
-    "description": "Практикуй SQL у DuckDB: запити, агрегації, віконні функції, Pandas, Parquet, шари data lake та зіркова схема."
+    "title": "SQL вправи на DuckDB: 37 задач із розв'язками",
+    "description": "SQL вправи в Python на DuckDB: SELECT, GROUP BY, HAVING, віконні функції, Parquet, шари data lake і зіркова схема. 7 ноутбуків, 37 задач."
   },
   "practice/05_duckdb/01_first_queries/": {
-    "title": "DuckDB: перші SQL-запити на Python — Viktor Nikoriak",
-    "description": "Під’єднай DuckDB у Python, виконай SELECT, WHERE та ORDER BY і перевір відповіді на практичних задачах."
+    "title": "DuckDB SQL: перші запити до DataFrame у Python",
+    "description": "Як виконати SQL над DataFrame у Python через DuckDB: duckdb.sql, df, fetchall, count DISTINCT і безпечний параметр у запиті. 5 задач з розв'язками."
   },
   "practice/05_duckdb/02_group_by/": {
-    "title": "DuckDB SQL: GROUP BY, HAVING і PIVOT — Viktor Nikoriak",
-    "description": "Пиши аналітичні SQL-запити в DuckDB: агрегації, фільтрація груп через HAVING і перетворення результатів через PIVOT."
+    "title": "GROUP BY і HAVING: приклади і задачі в DuckDB",
+    "description": "GROUP BY і HAVING у SQL на прикладах: count, sum, avg, різниця між WHERE та HAVING, GROUP BY ALL і PIVOT у DuckDB. 5 задач з розв'язками."
   },
   "practice/05_duckdb/03_window_functions/": {
-    "title": "DuckDB: віконні функції SQL на практиці — Viktor Nikoriak",
-    "description": "Обчислюй динаміку день у день, рейтинги й найкращих кур’єрів через віконні функції DuckDB. Приклади аналітичних SQL-запитів."
+    "title": "Віконні функції SQL: rank, lag, QUALIFY, задачі",
+    "description": "Віконні функції SQL на прикладах: OVER і PARTITION BY, накопичена сума, rank, lag, ковзне середнє та QUALIFY. 5 задач з розв'язками."
   },
   "practice/05_duckdb/04_pandas_duckdb/": {
-    "title": "Pandas і DuckDB: SQL над DataFrame — Viktor Nikoriak",
-    "description": "Поєднуй Pandas і DuckDB: запитуй DataFrame через SQL, повертай результати в Python та порівнюй підходи в практичному ноутбуці."
+    "title": "Pandas чи DuckDB: той самий звіт двома способами",
+    "description": "Pandas і DuckDB разом: переписати groupby на SQL і назад, con.register, передача таблиці через Arrow, nlargest. 5 задач з розв'язками."
   },
   "practice/05_duckdb/05_formats/": {
-    "title": "DuckDB: CSV, Parquet і партиціювання файлів — Viktor Nikoriak",
-    "description": "Читай та записуй аналітичні дані в CSV і Parquet, досліджуй розбиття на папки та роботу DuckDB із файловими форматами."
+    "title": "CSV чи Parquet: розмір, типи й розбиття на папки",
+    "description": "CSV чи Parquet на вимірах у DuckDB: розмір файлу, читання двох стовпців, типи даних, групи рядків і розбиття на папки. 5 задач з розв'язками."
   },
   "practice/05_duckdb/06_lake_layers/": {
-    "title": "DuckDB Data Lake: шари bronze і silver — Viktor Nikoriak",
-    "description": "Підготуй дані в шарах bronze і silver: збереження сирих записів, очищення та перетворення даних. Практика DuckDB і Parquet."
+    "title": "Bronze, silver, gold: приклад data lake на DuckDB",
+    "description": "Шари bronze, silver і gold на прикладі журналу замовлень: TRY_CAST, повтори, чисті й відкинуті рядки, ідемпотентний запис. 6 задач з розв'язками."
   },
   "practice/05_duckdb/07_star_schema/": {
-    "title": "DuckDB: зіркова схема та gold-вітрини — Viktor Nikoriak",
-    "description": "Побудуй аналітичну модель фактів і вимірів, створи gold-вітрину й відповідай на бізнес-питання SQL-запитами у DuckDB."
+    "title": "Star schema: зіркова схема даних на прикладі DuckDB",
+    "description": "Зіркова схема на прикладі замовлень: таблиця фактів, виміри дат і ресторанів, JOIN, gold-вітрина в Parquet і транзакція. 6 задач з розв'язками."
   }
 }
