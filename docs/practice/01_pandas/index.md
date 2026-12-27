@@ -1,4 +1,6 @@
-# Практика: Pandas — фундамент аналізу даних
+# Pandas практика: 41 задача з розв'язками і перевіркою
+
+**Коротко.** Це 41 задача з Pandas у семи ноутбуках: від створення DataFrame до з'єднання таблиць. Кожна перевіряє себе сама й має розв'язок. Проходь їх по порядку: фільтри потрібні для `groupby`, а `groupby` для дат.
 
 Короткі зошити до [розділу 1](../../01_pandas_foundation.ipynb): у кожному — нагадування, приклад на даних WFP і 5–6 завдань з автоматичною перевіркою та прихованим розв'язком. Відкривай у Colab або локально.
 
@@ -7,7 +9,7 @@
 - [Типи даних і пам'ять](03_dtypes_memory.ipynb) — `memory_usage(deep=True)`, `category`, `float32`, downcasting. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/03_dtypes_memory.ipynb)
 - [Фільтрація: loc, query і булеві маски](04_filtering.ipynb) — маски з `&`/`~`, `.loc[рядки, стовпці]`, `.isin`, `.query`, зміна даних через `.loc`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/04_filtering.ipynb)
 - [groupby і агрегації](05_groupby.ipynb) — `size`, `mean`, іменовані `agg`, `filter`, `transform`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/05_groupby.ipynb)
-- [Дати: .dt, resample і курс долара](06_dates.ipynb) — `.dt`, `resample`, `pct_change`, дублікати дат. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.ipynb)
+- [Дати: .dt і resample](06_dates.ipynb) — `.dt`, `resample`, `pct_change`, дублікати дат. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.ipynb)
 - [merge і concat](07_merge_concat.ipynb) — `merge` (inner/left/outer), ціна в доларах, `concat`, кореляція по продуктах. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/07_merge_concat.ipynb)
 
 ## Далі

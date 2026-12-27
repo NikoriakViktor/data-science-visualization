@@ -1,4 +1,6 @@
-# Practice: pandas, the foundation of data analysis
+# pandas Exercises: 41 Practice Problems with Solutions
+
+**In short.** These are 41 pandas problems in seven notebooks: from creating a DataFrame to joining tables. Each one checks itself and has a solution. Go through them in order: you need filters for `groupby`, and `groupby` for dates.
 
 Short notebooks for [Chapter 1](../../01_pandas_foundation.ipynb): each one has a quick reminder, an example on WFP data and 5–6 tasks with an automatic check and a hidden solution. Open them in Colab or run them locally.
 
@@ -7,7 +9,7 @@ Short notebooks for [Chapter 1](../../01_pandas_foundation.ipynb): each one has 
 - [Data types and memory](03_dtypes_memory.ipynb): `memory_usage(deep=True)`, `category`, `float32`, downcasting. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/03_dtypes_memory.en.ipynb)
 - [Filtering: loc, query and boolean masks](04_filtering.ipynb): masks with `&`/`~`, `.loc[rows, columns]`, `.isin`, `.query`, changing data through `.loc`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/04_filtering.en.ipynb)
 - [groupby and aggregations](05_groupby.ipynb): `size`, `mean`, named `agg`, `filter`, `transform`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/05_groupby.en.ipynb)
-- [Dates: .dt, resample and the dollar rate](06_dates.ipynb): `.dt`, `resample`, `pct_change`, duplicate dates. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.en.ipynb)
+- [Dates: .dt and resample](06_dates.ipynb): `.dt`, `resample`, `pct_change`, duplicate dates. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/06_dates.en.ipynb)
 - [merge and concat](07_merge_concat.ipynb): `merge` (inner/left/outer), the price in dollars, `concat`, correlation by product. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/07_merge_concat.en.ipynb)
 
 ## Next

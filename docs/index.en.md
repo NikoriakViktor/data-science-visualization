@@ -15,7 +15,7 @@ The first cell of the notebook downloads the data it needs.
 
 **What you need to know first:** Python at the level of the book [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/): lists and dictionaries, functions and `lambda`, files and CSV, modules and `pip`. The book explains pandas, charts and SQL from zero.
 
-After every chapter there is [**Practice**](practice/index.md): 31 short notebooks and 172 tasks with automatic checks and solutions, one notebook per topic.
+After every chapter there is [**Practice**](practice/index.md): 31 short notebooks and 173 tasks with automatic checks and solutions, one notebook per topic.
 
 ## The story that runs through the book
 
