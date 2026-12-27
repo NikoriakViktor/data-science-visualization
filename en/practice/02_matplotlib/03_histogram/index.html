@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Show a distribution with a histogram: choose bins, find outliers, compare densities and see skewed data. Checked tasks.">
+        <meta name="description" content="A histogram in Matplotlib: ax.hist, the number of bins, density, mean and median, skewness and finding mistakes in data. 6 exercises with solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Matplotlib Histogram: Bins, Density and Outliers</title>
+        <title>Matplotlib Histogram: bins, density and Outliers</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Matplotlib Histogram: Bins, Density and Outliers">
-<meta property="og:description" content="Show a distribution with a histogram: choose bins, find outliers, compare densities and see skewed data. Checked tasks.">
+<meta property="og:title" content="Matplotlib Histogram: bins, density and Outliers">
+<meta property="og:description" content="A histogram in Matplotlib: ax.hist, the number of bins, density, mean and median, skewness and finding mistakes in data. 6 exercises with solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matplotlib Histogram: Bins, Density and Outliers">
-<meta name="twitter:description" content="Show a distribution with a histogram: choose bins, find outliers, compare densities and see skewed data. Checked tasks.">
+<meta name="twitter:title" content="Matplotlib Histogram: bins, density and Outliers">
+<meta name="twitter:description" content="A histogram in Matplotlib: ax.hist, the number of bins, density, mean and median, skewness and finding mistakes in data. 6 exercises with solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/#chapter", "headline": "Histogram", "name": "Histogram", "description": "Show a distribution with a histogram: choose bins, find outliers, compare densities and see skewed data. Checked tasks.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Show, don't tell — Matplotlib", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Histogram", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/#chapter", "headline": "Matplotlib Histogram: bins, density and Outliers", "name": "Matplotlib Histogram: bins, density and Outliers", "description": "A histogram in Matplotlib: ax.hist, the number of bins, density, mean and median, skewness and finding mistakes in data. 6 exercises with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Matplotlib Exercises: 26 Practice Tasks with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Matplotlib Histogram: bins, density and Outliers", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/03_histogram/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1754,7 +1754,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1929,7 +1929,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1956,7 +1956,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2037,7 +2037,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2091,7 +2091,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2266,7 +2266,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3288,9 +3288,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="histogram">Histogram<a class="anchor-link headerlink" href="#histogram">¶</a></h1>
+<h1 id="matplotlib-histogram-bins-density-and-outliers">Matplotlib Histogram: bins, density and Outliers<a class="anchor-link headerlink" href="#matplotlib-histogram-bins-density-and-outliers">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A histogram shows how often values occur: <code>ax.hist(data, bins=20)</code>. A lonely bar far from the others is an outlier or a mistake in the data. To compare groups of different sizes, add <code>density=True</code>.</p>
 <p>Here you find outliers with a histogram, clean them and compare distributions: mean and median, <code>bins</code>,
 <code>density=True</code>. This is practice for the section "Can we trust Taras's numbers: a histogram" of <a href="https://nikoriak.dev/data-science-visualization/en/02_matplotlib/">Chapter 2</a>.</p>
 </div>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчись створювати Series і DataFrame, працювати з індексами, колонками та вибірками. Розв’яжи вправи в Jupyter із перевіркою.">
+        <meta name="description" content="Чим Series відрізняється від DataFrame у Pandas: створення, індекс, loc, вирівнювання за мітками, NaN та idxmin. 6 задач з перевіркою і розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Pandas Series і DataFrame: практичні задачі — Viktor Nikoriak</title>
+        <title>Pandas Series і DataFrame: різниця і задачі</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Pandas Series і DataFrame: практичні задачі — Viktor Nikoriak">
-<meta property="og:description" content="Навчись створювати Series і DataFrame, працювати з індексами, колонками та вибірками. Розв’яжи вправи в Jupyter із перевіркою.">
+<meta property="og:title" content="Pandas Series і DataFrame: різниця і задачі">
+<meta property="og:description" content="Чим Series відрізняється від DataFrame у Pandas: створення, індекс, loc, вирівнювання за мітками, NaN та idxmin. 6 задач з перевіркою і розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pandas Series і DataFrame: практичні задачі — Viktor Nikoriak">
-<meta name="twitter:description" content="Навчись створювати Series і DataFrame, працювати з індексами, колонками та вибірками. Розв’яжи вправи в Jupyter із перевіркою.">
+<meta name="twitter:title" content="Pandas Series і DataFrame: різниця і задачі">
+<meta name="twitter:description" content="Чим Series відрізняється від DataFrame у Pandas: створення, індекс, loc, вирівнювання за мітками, NaN та idxmin. 6 задач з перевіркою і розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/#chapter", "headline": "Series і DataFrame", "name": "Series і DataFrame", "description": "Навчись створювати Series і DataFrame, працювати з індексами, колонками та вибірками. Розв’яжи вправи в Jupyter із перевіркою.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Pandas — фундамент аналізу даних", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "Series і DataFrame", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/#chapter", "headline": "Pandas Series і DataFrame: різниця і задачі", "name": "Pandas Series і DataFrame: різниця і задачі", "description": "Чим Series відрізняється від DataFrame у Pandas: створення, індекс, loc, вирівнювання за мітками, NaN та idxmin. 6 задач з перевіркою і розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Pandas практика: 41 задача з розв'язками і перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "Pandas Series і DataFrame: різниця і задачі", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/01_series_dataframe/"}]}]}</script>
 </head>
   
   
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="series-dataframe">Series і DataFrame<a class="anchor-link headerlink" href="#series-dataframe">¶</a></h1>
+<h1 id="pandas-series-dataframe">Pandas Series і DataFrame: різниця і задачі<a class="anchor-link headerlink" href="#pandas-series-dataframe">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Series – це один стовпець значень з мітками, DataFrame – таблиця з кількох Series зі спільним індексом. Коли додаєш дві Series, Pandas зіставляє мітки, а не позиції, і ставить <code>NaN</code> там, де пари немає.</p>
 <p>Потренуєш створення Series і DataFrame, вибір рядків і стовпців та вирівнювання за мітками на записках Тараса. Це розділи «Перша записка Тараса: Series» … «Лютий без Києва» <a href="https://nikoriak.dev/data-science-visualization/01_pandas_foundation/#1-dataframe">розділу 1</a>.</p>
 </div>
 </div>
@@ -4022,7 +4023,7 @@ Name: Львів, dtype: object</pre>
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Практика: Pandas — фундамент аналізу даних">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Pandas практика: 41 задача з розв&#x27;язками і перевіркою">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4032,7 +4033,7 @@ Name: Львів, dtype: object</pre>
                 Назад
               </span>
               <div class="md-ellipsis">
-                Практика: Pandas — фундамент аналізу даних
+                Pandas практика: 41 задача з розв'язками і перевіркою
               </div>
             </div>
           </a>

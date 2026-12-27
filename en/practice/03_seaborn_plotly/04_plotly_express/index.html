@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build interactive line, scatter and bar charts from a DataFrame with Plotly Express. Checked tasks in Colab.">
+        <meta name="description" content="Interactive charts in Python with Plotly Express: px.line, px.scatter, px.bar, labels, colors for groups and what is in fig.data. 5 exercises.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Plotly Express: Interactive Charts in Python</title>
+        <title>Plotly Express Line, Scatter and Bar Charts: Exercises</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Plotly Express: Interactive Charts in Python">
-<meta property="og:description" content="Build interactive line, scatter and bar charts from a DataFrame with Plotly Express. Checked tasks in Colab.">
+<meta property="og:title" content="Plotly Express Line, Scatter and Bar Charts: Exercises">
+<meta property="og:description" content="Interactive charts in Python with Plotly Express: px.line, px.scatter, px.bar, labels, colors for groups and what is in fig.data. 5 exercises.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plotly Express: Interactive Charts in Python">
-<meta name="twitter:description" content="Build interactive line, scatter and bar charts from a DataFrame with Plotly Express. Checked tasks in Colab.">
+<meta name="twitter:title" content="Plotly Express Line, Scatter and Bar Charts: Exercises">
+<meta name="twitter:description" content="Interactive charts in Python with Plotly Express: px.line, px.scatter, px.bar, labels, colors for groups and what is in fig.data. 5 exercises.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/#chapter", "headline": "Interactive charts in Plotly Express", "name": "Interactive charts in Plotly Express", "description": "Build interactive line, scatter and bar charts from a DataFrame with Plotly Express. Checked tasks in Colab.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Chapter 3. Is the exchange rate to blame? Seaborn and Plotly", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Interactive charts in Plotly Express", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/#chapter", "headline": "Plotly Express Line, Scatter and Bar Charts: Exercises", "name": "Plotly Express Line, Scatter and Bar Charts: Exercises", "description": "Interactive charts in Python with Plotly Express: px.line, px.scatter, px.bar, labels, colors for groups and what is in fig.data. 5 exercises.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Seaborn and Plotly Exercises: 27 Tasks with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Plotly Express Line, Scatter and Bar Charts: Exercises", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/04_plotly_express/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1602,7 +1602,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1934,7 +1934,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2015,7 +2015,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2069,7 +2069,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2244,7 +2244,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3244,9 +3244,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="interactive-charts-in-plotly-express">Interactive charts in Plotly Express<a class="anchor-link headerlink" href="#interactive-charts-in-plotly-express">¶</a></h1>
+<h1 id="plotly-express-line-scatter-and-bar-charts-exercises">Plotly Express Line, Scatter and Bar Charts: Exercises<a class="anchor-link headerlink" href="#plotly-express-line-scatter-and-bar-charts-exercises">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> One call makes an interactive chart from a table: <code>px.line(df, x="date", y="price", color="product")</code>. <code>px.scatter</code> draws points, <code>px.bar</code> draws bars. The data of the ready chart is in <code>fig.data</code>, the labels and the title in <code>fig.layout</code>.</p>
 <p>You will build interactive line, scatter and bar charts in Plotly Express and check them through <code>fig.data</code> and <code>fig.layout</code>. This is practice for the section "Marta Petrivna wants to look herself: Plotly" of <a href="https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/">Chapter 3</a>.</p>
 </div>
 </div>
@@ -4121,7 +4122,7 @@ title: Bread across Ukraine, UAH/kg | y axis: UAH/kg
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../03_pairplot/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Pairplot: exchange rate and prices">
+          <a href="../03_pairplot/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Pairplot">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4131,7 +4132,7 @@ title: Bread across Ukraine, UAH/kg | y axis: UAH/kg
                 Previous
               </span>
               <div class="md-ellipsis">
-                Pairplot: exchange rate and prices
+                Pairplot
               </div>
             </div>
           </a>

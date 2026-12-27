@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчись будувати кілька графіків у спільній фігурі через Figure, Axes і subplots; керуй осями та компонуванням.">
+        <meta name="description" content="Як розмістити кілька графіків поруч у Matplotlib: plt.subplots, сітка 2×2, спільна вісь sharex, suptitle і GridSpec. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Matplotlib Figure, Axes і subplots: практика — Viktor Nikoriak</title>
+        <title>Matplotlib subplots: кілька графіків на одному аркуші</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Matplotlib Figure, Axes і subplots: практика — Viktor Nikoriak">
-<meta property="og:description" content="Навчись будувати кілька графіків у спільній фігурі через Figure, Axes і subplots; керуй осями та компонуванням.">
+<meta property="og:title" content="Matplotlib subplots: кілька графіків на одному аркуші">
+<meta property="og:description" content="Як розмістити кілька графіків поруч у Matplotlib: plt.subplots, сітка 2×2, спільна вісь sharex, suptitle і GridSpec. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matplotlib Figure, Axes і subplots: практика — Viktor Nikoriak">
-<meta name="twitter:description" content="Навчись будувати кілька графіків у спільній фігурі через Figure, Axes і subplots; керуй осями та компонуванням.">
+<meta name="twitter:title" content="Matplotlib subplots: кілька графіків на одному аркуші">
+<meta name="twitter:description" content="Як розмістити кілька графіків поруч у Matplotlib: plt.subplots, сітка 2×2, спільна вісь sharex, suptitle і GridSpec. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/#chapter", "headline": "Figure, Axes і subplots", "name": "Figure, Axes і subplots", "description": "Навчись будувати кілька графіків у спільній фігурі через Figure, Axes і subplots; керуй осями та компонуванням.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Покажи, а не розкажи — Matplotlib", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Figure, Axes і subplots", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/#chapter", "headline": "Matplotlib subplots: кілька графіків на одному аркуші", "name": "Matplotlib subplots: кілька графіків на одному аркуші", "description": "Як розмістити кілька графіків поруч у Matplotlib: plt.subplots, сітка 2×2, спільна вісь sharex, suptitle і GridSpec. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Matplotlib практика: 26 задач на графіки в Python", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Matplotlib subplots: кілька графіків на одному аркуші", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/04_subplots/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="figure-axes-subplots">Figure, Axes і subplots<a class="anchor-link headerlink" href="#figure-axes-subplots">¶</a></h1>
+<h1 id="matplotlib-subplots">Matplotlib subplots: кілька графіків на одному аркуші<a class="anchor-link headerlink" href="#matplotlib-subplots">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Кілька графіків на аркуші дає <code>fig, axes = plt.subplots(2, 2)</code>: <code>fig</code> – це аркуш, <code>axes</code> – масив графіків. Параметр <code>sharex=True</code> робить спільну вісь часу, <code>GridSpec</code> дозволяє графіки різного розміру, а <code>fig.tight_layout()</code> прибирає накладання підписів.</p>
 <p>Тут ти кладеш кілька графіків на один аркуш: сітка <code>plt.subplots(nrows, ncols)</code>, спільна вісь <code>sharex</code>
 і нерівномірна сітка <code>GridSpec</code>. Це практика до підрозділу «Одна сторінка для правління: Figure, Axes і subplots» <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">розділу 2</a>.</p>
 </div>

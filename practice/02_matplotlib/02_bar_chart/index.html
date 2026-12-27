@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Створи стовпчасту діаграму для порівняння категорій, налаштуй підписи й порядок значень. Практичні завдання з Matplotlib.">
+        <meta name="description" content="Стовпчаста діаграма в Matplotlib: горизонтальні стовпці, сортування, акцент кольором, згруповані та накопичені стовпці. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Matplotlib: стовпчаста діаграма у Python — Viktor Nikoriak</title>
+        <title>Стовпчаста діаграма в Python: Matplotlib bar і barh</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Matplotlib: стовпчаста діаграма у Python — Viktor Nikoriak">
-<meta property="og:description" content="Створи стовпчасту діаграму для порівняння категорій, налаштуй підписи й порядок значень. Практичні завдання з Matplotlib.">
+<meta property="og:title" content="Стовпчаста діаграма в Python: Matplotlib bar і barh">
+<meta property="og:description" content="Стовпчаста діаграма в Matplotlib: горизонтальні стовпці, сортування, акцент кольором, згруповані та накопичені стовпці. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matplotlib: стовпчаста діаграма у Python — Viktor Nikoriak">
-<meta name="twitter:description" content="Створи стовпчасту діаграму для порівняння категорій, налаштуй підписи й порядок значень. Практичні завдання з Matplotlib.">
+<meta name="twitter:title" content="Стовпчаста діаграма в Python: Matplotlib bar і barh">
+<meta name="twitter:description" content="Стовпчаста діаграма в Matplotlib: горизонтальні стовпці, сортування, акцент кольором, згруповані та накопичені стовпці. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/#chapter", "headline": "Стовпчаста діаграма", "name": "Стовпчаста діаграма", "description": "Створи стовпчасту діаграму для порівняння категорій, налаштуй підписи й порядок значень. Практичні завдання з Matplotlib.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Покажи, а не розкажи — Matplotlib", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Стовпчаста діаграма", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/#chapter", "headline": "Стовпчаста діаграма в Python: Matplotlib bar і barh", "name": "Стовпчаста діаграма в Python: Matplotlib bar і barh", "description": "Стовпчаста діаграма в Matplotlib: горизонтальні стовпці, сортування, акцент кольором, згруповані та накопичені стовпці. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Matplotlib практика: 26 задач на графіки в Python", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Стовпчаста діаграма в Python: Matplotlib bar і barh", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/02_bar_chart/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1402,7 +1402,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -1413,7 +1413,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Завдання
@@ -1480,7 +1480,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -2499,7 +2499,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -2510,7 +2510,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Завдання
@@ -2577,7 +2577,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="_1">Стовпчаста діаграма<a class="anchor-link headerlink" href="#_1">¶</a></h1>
+<h1 id="python-matplotlib-bar-barh">Стовпчаста діаграма в Python: Matplotlib bar і barh<a class="anchor-link headerlink" href="#python-matplotlib-bar-barh">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Стовпці малює <code>ax.bar()</code>, а горизонтальні – <code>ax.barh()</code>: він зручніший, коли назви довгі. Згруповані стовпці роблять зсувом по осі, накопичені – параметром <code>bottom</code>. Відсортуй значення й виділи кольором лише головне.</p>
 <p>Тут ти порівнюєш категорії стовпцями: горизонтальні стовпці з акцентом, згруповані «до/після»
 і накопичені стовпці вартості набору. Це практика до підрозділу «Де хліб найдорожчий: стовпчаста діаграма» <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">розділу 2</a>.
 Кожен стовпець — прямокутник у <code>ax.patches</code>, і перевірки дивляться саме на них.</p>
@@ -3281,7 +3282,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
 <p>Ціни хліба на кожному ринку за 2025 рік і горизонтальні стовпці, відсортовані за ціною, як у розділі.</p>
 </div>
 </div>
@@ -3415,7 +3416,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_3">Завдання<a class="anchor-link headerlink" href="#_3">¶</a></h2>
+<h2 id="_2">Завдання<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 </div>
 </div>
 </div>
@@ -3952,7 +3953,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_4">Що далі<a class="anchor-link headerlink" href="#_4">¶</a></h3>
+<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/03_histogram/">Гістограма</a>.</p>
 </div>
 </div>

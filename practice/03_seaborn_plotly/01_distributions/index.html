@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Порівняй розподіли через boxplot, violinplot і histplot, досліджуй медіани, варіативність та незвичні значення у Seaborn.">
+        <meta name="description" content="Як побудувати й прочитати boxplot у Python: медіана, квартилі, викиди, violinplot для форми розподілу та histplot з hue. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Seaborn: boxplot, violinplot і histplot — Viktor Nikoriak</title>
+        <title>Boxplot у Python: Seaborn boxplot, violinplot, histplot</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Seaborn: boxplot, violinplot і histplot — Viktor Nikoriak">
-<meta property="og:description" content="Порівняй розподіли через boxplot, violinplot і histplot, досліджуй медіани, варіативність та незвичні значення у Seaborn.">
+<meta property="og:title" content="Boxplot у Python: Seaborn boxplot, violinplot, histplot">
+<meta property="og:description" content="Як побудувати й прочитати boxplot у Python: медіана, квартилі, викиди, violinplot для форми розподілу та histplot з hue. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seaborn: boxplot, violinplot і histplot — Viktor Nikoriak">
-<meta name="twitter:description" content="Порівняй розподіли через boxplot, violinplot і histplot, досліджуй медіани, варіативність та незвичні значення у Seaborn.">
+<meta name="twitter:title" content="Boxplot у Python: Seaborn boxplot, violinplot, histplot">
+<meta name="twitter:description" content="Як побудувати й прочитати boxplot у Python: медіана, квартилі, викиди, violinplot для форми розподілу та histplot з hue. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/#chapter", "headline": "Розподіли: boxplot, violinplot, histplot", "name": "Розподіли: boxplot, violinplot, histplot", "description": "Порівняй розподіли через boxplot, violinplot і histplot, досліджуй медіани, варіативність та незвичні значення у Seaborn.", "url": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Розділ 3. Чи винен курс? Seaborn і Plotly", "item": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Розподіли: boxplot, violinplot, histplot", "item": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/#chapter", "headline": "Boxplot у Python: Seaborn boxplot, violinplot, histplot", "name": "Boxplot у Python: Seaborn boxplot, violinplot, histplot", "description": "Як побудувати й прочитати boxplot у Python: медіана, квартилі, викиди, violinplot для форми розподілу та histplot з hue. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Seaborn і Plotly: 27 задач із розв'язками", "item": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Boxplot у Python: Seaborn boxplot, violinplot, histplot", "item": "https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/01_distributions/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1732,7 +1732,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1934,7 +1934,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2015,7 +2015,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2069,7 +2069,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2244,7 +2244,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3244,9 +3244,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="boxplot-violinplot-histplot">Розподіли: boxplot, violinplot, histplot<a class="anchor-link headerlink" href="#boxplot-violinplot-histplot">¶</a></h1>
+<h1 id="boxplot-python-seaborn-boxplot-violinplot-histplot">Boxplot у Python: Seaborn boxplot, violinplot, histplot<a class="anchor-link headerlink" href="#boxplot-python-seaborn-boxplot-violinplot-histplot">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> На boxplot риска в ящику – це медіана, сам ящик – середня половина даних, а окремі точки – викиди. Будує його <code>sns.boxplot(data=df, x=..., y=...)</code>. Форму розподілу додатково показує <code>sns.violinplot()</code>, частоти – <code>sns.histplot()</code>.</p>
 <p>Ти будуватимеш boxplot, violinplot і histplot у Seaborn і читатимеш з них квартилі, розкид і форму розподілу цін на ринках. Це практика до розділу «Чи всі товари поводяться однаково: boxplot» глави <a href="https://nikoriak.dev/data-science-visualization/03_seaborn_plotly/">Розділ 3. Seaborn і Plotly</a>.</p>
 </div>
 </div>
@@ -3968,7 +3969,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Практика: Розділ 3. Чи винен курс? Seaborn і Plotly">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Seaborn і Plotly: 27 задач із розв&#x27;язками">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3978,7 +3979,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Практика: Розділ 3. Чи винен курс? Seaborn і Plotly
+                Seaborn і Plotly: 27 задач із розв'язками
               </div>
             </div>
           </a>

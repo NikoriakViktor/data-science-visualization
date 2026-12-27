@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Split, apply, combine: practise size, mean, named agg, filter and transform on prices from Ukrainian markets.">
+        <meta name="description" content="Grouping in pandas by example: groupby with mean and size, named agg, filter for rare groups and transform. 6 exercises with checks and solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>pandas groupby: Exercises with Solutions</title>
+        <title>pandas groupby Exercises: agg, size, filter, transform</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="pandas groupby: Exercises with Solutions">
-<meta property="og:description" content="Split, apply, combine: practise size, mean, named agg, filter and transform on prices from Ukrainian markets.">
+<meta property="og:title" content="pandas groupby Exercises: agg, size, filter, transform">
+<meta property="og:description" content="Grouping in pandas by example: groupby with mean and size, named agg, filter for rare groups and transform. 6 exercises with checks and solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="pandas groupby: Exercises with Solutions">
-<meta name="twitter:description" content="Split, apply, combine: practise size, mean, named agg, filter and transform on prices from Ukrainian markets.">
+<meta name="twitter:title" content="pandas groupby Exercises: agg, size, filter, transform">
+<meta name="twitter:description" content="Grouping in pandas by example: groupby with mean and size, named agg, filter for rare groups and transform. 6 exercises with checks and solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/#chapter", "headline": "groupby and aggregations", "name": "groupby and aggregations", "description": "Split, apply, combine: practise size, mean, named agg, filter and transform on prices from Ukrainian markets.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: pandas, the foundation of data analysis", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "groupby and aggregations", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/#chapter", "headline": "pandas groupby Exercises: agg, size, filter, transform", "name": "pandas groupby Exercises: agg, size, filter, transform", "description": "Grouping in pandas by example: groupby with mean and size, named agg, filter for rare groups and transform. 6 exercises with checks and solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "pandas Exercises: 41 Practice Problems with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "pandas groupby Exercises: agg, size, filter, transform", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/05_groupby/"}]}]}</script>
 </head>
   
   
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="groupby-and-aggregations">groupby and aggregations<a class="anchor-link headerlink" href="#groupby-and-aggregations">¶</a></h1>
+<h1 id="pandas-groupby-exercises-agg-size-filter-transform">pandas groupby Exercises: agg, size, filter, transform<a class="anchor-link headerlink" href="#pandas-groupby-exercises-agg-size-filter-transform">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>df.groupby("key")["column"].mean()</code> splits the table into groups and calculates the mean in each. <code>agg</code> gives several totals at once, <code>filter</code> drops whole groups, and <code>transform</code> returns the value of the group to every row.</p>
 <p>You will split a table into groups and calculate something in each one: <code>size</code>, <code>mean</code>, named <code>agg</code>, <code>filter</code> and <code>transform</code>. This practises the section <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/">“Where prices rose the most: groupby”</a>.</p>
 </div>
 </div>
@@ -3841,7 +3842,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h3>
-<p>Next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/06_dates/">Dates: .dt, resample and the dollar rate</a>.</p>
+<p>Next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/06_dates/">Dates: .dt and resample</a>.</p>
 </div>
 </div>
 </div>
@@ -4040,13 +4041,13 @@
         
         
           
-          <a href="../06_dates/" class="md-footer__link md-footer__link--next" aria-label="Next: Dates: .dt, resample and the dollar rate">
+          <a href="../06_dates/" class="md-footer__link md-footer__link--next" aria-label="Next: Dates: .dt and resample">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Dates: .dt, resample and the dollar rate
+                Dates: .dt and resample
               </div>
             </div>
             <div class="md-footer__button md-icon">

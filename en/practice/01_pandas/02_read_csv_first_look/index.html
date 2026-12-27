@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Load a CSV with usecols and parse_dates, then explore the table with info, describe and value_counts. Checked tasks.">
+        <meta name="description" content="How to read a CSV in pandas with read_csv, usecols and parse_dates and look at the table: info, describe, value_counts, isna. 6 exercises, solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>pandas read_csv, info and describe: Exercises</title>
+        <title>pandas read_csv Exercises: usecols, parse_dates, info</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="pandas read_csv, info and describe: Exercises">
-<meta property="og:description" content="Load a CSV with usecols and parse_dates, then explore the table with info, describe and value_counts. Checked tasks.">
+<meta property="og:title" content="pandas read_csv Exercises: usecols, parse_dates, info">
+<meta property="og:description" content="How to read a CSV in pandas with read_csv, usecols and parse_dates and look at the table: info, describe, value_counts, isna. 6 exercises, solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="pandas read_csv, info and describe: Exercises">
-<meta name="twitter:description" content="Load a CSV with usecols and parse_dates, then explore the table with info, describe and value_counts. Checked tasks.">
+<meta name="twitter:title" content="pandas read_csv Exercises: usecols, parse_dates, info">
+<meta name="twitter:description" content="How to read a CSV in pandas with read_csv, usecols and parse_dates and look at the table: info, describe, value_counts, isna. 6 exercises, solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/#chapter", "headline": "read_csv and a first look", "name": "read_csv and a first look", "description": "Load a CSV with usecols and parse_dates, then explore the table with info, describe and value_counts. Checked tasks.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: pandas, the foundation of data analysis", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "read_csv and a first look", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/#chapter", "headline": "pandas read_csv Exercises: usecols, parse_dates, info", "name": "pandas read_csv Exercises: usecols, parse_dates, info", "description": "How to read a CSV in pandas with read_csv, usecols and parse_dates and look at the table: info, describe, value_counts, isna. 6 exercises, solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "pandas Exercises: 41 Practice Problems with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "pandas read_csv Exercises: usecols, parse_dates, info", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/02_read_csv_first_look/"}]}]}</script>
 </head>
   
   
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="read_csv-and-a-first-look">read_csv and a first look<a class="anchor-link headerlink" href="#read_csv-and-a-first-look">¶</a></h1>
+<h1 id="pandas-read_csv-exercises-usecols-parse_dates-info">pandas read_csv Exercises: usecols, parse_dates, info<a class="anchor-link headerlink" href="#pandas-read_csv-exercises-usecols-parse_dates-info">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>pd.read_csv("file.csv")</code> reads a file. The <code>usecols</code> parameter takes only the columns you need, and <code>parse_dates</code> turns dates into dates at once. After that look at <code>info()</code>, <code>describe()</code>, <code>value_counts()</code> and <code>isna().sum()</code> before you calculate.</p>
 <p>You will load the WFP file with the columns and dates you need, and answer the first questions about it with <code>info</code>, <code>describe</code>, <code>value_counts</code> and <code>isna</code>. This practises the sections <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/">“Opening Taras's file: read_csv”</a> and <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/">“A first look”</a>.</p>
 </div>
 </div>

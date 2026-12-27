@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Налаштовуй кольори, стилі, маркери й анотації Matplotlib та зберігай готовий графік у файл. Практичний ноутбук.">
+        <meta name="description" content="Оформлення графіка в Matplotlib: формат-рядки, акцентний колір, plt.style.context, анотація зі стрілкою і збереження у файл. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Matplotlib: стилі, анотації та збереження графіків — Viktor Nikoriak</title>
+        <title>Matplotlib: кольори, стилі, annotate і savefig</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Matplotlib: стилі, анотації та збереження графіків — Viktor Nikoriak">
-<meta property="og:description" content="Налаштовуй кольори, стилі, маркери й анотації Matplotlib та зберігай готовий графік у файл. Практичний ноутбук.">
+<meta property="og:title" content="Matplotlib: кольори, стилі, annotate і savefig">
+<meta property="og:description" content="Оформлення графіка в Matplotlib: формат-рядки, акцентний колір, plt.style.context, анотація зі стрілкою і збереження у файл. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matplotlib: стилі, анотації та збереження графіків — Viktor Nikoriak">
-<meta name="twitter:description" content="Налаштовуй кольори, стилі, маркери й анотації Matplotlib та зберігай готовий графік у файл. Практичний ноутбук.">
+<meta name="twitter:title" content="Matplotlib: кольори, стилі, annotate і savefig">
+<meta name="twitter:description" content="Оформлення графіка в Matplotlib: формат-рядки, акцентний колір, plt.style.context, анотація зі стрілкою і збереження у файл. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/#chapter", "headline": "Кольори, стилі, анотації й збереження", "name": "Кольори, стилі, анотації й збереження", "description": "Налаштовуй кольори, стилі, маркери й анотації Matplotlib та зберігай готовий графік у файл. Практичний ноутбук.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Покажи, а не розкажи — Matplotlib", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Кольори, стилі, анотації й збереження", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/#chapter", "headline": "Matplotlib: кольори, стилі, annotate і savefig", "name": "Matplotlib: кольори, стилі, annotate і savefig", "description": "Оформлення графіка в Matplotlib: формат-рядки, акцентний колір, plt.style.context, анотація зі стрілкою і збереження у файл. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Matplotlib практика: 26 задач на графіки в Python", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Matplotlib: кольори, стилі, annotate і savefig", "item": "https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/05_styles_annotate_save/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1483,7 +1483,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -1494,7 +1494,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Завдання
@@ -1561,7 +1561,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -2499,7 +2499,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -2510,7 +2510,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Завдання
@@ -2577,7 +2577,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="_1">Кольори, стилі, анотації й збереження<a class="anchor-link headerlink" href="#_1">¶</a></h1>
+<h1 id="matplotlib-annotate-savefig">Matplotlib: кольори, стилі, annotate і savefig<a class="anchor-link headerlink" href="#matplotlib-annotate-savefig">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Колір, маркер і лінію задає короткий рядок, наприклад <code>"ro--"</code>. Стиль для одного графіка вмикає <code>with plt.style.context(...)</code>, підпис зі стрілкою додає <code>ax.annotate()</code>, а у файл графік зберігає <code>fig.savefig("chart.png", dpi=150)</code>.</p>
 <p>Тут ти доводиш графік до вигляду звіту: формат-рядки й кольори, стиль через <code>plt.style.context()</code>,
 анотації <code>ax.annotate()</code>, прибрані рамки і збереження фігури у файл <code>fig.savefig()</code>. Це практика до
 підрозділу «Щоб звіт виглядав як звіт фонду: кольори, маркери, стилі» <a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">розділу 2</a>.</p>
@@ -3281,7 +3282,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
 <p>Формат-рядок <code>"[колір][маркер][лінія]"</code> — скорочення параметрів <code>plot()</code>; <code>plt.style.context()</code> вмикає стиль
 лише всередині блоку <code>with</code>; <code>fig.savefig()</code> записує аркуш у файл.</p>
 </div>
@@ -3427,7 +3428,7 @@ PNG записано в пам'ять, байтів: 18143
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_3">Завдання<a class="anchor-link headerlink" href="#_3">¶</a></h2>
+<h2 id="_2">Завдання<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 </div>
 </div>
 </div>
@@ -3994,7 +3995,7 @@ Name: mean, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_4">Що далі<a class="anchor-link headerlink" href="#_4">¶</a></h3>
+<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
 <p>Наступна практика: <a href="https://nikoriak.dev/data-science-visualization/practice/03_seaborn_plotly/">Seaborn і Plotly</a>.</p>
 </div>
 </div>
@@ -4194,13 +4195,13 @@ Name: mean, dtype: float64</pre>
         
         
           
-          <a href="../../03_seaborn_plotly/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Практика: Розділ 3. Чи винен курс? Seaborn і Plotly">
+          <a href="../../03_seaborn_plotly/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Seaborn і Plotly: 27 задач із розв&#x27;язками">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Практика: Розділ 3. Чи винен курс? Seaborn і Plotly
+                Seaborn і Plotly: 27 задач із розв'язками
               </div>
             </div>
             <div class="md-footer__button md-icon">

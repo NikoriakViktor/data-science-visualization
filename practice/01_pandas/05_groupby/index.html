@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Практика split-apply-combine у Pandas: створи групи, порахуй статистики, порівняй результати й перевір розв’язки задач.">
+        <meta name="description" content="Групування в Pandas на прикладах: groupby з mean і size, іменовані agg, filter для рідкісних груп і transform. 6 задач з перевіркою і розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Pandas groupby: групування та агрегації — Viktor Nikoriak</title>
+        <title>Pandas groupby: agg, size, filter і transform, задачі</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Pandas groupby: групування та агрегації — Viktor Nikoriak">
-<meta property="og:description" content="Практика split-apply-combine у Pandas: створи групи, порахуй статистики, порівняй результати й перевір розв’язки задач.">
+<meta property="og:title" content="Pandas groupby: agg, size, filter і transform, задачі">
+<meta property="og:description" content="Групування в Pandas на прикладах: groupby з mean і size, іменовані agg, filter для рідкісних груп і transform. 6 задач з перевіркою і розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pandas groupby: групування та агрегації — Viktor Nikoriak">
-<meta name="twitter:description" content="Практика split-apply-combine у Pandas: створи групи, порахуй статистики, порівняй результати й перевір розв’язки задач.">
+<meta name="twitter:title" content="Pandas groupby: agg, size, filter і transform, задачі">
+<meta name="twitter:description" content="Групування в Pandas на прикладах: groupby з mean і size, іменовані agg, filter для рідкісних груп і transform. 6 задач з перевіркою і розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/#chapter", "headline": "groupby і агрегації", "name": "groupby і агрегації", "description": "Практика split-apply-combine у Pandas: створи групи, порахуй статистики, порівняй результати й перевір розв’язки задач.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Pandas — фундамент аналізу даних", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "groupby і агрегації", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/#chapter", "headline": "Pandas groupby: agg, size, filter і transform, задачі", "name": "Pandas groupby: agg, size, filter і transform, задачі", "description": "Групування в Pandas на прикладах: groupby з mean і size, іменовані agg, filter для рідкісних груп і transform. 6 задач з перевіркою і розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Pandas практика: 41 задача з розв'язками і перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "Pandas groupby: agg, size, filter і transform, задачі", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/05_groupby/"}]}]}</script>
 </head>
   
   
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="groupby">groupby і агрегації<a class="anchor-link headerlink" href="#groupby">¶</a></h1>
+<h1 id="pandas-groupby-agg-size-filter-transform">Pandas groupby: agg, size, filter і transform, задачі<a class="anchor-link headerlink" href="#pandas-groupby-agg-size-filter-transform">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> <code>df.groupby("ключ")["стовпець"].mean()</code> ділить таблицю на групи й рахує середнє в кожній. <code>agg</code> дає кілька підсумків одразу, <code>filter</code> відкидає цілі групи, а <code>transform</code> повертає значення групи в кожен рядок.</p>
 <p>Розбиватимеш таблицю на групи й рахуватимеш у кожній: <code>size</code>, <code>mean</code>, іменовані <code>agg</code>, <code>filter</code> і <code>transform</code>. Практикує розділ <a href="https://nikoriak.dev/data-science-visualization/01_pandas_foundation/#7-groupby">«Де подорожчало найбільше: groupby»</a>.</p>
 </div>
 </div>
@@ -3841,7 +3842,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="_2">Що далі<a class="anchor-link headerlink" href="#_2">¶</a></h3>
-<p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/06_dates/">Дати: .dt, resample і курс долара</a>.</p>
+<p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/06_dates/">Дати: .dt і resample</a>.</p>
 </div>
 </div>
 </div>
@@ -4040,13 +4041,13 @@
         
         
           
-          <a href="../06_dates/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Дати: .dt, resample і курс долара">
+          <a href="../06_dates/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Дати: .dt і resample">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Дати: .dt, resample і курс долара
+                Дати: .dt і resample
               </div>
             </div>
             <div class="md-footer__button md-icon">

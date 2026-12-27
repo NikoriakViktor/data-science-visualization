@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Поєднуй Pandas і DuckDB: запитуй DataFrame через SQL, повертай результати в Python та порівнюй підходи в практичному ноутбуці.">
+        <meta name="description" content="Pandas і DuckDB разом: переписати groupby на SQL і назад, con.register, передача таблиці через Arrow, nlargest. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Pandas і DuckDB: SQL над DataFrame — Viktor Nikoriak</title>
+        <title>Pandas чи DuckDB: той самий звіт двома способами</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Pandas і DuckDB: SQL над DataFrame — Viktor Nikoriak">
-<meta property="og:description" content="Поєднуй Pandas і DuckDB: запитуй DataFrame через SQL, повертай результати в Python та порівнюй підходи в практичному ноутбуці.">
+<meta property="og:title" content="Pandas чи DuckDB: той самий звіт двома способами">
+<meta property="og:description" content="Pandas і DuckDB разом: переписати groupby на SQL і назад, con.register, передача таблиці через Arrow, nlargest. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pandas і DuckDB: SQL над DataFrame — Viktor Nikoriak">
-<meta name="twitter:description" content="Поєднуй Pandas і DuckDB: запитуй DataFrame через SQL, повертай результати в Python та порівнюй підходи в практичному ноутбуці.">
+<meta name="twitter:title" content="Pandas чи DuckDB: той самий звіт двома способами">
+<meta name="twitter:description" content="Pandas і DuckDB разом: переписати groupby на SQL і назад, con.register, передача таблиці через Arrow, nlargest. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/#chapter", "headline": "pandas і DuckDB разом", "name": "pandas і DuckDB разом", "description": "Поєднуй Pandas і DuckDB: запитуй DataFrame через SQL, повертай результати в Python та порівнюй підходи в практичному ноутбуці.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: DuckDB і data lake", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "pandas і DuckDB разом", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/#chapter", "headline": "Pandas чи DuckDB: той самий звіт двома способами", "name": "Pandas чи DuckDB: той самий звіт двома способами", "description": "Pandas і DuckDB разом: переписати groupby на SQL і назад, con.register, передача таблиці через Arrow, nlargest. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "SQL вправи на DuckDB: 37 задач із розв'язками", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Pandas чи DuckDB: той самий звіт двома способами", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1775,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1802,7 +1802,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -1883,7 +1883,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2114,7 +2114,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="pandas-duckdb">pandas і DuckDB разом<a class="anchor-link headerlink" href="#pandas-duckdb">¶</a></h1>
+<h1 id="pandas-duckdb">Pandas чи DuckDB: той самий звіт двома способами<a class="anchor-link headerlink" href="#pandas-duckdb">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Обирати щось одне не треба: DuckDB читає DataFrame напряму й повертає його через <code>.df()</code>. Групування і з'єднання зручно писати в SQL, а дрібні зміни й графіки – у Pandas. В окремому з'єднанні таблицю дає <code>con.register()</code>.</p>
 <p>Переносиш звіти між pandas і SQL, реєструєш DataFrame в окремій базі, передаєш таблицю через Arrow. Практика до підрозділу «pandas і DuckDB разом» розділу <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">DuckDB і data lake</a>.</p>
 </div>
 </div>
@@ -4102,7 +4103,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../03_window_functions/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Віконні функції: день у день і найкращі кур&#x27;єри">
+          <a href="../03_window_functions/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Віконні функції SQL">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4112,7 +4113,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Віконні функції: день у день і найкращі кур'єри
+                Віконні функції SQL
               </div>
             </div>
           </a>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Calculate a correlation matrix, draw it as a heatmap and find seasons in prices. Checked tasks with solutions.">
+        <meta name="description" content="How to draw a correlation heatmap in Python: df.corr, sns.heatmap, a triangle mask, a year by month table, correlation of changes. 6 exercises.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Seaborn heatmap: Correlation Exercises</title>
+        <title>Seaborn Correlation Heatmap: Matrix, Mask, Exercises</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Seaborn heatmap: Correlation Exercises">
-<meta property="og:description" content="Calculate a correlation matrix, draw it as a heatmap and find seasons in prices. Checked tasks with solutions.">
+<meta property="og:title" content="Seaborn Correlation Heatmap: Matrix, Mask, Exercises">
+<meta property="og:description" content="How to draw a correlation heatmap in Python: df.corr, sns.heatmap, a triangle mask, a year by month table, correlation of changes. 6 exercises.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seaborn heatmap: Correlation Exercises">
-<meta name="twitter:description" content="Calculate a correlation matrix, draw it as a heatmap and find seasons in prices. Checked tasks with solutions.">
+<meta name="twitter:title" content="Seaborn Correlation Heatmap: Matrix, Mask, Exercises">
+<meta name="twitter:description" content="How to draw a correlation heatmap in Python: df.corr, sns.heatmap, a triangle mask, a year by month table, correlation of changes. 6 exercises.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/#chapter", "headline": "Correlations and heatmap", "name": "Correlations and heatmap", "description": "Calculate a correlation matrix, draw it as a heatmap and find seasons in prices. Checked tasks with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Chapter 3. Is the exchange rate to blame? Seaborn and Plotly", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Correlations and heatmap", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/#chapter", "headline": "Seaborn Correlation Heatmap: Matrix, Mask, Exercises", "name": "Seaborn Correlation Heatmap: Matrix, Mask, Exercises", "description": "How to draw a correlation heatmap in Python: df.corr, sns.heatmap, a triangle mask, a year by month table, correlation of changes. 6 exercises.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Seaborn and Plotly Exercises: 27 Tasks with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Seaborn Correlation Heatmap: Matrix, Mask, Exercises", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="correlations-and-heatmap">Correlations and heatmap<a class="anchor-link headerlink" href="#correlations-and-heatmap">¶</a></h1>
+<h1 id="seaborn-correlation-heatmap-matrix-mask-exercises">Seaborn Correlation Heatmap: Matrix, Mask, Exercises<a class="anchor-link headerlink" href="#seaborn-correlation-heatmap-matrix-mask-exercises">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>df.corr()</code> calculates the correlation matrix, and <code>sns.heatmap(corr, annot=True)</code> shows it with color. The upper triangle repeats the lower one, so a mask hides it. A heatmap suits any table where rows and columns matter, for example year and month.</p>
 <p>You will compute correlations, look for the weakest and strongest pairs, and read tables by color with <code>sns.heatmap</code>. This is practice for the section "What grows together: correlation heatmap" of <a href="https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/">Chapter 3</a>.</p>
 </div>
 </div>
@@ -3991,7 +3992,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h3>
-<p>Next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/03_pairplot/">Pairplot: exchange rate and prices</a>.</p>
+<p>Next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/03_pairplot/">Pairplot</a>.</p>
 </div>
 </div>
 </div>
@@ -4190,13 +4191,13 @@
         
         
           
-          <a href="../03_pairplot/" class="md-footer__link md-footer__link--next" aria-label="Next: Pairplot: exchange rate and prices">
+          <a href="../03_pairplot/" class="md-footer__link md-footer__link--next" aria-label="Next: Pairplot">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Pairplot: exchange rate and prices
+                Pairplot
               </div>
             </div>
             <div class="md-footer__button md-icon">

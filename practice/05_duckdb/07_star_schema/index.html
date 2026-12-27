@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Побудуй аналітичну модель фактів і вимірів, створи gold-вітрину й відповідай на бізнес-питання SQL-запитами у DuckDB.">
+        <meta name="description" content="Зіркова схема на прикладі замовлень: таблиця фактів, виміри дат і ресторанів, JOIN, gold-вітрина в Parquet і транзакція. 6 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>DuckDB: зіркова схема та gold-вітрини — Viktor Nikoriak</title>
+        <title>Star schema: зіркова схема даних на прикладі DuckDB</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="DuckDB: зіркова схема та gold-вітрини — Viktor Nikoriak">
-<meta property="og:description" content="Побудуй аналітичну модель фактів і вимірів, створи gold-вітрину й відповідай на бізнес-питання SQL-запитами у DuckDB.">
+<meta property="og:title" content="Star schema: зіркова схема даних на прикладі DuckDB">
+<meta property="og:description" content="Зіркова схема на прикладі замовлень: таблиця фактів, виміри дат і ресторанів, JOIN, gold-вітрина в Parquet і транзакція. 6 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DuckDB: зіркова схема та gold-вітрини — Viktor Nikoriak">
-<meta name="twitter:description" content="Побудуй аналітичну модель фактів і вимірів, створи gold-вітрину й відповідай на бізнес-питання SQL-запитами у DuckDB.">
+<meta name="twitter:title" content="Star schema: зіркова схема даних на прикладі DuckDB">
+<meta name="twitter:description" content="Зіркова схема на прикладі замовлень: таблиця фактів, виміри дат і ресторанів, JOIN, gold-вітрина в Parquet і транзакція. 6 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/#chapter", "headline": "Зіркова схема і gold-вітрини", "name": "Зіркова схема і gold-вітрини", "description": "Побудуй аналітичну модель фактів і вимірів, створи gold-вітрину й відповідай на бізнес-питання SQL-запитами у DuckDB.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: DuckDB і data lake", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Зіркова схема і gold-вітрини", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/#chapter", "headline": "Star schema: зіркова схема даних на прикладі DuckDB", "name": "Star schema: зіркова схема даних на прикладі DuckDB", "description": "Зіркова схема на прикладі замовлень: таблиця фактів, виміри дат і ресторанів, JOIN, gold-вітрина в Parquet і транзакція. 6 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "SQL вправи на DuckDB: 37 задач із розв'язками", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Star schema: зіркова схема даних на прикладі DuckDB", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1775,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1802,7 +1802,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -1883,7 +1883,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2114,7 +2114,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3326,9 +3326,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="gold-">Зіркова схема і gold-вітрини<a class="anchor-link headerlink" href="#gold-">¶</a></h1>
+<h1 id="star-schema-duckdb">Star schema: зіркова схема даних на прикладі DuckDB<a class="anchor-link headerlink" href="#star-schema-duckdb">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У зірковій схемі в центрі стоїть таблиця фактів: події з числами, наприклад замовлення. Навколо неї виміри: хто, де й коли. Звіт завжди будується однаково: факти <code>JOIN</code> виміри, потім <code>WHERE</code>, <code>GROUP BY</code> і сума.</p>
 <p>Будуєш зіркову схему: вимір дат, запити «факти + виміри», gold-вітрину у файлі, звіт для Марти з неї та ідемпотентну публікацію дня. Практика до підрозділу «Gold і зіркова схема» розділу <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">DuckDB і data lake</a>. Файли зошит пише в тимчасову папку і в кінці видаляє.</p>
 </div>
 </div>

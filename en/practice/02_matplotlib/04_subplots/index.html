@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build several charts in one figure with Figure, Axes, sharex and GridSpec. Checked tasks with solutions.">
+        <meta name="description" content="How to place several charts side by side in Matplotlib: plt.subplots, a 2×2 grid, a shared sharex axis, suptitle and GridSpec. 5 exercises, solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Matplotlib Subplots: Figure, Axes and GridSpec Exercises</title>
+        <title>Matplotlib subplots: sharex, GridSpec and a 2×2 Page</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Matplotlib Subplots: Figure, Axes and GridSpec Exercises">
-<meta property="og:description" content="Build several charts in one figure with Figure, Axes, sharex and GridSpec. Checked tasks with solutions.">
+<meta property="og:title" content="Matplotlib subplots: sharex, GridSpec and a 2×2 Page">
+<meta property="og:description" content="How to place several charts side by side in Matplotlib: plt.subplots, a 2×2 grid, a shared sharex axis, suptitle and GridSpec. 5 exercises, solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matplotlib Subplots: Figure, Axes and GridSpec Exercises">
-<meta name="twitter:description" content="Build several charts in one figure with Figure, Axes, sharex and GridSpec. Checked tasks with solutions.">
+<meta name="twitter:title" content="Matplotlib subplots: sharex, GridSpec and a 2×2 Page">
+<meta name="twitter:description" content="How to place several charts side by side in Matplotlib: plt.subplots, a 2×2 grid, a shared sharex axis, suptitle and GridSpec. 5 exercises, solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/#chapter", "headline": "Figure, Axes and subplots", "name": "Figure, Axes and subplots", "description": "Build several charts in one figure with Figure, Axes, sharex and GridSpec. Checked tasks with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Show, don't tell — Matplotlib", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Figure, Axes and subplots", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/#chapter", "headline": "Matplotlib subplots: sharex, GridSpec and a 2×2 Page", "name": "Matplotlib subplots: sharex, GridSpec and a 2×2 Page", "description": "How to place several charts side by side in Matplotlib: plt.subplots, a 2×2 grid, a shared sharex axis, suptitle and GridSpec. 5 exercises, solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Matplotlib Exercises: 26 Practice Tasks with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/"}, {"@type": "ListItem", "position": 4, "name": "Matplotlib subplots: sharex, GridSpec and a 2×2 Page", "item": "https://nikoriak.dev/data-science-visualization/en/practice/02_matplotlib/04_subplots/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="figure-axes-and-subplots">Figure, Axes and subplots<a class="anchor-link headerlink" href="#figure-axes-and-subplots">¶</a></h1>
+<h1 id="matplotlib-subplots-sharex-gridspec-and-a-22-page">Matplotlib subplots: sharex, GridSpec and a 2×2 Page<a class="anchor-link headerlink" href="#matplotlib-subplots-sharex-gridspec-and-a-22-page">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>fig, axes = plt.subplots(2, 2)</code> puts several charts on one sheet: <code>fig</code> is the sheet, <code>axes</code> is an array of charts. The <code>sharex=True</code> parameter makes a shared time axis, <code>GridSpec</code> allows charts of different sizes, and <code>fig.tight_layout()</code> removes overlapping labels.</p>
 <p>Here you put several charts on one sheet: a <code>plt.subplots(nrows, ncols)</code> grid, a shared axis with <code>sharex</code>
 and an uneven <code>GridSpec</code> grid. This is practice for the section "One page for the board: Figure, Axes and subplots" of <a href="https://nikoriak.dev/data-science-visualization/en/02_matplotlib/">Chapter 2</a>.</p>
 </div>

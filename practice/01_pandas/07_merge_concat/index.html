@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Поєднуй DataFrame за ключами та вздовж осей через merge і concat. Перевір, як об’єднання змінює структуру й кількість рядків.">
+        <meta name="description" content="Коли брати merge, а коли concat у Pandas: з&#x27;єднання за ключем, inner, left, outer, склеювання таблиць і кореляція. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Pandas merge і concat: об’єднання таблиць — Viktor Nikoriak</title>
+        <title>Pandas merge чи concat: різниця і задачі</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Pandas merge і concat: об’єднання таблиць — Viktor Nikoriak">
-<meta property="og:description" content="Поєднуй DataFrame за ключами та вздовж осей через merge і concat. Перевір, як об’єднання змінює структуру й кількість рядків.">
+<meta property="og:title" content="Pandas merge чи concat: різниця і задачі">
+<meta property="og:description" content="Коли брати merge, а коли concat у Pandas: з&#x27;єднання за ключем, inner, left, outer, склеювання таблиць і кореляція. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pandas merge і concat: об’єднання таблиць — Viktor Nikoriak">
-<meta name="twitter:description" content="Поєднуй DataFrame за ключами та вздовж осей через merge і concat. Перевір, як об’єднання змінює структуру й кількість рядків.">
+<meta name="twitter:title" content="Pandas merge чи concat: різниця і задачі">
+<meta name="twitter:description" content="Коли брати merge, а коли concat у Pandas: з&#x27;єднання за ключем, inner, left, outer, склеювання таблиць і кореляція. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/#chapter", "headline": "merge і concat", "name": "merge і concat", "description": "Поєднуй DataFrame за ключами та вздовж осей через merge і concat. Перевір, як об’єднання змінює структуру й кількість рядків.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Pandas — фундамент аналізу даних", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "merge і concat", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/#chapter", "headline": "Pandas merge чи concat: різниця і задачі", "name": "Pandas merge чи concat: різниця і задачі", "description": "Коли брати merge, а коли concat у Pandas: з'єднання за ключем, inner, left, outer, склеювання таблиць і кореляція. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Pandas практика: 41 задача з розв'язками і перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "Pandas merge чи concat: різниця і задачі", "item": "https://nikoriak.dev/data-science-visualization/practice/01_pandas/07_merge_concat/"}]}]}</script>
 </head>
   
   
@@ -1179,7 +1179,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1732,7 +1732,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1934,7 +1934,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -2015,7 +2015,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2069,7 +2069,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2244,7 +2244,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3248,9 +3248,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="merge-concat">merge і concat<a class="anchor-link headerlink" href="#merge-concat">¶</a></h1>
+<h1 id="pandas-merge-concat">Pandas merge чи concat: різниця і задачі<a class="anchor-link headerlink" href="#pandas-merge-concat">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> <code>merge</code> з'єднує дві таблиці збоку за спільним ключем, як <code>JOIN</code> у SQL. <code>concat</code> ставить таблиці одна під одну, коли стовпці однакові. У <code>merge</code> параметр <code>how</code> вирішує, що робити з рядками без пари.</p>
 <p>Зшиватимеш ціни хліба з курсом долара (<code>merge</code>), порівнюватимеш типи JOIN і склеюватимеш таблиці по вертикалі (<code>concat</code>). Практикує розділи <a href="https://nikoriak.dev/data-science-visualization/01_pandas_foundation/#9-merge">«У гривнях чи в доларах: merge і concat»</a> і «Чи винен курс?».</p>
 </div>
 </div>
@@ -3985,7 +3986,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../06_dates/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Дати: .dt, resample і курс долара">
+          <a href="../06_dates/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Дати: .dt і resample">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3995,20 +3996,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Дати: .dt, resample і курс долара
+                Дати: .dt і resample
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../02_matplotlib/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Практика: Покажи, а не розкажи — Matplotlib">
+          <a href="../../02_matplotlib/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Matplotlib практика: 26 задач на графіки в Python">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Практика: Покажи, а не розкажи — Matplotlib
+                Matplotlib практика: 26 задач на графіки в Python
               </div>
             </div>
             <div class="md-footer__button md-icon">

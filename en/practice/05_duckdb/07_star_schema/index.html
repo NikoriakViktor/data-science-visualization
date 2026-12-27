@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks.">
+        <meta name="description" content="A star schema on orders: a fact table, date and restaurant dimensions, JOIN, a gold data mart in Parquet and a transaction. 6 exercises, solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Star Schema and Data Marts in DuckDB</title>
+        <title>Star Schema Example: Facts, Dimensions and DuckDB</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Star Schema and Data Marts in DuckDB">
-<meta property="og:description" content="Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks.">
+<meta property="og:title" content="Star Schema Example: Facts, Dimensions and DuckDB">
+<meta property="og:description" content="A star schema on orders: a fact table, date and restaurant dimensions, JOIN, a gold data mart in Parquet and a transaction. 6 exercises, solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Star Schema and Data Marts in DuckDB">
-<meta name="twitter:description" content="Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks.">
+<meta name="twitter:title" content="Star Schema Example: Facts, Dimensions and DuckDB">
+<meta name="twitter:description" content="A star schema on orders: a fact table, date and restaurant dimensions, JOIN, a gold data mart in Parquet and a transaction. 6 exercises, solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/#chapter", "headline": "Star schema and gold data marts", "name": "Star schema and gold data marts", "description": "Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: DuckDB and the data lake", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Star schema and gold data marts", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/#chapter", "headline": "Star Schema Example: Facts, Dimensions and DuckDB", "name": "Star Schema Example: Facts, Dimensions and DuckDB", "description": "A star schema on orders: a fact table, date and restaurant dimensions, JOIN, a gold data mart in Parquet and a transaction. 6 exercises, solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "DuckDB SQL Exercises: 37 Practice Problems, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Star Schema Example: Facts, Dimensions and DuckDB", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/07_star_schema/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1775,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1802,7 +1802,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -1883,7 +1883,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2114,7 +2114,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3326,9 +3326,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="star-schema-and-gold-data-marts">Star schema and gold data marts<a class="anchor-link headerlink" href="#star-schema-and-gold-data-marts">¶</a></h1>
+<h1 id="star-schema-example-facts-dimensions-and-duckdb">Star Schema Example: Facts, Dimensions and DuckDB<a class="anchor-link headerlink" href="#star-schema-example-facts-dimensions-and-duckdb">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In a star schema the fact table is in the center: events with numbers, for example orders. Around it are the dimensions: who, where and when. A report is always built the same way: facts <code>JOIN</code> dimensions, then <code>WHERE</code>, <code>GROUP BY</code> and a sum.</p>
 <p>You build a star schema: a date dimension, "facts + dimensions" queries, a gold data mart in a file, a report for Marta from it, and an idempotent publication of a day. Practice for the section "Gold and the star schema" of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">DuckDB and the data lake</a>. The notebook writes its files to a temporary folder and deletes them at the end.</p>
 </div>
 </div>

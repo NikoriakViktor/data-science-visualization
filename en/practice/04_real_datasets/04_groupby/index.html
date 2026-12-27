@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Practise named aggregation, transform, rank and grouping by two keys on real Ukrainian data.">
+        <meta name="description" content="pandas transform, rank and agg on real salaries: how they differ, the place within a group, grouping by two keys. 6 exercises with solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>pandas groupby on Real Data: agg, transform, rank</title>
+        <title>pandas transform vs agg and rank within a Group</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="pandas groupby on Real Data: agg, transform, rank">
-<meta property="og:description" content="Practise named aggregation, transform, rank and grouping by two keys on real Ukrainian data.">
+<meta property="og:title" content="pandas transform vs agg and rank within a Group">
+<meta property="og:description" content="pandas transform, rank and agg on real salaries: how they differ, the place within a group, grouping by two keys. 6 exercises with solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="pandas groupby on Real Data: agg, transform, rank">
-<meta name="twitter:description" content="Practise named aggregation, transform, rank and grouping by two keys on real Ukrainian data.">
+<meta name="twitter:title" content="pandas transform vs agg and rank within a Group">
+<meta name="twitter:description" content="pandas transform, rank and agg on real salaries: how they differ, the place within a group, grouping by two keys. 6 exercises with solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/#chapter", "headline": "Grouping: agg, transform, rank", "name": "Grouping: agg, transform, rank", "description": "Practise named aggregation, transform, rank and grouping by two keys on real Ukrainian data.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Real data, real problems", "item": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/"}, {"@type": "ListItem", "position": 4, "name": "Grouping: agg, transform, rank", "item": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/#chapter", "headline": "pandas transform vs agg and rank within a Group", "name": "pandas transform vs agg and rank within a Group", "description": "pandas transform, rank and agg on real salaries: how they differ, the place within a group, grouping by two keys. 6 exercises with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Data Analysis Practice in Python: 42 Tasks on Real Data", "item": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/"}, {"@type": "ListItem", "position": 4, "name": "pandas transform vs agg and rank within a Group", "item": "https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/04_groupby/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1777,7 +1777,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1804,7 +1804,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3270,10 +3270,11 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="grouping-agg-transform-rank">Grouping: agg, transform, rank<a class="anchor-link headerlink" href="#grouping-agg-transform-rank">¶</a></h1>
+<h1 id="pandas-transform-vs-agg-and-rank-within-a-group">pandas transform vs agg and rank within a Group<a class="anchor-link headerlink" href="#pandas-transform-vs-agg-and-rank-within-a-group">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p>You will calculate statistics by group (named <code>agg</code>), put a group value into every row (<code>transform</code>, <code>rank</code>) and group by two keys. This is practice for the section “Grouping: how different are the regions” of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/04_real_datasets/">“Real data, real problems”</a>.</p>
+<p><strong>In short.</strong> <code>agg</code> returns one row per group, and <code>transform</code> returns the value of the group to every row, so it is easy to compare a row with the mean of its group. <code>rank(ascending=False)</code> gives the place within a group.</p>
+<p>You will calculate statistics by group (named <code>agg</code>), put a group value into every row (<code>transform</code>, <code>rank</code>) and group by two keys. This is practice for the section “Grouping: how different are the regions” of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/04_real_datasets/">“Chapter 4. Cleaning Real Data”</a>.</p>
 </div>
 </div>
 </div>
@@ -3814,7 +3815,7 @@ transform: (225,)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h3>
-<p>The next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/05_merge/">merge: bread for a salary</a>.</p>
+<p>The next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/05_merge/">merge: keys and traps</a>.</p>
 </div>
 </div>
 </div>
@@ -4013,13 +4014,13 @@ transform: (225,)
         
         
           
-          <a href="../05_merge/" class="md-footer__link md-footer__link--next" aria-label="Next: merge: bread for a salary">
+          <a href="../05_merge/" class="md-footer__link md-footer__link--next" aria-label="Next: merge: keys and traps">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                merge: bread for a salary
+                merge: keys and traps
               </div>
             </div>
             <div class="md-footer__button md-icon">

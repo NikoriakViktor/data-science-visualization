@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Practise creating a Series and a DataFrame, selecting with [] and .loc, and label alignment. Checked tasks in Colab.">
+        <meta name="description" content="How a Series differs from a DataFrame in pandas: creating them, the index, loc, alignment by labels, NaN and idxmin. 6 exercises with solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>pandas Series and DataFrame: Exercises with Solutions</title>
+        <title>pandas Series vs DataFrame: Difference and Exercises</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="pandas Series and DataFrame: Exercises with Solutions">
-<meta property="og:description" content="Practise creating a Series and a DataFrame, selecting with [] and .loc, and label alignment. Checked tasks in Colab.">
+<meta property="og:title" content="pandas Series vs DataFrame: Difference and Exercises">
+<meta property="og:description" content="How a Series differs from a DataFrame in pandas: creating them, the index, loc, alignment by labels, NaN and idxmin. 6 exercises with solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="pandas Series and DataFrame: Exercises with Solutions">
-<meta name="twitter:description" content="Practise creating a Series and a DataFrame, selecting with [] and .loc, and label alignment. Checked tasks in Colab.">
+<meta name="twitter:title" content="pandas Series vs DataFrame: Difference and Exercises">
+<meta name="twitter:description" content="How a Series differs from a DataFrame in pandas: creating them, the index, loc, alignment by labels, NaN and idxmin. 6 exercises with solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/#chapter", "headline": "Series and DataFrame", "name": "Series and DataFrame", "description": "Practise creating a Series and a DataFrame, selecting with [] and .loc, and label alignment. Checked tasks in Colab.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: pandas, the foundation of data analysis", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "Series and DataFrame", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/#chapter", "headline": "pandas Series vs DataFrame: Difference and Exercises", "name": "pandas Series vs DataFrame: Difference and Exercises", "description": "How a Series differs from a DataFrame in pandas: creating them, the index, loc, alignment by labels, NaN and idxmin. 6 exercises with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "pandas Exercises: 41 Practice Problems with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/"}, {"@type": "ListItem", "position": 4, "name": "pandas Series vs DataFrame: Difference and Exercises", "item": "https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/"}]}]}</script>
 </head>
   
   
@@ -1320,7 +1320,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1743,7 +1743,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="series-and-dataframe">Series and DataFrame<a class="anchor-link headerlink" href="#series-and-dataframe">¶</a></h1>
+<h1 id="pandas-series-vs-dataframe-difference-and-exercises">pandas Series vs DataFrame: Difference and Exercises<a class="anchor-link headerlink" href="#pandas-series-vs-dataframe-difference-and-exercises">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A Series is one column of values with labels, a DataFrame is a table of several Series with a shared index. When you add two Series, pandas matches labels, not positions, and puts <code>NaN</code> where there is no pair.</p>
 <p>You will practise creating a Series and a DataFrame, selecting rows and columns, and alignment by labels, using Taras's notes. These are the sections from “Taras's first note: Series” to “February without Kyiv” of <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/">Chapter 1</a>.</p>
 </div>
 </div>
@@ -4022,7 +4023,7 @@ Name: Lviv, dtype: object</pre>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Practice: pandas, the foundation of data analysis">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: pandas Exercises: 41 Practice Problems with Solutions">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4032,7 +4033,7 @@ Name: Lviv, dtype: object</pre>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Practice: pandas, the foundation of data analysis
+                pandas Exercises: 41 Practice Problems with Solutions
               </div>
             </div>
           </a>

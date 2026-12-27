@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Practise GROUP BY, HAVING and PIVOT in DuckDB on food delivery orders, with automatic checks and solutions.">
+        <meta name="description" content="GROUP BY and HAVING in SQL by example: count, sum, avg, WHERE against HAVING, GROUP BY ALL and PIVOT in DuckDB. 5 exercises with solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>DuckDB GROUP BY, HAVING and PIVOT: Exercises</title>
+        <title>SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="DuckDB GROUP BY, HAVING and PIVOT: Exercises">
-<meta property="og:description" content="Practise GROUP BY, HAVING and PIVOT in DuckDB on food delivery orders, with automatic checks and solutions.">
+<meta property="og:title" content="SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB">
+<meta property="og:description" content="GROUP BY and HAVING in SQL by example: count, sum, avg, WHERE against HAVING, GROUP BY ALL and PIVOT in DuckDB. 5 exercises with solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DuckDB GROUP BY, HAVING and PIVOT: Exercises">
-<meta name="twitter:description" content="Practise GROUP BY, HAVING and PIVOT in DuckDB on food delivery orders, with automatic checks and solutions.">
+<meta name="twitter:title" content="SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB">
+<meta name="twitter:description" content="GROUP BY and HAVING in SQL by example: count, sum, avg, WHERE against HAVING, GROUP BY ALL and PIVOT in DuckDB. 5 exercises with solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/#chapter", "headline": "Aggregations: GROUP BY, HAVING, PIVOT", "name": "Aggregations: GROUP BY, HAVING, PIVOT", "description": "Practise GROUP BY, HAVING and PIVOT in DuckDB on food delivery orders, with automatic checks and solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: DuckDB and the data lake", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Aggregations: GROUP BY, HAVING, PIVOT", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/#chapter", "headline": "SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB", "name": "SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB", "description": "GROUP BY and HAVING in SQL by example: count, sum, avg, WHERE against HAVING, GROUP BY ALL and PIVOT in DuckDB. 5 exercises with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "DuckDB SQL Exercises: 37 Practice Problems, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB", "item": "https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/02_group_by/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1775,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1802,7 +1802,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -1883,7 +1883,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="aggregations-group-by-having-pivot">Aggregations: GROUP BY, HAVING, PIVOT<a class="anchor-link headerlink" href="#aggregations-group-by-having-pivot">¶</a></h1>
+<h1 id="sql-group-by-having-and-pivot-exercises-in-duckdb">SQL GROUP BY, HAVING and PIVOT: Exercises in DuckDB<a class="anchor-link headerlink" href="#sql-group-by-having-and-pivot-exercises-in-duckdb">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>GROUP BY</code> folds rows into groups, and <code>count</code>, <code>sum</code> and <code>avg</code> calculate the total in each. <code>WHERE</code> selects rows before grouping, <code>HAVING</code> selects ready groups. <code>PIVOT</code> helps to spread values across columns.</p>
 <p>You group the "Smachno" orders by status, cuisine, restaurant and district: <code>GROUP BY</code>, <code>HAVING</code>, <code>GROUP BY ALL</code>, <code>PIVOT</code>. Practice for the sections "Why not just PostgreSQL" and "Friendly SQL in DuckDB" of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">DuckDB and the data lake</a>.</p>
 </div>
 </div>
@@ -3844,7 +3845,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h3>
-<p>The next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/03_window_functions/">Window functions: day over day and the best couriers</a>.</p>
+<p>The next notebook: <a href="https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/03_window_functions/">SQL window functions</a>.</p>
 </div>
 </div>
 </div>
@@ -4043,13 +4044,13 @@
         
         
           
-          <a href="../03_window_functions/" class="md-footer__link md-footer__link--next" aria-label="Next: Window functions: day over day and the best couriers">
+          <a href="../03_window_functions/" class="md-footer__link md-footer__link--next" aria-label="Next: SQL window functions">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Window functions: day over day and the best couriers
+                SQL window functions
               </div>
             </div>
             <div class="md-footer__button md-icon">

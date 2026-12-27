@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Оглянь реальну таблицю, перевір значення та застосуй фільтри в Pandas. Практика підготовки даних до аналітичного питання.">
+        <meta name="description" content="Як оглянути незнайому таблицю в Pandas і відібрати потрібне: info, value_counts, isin, between, query зі змінною, assign. 6 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Pandas: дослідницький аналіз і фільтрація — Viktor Nikoriak</title>
+        <title>Pandas value_counts, between і query: огляд таблиці</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Pandas: дослідницький аналіз і фільтрація — Viktor Nikoriak">
-<meta property="og:description" content="Оглянь реальну таблицю, перевір значення та застосуй фільтри в Pandas. Практика підготовки даних до аналітичного питання.">
+<meta property="og:title" content="Pandas value_counts, between і query: огляд таблиці">
+<meta property="og:description" content="Як оглянути незнайому таблицю в Pandas і відібрати потрібне: info, value_counts, isin, between, query зі змінною, assign. 6 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pandas: дослідницький аналіз і фільтрація — Viktor Nikoriak">
-<meta name="twitter:description" content="Оглянь реальну таблицю, перевір значення та застосуй фільтри в Pandas. Практика підготовки даних до аналітичного питання.">
+<meta name="twitter:title" content="Pandas value_counts, between і query: огляд таблиці">
+<meta name="twitter:description" content="Як оглянути незнайому таблицю в Pandas і відібрати потрібне: info, value_counts, isin, between, query зі змінною, assign. 6 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/#chapter", "headline": "Огляд таблиці й фільтри", "name": "Огляд таблиці й фільтри", "description": "Оглянь реальну таблицю, перевір значення та застосуй фільтри в Pandas. Практика підготовки даних до аналітичного питання.", "url": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: Реальні дані, реальні проблеми", "item": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/"}, {"@type": "ListItem", "position": 4, "name": "Огляд таблиці й фільтри", "item": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/#chapter", "headline": "Pandas value_counts, between і query: огляд таблиці", "name": "Pandas value_counts, between і query: огляд таблиці", "description": "Як оглянути незнайому таблицю в Pandas і відібрати потрібне: info, value_counts, isin, between, query зі змінною, assign. 6 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Задачі на аналіз реальних даних у Pandas з розв'язками", "item": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/"}, {"@type": "ListItem", "position": 4, "name": "Pandas value_counts, between і query: огляд таблиці", "item": "https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1777,7 +1777,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1804,7 +1804,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -1883,7 +1883,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -1961,7 +1961,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -2499,7 +2499,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -2577,7 +2577,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3270,10 +3270,11 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="_1">Огляд таблиці й фільтри<a class="anchor-link headerlink" href="#_1">¶</a></h1>
+<h1 id="pandas-value_counts-between-query">Pandas value_counts, between і query: огляд таблиці<a class="anchor-link headerlink" href="#pandas-value_counts-between-query">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
-<p>Оглянеш таблицю цін WFP і відфільтруєш потрібне масками, <code>isin</code>, <code>between</code> і <code>query</code>. Практика до розділів «Ціни WFP: огляд перед розрахунком» і «Фільтри: „покажи лише Київ“» глави <a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">«Реальні дані, реальні проблеми»</a>.</p>
+<p><strong>Коротко.</strong> Незнайому таблицю почни з <code>info()</code> і <code>value_counts()</code>: вони покажуть типи, пропуски й повторювані значення. Діапазон відбирає <code>between()</code>, список – <code>isin()</code>, а в <code>query()</code> змінну Python передають через <code>@</code>: <code>df.query("price &lt; @limit")</code>.</p>
+<p>Оглянеш таблицю цін WFP і відфільтруєш потрібне масками, <code>isin</code>, <code>between</code> і <code>query</code>. Практика до розділів «Ціни WFP: огляд перед розрахунком» і «Фільтри: „покажи лише Київ“» глави <a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">«Розділ 4. Очищення реальних даних»</a>.</p>
 </div>
 </div>
 </div>
@@ -3283,7 +3284,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
 <p>Перш ніж рахувати, огляни таблицю: <code>info()</code>, <code>describe()</code>, <code>value_counts()</code>. Фільтр — це <strong>маска</strong> <code>True</code>/<code>False</code>; умови з'єднуй <code>&amp;</code>, <code>|</code>, <code>~</code> і кожну бери в дужки. Те саме текстом — <code>query</code>, змінні Python — через <code>@</code>.</p>
 </div>
 </div>
@@ -3809,7 +3810,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
+<h3 id="_2">Що далі<a class="anchor-link headerlink" href="#_2">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/04_groupby/">Групування: agg, transform, rank</a>.</p>
 </div>
 </div>
@@ -3992,7 +3993,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../02_salary_cleaning/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Зарплати Держстату: розбір, melt і типи">
+          <a href="../02_salary_cleaning/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Очищення даних: melt і типи">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4002,7 +4003,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Зарплати Держстату: розбір, melt і типи
+                Очищення даних: melt і типи
               </div>
             </div>
           </a>

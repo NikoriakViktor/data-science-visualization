@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Пиши аналітичні SQL-запити в DuckDB: агрегації, фільтрація груп через HAVING і перетворення результатів через PIVOT.">
+        <meta name="description" content="GROUP BY і HAVING у SQL на прикладах: count, sum, avg, різниця між WHERE та HAVING, GROUP BY ALL і PIVOT у DuckDB. 5 задач з розв&#x27;язками.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>DuckDB SQL: GROUP BY, HAVING і PIVOT — Viktor Nikoriak</title>
+        <title>GROUP BY і HAVING: приклади і задачі в DuckDB</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="DuckDB SQL: GROUP BY, HAVING і PIVOT — Viktor Nikoriak">
-<meta property="og:description" content="Пиши аналітичні SQL-запити в DuckDB: агрегації, фільтрація груп через HAVING і перетворення результатів через PIVOT.">
+<meta property="og:title" content="GROUP BY і HAVING: приклади і задачі в DuckDB">
+<meta property="og:description" content="GROUP BY і HAVING у SQL на прикладах: count, sum, avg, різниця між WHERE та HAVING, GROUP BY ALL і PIVOT у DuckDB. 5 задач з розв&#x27;язками.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DuckDB SQL: GROUP BY, HAVING і PIVOT — Viktor Nikoriak">
-<meta name="twitter:description" content="Пиши аналітичні SQL-запити в DuckDB: агрегації, фільтрація груп через HAVING і перетворення результатів через PIVOT.">
+<meta name="twitter:title" content="GROUP BY і HAVING: приклади і задачі в DuckDB">
+<meta name="twitter:description" content="GROUP BY і HAVING у SQL на прикладах: count, sum, avg, різниця між WHERE та HAVING, GROUP BY ALL і PIVOT у DuckDB. 5 задач з розв&#x27;язками.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/#chapter", "headline": "Агрегації: GROUP BY, HAVING, PIVOT", "name": "Агрегації: GROUP BY, HAVING, PIVOT", "description": "Пиши аналітичні SQL-запити в DuckDB: агрегації, фільтрація груп через HAVING і перетворення результатів через PIVOT.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Практика", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "Практика: DuckDB і data lake", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "Агрегації: GROUP BY, HAVING, PIVOT", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/#chapter", "headline": "GROUP BY і HAVING: приклади і задачі в DuckDB", "name": "GROUP BY і HAVING: приклади і задачі в DuckDB", "description": "GROUP BY і HAVING у SQL на прикладах: count, sum, avg, різниця між WHERE та HAVING, GROUP BY ALL і PIVOT у DuckDB. 5 задач з розв'язками.", "url": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Задачі з Data Science на Python: 173 вправи з перевіркою", "item": "https://nikoriak.dev/data-science-visualization/practice/"}, {"@type": "ListItem", "position": 3, "name": "SQL вправи на DuckDB: 37 задач із розв'язками", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/"}, {"@type": "ListItem", "position": 4, "name": "GROUP BY і HAVING: приклади і задачі в DuckDB", "item": "https://nikoriak.dev/data-science-visualization/practice/05_duckdb/02_group_by/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Дати: .dt, resample і курс долара
+  Дати: .dt і resample
 
     
   </span>
@@ -1600,7 +1600,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: курс і ціни
+  Pairplot
 
     
   </span>
@@ -1775,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  Український CSV: роздільники, кома, дати, кодування
+  CSV з Excel: роздільники й кодування
 
     
   </span>
@@ -1802,7 +1802,7 @@
   <span class="md-ellipsis">
     
   
-  Зарплати Держстату: розбір, melt і типи
+  Очищення даних: melt і типи
 
     
   </span>
@@ -1883,7 +1883,7 @@
   <span class="md-ellipsis">
     
   
-  merge: хліб на зарплату
+  merge: ключі й пастки
 
     
   </span>
@@ -1937,7 +1937,7 @@
   <span class="md-ellipsis">
     
   
-  Дати з поясом, resample і великий файл
+  Часові пояси і великий CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Віконні функції: день у день і найкращі кур'єри
+  Віконні функції SQL
 
     
   </span>
@@ -3270,9 +3270,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="group-by-having-pivot">Агрегації: GROUP BY, HAVING, PIVOT<a class="anchor-link headerlink" href="#group-by-having-pivot">¶</a></h1>
+<h1 id="group-by-having-duckdb">GROUP BY і HAVING: приклади і задачі в DuckDB<a class="anchor-link headerlink" href="#group-by-having-duckdb">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> <code>GROUP BY</code> згортає рядки в групи, а <code>count</code>, <code>sum</code> та <code>avg</code> рахують підсумок у кожній. <code>WHERE</code> відбирає рядки до групування, <code>HAVING</code> – уже готові групи. Розкласти значення по стовпцях допоможе <code>PIVOT</code>.</p>
 <p>Групуєш замовлення «Смачно» за статусом, кухнею, рестораном і районом: <code>GROUP BY</code>, <code>HAVING</code>, <code>GROUP BY ALL</code>, <code>PIVOT</code>. Практика до підрозділів «Чому не „просто PostgreSQL“» і «Зручний SQL DuckDB» розділу <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">DuckDB і data lake</a>.</p>
 </div>
 </div>
@@ -3844,7 +3845,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
-<p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/03_window_functions/">Віконні функції: день у день і найкращі кур'єри</a>.</p>
+<p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/03_window_functions/">Віконні функції SQL</a>.</p>
 </div>
 </div>
 </div>
@@ -4043,13 +4044,13 @@
         
         
           
-          <a href="../03_window_functions/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Віконні функції: день у день і найкращі кур&#x27;єри">
+          <a href="../03_window_functions/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Віконні функції SQL">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Віконні функції: день у день і найкращі кур'єри
+                Віконні функції SQL
               </div>
             </div>
             <div class="md-footer__button md-icon">

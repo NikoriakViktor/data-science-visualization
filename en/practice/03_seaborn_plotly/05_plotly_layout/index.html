@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Set hover text, facets, titles and the layout of interactive Plotly charts. Checked tasks with solutions.">
+        <meta name="description" content="How to set up a Plotly chart: hovertemplate, a unified hovermode, facet_col panels, a range slider, add_vline, make_subplots. 6 exercises, solutions.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Plotly Layout: Hover, Facets and Subplots</title>
+        <title>Plotly hovertemplate, facet_col and update_layout</title>
       
     
     
@@ -83,8 +83,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Plotly Layout: Hover, Facets and Subplots">
-<meta property="og:description" content="Set hover text, facets, titles and the layout of interactive Plotly charts. Checked tasks with solutions.">
+<meta property="og:title" content="Plotly hovertemplate, facet_col and update_layout">
+<meta property="og:description" content="How to set up a Plotly chart: hovertemplate, a unified hovermode, facet_col panels, a range slider, add_vline, make_subplots. 6 exercises, solutions.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
@@ -92,11 +92,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plotly Layout: Hover, Facets and Subplots">
-<meta name="twitter:description" content="Set hover text, facets, titles and the layout of interactive Plotly charts. Checked tasks with solutions.">
+<meta name="twitter:title" content="Plotly hovertemplate, facet_col and update_layout">
+<meta name="twitter:description" content="How to set up a Plotly chart: hovertemplate, a unified hovermode, facet_col panels, a range slider, add_vline, make_subplots. 6 exercises, solutions.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/#chapter", "headline": "Plotly settings: hover, facet, layout", "name": "Plotly settings: hover, facet, layout", "description": "Set hover text, facets, titles and the layout of interactive Plotly charts. Checked tasks with solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Practice: Chapter 3. Is the exchange rate to blame? Seaborn and Plotly", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Plotly settings: hover, facet, layout", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/#chapter", "headline": "Plotly hovertemplate, facet_col and update_layout", "name": "Plotly hovertemplate, facet_col and update_layout", "description": "How to set up a Plotly chart: hovertemplate, a unified hovermode, facet_col panels, a range slider, add_vline, make_subplots. 6 exercises, solutions.", "url": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Science Practice in Python: 173 Exercises, Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Seaborn and Plotly Exercises: 27 Tasks with Solutions", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/"}, {"@type": "ListItem", "position": 4, "name": "Plotly hovertemplate, facet_col and update_layout", "item": "https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/05_plotly_layout/"}]}]}</script>
 </head>
   
   
@@ -1177,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-  Dates: .dt, resample and the dollar rate
+  Dates: .dt and resample
 
     
   </span>
@@ -1602,7 +1602,7 @@
   <span class="md-ellipsis">
     
   
-  Pairplot: exchange rate and prices
+  Pairplot
 
     
   </span>
@@ -1918,7 +1918,7 @@
   <span class="md-ellipsis">
     
   
-  A Ukrainian CSV: separators, comma, dates, encoding
+  CSV from Excel: separators and encoding
 
     
   </span>
@@ -1945,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  State Statistics Service salaries: parsing, melt and types
+  Data cleaning: melt and types
 
     
   </span>
@@ -2026,7 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  merge: bread for a salary
+  merge: keys and traps
 
     
   </span>
@@ -2080,7 +2080,7 @@
   <span class="md-ellipsis">
     
   
-  Time zone dates, resample and a big file
+  Time zones and a large CSV
 
     
   </span>
@@ -2255,7 +2255,7 @@
   <span class="md-ellipsis">
     
   
-  Window functions: day over day and the best couriers
+  SQL window functions
 
     
   </span>
@@ -3266,9 +3266,10 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="plotly-settings-hover-facet-layout">Plotly settings: hover, facet, layout<a class="anchor-link headerlink" href="#plotly-settings-hover-facet-layout">¶</a></h1>
+<h1 id="plotly-hovertemplate-facet_col-and-update_layout">Plotly hovertemplate, facet_col and update_layout<a class="anchor-link headerlink" href="#plotly-hovertemplate-facet_col-and-update_layout">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>fig.update_layout()</code> changes a ready Plotly chart: for example, <code>hovermode="x unified"</code> gives one tooltip for all lines. <code>hovertemplate</code> sets your own tooltip text, <code>facet_col</code> a separate panel for each group, and <code>fig.add_vline()</code> marks an event.</p>
 <p>You will adjust Plotly charts: a time slider, a shared and a custom tooltip, <code>facet_col</code> panels, an event mark and <code>make_subplots</code>. This is practice for the sections about Plotly and "What about other countries? Global Market Monitor" of <a href="https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/">Chapter 3</a>.</p>
 </div>
 </div>
@@ -4170,13 +4171,13 @@ if (outputEl) {{
         
         
           
-          <a href="../../04_real_datasets/" class="md-footer__link md-footer__link--next" aria-label="Next: Practice: Real data, real problems">
+          <a href="../../04_real_datasets/" class="md-footer__link md-footer__link--next" aria-label="Next: Data Analysis Practice in Python: 42 Tasks on Real Data">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Practice: Real data, real problems
+                Data Analysis Practice in Python: 42 Tasks on Real Data
               </div>
             </div>
             <div class="md-footer__button md-icon">
