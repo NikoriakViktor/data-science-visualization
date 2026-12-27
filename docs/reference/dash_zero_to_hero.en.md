@@ -1,4 +1,6 @@
-# Dash from zero: Bistro Analytics step by step
+# Plotly Dash Example: a Dashboard with Clickable Charts
+
+**In short.** To make a chart in Dash work as a button, connect a callback to the `clickData` of `dcc.Graph`: it receives the point that was clicked and shows its details. Here are 10 steps, each adds one thing: from the first number on the page to the click, your own CSV, tests and a container.
 
 !!! note "📖 The story · a chart you can press"
     Iryna, the owner of the “Smachno” cafe, opens the dashboard that Anna built with Streamlit every morning. Today she tapped the “Friday” bar on the chart. Nothing happened. She tapped again. “Anna, why can't I press it? I want to see what happened *on Friday*.”

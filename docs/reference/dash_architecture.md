@@ -1,4 +1,6 @@
-# 🧠 Dash: Архітектура, Layout і Callbacks
+# Архітектура Dash: layout, callbacks і структура проєкту
+
+**Коротко.** Dash поєднує Flask на сервері, React у браузері та Plotly для графіків, а ти пишеш лише Python. `layout` – це дерево компонентів з `id`, `callback` пов'язує їх через `Input`, `Output` і `State`. У більшому проєкті тримай layout, callbacks і обробку даних в окремих папках.
 
 !!! info "Довідник до частини «Аналіз даних з pandas»"
     Теорія до частини [«Аналіз даних з pandas»](../intro_pandas.md). Структура файлів тут — загальний приклад Dash-проєкту; навчальний застосунок (`dash_api`: `app.py`, `layouts/`, `callbacks/`, `data_utils/`) розбирається на сторінці [«Аналіз даних з pandas»](../intro_pandas.md#architecture).

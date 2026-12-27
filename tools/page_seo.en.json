@@ -1,7 +1,7 @@
 {
   "": {
-    "title": "Data Science in Python: pandas, DuckDB, Matplotlib, Dash — a free book",
-    "description": "A free book on data analysis in Python: pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, Streamlit and Dash dashboards, tasks in Colab."
+    "title": "Data Science with Python: a Free Book on pandas and Charts",
+    "description": "A free data science book in Python: pandas, Matplotlib, Seaborn, Plotly, DuckDB, Streamlit and Dash dashboards, 172 tasks with automatic checks."
   },
   "practice/": {
     "title": "Data Science Practice in Python: 31 Notebooks with Checked Tasks",
@@ -152,67 +152,67 @@
     "description": "Build a date dimension, query facts and dimensions, and publish a gold data mart with DuckDB. Checked tasks."
   },
   "dashboards/": {
-    "title": "Python Dashboards: Streamlit or Dash?",
-    "description": "How Streamlit and Dash differ, how to choose between them, and step-by-step guides to two dashboards on real data."
+    "title": "Streamlit vs Dash: Which Is Better for a Python Dashboard",
+    "description": "Streamlit or Dash for a Python dashboard: a script rerun against callbacks, state, control over the interface, hosting and a decision chart."
   },
   "01_pandas_foundation/": {
-    "title": "pandas Tutorial: Series, DataFrame, CSV, groupby and merge",
-    "description": "Learn pandas on real Ukrainian food prices: Series and DataFrame, read_csv, data types, filters, groupby, dates and merge."
+    "title": "pandas Tutorial for Beginners: DataFrame, CSV and groupby",
+    "description": "A pandas tutorial on real food prices: Series and DataFrame, read_csv, data types, loc and query filters, groupby, dates, merge and concat."
   },
   "02_matplotlib/": {
-    "title": "Matplotlib Tutorial: Figure, Axes and Subplots on Real Data",
-    "description": "Line plots, bar charts, histograms and subplots in Matplotlib, each one drawn to answer a question about real food prices."
+    "title": "Matplotlib Tutorial: Plots, Histograms and Subplots",
+    "description": "How to draw charts in Python with Matplotlib: line plots, bar charts, histograms, Figure and Axes, subplots, GridSpec, colors and labels on real prices."
   },
   "03_seaborn_plotly/": {
-    "title": "Seaborn and Plotly Tutorial: Correlations and Interactive Charts",
-    "description": "Box plots, heatmaps, pairplot and interactive Plotly charts test one question: does the exchange rate drive food prices?"
+    "title": "Seaborn vs Plotly: Correlation Heatmap, Pairplot, Hover",
+    "description": "Seaborn or Plotly: which to choose. Box plots, a correlation heatmap, pairplot and interactive Plotly charts, and why a high correlation proves nothing."
   },
   "04_real_datasets/": {
-    "title": "Cleaning Real Data in pandas: merge, pivot, Time Series",
-    "description": "Fix messy Ukrainian files with pandas: encodings, broken headers, melt, merge, pivot, time zones and a big CSV."
+    "title": "Data Cleaning with pandas: Messy CSV, merge and pivot",
+    "description": "How to clean data in pandas: cp1251 encoding, separators, missing values, melt, groupby, merge traps, pivot, time zones and a big CSV on real files."
   },
   "05_duckdb_data_lake/": {
-    "title": "DuckDB Tutorial: SQL, Parquet and a Data Lake in Python",
-    "description": "DuckDB SQL, window functions, Parquet and a bronze, silver, gold data lake in Python, with a pipeline that is safe to run twice and a star schema."
+    "title": "DuckDB Tutorial in Python: SQL, Parquet and a Data Lake",
+    "description": "What DuckDB is and how to start: SQL over files and DataFrames, window functions, CSV or Parquet, a bronze, silver, gold data lake and a star schema."
   },
   "dashboards/streamlit/": {
-    "title": "Streamlit Dashboard Tutorial: Bread Prices Step by Step",
-    "description": "Build a Streamlit dashboard in 13 steps: reruns, caching, filters, KPIs, Plotly charts, pages, tests and deployment on real price data."
+    "title": "Streamlit Dashboard Tutorial: a Python App in 13 Steps",
+    "description": "How to build a Streamlit dashboard: filters, KPIs, Plotly charts, st.cache_data, session_state, several pages, AppTest tests and deployment."
   },
   "dashboards/dash/": {
-    "title": "Plotly Dash Tutorial: A Dashboard Step by Step",
-    "description": "Build a Plotly Dash app in 12 steps: layout, callbacks, KPIs, tabs, dcc.Store, multiple pages, tests and deployment with gunicorn or Docker."
+    "title": "Plotly Dash Tutorial: a Python Dashboard in 12 Steps",
+    "description": "How to build a dashboard with Dash and Plotly: layout, dcc.Graph, callbacks, State, KPIs, tabs, dcc.Store, several pages, tests and gunicorn."
   },
   "intro_duckdb/": {
-    "title": "DuckDB and Data Lake: Storage and Analysis Patterns",
-    "description": "OLTP vs OLAP, DuckDB, window functions, Parquet and a bronze, silver, gold data lake with a star schema, tests and a self-check."
+    "title": "OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB",
+    "description": "How OLTP differs from OLAP and a data lake from a warehouse and a lakehouse: comparison tables, examples in DuckDB, Parquet, bronze, silver and gold."
   },
   "duckdb_parquet_datalake/": {
-    "title": "DuckDB, Apache Parquet and Data Lake Architecture",
-    "description": "Reference: how DuckDB runs queries, inside a Parquet file, partitioning, Medallion layers, Lakehouse, scaling and anti-patterns."
+    "title": "Parquet File Format, DuckDB and Data Lake Architecture",
+    "description": "How a Parquet file is built: row groups, columns, the footer and compression, how DuckDB reads only what it needs, partitioning and data lake layers."
   },
   "intro_pandas/": {
-    "title": "Data Analysis with pandas: Charts, Storytelling, Dash",
-    "description": "Analyse real Ukrainian food price data with pandas, turn charts into a story and see it as a Dash dashboard."
+    "title": "Data Analysis with pandas: from a CSV to a Dash Dashboard",
+    "description": "A full example of data analysis in Python: a pandas table, charts, a story from data and a Dash application on real prices, salaries and exchange rates."
   },
   "reference/dash_architecture/": {
-    "title": "Dash Architecture: Layout, Callbacks and Data Flow",
-    "description": "How Dash works: layout, callbacks, project structure, data flow, caching with dcc.Store and anti-patterns."
+    "title": "Dash App Structure: Layout, Callbacks and Data Flow",
+    "description": "How Dash works: the component tree, Input, Output and State, the dependency graph, project folders, dcc.Store in place of globals, common mistakes."
   },
   "reference/streamlit/": {
-    "title": "Streamlit Reference: Widgets, State, Cache, Deployment",
-    "description": "Streamlit explained with examples: reruns, widgets, layout, session state, caching, pages, tests and deployment."
+    "title": "Streamlit Cheat Sheet and Guide: Widgets, State, Cache",
+    "description": "A Streamlit reference with a cheat sheet: script reruns, widgets, layout, st.session_state, st.cache_data, forms, pages, tests and deployment."
   },
   "reference/dash_zero_to_hero/": {
-    "title": "Dash Tutorial: Build a Dashboard in 10 Steps",
-    "description": "Build a restaurant dashboard with Dash and Plotly step by step: callbacks, clickable charts, dcc.Store, CSV upload, tests and Docker."
+    "title": "Plotly Dash Example: a Dashboard with Clickable Charts",
+    "description": "A Dash and Plotly dashboard example with code: a click on a chart opens details, several callbacks, dcc.Store, CSV upload, tests, Docker."
   },
   "reference/streamlit_zero_to_hero/": {
-    "title": "Streamlit Tutorial: Build a Dashboard in 12 Steps",
-    "description": "Build a restaurant analytics dashboard step by step: filters, charts, state, cache, forms, tests and Docker."
+    "title": "Streamlit Project with Source Code: Restaurant Dashboard",
+    "description": "A Streamlit project with the code of every step: cafe revenue, filters, charts, session_state, cache, uploading your own file, pages, tests, Docker."
   },
   "reference/data_analytics/": {
-    "title": "Data Analytics Basics: Patterns, Thinking and Structure",
-    "description": "Learn to think like a data analyst: four levels of analytics, signal and noise, aggregation and other core patterns, with pandas code and a story."
+    "title": "Data Analytics Basics: 4 Types with Examples in pandas",
+    "description": "Four types of data analytics with examples in pandas: descriptive, diagnostic, predictive and prescriptive, analysis patterns, signal and noise."
   }
 }

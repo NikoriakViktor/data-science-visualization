@@ -1,4 +1,6 @@
-# Reference: Streamlit — a web interface in Python
+# Streamlit Cheat Sheet and Guide: Widgets, State, Cache
+
+**In short.** Streamlit is a library that turns an ordinary Python script into a web page without HTML and JavaScript. After every action the script runs again from top to bottom. To keep a value between runs use `st.session_state`, and to avoid reading the data again use `st.cache_data`.
 
 Streamlit turns an ordinary Python script into a web page: filters, buttons, tables, charts. No HTML, CSS or JavaScript. You write `st.slider(...)`, a slider appears in the browser, and its value comes straight back into your variable.
 

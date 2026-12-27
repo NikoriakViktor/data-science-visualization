@@ -1,4 +1,6 @@
-# Streamlit: a dashboard for Marta Petrivna step by step
+# Streamlit Dashboard Tutorial: a Python App in 13 Steps
+
+**In short.** A Streamlit dashboard is an ordinary Python file: `st.title`, `st.selectbox` and `st.plotly_chart` from top to bottom, started with `streamlit run`. After every action of the user the script runs again, so reading the data is wrapped in `st.cache_data`. Here are 13 steps from an empty folder to a site on the internet.
 
 !!! note "📖 Story · one screen"
     The notebooks of chapters 1–5 are Anna's desk. Marta Petrivna will not open them. She needs **one screen** where in a minute she sees three things: how much bread costs now, where it gets more expensive the fastest, and whether this can be trusted. And if Taras asks "what about oil?", she picks another product and gets the same answer for it.
@@ -1268,7 +1270,7 @@ A dashboard on 16,671 rows works instantly, but it is worth forming good habits 
 
 ## What's next { #next }
 
-The same screen in Dash, with a layout and callbacks instead of rerunning the script, is built by Anna on the next page, ["Dash and Plotly: a dashboard for Marta Petrivna step by step"](dash.md). The theory of Dash is covered in the reference page ["Dash architecture"](../reference/dash_architecture.md) and in the section ["The Dash app"](../intro_pandas.md#architecture). If Anna wants to share the filters as a link, the next step is `bind="query-params"` in the widgets; if Taras starts adding data every week, `ttl` in the cache and DuckDB from [chapter 5](../05_duckdb_data_lake.ipynb) instead of the CSV.
+The same screen in Dash, with a layout and callbacks instead of rerunning the script, is built by Anna on the next page, ["Plotly Dash Tutorial: a Python Dashboard in 12 Steps"](dash.md). The theory of Dash is covered in the reference page ["Dash architecture"](../reference/dash_architecture.md) and in the section ["The Dash app"](../intro_pandas.md#architecture). If Anna wants to share the filters as a link, the next step is `bind="query-params"` in the widgets; if Taras starts adding data every week, `ttl` in the cache and DuckDB from [chapter 5](../05_duckdb_data_lake.ipynb) instead of the CSV.
 
 ## 🧭 Check your understanding { #check }
 

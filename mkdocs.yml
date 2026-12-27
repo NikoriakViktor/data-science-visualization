@@ -112,16 +112,16 @@ plugins:
             "Seaborn і Plotly": "Seaborn and Plotly"
             "Реальні дані": "Real data"
             "DuckDB і data lake": "DuckDB and the data lake"
-            "Розділ 1. Pandas: фундамент аналізу даних": "Chapter 1. Pandas: the foundation of data analysis"
-            "Розділ 2. Покажи, а не розкажи: Matplotlib": "Chapter 2. Show, don't tell: Matplotlib"
-            "Розділ 3. Чи винен курс? Seaborn і Plotly": "Chapter 3. Is the exchange rate to blame? Seaborn and Plotly"
-            "Розділ 4. Реальні дані, реальні проблеми": "Chapter 4. Real data, real problems"
-            "Аналіз даних з pandas: графіки, сторітелінг і Dash": "Data analysis with pandas: charts, storytelling and Dash"
-            "Розділ 5. DuckDB і data lake: коли даних стає забагато": "Chapter 5. DuckDB and the data lake: when there is too much data"
-            "DuckDB і data lake: патерни зберігання та аналізу даних": "DuckDB and the data lake: patterns for storing and analyzing data"
-            "DuckDB, Apache Parquet та архітектура Data Lake": "DuckDB, Apache Parquet and Data Lake architecture"
-            "Streamlit: дашборд для Марти Петрівни крок за кроком": "Streamlit: a dashboard for Marta Petrivna step by step"
-            "Dash і Plotly: дашборд для Марти Петрівни крок за кроком": "Dash and Plotly: a dashboard for Marta Petrivna step by step"
+            "Розділ 1. Pandas": "Chapter 1. pandas"
+            "Розділ 2. Matplotlib": "Chapter 2. Matplotlib"
+            "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
+            "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
+            "Аналіз даних з pandas: огляд розділів 1–4": "Data Analysis with pandas: Chapters 1–4 in One Page"
+            "Розділ 5. DuckDB і data lake": "Chapter 5. DuckDB and the Data Lake"
+            "OLTP, OLAP і data lake: огляд розділу 5": "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"
+            "Довідник Parquet і Data Lake": "Parquet and Data Lake Reference"
+            "Streamlit: дашборд за 13 кроків": "Streamlit: a Dashboard in 13 Steps"
+            "Dash і Plotly: дашборд за 12 кроків": "Dash and Plotly: a Dashboard in 12 Steps"
             "Series і DataFrame": "Series and DataFrame"
             "read_csv і перший погляд": "read_csv and a first look"
             "Типи даних і пам'ять": "Data types and memory"
@@ -153,11 +153,11 @@ plugins:
             "Формати: CSV, Parquet і розбиття на папки": "Formats: CSV, Parquet and splitting into folders"
             "Озеро даних: bronze → silver": "The data lake: bronze → silver"
             "Зіркова схема і gold-вітрини": "Star schema and gold data marts"
-            "Dash: Архітектура, Layout і Callbacks": "Dash: Architecture, Layout and Callbacks"
-            "Основи Data Analytics: Патерни, Мислення та Структура": "Data Analytics Basics: Patterns, Thinking and Structure"
-            "Довідник: Streamlit — веб-інтерфейс на Python": "Reference: Streamlit — a web interface in Python"
-            "Streamlit від нуля: будуємо Bistro Analytics крок за кроком": "Streamlit from zero: we build Bistro Analytics step by step"
-            "Dash від нуля: Bistro Analytics крок за кроком": "Dash from zero: Bistro Analytics step by step"
+            "Архітектура Dash": "Dash Architecture"
+            "Основи аналітики даних": "Data Analytics Basics"
+            "Довідник Streamlit": "Streamlit Reference"
+            "Streamlit від нуля: дашборд ресторану": "Streamlit from Zero: a Restaurant Dashboard"
+            "Dash від нуля: клік по графіку": "Dash from Zero: Clickable Charts"
 
 extra:
   homepage: https://nikoriak.dev/
@@ -174,18 +174,18 @@ validation:
 
 nav:
   - Про книгу: index.md
-  - "Розділ 1. Pandas: фундамент аналізу даних": 01_pandas_foundation.ipynb
-  - "Розділ 2. Покажи, а не розкажи: Matplotlib": 02_matplotlib.ipynb
-  - "Розділ 3. Чи винен курс? Seaborn і Plotly": 03_seaborn_plotly.ipynb
-  - "Розділ 4. Реальні дані, реальні проблеми": 04_real_datasets.ipynb
-  - "Аналіз даних з pandas: графіки, сторітелінг і Dash": intro_pandas.md
-  - "Розділ 5. DuckDB і data lake: коли даних стає забагато": 05_duckdb_data_lake.ipynb
-  - "DuckDB і data lake: патерни зберігання та аналізу даних": intro_duckdb.md
-  - "DuckDB, Apache Parquet та архітектура Data Lake": duckdb_parquet_datalake.md
+  - "Розділ 1. Pandas": 01_pandas_foundation.ipynb
+  - "Розділ 2. Matplotlib": 02_matplotlib.ipynb
+  - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
+  - "Розділ 4. Очищення реальних даних": 04_real_datasets.ipynb
+  - "Аналіз даних з pandas: огляд розділів 1–4": intro_pandas.md
+  - "Розділ 5. DuckDB і data lake": 05_duckdb_data_lake.ipynb
+  - "OLTP, OLAP і data lake: огляд розділу 5": intro_duckdb.md
+  - "Довідник Parquet і Data Lake": duckdb_parquet_datalake.md
   - "Дашборди: Streamlit і Dash":
     - dashboards/index.md
-    - "Streamlit: дашборд для Марти Петрівни крок за кроком": dashboards/streamlit.md
-    - "Dash і Plotly: дашборд для Марти Петрівни крок за кроком": dashboards/dash.md
+    - "Streamlit: дашборд за 13 кроків": dashboards/streamlit.md
+    - "Dash і Plotly: дашборд за 12 кроків": dashboards/dash.md
   - "Практика":
     - practice/index.md
     - "pandas: основи":
@@ -230,8 +230,8 @@ nav:
       - "Озеро даних: bronze → silver": practice/05_duckdb/06_lake_layers.ipynb
       - "Зіркова схема і gold-вітрини": practice/05_duckdb/07_star_schema.ipynb
   - "Довідник":
-    - "Dash: Архітектура, Layout і Callbacks": reference/dash_architecture.md
-    - "Основи Data Analytics: Патерни, Мислення та Структура": reference/data_analytics.md
-    - "Довідник: Streamlit — веб-інтерфейс на Python": reference/streamlit.md
-    - "Streamlit від нуля: будуємо Bistro Analytics крок за кроком": reference/streamlit_zero_to_hero.md
-    - "Dash від нуля: Bistro Analytics крок за кроком": reference/dash_zero_to_hero.md
+    - "Архітектура Dash": reference/dash_architecture.md
+    - "Основи аналітики даних": reference/data_analytics.md
+    - "Довідник Streamlit": reference/streamlit.md
+    - "Streamlit від нуля: дашборд ресторану": reference/streamlit_zero_to_hero.md
+    - "Dash від нуля: клік по графіку": reference/dash_zero_to_hero.md
