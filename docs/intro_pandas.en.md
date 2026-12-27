@@ -1,4 +1,6 @@
-# Data analysis with pandas: charts, storytelling and Dash
+# Data Analysis with pandas: from a CSV to a Dash Dashboard
+
+**In short.** Data analysis in Python goes like this: read the file, look at the table and clean it, group and compare, show it as a chart and state the conclusion in one sentence. This page shows the whole way on food prices in Ukraine, and at the end the result becomes a Dash dashboard.
 
 Four chapters are behind you. Anna read the WFP and FAO files with pandas (Chapter 1), showed the answers in Matplotlib charts (Chapter 2), checked “is the exchange rate to blame?” in Seaborn and Plotly (Chapter 3) and cured the dirty files from the State Statistics Service, the ports and world prices (Chapter 4). This page brings that part of the book together in one overview: the route, the key results, a summary table of techniques — and a **Dash app** where Anna's story becomes a single screen for Marta Petrivna. If Chapters 1–4 are still ahead of you, start with [Chapter 1](01_pandas_foundation.ipynb) and come back here after Chapter 4.
 
@@ -670,7 +672,7 @@ The code is syntactically correct and worked for years. What changed — and why
 
 ### What's next
 
-Next comes [Chapter 5. DuckDB and the data lake: when there is too much data](05_duckdb_data_lake.ipynb). The fund gets partners, and their daily logs grow to hundreds of thousands of rows in two months: pandas, which keeps everything in memory and recalculates the report from raw CSV files, can no longer cope alone.
+Next comes [Chapter 5. DuckDB and the Data Lake](05_duckdb_data_lake.ipynb). The fund gets partners, and their daily logs grow to hundreds of thousands of rows in two months: pandas, which keeps everything in memory and recalculates the report from raw CSV files, can no longer cope alone.
 
 - [DuckDB and the data lake](intro_duckdb.md) — an overview of Chapter 5: where to put data when CSV is no longer enough: Parquet, SQL over files, bronze / silver / gold layers. For classic databases (PostgreSQL), `pd.read_sql` connects both worlds.
 - Reference guides: [data analysis — patterns and thinking](reference/data_analytics.md), [Dash architecture](reference/dash_architecture.md).

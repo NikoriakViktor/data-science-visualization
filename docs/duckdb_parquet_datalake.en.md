@@ -1,4 +1,6 @@
-# DuckDB, Apache Parquet and Data Lake architecture
+# Parquet File Format, DuckDB and Data Lake Architecture
+
+**In short.** Parquet is a file format that keeps data by columns, not by rows, and remembers their types. The file is divided into row groups with a minimum and a maximum for each, so DuckDB skips the groups it does not need and reads only the necessary columns. Data lakes are built on such files.
 
 What we already have: in [Chapter 5](05_duckdb_data_lake.ipynb) Anna built a data lake for the logs of "Smachno" and "Taxi", and the [chapter overview](intro_duckdb.md) collected that road on one page. This page is a reference: there is no story, but it goes deeper into how DuckDB runs a query inside, how a Parquet file is built, how to build lake directories and where the limits of DuckDB are. Read it from start to finish, or come back to a section when you need it.
 
@@ -1482,4 +1484,4 @@ mindmap
 
 ## What's next
 
-The data sits in the lake, and reports are calculated in seconds. One last thing is left: to give Marta Petrivna not a table but **one screen** where she picks a product herself and sees the answer. Next comes [Dashboards: Streamlit and Dash](dashboards/index.md): two dashboards on the data of the book step by step, from an empty folder to tests and deployment.
+The data sits in the lake, and reports are calculated in seconds. One last thing is left: to give Marta Petrivna not a table but **one screen** where she picks a product herself and sees the answer. Next comes [Streamlit vs Dash: Which Is Better for a Python Dashboard](dashboards/index.md): two dashboards on the data of the book step by step, from an empty folder to tests and deployment.

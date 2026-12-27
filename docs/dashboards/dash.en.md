@@ -1,4 +1,6 @@
-# Dash and Plotly: a dashboard for Marta Petrivna step by step
+# Plotly Dash Tutorial: a Python Dashboard in 12 Steps
+
+**In short.** A Dash dashboard has two parts: `app.layout` describes what is on the page, and functions with `@app.callback` change it after the user's actions. A Plotly chart goes into `dcc.Graph`. Here are 12 steps from the first application to several pages, tests and deployment.
 
 In the notebooks Anna has already found the answers: how food prices grew, where the break of 2022 is, how closely prices follow the exchange rate. On this page we turn these answers into a **web app**: from an empty folder to a dashboard with filters, KPIs, tabs, two pages, tests and deployment. The data is the same: WFP prices and the FAO exchange rate from the `data/` folder.
 

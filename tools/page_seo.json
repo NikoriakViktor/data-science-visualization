@@ -1,71 +1,71 @@
 {
   "": {
-    "title": "Data Science на Python українською — Pandas, DuckDB, Matplotlib, Streamlit і Dash",
-    "description": "Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab."
+    "title": "Data Science на Python українською: безкоштовна книга",
+    "description": "Безкоштовна книга з Data Science українською: Pandas, Matplotlib, Seaborn, Plotly, DuckDB, дашборди Streamlit і Dash, 172 задачі з перевіркою."
   },
   "01_pandas_foundation/": {
-    "title": "Pandas українською: Series, DataFrame, CSV і groupby — Viktor Nikoriak",
-    "description": "Основи Pandas на відкритих даних України: Series і DataFrame, читання CSV, фільтри, типи даних, групування, дати, merge і concat у Jupyter."
+    "title": "Pandas Python: що це і як почати аналіз даних",
+    "description": "Pandas для початківців на реальних цінах України: Series і DataFrame, read_csv, типи даних, фільтри loc і query, groupby, дати, merge і concat."
   },
   "02_matplotlib/": {
-    "title": "Matplotlib на Python: графіки, Figure, Axes і subplots — Viktor Nikoriak",
-    "description": "Навчись створювати лінійні та стовпчасті графіки, гістограми і композиції subplots у Matplotlib на реальних українських даних."
+    "title": "Matplotlib Python: графіки, гістограми і subplots",
+    "description": "Як будувати графіки в Python з Matplotlib: лінійний, стовпчастий, гістограма, Figure і Axes, subplots, GridSpec, кольори й підписи на реальних цінах."
   },
   "03_seaborn_plotly/": {
-    "title": "Seaborn і Plotly українською: кореляції та графіки — Viktor Nikoriak",
-    "description": "Досліджуй розподіли даних, heatmap і pairplot у Seaborn та створюй інтерактивні графіки Plotly. Приклади на цінах і курсах валют."
+    "title": "Seaborn і Plotly у Python: heatmap, pairplot і кореляція",
+    "description": "Seaborn чи Plotly: що обрати. Boxplot, heatmap кореляцій, pairplot та інтерактивні графіки Plotly, і чому висока кореляція ще нічого не доводить."
   },
   "04_real_datasets/": {
-    "title": "Аналіз реальних датасетів у Pandas: очищення і трансформації — Viktor Nikoriak",
-    "description": "Робота з брудними CSV, зарплатами, портами й часовими рядами України: типи, пропуски, groupby, merge, pivot, melt і великі файли."
+    "title": "Очищення даних у Pandas: брудні CSV, merge і pivot",
+    "description": "Як очистити дані в Pandas: кодування cp1251, роздільники, пропуски, melt, groupby, пастки merge, pivot, часові пояси й великий CSV на даних України."
   },
   "05_duckdb_data_lake/": {
-    "title": "DuckDB українською: SQL, Parquet і Data Lake — Viktor Nikoriak",
-    "description": "Практичний ноутбук DuckDB: SQL над DataFrame і Parquet, віконні функції, формати файлів, шари bronze, silver і gold та аналітичні вітрини."
+    "title": "DuckDB Python: SQL, Parquet і озеро даних на прикладах",
+    "description": "Що таке DuckDB і як почати: SQL до файлів і DataFrame, віконні функції, CSV чи Parquet, озеро даних bronze, silver, gold і зіркова схема."
   },
   "intro_pandas/": {
-    "title": "Аналіз даних з Pandas: від ноутбука до Dash — Viktor Nikoriak",
-    "description": "Маршрут аналізу відкритих даних України: Pandas, Matplotlib, Seaborn, Plotly, сторітелінг і побудова застосунку Dash. Патерни та приклади."
+    "title": "Аналіз даних на Python: приклад від CSV до дашборду",
+    "description": "Приклад аналізу даних на Python цілком: таблиця в Pandas, графіки, історія з даних і Dash-застосунок на реальних цінах, зарплатах і курсі гривні."
   },
   "intro_duckdb/": {
-    "title": "DuckDB і Data Lake: OLAP, Parquet, SQL та патерни — Viktor Nikoriak",
-    "description": "Огляд архітектури аналітики з DuckDB: OLTP проти OLAP, віконні функції, Pandas, формати даних, зберігання історії та вітрини."
+    "title": "OLTP і OLAP, data lake і warehouse: різниця з прикладами",
+    "description": "Чим OLTP відрізняється від OLAP, а data lake від data warehouse і lakehouse: порівняльні таблиці, приклади на DuckDB, Parquet, bronze, silver, gold."
   },
   "duckdb_parquet_datalake/": {
-    "title": "DuckDB, Apache Parquet і архітектура Data Lake — Viktor Nikoriak",
-    "description": "Довідник зі зберігання даних: колонковий Parquet, DuckDB, розбиття файлів, bronze, silver, gold, аналітичні вітрини та архітектурні компроміси."
+    "title": "Що таке Parquet: формат файлу, DuckDB і Data Lake",
+    "description": "Як влаштований файл Parquet: row groups, стовпці, footer і стиснення, як DuckDB читає лише потрібне, розбиття на папки та архітектура Data Lake."
   },
   "dashboards/": {
-    "title": "Streamlit чи Dash: порівняння Python-дашбордів — Viktor Nikoriak",
-    "description": "Порівняй Streamlit і Dash: перезапуск скрипту, callbacks, стан, кешування, інтерфейс і деплой. Обери маршрут до свого першого дашборда."
+    "title": "Streamlit чи Dash: різниця і що обрати для дашборду",
+    "description": "Streamlit чи Dash для дашборду на Python: перезапуск скрипту проти callbacks, стан, контроль над інтерфейсом, хостинг і схема вибору з двома прикладами."
   },
   "dashboards/streamlit/": {
-    "title": "Streamlit на Python українською: дашборд з нуля — Viktor Nikoriak",
-    "description": "Покроково створи дашборд Streamlit: фільтри, KPI, Plotly, st.cache_data, session_state, сторінки, тести AppTest і деплой на реальних даних."
+    "title": "Streamlit Python: дашборд з нуля за 13 кроків",
+    "description": "Як зробити дашборд на Streamlit: фільтри, KPI, графіки Plotly, st.cache_data, session_state, кілька сторінок, тести AppTest і деплой у хмару."
   },
   "dashboards/dash/": {
-    "title": "Dash і Plotly українською: дашборд з нуля — Viktor Nikoriak",
-    "description": "Створи вебзастосунок Dash: layout, інтерактивні графіки Plotly, callbacks, Input і Output, вкладки, стан, тестування й деплой."
+    "title": "Dash Python: дашборд на Plotly з нуля за 12 кроків",
+    "description": "Як зробити дашборд на Dash і Plotly: layout, dcc.Graph, callbacks, State, KPI, вкладки, dcc.Store, кілька сторінок, тести і деплой з gunicorn."
   },
   "reference/streamlit/": {
-    "title": "Довідник Streamlit: віджети, стан, кеш і архітектура — Viktor Nikoriak",
-    "description": "Практичний довідник Streamlit українською: rerun, віджети, макет, session_state, cache_data, форми, сторінки, тести і розгортання."
+    "title": "Streamlit: що це і як працює, віджети, стан і кеш",
+    "description": "Довідник Streamlit українською зі шпаргалкою: перезапуск скрипту, віджети, макет, st.session_state, st.cache_data, форми, сторінки, тести й деплой."
   },
   "reference/dash_zero_to_hero/": {
-    "title": "Dash від нуля: дашборд Bistro Analytics за 10 кроків — Viktor Nikoriak",
-    "description": "Побудуй дашборд на Dash і Plotly крок за кроком: callbacks, клік по графіку, dcc.Store, свій CSV, тести без браузера й Docker."
+    "title": "Приклад Dash: дашборд із кліком по графіку за 10 кроків",
+    "description": "Приклад дашборду на Dash і Plotly з кодом: клік по графіку відкриває деталі, кілька callbacks, dcc.Store, завантаження CSV, тести без браузера, Docker."
   },
   "reference/streamlit_zero_to_hero/": {
-    "title": "Streamlit від нуля: Bistro Analytics крок за кроком — Viktor Nikoriak",
-    "description": "Побудуй ресторанний дашборд Bistro Analytics із Python-функцій: KPI, фільтри, вкладки, кеш, стан, форми й багатосторінковий інтерфейс."
+    "title": "Проєкт на Streamlit: дашборд ресторану за 12 кроків",
+    "description": "Проєкт на Streamlit з кодом кожного кроку: виручка кафе, фільтри, графіки, session_state, кеш, завантаження свого файлу, сторінки, тести і Docker."
   },
   "reference/dash_architecture/": {
-    "title": "Архітектура Dash: Layout, Callbacks і Data Flow — Viktor Nikoriak",
-    "description": "Довідник Dash українською: дерево компонентів, Input, Output, State, callbacks, модульність, потік даних, dcc.Store і оптимізація."
+    "title": "Архітектура Dash: layout, callbacks і структура проєкту",
+    "description": "Як працює Dash: дерево компонентів, Input, Output і State, граф залежностей, папки проєкту, dcc.Store замість глобальних змінних і типові помилки."
   },
   "reference/data_analytics/": {
-    "title": "Основи Data Analytics: патерни аналізу та мислення — Viktor Nikoriak",
-    "description": "Довідник аналітика: від постановки питання й вибору метрики до групування, порівняння, розподілів, зв’язків і пояснення результатів."
+    "title": "Аналітика даних: що це, 4 види і приклади в Pandas",
+    "description": "Чотири види аналітики даних з прикладами в Pandas: описова, діагностична, прогностична і приписова, патерни аналізу, сигнал і шум, типові помилки."
   },
   "practice/": {
     "title": "Практика Data Science на Python: ноутбуки і задачі — Viktor Nikoriak",

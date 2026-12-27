@@ -1,7 +1,9 @@
 !!! info "Reference for the part “Data analysis with pandas”"
     The theory behind the part with notebooks and a Dash app on real data is [Data analysis with pandas](../intro_pandas.md). Run the “on real data” examples from the root of the book repository: the files are in `data/`.
 
-# 🧠 Data Analytics Basics: Patterns, Thinking and Structure
+# Data Analytics Basics: 4 Types with Examples in pandas
+
+**In short.** Data analytics turns numbers into decisions. It has four types: descriptive says what happened, diagnostic says why, predictive says what may happen, prescriptive says what to do. Always start with a person's question, not with the table.
 
 ---
 

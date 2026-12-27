@@ -40,6 +40,31 @@ def title(p: Path) -> str:
     t = re.sub(r"^[^\wА-Яа-яІіЇїЄєҐґ(]+", "", t).strip()   # leading emoji
     return t.replace('"', "'")
 
+# Menu labels (Ukrainian, English) of pages whose title is a search query. The text of the book says «розділ 1»,
+# so the menu keeps the chapter numbers. A page without a label is named by its heading.
+MENU = {
+ "01_pandas_foundation": ("Розділ 1. Pandas", "Chapter 1. pandas"),
+ "02_matplotlib": ("Розділ 2. Matplotlib", "Chapter 2. Matplotlib"),
+ "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
+ "04_real_datasets": ("Розділ 4. Очищення реальних даних", "Chapter 4. Cleaning Real Data"),
+ "intro_pandas": ("Аналіз даних з pandas: огляд розділів 1–4", "Data Analysis with pandas: Chapters 1–4 in One Page"),
+ "05_duckdb_data_lake": ("Розділ 5. DuckDB і data lake", "Chapter 5. DuckDB and the Data Lake"),
+ "intro_duckdb": ("OLTP, OLAP і data lake: огляд розділу 5", "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"),
+ "duckdb_parquet_datalake": ("Довідник Parquet і Data Lake", "Parquet and Data Lake Reference"),
+ "dashboards/streamlit": ("Streamlit: дашборд за 13 кроків", "Streamlit: a Dashboard in 13 Steps"),
+ "dashboards/dash": ("Dash і Plotly: дашборд за 12 кроків", "Dash and Plotly: a Dashboard in 12 Steps"),
+ "reference/dash_architecture": ("Архітектура Dash", "Dash Architecture"),
+ "reference/data_analytics": ("Основи аналітики даних", "Data Analytics Basics"),
+ "reference/streamlit": ("Довідник Streamlit", "Streamlit Reference"),
+ "reference/streamlit_zero_to_hero": ("Streamlit від нуля: дашборд ресторану", "Streamlit from Zero: a Restaurant Dashboard"),
+ "reference/dash_zero_to_hero": ("Dash від нуля: клік по графіку", "Dash from Zero: Clickable Charts"),
+}
+
+def label(p: Path) -> str:
+    key = p.relative_to(docs).as_posix().rsplit(".", 1)[0]
+    names = MENU.get(key.removesuffix(".en"))
+    return names[key.endswith(".en")] if names else title(p)
+
 def entries(folder: Path, indent: int):
     out = []; pad = " " * indent
     idx = folder / "index.md"
@@ -47,6 +72,8 @@ def entries(folder: Path, indent: int):
     ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
                           "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"],
              "dashboards": ["streamlit.md", "dash.md"],
+             # «Dash від нуля» builds on the Streamlit version, so it goes after it
+             "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
              "docs": ["01_pandas_foundation.ipynb", "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
                       "intro_pandas.md", "05_duckdb_data_lake.ipynb", "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
@@ -55,8 +82,8 @@ def entries(folder: Path, indent: int):
     for p in sorted(folder.iterdir(), key=key):
         if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md" and ".en." not in p.name:
             en = p.with_name(f"{p.stem}.en{p.suffix}")
-            if en.exists(): LABELS[title(p)] = title(en)
-            out.append(f'{pad}- "{title(p)}": {p.relative_to(docs).as_posix()}')
+            if en.exists(): LABELS[label(p)] = label(en)
+            out.append(f'{pad}- "{label(p)}": {p.relative_to(docs).as_posix()}')
     for p in sorted(folder.iterdir()):
         if p.is_dir() and any(q.suffix in (".md", ".ipynb") for q in p.rglob("*")) and p.name not in ("img", "stylesheets", "javascripts", "classes"):
             out.append(f'{pad}- "{SUB.get(p.name, p.name)}":'); out += entries(p, indent + 2)

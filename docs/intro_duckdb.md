@@ -1,4 +1,6 @@
-# DuckDB і data lake: патерни зберігання та аналізу даних
+# OLTP і OLAP, data lake і warehouse: різниця з прикладами
+
+**Коротко.** OLTP – це багато дрібних змін, наприклад нові замовлення в PostgreSQL. OLAP – це мало запитів, але кожен проходить усю таблицю, як звіт у DuckDB. Data warehouse зберігає очищені таблиці з суворою схемою, а data lake приймає будь-які файли, і схему застосовує той, хто їх читає.
 
 [Розділ 5](05_duckdb_data_lake.ipynb) позаду: журнали «Смачно» і «Таксі», SQL у DuckDB, озеро bronze → silver → gold і звіт для Марти Петрівни з gold-вітрини. Ця сторінка — той самий шлях одним оглядом, з боку партнера фонду, служби «Смачно»: порівняльні таблиці, підсумок і самоперевірка, щоб закріпити розділ. Нового коду тут немає — усі приклади й результати з ноутбука розділу 5.
 
@@ -2223,7 +2225,7 @@ print(wh.sql("SELECT count(*) AS silver_rows FROM fact_orders"))
 
 ### Що далі
 
-Далі — [DuckDB, Apache Parquet та архітектура Data Lake](duckdb_parquet_datalake.md): довідковий розділ про DuckDB, Parquet і озеро даних — як DuckDB виконує запит усередині, як улаштований файл Parquet, lakehouse і масштаб від гігабайтів до петабайтів. Після нього — [«Дашборди: Streamlit і Dash»](dashboards/index.md).
+Далі — [Що таке Parquet: формат файлу, DuckDB і Data Lake](duckdb_parquet_datalake.md): довідковий розділ про DuckDB, Parquet і озеро даних — як DuckDB виконує запит усередині, як улаштований файл Parquet, lakehouse і масштаб від гігабайтів до петабайтів. Після нього — [«Streamlit чи Dash: різниця і що обрати для дашборду»](dashboards/index.md).
 
 - Ноутбук: [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb) — 50 прикладів, три задачі з перевірками, пакет конвеєра з тестами.
 - [Аналіз даних з pandas](intro_pandas.md) — графіки й Dash-застосунок, які можна будувати прямо з gold-вітрин (`pd.read_parquet` або `duckdb.sql(...).df()`).

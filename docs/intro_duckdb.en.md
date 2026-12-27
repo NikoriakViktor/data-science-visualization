@@ -1,4 +1,6 @@
-# DuckDB and the data lake: patterns for storing and analyzing data
+# OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB
+
+**In short.** OLTP is many small changes, for example new orders in PostgreSQL. OLAP is few queries, but each one goes through the whole table, like a report in DuckDB. A data warehouse keeps clean tables with a strict schema, while a data lake accepts any files, and whoever reads them applies the schema.
 
 [Chapter 5](05_duckdb_data_lake.ipynb) is behind you: the logs of "Smachno" and "Taxi", SQL in DuckDB, a bronze → silver → gold lake and a report for Marta Petrivna from a gold data mart. This page shows the same road in one overview, from the side of the fund's partner, the "Smachno" delivery service. It has comparison tables, a summary and a self-check to help the chapter stick. There is no new code here: all examples and results come from the notebook of Chapter 5.
 
@@ -2223,7 +2225,7 @@ The query ran without a single error. What is wrong with it?
 
 ### What's next
 
-Next comes [DuckDB, Apache Parquet and Data Lake architecture](duckdb_parquet_datalake.md), a reference chapter about DuckDB, Parquet and the data lake: how DuckDB runs a query inside, how a Parquet file is built, the lakehouse and scale from gigabytes to petabytes. After it comes [Dashboards: Streamlit and Dash](dashboards/index.md).
+Next comes [Parquet File Format, DuckDB and Data Lake Architecture](duckdb_parquet_datalake.md), a reference chapter about DuckDB, Parquet and the data lake: how DuckDB runs a query inside, how a Parquet file is built, the lakehouse and scale from gigabytes to petabytes. After it comes [Streamlit vs Dash: Which Is Better for a Python Dashboard](dashboards/index.md).
 
 - Notebook: [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb): 50 examples, three tasks with checks, a pipeline package with tests.
 - [Data analysis with pandas](intro_pandas.md): charts and a Dash app that you can build straight from the gold data marts (`pd.read_parquet` or `duckdb.sql(...).df()`).

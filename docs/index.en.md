@@ -1,10 +1,10 @@
-# Data Science and Visualization
+# Data Science with Python: a Free Book on pandas and Charts
+
+**In short.** This is a free book on data analysis in Python: pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, dashboards in Streamlit and Dash. Everything is shown on real open data about Ukraine. If you already know the basics of Python, start with chapter 1.
 
 ![Data analysis with Dash and pandas: charts, a table and a dashboard](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
-**Data science in Python: pandas, DuckDB, Matplotlib, Streamlit and Dash**
-
-**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 26 December 2026
+**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 27 December 2026
 
 An open book about data analysis and visualization in Python: the way from a table in pandas, through charts in Matplotlib, Seaborn and Plotly and SQL in DuckDB, to your own interactive dashboards in Streamlit and Dash.
 All of it on real open datasets about Ukraine: food prices, salaries, exchange rates, ports, climate.
@@ -50,7 +50,7 @@ the code of the dashboards in [`projects/`](https://github.com/NikoriakViktor/da
 
 ## Where to start
 
-Next: [Chapter 1. Pandas: the foundation of data analysis](01_pandas_foundation.ipynb). It is Monday, Anna has just come to the fund, and Marta Petrivna asks whether bread has become more expensive.
+Next: [Chapter 1. pandas](01_pandas_foundation.ipynb). It is Monday, Anna has just come to the fund, and Marta Petrivna asks whether bread has become more expensive.
 
 ## Found a mistake?
 

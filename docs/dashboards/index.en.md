@@ -1,4 +1,6 @@
-# Dashboards: Streamlit and Dash
+# Streamlit vs Dash: Which Is Better for a Python Dashboard
+
+**In short.** Choose Streamlit if this is your first dashboard or it must be shown quickly: it is written as an ordinary script. Choose Dash if there are many filters, they depend on each other or the calculations are heavy. Streamlit reruns the whole script on every action, and Dash calls only the function it needs.
 
 What you already have: in five chapters Anna found answers in pandas and charts, and in chapter 5 she put the data into a lake with gold data marts. The finished dashboard of the book is described in the section [“Dash application”](../intro_pandas.md#architecture). Now you will learn how to build such a screen yourself.
 
@@ -97,4 +99,4 @@ Reference pages to go deeper: [Streamlit: all functions](../reference/streamlit.
 
 ## Next
 
-Start with [Streamlit: a dashboard for Marta Petrivna step by step](streamlit.md). You get a first working screen at the very first step. You will also need the model “the script runs again from top to bottom” later, to see what Dash changes.
+Start with [Streamlit Dashboard Tutorial: a Python App in 13 Steps](streamlit.md). You get a first working screen at the very first step. You will also need the model “the script runs again from top to bottom” later, to see what Dash changes.

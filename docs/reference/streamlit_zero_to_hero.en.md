@@ -1,4 +1,6 @@
-# Streamlit from zero: we build Bistro Analytics step by step
+# Streamlit Project with Source Code: Restaurant Dashboard
+
+**In short.** In this project the functions for cafe receipts become a web page: you choose days and shifts and see the revenue at once. Each of the 12 steps is a separate working file that you can run and compare with the previous one. At the end the dashboard accepts your own file, has tests and runs in Docker.
 
 !!! note "📖 The story · a dashboard for the “Smachno” cafe"
     Anna already works at the fund, and Marta Petrivna opens her bread dashboard every morning. In the evening Anna drops into the “Smachno” cafe, where she once wrote her first program, and shows it to Iryna, the owner. Iryna scrolls the page on her phone and asks: “Can I have that too? The till prints a report, but I want to pick a Saturday myself and see how much we earned.”
