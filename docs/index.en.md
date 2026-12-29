@@ -19,12 +19,12 @@ After every chapter there is [**Practice**](practice/index.md): 31 short noteboo
 
 ## The story that runs through the book
 
-The book is not a set of examples, it is a story. You may have met **Anna** in the book [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/):
-she learned to program at the till of the cafe "Smachno" and brought her project from the first line to a delivery dispatch office.
-Now she goes to work in the charity fund "Bread Basket", and there she starts to learn pandas and data analysis. The fund
-delivers food parcels all over Ukraine. The head of the fund, **Marta Petrivna**, decides every day where the truck goes, and
-she asks not "what is in the table" but "where do we go, and why". The volunteer **Taras** sends prices from the markets, with gaps, zeros and
-duplicates. Every chapter starts with a new question for Anna and ends with the answer to it.
+In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym taught Anna to program at the Smachno café. **Anna** now works as a data analyst at the Bread Basket charity. **Maksym** is serving on the front line. They used to spend an entire evening arguing over one line of code. Some days all they have together is a handful of words on a screen.
+
+**Solomiia**, a young volunteer who takes calls from local communities, wants to understand how those conversations turn into delivery decisions. Anna helps her work out what one row represents, which prices they can compare and what a chart leaves out.
+
+**Marta Petrivna** runs the charity and decides where to send food parcels. **Taras** collects prices at markets. Sometimes the only way to answer Marta Petrivna’s question is to call the people who collected the figures.
+
 Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
 (chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
 
@@ -50,7 +50,7 @@ the code of the dashboards in [`projects/`](https://github.com/NikoriakViktor/da
 
 ## Where to start
 
-Next: [Chapter 1. pandas](01_pandas_foundation.ipynb). It is Monday, Anna has just come to the fund, and Marta Petrivna asks whether bread has become more expensive.
+Next: [Chapter 1. pandas](01_pandas_foundation.ipynb). It is Monday, Solomiia pulls up a chair beside Anna, and Marta Petrivna asks whether bread has become more expensive.
 
 ## Found a mistake?
 
