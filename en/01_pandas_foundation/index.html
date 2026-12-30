@@ -6446,12 +6446,15 @@ Name: Buckwheat, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="the-country-average-after-2017">The country average after 2017<a class="anchor-link headerlink" href="#the-country-average-after-2017">¶</a></h3>
-<p>During the first look we saw that the official average for Ukraine (National Average) ends in 2017. Anna asks herself: "If after that WFP gives only market prices, can I build the average from them myself?"</p>
-<p>Now she can. She calculates a <strong>simple mean over all markets</strong> for each date, product and unit where there is no official one. This is the same <em>Split-Apply-Combine</em>: <code>groupby</code> splits the rows into groups, <code>mean</code> calculates the average in each. Here <code>isin</code> asks whether the date is among the dates with an official average, and <code>assign</code> adds a name, so that the calculated rows are not confused with the official ones. There are two new words:</p>
-<ul>
-<li><code>~</code> before a condition means "not";</li>
-<li><code>pd.concat</code> puts one table under another. The section "In hryvnias or in dollars: merge and concat" says more about it.</li>
-</ul>
+<p>“I’ve lost Ukraine. It disappears after 2017.”</p>
+<p>Anna pulled the laptop closer.</p>
+<p>“What about Lviv?”</p>
+<p>“Still there. So is Chernivtsi. It’s the <code>National Average</code> row that’s gone. But we just worked out the average across markets. I’ll give it the same name.”</p>
+<p>“How will you know which ones are yours tomorrow?”</p>
+<p>Solomiia moved the cursor to the end of the name and typed “(calculated)”.</p>
+<p>“I’d still like to ask them how they worked out theirs.”</p>
+<p>The official average in the WFP file ends in 2017. Solomiia takes dates with no official rows at all. For each date, <code>groupby</code> gathers prices with the same category, commodity, unit and currency. <code>mean</code> finds the average in each group and <code>assign</code> adds the label.</p>
+<p><code>isin</code> checks whether a date appears among the dates with an official average. The <code>~</code> flips the answer. <code>pd.concat</code> stacks the calculated rows below the original ones. We’ll come back to it in “In hryvnias or in dollars: merge and concat”.</p>
 </div>
 </div>
 </div>
@@ -6762,7 +6765,13 @@ dtype: int64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="resample-groupby-for-time">resample: groupby for time<a class="anchor-link headerlink" href="#resample-groupby-for-time">¶</a></h3>
-<p>Anna asks herself: "I took the years with <code>.dt.year</code>. But how do I group by quarter if there is no quarter column?" The method <code>.resample()</code> is a <code>groupby</code> for time series: it groups data by time intervals (week, month, quarter, year). For this, the date must be the index. Anna takes the calculated average price of a kilogram of rye bread across Ukraine and moves to quarters:</p>
+<p>“I’ve got this one,” Solomiia said. “Group by <code>quarter</code>, take the mean. Done.”</p>
+<p>“How many rows will you get for ten full years?”</p>
+<p>“Forty. Four for each… Hang on. All I’ve got in that column is one, two, three and four.”</p>
+<p>“Where will January 2022 and January 2023 end up?”</p>
+<p>“In the same pile. So much for forty. I need the year too.”</p>
+<p>She could group by two columns, <code>year</code> and <code>quarter</code>. But Solomiia was still curious about those months the chart had drawn a line straight through.</p>
+<p>She takes the average prices for a kilogram of rye bread and makes the date the index with <code>set_index("date")</code>. The method <code>resample("QE")</code> divides time into calendar quarters and labels each one with its last day. Then <code>mean()</code> averages the available prices. What will appear in the table if there isn’t a single price in all three months?</p>
 </div>
 </div>
 </div>
