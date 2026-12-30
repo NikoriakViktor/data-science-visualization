@@ -1,0 +1,19 @@
+.market-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(270px, 29%); gap:16px; }
+.market-grid .leaflet-container { border-radius:12px; background:#e4ebef; }
+.market-list { max-height:clamp(340px,56vh,600px); overflow:auto; }
+.market-list table { border-collapse:collapse; width:100%; background:white; }
+.market-list :is(th,td) { padding:9px; border-bottom:1px solid var(--line); text-align:left; }
+.market-list th { position:sticky; top:0; background:#203846; color:white; }
+.market-list :is(td,th):last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.market-key { display:flex; gap:8px 18px; margin:14px 0; font-size:14px; flex-wrap:wrap; }
+.market-key i { display:inline-block; border-radius:50%; width:11px; height:11px; margin-right:6px; }
+#map-summary { font-weight:600; }
+#map-date { min-width:210px; }
+.nav { display:flex; flex-wrap:wrap; gap:10px; }
+@media(max-width:760px) {
+  .market-grid { grid-template-columns:minmax(0,1fr); }
+  .page { padding:12px; }
+  .nav a { margin:0; font-size:14px; }
+  #map-title { font-size:19px; }
+}
+.controls a { color:#006b68; padding-bottom:6px; }
