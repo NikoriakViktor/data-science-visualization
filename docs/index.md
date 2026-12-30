@@ -53,6 +53,7 @@
 | **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
 | **Перед правлінням** | [Етика даних](06_ethics.ipynb) · [Презентація результатів](07_briefing.ipynb) | [Один звіт для трьох аудиторій](reference/board_brief.md) |
+| **Дипломний проєкт** | [Кому зателефонувати до дев’ятої?](08_capstone.ipynb) · [Захист Соломії](08a_defence.ipynb) | [Оцінювання зі 100 балів](reference/capstone.md) |
 
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 
