@@ -125,6 +125,8 @@ plugins:
             "Парадокс Сімпсона": "Simpson’s Paradox"
             "A/B-тестування": "A/B Testing"
             "Розмір вибірки й потужність": "Sample Size and Power"
+            "Бутстреп": "Bootstrap"
+            "Вибір статистичного тесту": "Choosing a Statistical Test"
             "Розділ 2. Matplotlib": "Chapter 2. Matplotlib"
             "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
@@ -167,6 +169,7 @@ plugins:
             "Зіркова схема і gold-вітрини": "Star schema and gold data marts"
             "Архітектура Dash": "Dash Architecture"
             "Основи аналітики даних": "Data Analytics Basics"
+            "Пам’ятка зі статистичних тестів": "Statistical Test Guide"
             "Довідник Streamlit": "Streamlit Reference"
             "Streamlit від нуля: дашборд ресторану": "Streamlit from Zero: a Restaurant Dashboard"
             "Dash від нуля: клік по графіку": "Dash from Zero: Clickable Charts"
@@ -202,6 +205,8 @@ nav:
   - "Парадокс Сімпсона": 01j_simpson.ipynb
   - "A/B-тестування": 01k_ab_test.ipynb
   - "Розмір вибірки й потужність": 01l_power.ipynb
+  - "Бутстреп": 01m_bootstrap.ipynb
+  - "Вибір статистичного тесту": 01n_tests.ipynb
   - "Розділ 2. Matplotlib": 02_matplotlib.ipynb
   - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
   - "Розділ 4. Очищення реальних даних": 04_real_datasets.ipynb
@@ -259,6 +264,7 @@ nav:
   - "Довідник":
     - "Архітектура Dash": reference/dash_architecture.md
     - "Основи аналітики даних": reference/data_analytics.md
+    - "Пам’ятка зі статистичних тестів": reference/statistical_tests.md
     - "Довідник Streamlit": reference/streamlit.md
     - "Streamlit від нуля: дашборд ресторану": reference/streamlit_zero_to_hero.md
     - "Dash від нуля: клік по графіку": reference/dash_zero_to_hero.md
