@@ -1921,3 +1921,7 @@ Anna held the phone closer to the kettle and pressed record.
 - Deployment: [gunicorn](https://gunicorn.org/), [Render: Deploy a Python web app](https://render.com/docs/deploy-flask)
 - Storytelling: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019)
 - Data: [HDX: Ukraine Food Prices (WFP)](https://data.humdata.org/dataset/wfp-food-prices-for-ukraine), [HDX: Ukraine](https://data.humdata.org/group/ukr); a description of the files is in [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md)
+
+## Next
+
+[Data ethics. But I removed the names](../06_ethics.ipynb). Anna prepares a slide for the board. Taras recognises a household without seeing a single name.

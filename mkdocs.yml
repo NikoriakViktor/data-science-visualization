@@ -106,6 +106,9 @@ plugins:
           nav_translations:
             "Про книгу": "About the book"
             "Довідник": "Reference"
+            "Розділ 6. Етика даних": "Chapter 6. Data Ethics"
+            "Розділ 7. Презентація результатів": "Chapter 7. Presenting Findings"
+            "Пам’ятка для наради": "Meeting Checklist"
             "Практика": "Practice"
             "Дашборди: Streamlit і Dash": "Dashboards: Streamlit and Dash"
             "pandas: основи": "pandas basics"
@@ -225,6 +228,8 @@ nav:
     - dashboards/index.md
     - "Streamlit: дашборд за 13 кроків": dashboards/streamlit.md
     - "Dash і Plotly: дашборд за 12 кроків": dashboards/dash.md
+  - "Розділ 6. Етика даних": 06_ethics.ipynb
+  - "Розділ 7. Презентація результатів": 07_briefing.ipynb
   - "Практика":
     - practice/index.md
     - "pandas: основи":
@@ -273,6 +278,7 @@ nav:
     - "Основи аналітики даних": reference/data_analytics.md
     - "Пам’ятка зі статистичних тестів": reference/statistical_tests.md
     - "Пам’ятка диспетчера": reference/dispatch.md
+    - "Пам’ятка для наради": reference/board_brief.md
     - "Довідник Streamlit": reference/streamlit.md
     - "Streamlit від нуля: дашборд ресторану": reference/streamlit_zero_to_hero.md
     - "Dash від нуля: клік по графіку": reference/dash_zero_to_hero.md
