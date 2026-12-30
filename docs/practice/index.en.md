@@ -2,7 +2,7 @@
 
 **In short.** Here are 173 data analysis exercises in 31 short notebooks. You write the answer in a cell, run the check under it, and it says what is wrong. The solution is hidden next to it. If you start from zero, take the pandas exercises: all the others rely on them.
 
-You went through the theory with Anna in five chapters, and through dashboards in the “Dashboards” part. Here you find short notebooks for each chapter: a minimum of text, a maximum of code. Each one has a quick reminder, one example on the same data as in the chapter, and 5–6 tasks.
+The five practice sections cover pandas, Matplotlib, Seaborn and Plotly, real datasets and DuckDB. Each notebook includes a worked example and exercises. Bring the skills together in the [capstone](../08_capstone.ipynb) and see how Anna and Solomiia’s story ends in the [epilogue](../epilogue.md).
 
 How a task works:
 
