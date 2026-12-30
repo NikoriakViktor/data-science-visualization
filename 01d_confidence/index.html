@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
+        <meta name="description" content="📖 Статистика · 4 · Відкрити цей розділ у книзі · Зміст книги У бланку для правління залишилося вільне місце розміром із поштову марку. Над ним дрібно…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -22,7 +22,7 @@
         <link rel="prev" href="../01c_probability/">
       
       
-        <link rel="next" href="../02_matplotlib/">
+        <link rel="next" href="../01e_clt/">
       
       
         
@@ -84,7 +84,7 @@
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Довірчий інтервал. Що Анна готова підписати">
-<meta property="og:description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
+<meta property="og:description" content="📖 Статистика · 4 · Відкрити цей розділ у книзі · Зміст книги У бланку для правління залишилося вільне місце розміром із поштову марку. Над ним дрібно…">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/01d_confidence/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -93,10 +93,10 @@
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Довірчий інтервал. Що Анна готова підписати">
-<meta name="twitter:description" content="Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.">
+<meta name="twitter:description" content="📖 Статистика · 4 · Відкрити цей розділ у книзі · Зміст книги У бланку для правління залишилося вільне місце розміром із поштову марку. Над ним дрібно…">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/01d_confidence/#chapter", "headline": "Довірчий інтервал. Що Анна готова підписати", "name": "Довірчий інтервал. Що Анна готова підписати", "description": "Безкоштовна книга українською: аналіз даних з Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди Streamlit і Dash, практика в Colab.", "url": "https://nikoriak.dev/data-science-visualization/01d_confidence/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/01d_confidence/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Довірчий інтервал. Що Анна готова підписати", "item": "https://nikoriak.dev/data-science-visualization/01d_confidence/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/01d_confidence/#chapter", "headline": "Довірчий інтервал. Що Анна готова підписати", "name": "Довірчий інтервал. Що Анна готова підписати", "description": "📖 Статистика · 4 · Відкрити цей розділ у книзі · Зміст книги У бланку для правління залишилося вільне місце розміром із поштову марку. Над ним дрібно…", "url": "https://nikoriak.dev/data-science-visualization/01d_confidence/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/01d_confidence/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Довірчий інтервал. Що Анна готова підписати", "item": "https://nikoriak.dev/data-science-visualization/01d_confidence/"}]}]}</script>
 </head>
   
   
@@ -360,6 +360,38 @@
         
   
   Довірчі інтервали
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01e_clt/" class="md-tabs__link">
+        
+  
+  Центральна гранична теорема
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01f_p_value/" class="md-tabs__link">
+        
+  
+  p-value
 
       </a>
     </li>
@@ -904,6 +936,58 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01e_clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Центральна гранична теорема
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01f_p_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  p-value
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2199,9 +2283,7 @@ min = 98.18%
 А ти досі думаєш, що тільки я тебе тоді вчив?</p>
 </blockquote>
 <p>Анна глянула на дві колонки на столі. Зліва Соломія вже дописала «Передзвонити мамі Олі». Сфотографувала їх для себе.</p>
-<p>Наступного ранку Марта Петрівна знову розгорнула таблицю цін перед Анною.</p>
-<p>— Покажи мені.</p>
-<p><a href="https://nikoriak.dev/data-science-visualization/02_matplotlib/">Далі — Matplotlib</a></p>
+<p><a href="https://nikoriak.dev/data-science-visualization/01e_clt/">Далі — центральна гранична теорема</a></p>
 </div>
 </div>
 </div>
@@ -2404,13 +2486,13 @@ min = 98.18%
         
         
           
-          <a href="../02_matplotlib/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Розділ 2. Matplotlib">
+          <a href="../01e_clt/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Центральна гранична теорема">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Розділ 2. Matplotlib
+                Центральна гранична теорема
               </div>
             </div>
             <div class="md-footer__button md-icon">
