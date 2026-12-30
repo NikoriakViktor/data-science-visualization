@@ -146,6 +146,32 @@ Select only Lviv in April. Then clear the city selection. What must disappear fr
 
     For Lviv show “53.91 UAH/kg. March price unavailable.” Coverage is 0 of 1. With no cities selected, clear the previous prices and chart and prompt “Select at least one city”. Before looking for a leader, check for positive changes. If all prices fell or stayed flat, say “No increase among comparable cities”. Show all cities tied for the largest increase.
 
+### A screenshot without the mouse { #print-check }
+
+Taras sent Marta Petrivna screenshots of the dashboard for April and August. The April chart showed a dash beside Lviv.
+
+“Does that mean the price stayed the same?” she asked.
+
+“Hover over the dash,” Anna said.
+
+“Anna, I’m holding a sheet of paper.”
+
+Solomiia opened the dashboard on her phone. She tapped the dash. Nothing happened there either.
+
+**Try reading your dashboard three ways.** Print it in one colour, open it on a narrow screen, then read just the text and table. Can you still distinguish an unchanged price from a missing comparison?
+
+- Keep the month and unit beside the value. Write “Ternopil · August · 0% change” and “Lviv · April · March price missing”. Place these labels outside the tooltip.
+- Use different markers and line patterns along with colour. If two lines finish together, give them one shared label or move the labels apart.
+- Put the key finding in a sentence and offer the underlying values as a table with column headings. A monochrome print checks reliance on colour. It doesn’t test keyboard navigation or how a screen reader reads the page.
+
+Solomiia handed the new copy to Marta Petrivna.
+
+“Which market do we call?”
+
+“Lviv. I need the March price. I can see that Ternopil’s August price was the same as July’s.”
+
+[Practise with a cropped axis, a confidence interval and two crossing lines](../02a_visual_checks.ipynb)
+
 ## From sketch to app { #implementation }
 
 “Can I write the code for the buttons now?” Solomiia asked.

@@ -1,6 +1,6 @@
 # Data Science with Python: a Free Book on pandas and Charts
 
-**In short.** This is a free book on data analysis in Python: pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, dashboards in Streamlit and Dash. Everything is shown on real open data about Ukraine. If you already know the basics of Python, start with chapter 1.
+**In short.** This is a free book on data analysis in Python: pandas, charts in Matplotlib, Seaborn and Plotly, SQL in DuckDB, dashboards in Streamlit and Dash. The book combines open data about Ukraine with fictional datasets for practice. If you already know the basics of Python, start with chapter 1.
 
 ![Data analysis with Dash and pandas: charts, a table and a dashboard](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
@@ -44,6 +44,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Two messages** | [A/B testing](01k_ab_test.ipynb) · [Sample size and power](01l_power.ipynb) | Five calls · How many households should we invite? |
 | **Drivers’ lunches** | [Bootstrap](01m_bootstrap.ipynb) · [Choosing a statistical test](01n_tests.ipynb) | Twelve receipts · [Quick guide](reference/statistical_tests.md) |
 | **Matplotlib** | [Figure, Axes, charts and histograms](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
+| **Checking a chart** | [Scale, uncertainty and colour](02a_visual_checks.ipynb) | Cropped bars · Confidence interval · Monochrome print |
 | **Seaborn and Plotly** | [Distributions, correlations, interactive charts](03_seaborn_plotly.ipynb) | [5 practice notebooks](practice/03_seaborn_plotly/index.md) |
 | **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |
 | **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
