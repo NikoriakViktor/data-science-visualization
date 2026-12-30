@@ -7022,7 +7022,12 @@ dtype: int64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="_21">Курс долара: перевір дати, перш ніж їм вірити<a class="anchor-link headerlink" href="#_21">¶</a></h3>
-<p>Тарас дописує: «Глянь ще курс, може, хліб дорожчає через долар». І надсилає <code>exchange-rates_ukr.csv</code> (дані FAO). Анна завантажує чотири колонки й дає їм короткі назви:</p>
+<p>— Тарас пише, — сказала Анна. — «Глянь ще курс. Може, хліб дорожчає через долар».</p>
+<p>— А файл надіслав?</p>
+<p>— Аж два повідомлення. Спершу файл, а тоді «Я його не перевіряв».</p>
+<p>Соломія всміхнулася.</p>
+<p>— Добре, що хоч у такому порядку.</p>
+<p>З файлу FAO <code>exchange-rates_ukr.csv</code> вони беруть дату, рік, назву місяця й кількість гривень за долар. Копію <code>rates_raw</code> Соломія відкладає, щоб потім порівняти з оригіналом усе, що змінить.</p>
 </div>
 </div>
 </div>
@@ -7066,7 +7071,10 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Місячний курс — це одна дата на місяць. Тарас попереджає: «Я цей файл не перевіряв». Анна питає себе: «Чи справді кожна дата тут лише один раз?»</p>
+<p>— Один курс на місяць. Я б спершу перевірила, чи немає двох січнів за один рік.</p>
+<p>— А якщо знайдеш три?</p>
+<p>— Тоді перший залишу, а два… Спочатку подивлюся.</p>
+<p><code>duplicated()</code> позначає кожну появу дати після першої. Для трьох однакових дат <code>sum()</code> дасть два.</p>
 <p>🤔 <strong>Як думаєш:</strong> скільки дат-дублікатів знайде <code>duplicated().sum()</code>?</p>
 <ul>
 <li>(а) 0 — це ж місячний курс;</li>
@@ -7187,7 +7195,10 @@ dtype: int64</pre>
 <details><summary>Перевір себе</summary>
 <p>Правильно (в): 63 дублікати.</p>
 </details>
-<p>Ось і дублікати: на дату 1 січня, крім самого січня, записане ще й річне значення (<code>Annual value</code>), тут навіть двічі — у файлі дві серії FAO. Якби Анна їх не помітила, кожен січень потрапив би в таблицю кілька разів. Вона прибирає річні рядки:</p>
+<p>— Сорок одна гривня шістдесят дев’ять копійок, — почала Соломія й затнулася. — Я б оце й залишила.</p>
+<p>— Прочитай на одну клітинку лівіше.</p>
+<p>— <code>Annual value</code>. За рік. І в останньому рядку те саме. А січень он, посередині. Сорок дві одинадцять.</p>
+<p>Якби Соломія залишила перший рядок за кожну дату, за січень 2025-го вона взяла б річний курс. Тепер вона відбирає рядки за написом у колонці <code>month</code> і ще раз перевіряє дати.</p>
 </div>
 </div>
 </div>
@@ -7225,7 +7236,8 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Дублікатів більше немає. Але дати — це не лише повтори, а й <strong>пропуски</strong>. Анна дивиться на початок ряду:</p>
+<p>— Нуль повторів. Тепер кожен місяць є по одному разу.</p>
+<p>— А місяць, якого взагалі немає, скільки разів повториться?</p>
 </div>
 </div>
 </div>
@@ -7317,7 +7329,11 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Перші два рядки — грудень 1992 і січень 1993 року, а далі одразу лютий 1996-го: між ними три роки порожнечі. І значення майже в 300 разів менші: 0,006 замість 1,9. Це ще не гривня — гривню ввели у вересні 1996 року, і FAO перерахувало старий курс у нових одиницях. Якщо такі рядки лишити, <code>pct_change()</code> покаже «стрибок» на десятки тисяч відсотків там, де його не було. Ціни хліба в Анни починаються з 2014 року, тож вона просто бере курс від 1996-го:</p>
+<p>— Грудень, січень, лютий, березень. Усе підряд.</p>
+<p>Анна притримала пальцем рядок із січнем.</p>
+<p>— Прочитай ще раз. З роками.</p>
+<p>— Січень дев’яносто третього. Лютий… дев’яносто шостого. А я ледь не порахувала, як змінився курс за місяць.</p>
+<p><code>pct_change()</code> порівнює сусідні значення. Між цими двома рядками бракує 36 місяців. Для порівняння з цінами на хліб вистачить даних від 1996 року. Соломія залишає цей відрізок і рахує середній курс за наявні місяці кожного року.</p>
 </div>
 </div>
 </div>
@@ -7400,44 +7416,13 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="9-merge"></a></p>
 <h2 id="merge-concat">У гривнях чи в доларах: merge і concat<a class="anchor-link headerlink" href="#merge-concat">¶</a></h2>
-<p>Тарасове «може, через долар» — справедливе питання. Ціни хліба й курс лежать у двох різних таблицях, і жодна з них окремо на нього не відповідає. У реальному світі дані завжди розкидані по різних таблицях, тож уміння їх зшивати — ключова навичка аналітика.</p>
-<p><strong>Горизонтальне об'єднання</strong> <code>pd.merge()</code> — аналог SQL JOIN:</p>
-<table>
-<thead>
-<tr>
-<th><code>how=</code></th>
-<th>SQL</th>
-<th>Що лишається</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>"inner"</code></td>
-<td>INNER JOIN</td>
-<td>лише рядки, що є в обох</td>
-</tr>
-<tr>
-<td><code>"left"</code></td>
-<td>LEFT JOIN</td>
-<td>усі ліві + збіги з правої</td>
-</tr>
-<tr>
-<td><code>"right"</code></td>
-<td>RIGHT JOIN</td>
-<td>усі праві + збіги з лівої</td>
-</tr>
-<tr>
-<td><code>"outer"</code></td>
-<td>FULL OUTER JOIN</td>
-<td>усі, <code>NaN</code> там, де немає пари</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Вертикальне об'єднання</strong> <code>pd.concat()</code> ставить таблиці одна під одною:</p>
-<div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">prices_2022</span><span class="p">,</span> <span class="n">prices_2023</span><span class="p">],</span>
-          <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-<p>Анна питає себе: «Що спільного в цих двох таблицях, за чим їх можна зшити?» Дата, але не зовсім: ціни записані на 15-те число, а курс — на 1-ше. Тож обидві таблиці треба привести до спільного ключа: рік і місяць. Ціна хліба по місяцях:</p>
+<p>— Я б поставила курс поруч із ціною хліба, — сказала Соломія.</p>
+<p>— Біля п’ятнадцятого січня який курс поставиш?</p>
+<p>— За п’ятнадцяте… А тут усюди перше число.</p>
+<p>— То скільки в нас спільних дат?</p>
+<p>— Жодної. А спільних місяців повно. Мені ж байдуже, яким числом вони підписали січень. Аби рік був той самий.</p>
+<p><strong>Ключ</strong> — це те, за чим шукаємо пару. Тут він складається з двох колонок, <code>year</code> і <code>month</code>. За ними <code>pd.merge()</code> поставить поруч ціну й курс за той самий місяць.</p>
+<p>Соломія спершу готує ліву таблицю. Бере рік і місяць з індексу, рахує одну середню ціну за місяць і повертає обидві частини ключа в колонки через <code>reset_index()</code>.</p>
 </div>
 </div>
 </div>
@@ -7566,7 +7551,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Курс по місяцях:</p>
+<p>У правій таблиці місяць записаний словом. Щоб січень в обох таблицях був одиницею, Соломія бере номер місяця з дати через <code>.dt.month</code>.</p>
 </div>
 </div>
 </div>
@@ -7692,6 +7677,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Тепер зшиваємо за двома ключами. <code>how="inner"</code> лишає лише ті місяці, які є в обох таблицях.</p>
+<p><code>validate="one_to_one"</code> перевіряє, що кожна таблиця має щонайбільше один рядок на місяць.</p>
 <p>🤔 <strong>Як думаєш:</strong> скільки рядків вийде, якщо в цінах хліба 83 місяці, а в курсі — 360?</p>
 <ul>
 <li>(а) 360;</li>
@@ -7715,6 +7701,7 @@ Name: uah_per_usd, dtype: float64</pre>
     <span class="n">rates_monthly</span><span class="p">,</span>        <span class="c1"># права таблиця</span>
     <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">],</span>  <span class="c1"># спільні ключі</span>
     <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span>
+    <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">bread_rates</span><span class="p">)</span>
 </code></pre></div>
@@ -7850,7 +7837,10 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Анна згадує річні рядки <code>Annual value</code>, які прибрала з курсу, і питає себе: «А що було б, якби я їх не помітила?» Вона зшиває ті самі ціни хліба із сирим курсом:</p>
+<p>— Сім цін загубила, — сказала Соломія. — Курс закінчився в січні, а хліб у мене аж до серпня.</p>
+<p>— А якби ти взяла файл Тараса як є?</p>
+<p>— Останнього курсу це не додасть. Теж буде сімдесят шість.</p>
+<p>Соломія дістала відкладену копію <code>rates_raw</code>.</p>
 </div>
 </div>
 </div>
@@ -7955,7 +7945,13 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Помилки немає, а рядків стало 88 замість 76: 12 зайвих. У січні кожного року до місячного курсу приклеїлися ще дві копії річного (<code>Annual value</code>), і ціна хліба за січень 2024 року тепер стоїть у таблиці тричі, з різним курсом. Будь-яке середнє по роках тихо зсунулося б. <code>merge</code> не попереджає про дублікати ключів, тому перевіряти їх (<code>duplicated()</code>) треба до злиття — як Анна й зробила.</p>
+<p>— Вісімдесят вісім? Звідки ще дванадцять місяців?</p>
+<p>— Скільки разів ти записала ціну хліба за січень 2024-го?</p>
+<p>— Один. Тридцять шість сорок. А тут вона тричі. І я знаю, чому двічі стоїть курс 40,15.</p>
+<p>— Якщо зараз порахуєш середнє за рік, скільки голосів матиме січень?</p>
+<p>— Три. А лютий один.</p>
+<p>Для кожної комбінації року й місяця <code>merge</code> повертає <strong>всі збіги</strong>. У шести січнях знайшлося по два зайві рядки. Сім місяців без курсу так і залишилися без пари.</p>
+<p>У першому об’єднанні <code>validate="one_to_one"</code> перевіряє, що кожна комбінація року й місяця трапляється в кожній таблиці щонайбільше раз. У досліді із сирим файлом ми пропустили цю перевірку, щоб побачити наслідки.</p>
 </div>
 </div>
 </div>
@@ -8102,8 +8098,14 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Кілограм хліба в гривнях подорожчав з 24,40 грн у 2021 році до 50,74 грн у січні 2026-го, а долар за цей час — з 27,29 до 42,69 грн. Якби хліб дорожчав лише через курс, його ціна в доларах стояла б на місці. Але вона теж росте: з 0,895 до 1,189 долара за кілограм. Курс пояснює частину подорожчання, але не все.</p>
-<p>Обережно з крайніми роками: 2025 рік у цій таблиці — лише жовтень–грудень (решти місяців немає в цінах хліба), а 2026-й — лише січень, бо курс у файлі закінчується січнем 2026 року. Саме тому <code>how="inner"</code> залишив 76 місяців із 83.</p>
+<p>— Тарасе, хліб подорожчав навіть у доларах, — продиктувала Соломія. — У двадцять першому в середньому 0,895 долара за кілограм, а у двадцять шостому…</p>
+<p>Вона стерла останні три слова.</p>
+<p>— У січні двадцять шостого — 1,189. Я вже вдруге з одного місяця роблю рік.</p>
+<p>— А що ти йому скажеш про двадцять третій?</p>
+<p>Соломія провела пальцем уздовж рядка.</p>
+<p>— Оце цікаво. У гривнях з 31,627 до 34,945. А в доларах із 0,986 до 0,955. То хліб подорожчав чи подешевшав?</p>
+<p>— Ти ж щойно дала дві відповіді. Що треба дописати біля кожної?</p>
+<p>Соломія обвела назви колонок. А біля 2025-го ще й підписала «жовтень–грудень».</p>
 </div>
 </div>
 </div>
@@ -8114,7 +8116,13 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="concat">concat: дві епохи в одній таблиці<a class="anchor-link headerlink" href="#concat">¶</a></h3>
-<p>Марті Петрівні зручно думати «до 2022» і «після». Анна розрізає таблицю на дві, позначає кожну й склеює назад по вертикалі:</p>
+<p>— Марта Петрівна просила дві купки. До 2022-го й після, — сказала Соломія.</p>
+<p>— А сам 2022-й куди?</p>
+<p>Соломія глянула на <code>&gt;=</code> і виправила підпис.</p>
+<p>— Від 2022-го. Разом із січнем.</p>
+<p>— А тепер як збереш їх докупи? Який буде ключ?</p>
+<p>— Навіщо ключ? У мене на обох аркушах ті самі колонки. Просто допишу другий унизу. Тільки спершу позначу, з якої купки кожен рядок.</p>
+<p>Ця позначка — колонка <code>era</code>. Тут <code>pd.concat</code> додає рядки другої таблиці під першою, а <code>ignore_index=True</code> нумерує їх заново від нуля. Спершу перевір, чи зійдеться кількість місяців.</p>
 </div>
 </div>
 </div>
@@ -8128,14 +8136,14 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">before_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &lt; 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">after_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &gt;= 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">from_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &gt;= 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">before_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"до 2022"</span>
-<span class="n">after_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"після 2022"</span>
+<span class="n">from_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"від 2022"</span>
 
-<span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">before_2022</span><span class="p">,</span> <span class="n">after_2022</span><span class="p">],</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">before_2022</span><span class="p">,</span> <span class="n">from_2022</span><span class="p">],</span>
                  <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"до 2022:   "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">before_2022</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"після 2022:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">after_2022</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"від 2022:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">from_2022</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"разом:     "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">))</span>
 </code></pre></div>
 </div>
@@ -8150,7 +8158,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>до 2022:    37
-після 2022: 39
+від 2022: 39
 разом:      76
 </pre>
 </div>
@@ -8237,7 +8245,43 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="join">Як поводяться різні JOIN<a class="anchor-link headerlink" href="#join">¶</a></h3>
-<p>Щоб побачити різницю між типами об'єднання, Анна бере дві маленькі вирізки з уже порахованих таблиць: ціну хліба за 2019–2022 роки і курс за 2020–2023. Роки перетинаються не повністю: у першій немає 2023-го, у другій — 2019-го.</p>
+<p>— А можна повернути ті сім місяців? — запитала Соломія. — Марта Петрівна ж купує хліб за гривні. Їй ціни потрібні й без курсу.</p>
+<p>Анна закрила долонею частину таблиці.</p>
+<p>— Давай на чотирьох роках. Ліворуч ціни за 2019–2022 роки. Праворуч курс за 2020–2023. Кого шкода загубити?</p>
+<p>— Для Марти Петрівни — 2019-й. А якби перевіряла обидва файли, то й 2023-й теж.</p>
+<p>У <code>pd.merge</code> за цей вибір відповідає <code>how</code>. У SQL таке об’єднання називають JOIN. Спробуй перед запуском кожної комірки назвати роки, які побачиш.</p>
+<table>
+<thead>
+<tr>
+<th><code>how</code></th>
+<th>SQL</th>
+<th>Які роки залишаться</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inner</code></td>
+<td>INNER JOIN</td>
+<td>Спільні</td>
+</tr>
+<tr>
+<td><code>left</code></td>
+<td>LEFT JOIN</td>
+<td>Усі з таблиці цін</td>
+</tr>
+<tr>
+<td><code>right</code></td>
+<td>RIGHT JOIN</td>
+<td>Усі з таблиці курсу</td>
+</tr>
+<tr>
+<td><code>outer</code></td>
+<td>FULL OUTER JOIN</td>
+<td>Усі з обох таблиць</td>
+</tr>
+</tbody>
+</table>
+<p>Де пари бракує, побачиш <code>NaN</code>. Щоб повернути сім місяців у таблицю для Марти Петрівни, постав <code>how="left"</code> у копії прикладу з <code>bread_monthly</code> ліворуч.</p>
 </div>
 </div>
 </div>
@@ -8358,7 +8402,10 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="_22">Чи винен курс?<a class="anchor-link headerlink" href="#_22">¶</a></h2>
-<p>Тарас не здається: «А якщо подивитися ширше, не лише хліб?» WFP веде ще й глобальний моніторинг ринків (<code>global-market-monitor.csv</code>): для кожної країни й основного продукту там є річна зміна ціни у відсотках (<code>YoYChangeMonth</code>) і оцінка тренду. Анна бере звідти Україну:</p>
+<p>Тарас відповів майже одразу.</p>
+<p>— «А картопля?»</p>
+<p>— Хоч би раз написав «дякую», — засміялася Соломія й відкрила <code>global-market-monitor.csv</code>.</p>
+<p>У глобальному моніторингу WFP є колонка <code>YoYChangeMonth</code>. Вона показує, на скільки відсотків змінилася ціна проти того самого місяця рік тому. Соломія відбирає Україну й перевіряє, які продукти є у файлі.</p>
 </div>
 </div>
 </div>
@@ -8550,7 +8597,10 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Тепер до кожного місяця моніторингу Анна приєднує курс. <code>how="left"</code> лишає всі рядки моніторингу, навіть якщо для якогось місяця курсу немає:</p>
+<p>— Тепер у мене за один місяць і олія, і макарони, і картопля. Знову повтори?</p>
+<p>— Скільки курсів треба для цих трьох цін?</p>
+<p>— Одного вистачить на всі три.</p>
+<p>Тому цього разу <code>validate="many_to_one"</code> дозволяє повторення місяця ліворуч і перевіряє його унікальність праворуч. Через <code>left</code> Соломія зберігає всі рядки моніторингу, рахує, скільком бракує курсу, і лише тоді відбирає повні пари для розрахунку.</p>
 </div>
 </div>
 </div>
@@ -8569,6 +8619,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <span class="n">with_rate</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
     <span class="n">ukraine</span><span class="p">,</span> <span class="n">rates_monthly</span><span class="p">,</span>
     <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+    <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"після злиття:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">with_rate</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"без курсу:   "</span><span class="p">,</span>
@@ -8677,7 +8728,10 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Чи пов'язані курс і зростання цін? Коефіцієнт кореляції показує, наскільки дві колонки рухаються разом: від −1 (протилежно) через 0 (ніяк) до +1 (синхронно).</p>
+<p>— Я хочу побачити, чи продукти дорожчали швидше, коли дорожчав долар.</p>
+<p>— Покажи, де в тебе записано, на скільки відсотків подорожчав долар.</p>
+<p>— Ніде. Тут скільки гривень він коштував. Тоді спитаю інакше. Коли долар коштував більше гривень, чи зазвичай більшим був і відсоток зростання цін за рік?</p>
+<p><code>corr()</code> за замовчуванням рахує кореляцію Пірсона. Значення біля +1 або −1 вказують на тісний прямий або обернений лінійний зв’язок. Значення поблизу нуля може приховувати залежність іншої форми.</p>
 </div>
 </div>
 </div>
@@ -8750,13 +8804,10 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Як читати значення:</p>
-<ul>
-<li>більше за 0,7 — сильний прямий зв'язок (дорожчий долар — дорожчі продукти);</li>
-<li>від 0,3 до 0,7 — помірний;</li>
-<li>менше за 0,3 — слабкий.</li>
-</ul>
-<p>Одне число легко неправильно зрозуміти, тож Анна розкладає курс на діапазони (<code>pd.cut</code> ділить числа на інтервали, «кошики») і дивиться середню річну зміну цін у кожному:</p>
+<p>— У мене дві одиниці й двічі 0,236. Що з цього писати Тарасові?</p>
+<p>— З чим ти порівняла курс у клітинці, де одиниця?</p>
+<p>— Із самим собою. А 0,236 — це курс із річною зміною ціни. І навпаки. Отже, число одне.</p>
+<p>Щоб побачити, які зміни цін стоять за цим числом, Соломія ділить курс на діапазони через <code>pd.cut</code>. У кожному рахує середнє з річних змін цін за всіма наявними рядками.</p>
 </div>
 </div>
 </div>
@@ -8805,8 +8856,19 @@ Name: yoy_%, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Кореляція 0,236 — слабка. Але розкладка на діапазони показує більше: поки долар коштував 27–32 грн, ціни цих продуктів у середньому росли на 10,2% на рік, при 32–40 грн — на 13,5%, а коли долар перевищив 40 грн — на 33,2%. Діапазони <code>&lt;20</code> і <code>20-27</code> порожні, бо моніторинг для України починається з лютого 2022 року, коли долар уже коштував понад 27 грн.</p>
-<p>Анна чесно додає два застереження. Найбільші стрибки — картопля у 2024 році (+152%), а вона залежить від урожаю більше, ніж від долара. І кореляція — не причина: курс і ціни могли рости разом, бо обидва реагують на війну. Тож відповідь Тарасові така: долар пояснює частину подорожчання, але не все.</p>
+<p>— Коли долар коштував понад сорок гривень, картопля подорожчала на 33,2 відсотка, — прочитала Соломія своє повідомлення вголос.</p>
+<p>— А макарони ти куди поділа?</p>
+<p>Соломія подивилася на <code>groupby</code>. Там було тільки <code>rate_band</code>.</p>
+<p>— І олія тут. А в січні 2026-го картопля взагалі на 51 відсоток дешевша, ніж рік тому. Курс 42,69. Добре, що я йому ще не відправила.</p>
+<p>У трьох заповнених діапазонах середня річна зміна цін становила 10,2%, 13,5% і 33,2%. У двох нижніх немає спостережень. Кореляція 0,236 показує слабкий прямий лінійний зв’язок у цій вибірці.</p>
+<p>— То що напишеш?</p>
+<blockquote>
+<p>Тарасе, у січні картопля подешевшала на 51% за рік, а олія подорожчала на 20%. Курс у них один. Скільки в ціні кожного продукту залежить від долара, з цих двох колонок я не скажу.</p>
+</blockquote>
+<p>Телефон коротко завібрував.</p>
+<blockquote>
+<p>Дякую.</p>
+</blockquote>
 </div>
 </div>
 </div>
@@ -8900,7 +8962,7 @@ CSV      info()        groupby()         де і коли
 </tr>
 <tr>
 <td><strong>merge vs concat</strong></td>
-<td>JOIN по горизонталі; склеювання по вертикалі</td>
+<td><code>merge</code> шукає пари за ключем, <code>concat</code> тут додає рядки</td>
 </tr>
 </tbody>
 </table>

@@ -7023,7 +7023,11 @@ dtype: int64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="the-dollar-rate-check-the-dates-before-you-trust-them">The dollar rate: check the dates before you trust them<a class="anchor-link headerlink" href="#the-dollar-rate-check-the-dates-before-you-trust-them">¶</a></h3>
-<p>Taras adds: "Look at the exchange rate too, maybe bread is getting more expensive because of the dollar." And he sends <code>exchange-rates_ukr.csv</code> (FAO data). Anna loads four columns and gives them short names:</p>
+<p>“Taras says we should check the exchange rate,” Anna said. “Maybe that’s why bread’s getting more expensive.”</p>
+<p>“Did he send the file?”</p>
+<p>“Two messages. First the file, then ‘I haven’t checked it.’”</p>
+<p>Solomiia smiled. “At least he got them in the right order.”</p>
+<p>From the FAO file <code>exchange-rates_ukr.csv</code> they take the date, year, month name and number of hryvnias per US dollar. Solomiia keeps a copy in <code>rates_raw</code> so she can check her changes against the original.</p>
 </div>
 </div>
 </div>
@@ -7067,7 +7071,10 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A monthly rate means one date per month. Taras warns: "I have not checked this file." Anna asks herself: "Is every date really here only once?"</p>
+<p>“One rate a month. I’d check whether any year has two Januaries.”</p>
+<p>“What if you find three?”</p>
+<p>“I’ll keep the first one and… Actually, let me look first.”</p>
+<p><code>duplicated()</code> marks each occurrence of a date after the first. For three identical dates, <code>sum()</code> gives two.</p>
 <p>🤔 <strong>Predict first:</strong> how many duplicate dates will <code>duplicated().sum()</code> find?</p>
 <ul>
 <li>(a) 0, it is a monthly rate after all;</li>
@@ -7188,7 +7195,10 @@ dtype: int64</pre>
 <details><summary>Check yourself</summary>
 <p>Correct answer: (c), 63 duplicates.</p>
 </details>
-<p>Here are the duplicates: the date of 1 January holds, besides January itself, the annual value (<code>Annual value</code>) too, here even twice, because the file has two FAO series. If Anna had not noticed them, every January would have got into the table several times. She removes the annual rows:</p>
+<p>“Forty-one sixty-nine,” Solomiia began, then stopped. “That’s the one I’d have kept.”</p>
+<p>“Read the cell just to the left.”</p>
+<p>“<code>Annual value</code>. That’s for the whole year. Same again in the last row. January’s in the middle. Forty-two eleven.”</p>
+<p>Keeping the first row for each date would have given Solomiia the annual rate for January 2025. She filters on the label in <code>month</code> and checks the dates again.</p>
 </div>
 </div>
 </div>
@@ -7226,7 +7236,8 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>There are no more duplicates. But with dates there are not only repeats but also <strong>gaps</strong>. Anna looks at the beginning of the series:</p>
+<p>“Zero duplicates. Now every month appears exactly once.”</p>
+<p>“How many duplicates would you get for a month that’s missing altogether?”</p>
 </div>
 </div>
 </div>
@@ -7318,7 +7329,11 @@ dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The first two rows are December 1992 and January 1993, and then straight away February 1996: three empty years between them. And the values are almost 300 times smaller: 0.006 instead of 1.9. This is not the hryvnia yet: the hryvnia was introduced in September 1996, and FAO recalculated the old rate into the new units. If you keep such rows, <code>pct_change()</code> will show a "jump" of tens of thousands of percent where there was none. Anna's bread prices start in 2014, so she simply takes the rate from 1996:</p>
+<p>“December, January, February, March. All in order.”</p>
+<p>Anna kept a finger on the January row.</p>
+<p>“Read it again. With the years.”</p>
+<p>“January 1993. February… 1996. I nearly worked out how much the rate changed in a month.”</p>
+<p><code>pct_change()</code> compares adjacent values. There are 36 missing months between these two rows. For the bread comparison, the data from 1996 onwards will do. Solomiia keeps that stretch and averages the available monthly rates for each year.</p>
 </div>
 </div>
 </div>
@@ -7401,44 +7416,13 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="9-merge"></a></p>
 <h2 id="in-hryvnias-or-in-dollars-merge-and-concat">In hryvnias or in dollars: merge and concat<a class="anchor-link headerlink" href="#in-hryvnias-or-in-dollars-merge-and-concat">¶</a></h2>
-<p>Taras's "maybe it is the dollar" is a fair question. Bread prices and the exchange rate are in two different tables, and neither of them answers it alone. In the real world data is always scattered over different tables, so knowing how to join them is a key skill of an analyst.</p>
-<p>The <strong>horizontal join</strong> <code>pd.merge()</code> is like an SQL JOIN:</p>
-<table>
-<thead>
-<tr>
-<th><code>how=</code></th>
-<th>SQL</th>
-<th>What stays</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>"inner"</code></td>
-<td>INNER JOIN</td>
-<td>only rows that are in both</td>
-</tr>
-<tr>
-<td><code>"left"</code></td>
-<td>LEFT JOIN</td>
-<td>all left ones + matches from the right</td>
-</tr>
-<tr>
-<td><code>"right"</code></td>
-<td>RIGHT JOIN</td>
-<td>all right ones + matches from the left</td>
-</tr>
-<tr>
-<td><code>"outer"</code></td>
-<td>FULL OUTER JOIN</td>
-<td>all, <code>NaN</code> where there is no pair</td>
-</tr>
-</tbody>
-</table>
-<p>The <strong>vertical join</strong> <code>pd.concat()</code> puts tables one under another:</p>
-<div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">prices_2022</span><span class="p">,</span> <span class="n">prices_2023</span><span class="p">],</span>
-          <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-<p>Anna asks herself: "What do these two tables have in common, by which I can join them?" The date, but not quite: the prices are recorded on the 15th and the rate on the 1st. So both tables have to be brought to a common key: year and month. The bread price by month:</p>
+<p>“I’d put the exchange rate next to the bread price,” Solomiia said.</p>
+<p>“Which rate goes next to January fifteenth?”</p>
+<p>“The one for the fifteenth… Oh. Every date here is the first of the month.”</p>
+<p>“So how many dates do we have in common?”</p>
+<p>“None. But we’ve got plenty of months in common. I don’t care which day they use to label January, as long as it’s the same year.”</p>
+<p>A <strong>key</strong> tells us how to find a match. Ours has two columns, <code>year</code> and <code>month</code>. With that key, <code>pd.merge()</code> can put a bread price beside the rate for the same month.</p>
+<p>Solomiia prepares the left table first. She takes the year and month from the index, calculates one mean price per month and uses <code>reset_index()</code> to turn both parts of the key back into columns.</p>
 </div>
 </div>
 </div>
@@ -7567,7 +7551,7 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The rate by month:</p>
+<p>The right table spells out the month. To make January a 1 in both tables, Solomiia gets the month number from the date with <code>.dt.month</code>.</p>
 </div>
 </div>
 </div>
@@ -7693,6 +7677,7 @@ Name: uah_per_usd, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Now we join on two keys. <code>how="inner"</code> keeps only the months that are in both tables.</p>
+<p><code>validate="one_to_one"</code> checks that each table has at most one row per month.</p>
 <p>🤔 <strong>Predict first:</strong> how many rows will there be if the bread prices have 83 months and the rate has 360?</p>
 <ul>
 <li>(a) 360;</li>
@@ -7716,6 +7701,7 @@ Name: uah_per_usd, dtype: float64</pre>
     <span class="n">rates_monthly</span><span class="p">,</span>        <span class="c1"># the right table</span>
     <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">],</span>  <span class="c1"># the shared keys</span>
     <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span>
+    <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">bread_rates</span><span class="p">)</span>
 </code></pre></div>
@@ -7851,7 +7837,10 @@ Name: uah_per_usd, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Anna remembers the <code>Annual value</code> rows that she removed from the rate, and asks herself: "What would have happened if I had not noticed them?" She joins the same bread prices with the raw rate:</p>
+<p>“I’ve lost seven prices,” Solomiia said. “The rates stop in January and I’ve got bread prices through August.”</p>
+<p>“What if you’d used the file exactly as Taras sent it?”</p>
+<p>“That wouldn’t give me any more recent rates. Still seventy-six.”</p>
+<p>Solomiia pulled up the copy she’d saved in <code>rates_raw</code>.</p>
 </div>
 </div>
 </div>
@@ -7956,7 +7945,13 @@ extra rows:          12
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>There is no error, but there are 88 rows instead of 76: 12 extra ones. In January of every year two more copies of the annual value (<code>Annual value</code>) stuck to the monthly rate, and the bread price for January 2024 now stands in the table three times, with different rates. Any yearly average would have shifted silently. <code>merge</code> does not warn about duplicate keys, so you have to check them (<code>duplicated()</code>) before merging, as Anna did.</p>
+<p>“Eighty-eight? Where did we get twelve more months?”</p>
+<p>“How many times did you write down the bread price for January 2024?”</p>
+<p>“Once. Thirty-six forty. It’s here three times. And I know why the rate says 40.15 twice.”</p>
+<p>“If you average the year now, how many votes does January get?”</p>
+<p>“Three. February gets one.”</p>
+<p>For each key, <code>merge</code> returns <strong>every match</strong>. Six Januaries picked up two extra rows each. The seven months without a rate still have no match.</p>
+<p>In the first join, <code>validate="one_to_one"</code> checks that each year and month combination appears at most once in each table. We left that check out of the experiment with the raw file so we could see what happens.</p>
 </div>
 </div>
 </div>
@@ -8103,8 +8098,14 @@ extra rows:          12
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A kilogram of bread in hryvnias went up from 24.40 UAH in 2021 to 50.74 UAH in January 2026, and the dollar over the same time from 27.29 to 42.69 UAH. If bread had become more expensive only because of the rate, its price in dollars would have stayed the same. But it also grows: from 0.895 to 1.189 dollars per kilogram. The rate explains part of the price rise, but not all of it.</p>
-<p>Be careful with the edge years: in this table 2025 is only October–December (the other months are missing in the bread prices), and 2026 is only January, because the rate in the file ends in January 2026. This is why <code>how="inner"</code> kept 76 months out of 83.</p>
+<p>“Taras, bread got more expensive even in dollars,” Solomiia dictated. “In 2021 it averaged $0.895 a kilo, and in 2026…”</p>
+<p>She deleted the last few words.</p>
+<p>“In January 2026 it was $1.189. That’s twice now I’ve turned a month into a year.”</p>
+<p>“What will you tell him about 2023?”</p>
+<p>Solomiia ran her finger along the row.</p>
+<p>“Now that’s interesting. In hryvnias it went from 31.627 to 34.945. In dollars it went from 0.986 to 0.955. So did bread get more expensive or cheaper?”</p>
+<p>“You just gave me two answers. What does each one need beside it?”</p>
+<p>Solomiia circled the column headings. Next to 2025 she added ‘October to December’ for good measure.</p>
 </div>
 </div>
 </div>
@@ -8115,7 +8116,13 @@ extra rows:          12
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="concat-two-periods-in-one-table">concat: two periods in one table<a class="anchor-link headerlink" href="#concat-two-periods-in-one-table">¶</a></h3>
-<p>It is convenient for Marta Petrivna to think "before 2022" and "after". Anna cuts the table in two, labels each part and glues them back together vertically:</p>
+<p>“Marta Petrivna wanted two piles. Before 2022 and after,” Solomiia said.</p>
+<p>“Where does 2022 itself go?”</p>
+<p>Solomiia looked at <code>&gt;=</code> and corrected the label.</p>
+<p>“From 2022 onwards. January included.”</p>
+<p>“How will you put them back together? What’s the key?”</p>
+<p>“Why would I need a key? Both sheets have the same columns. I’ll just put the second one underneath. I’ll mark which pile each row came from first.”</p>
+<p>That mark is the <code>era</code> column. Here <code>pd.concat</code> stacks the second table below the first and <code>ignore_index=True</code> numbers the rows afresh from zero. Check whether the month counts add up.</p>
 </div>
 </div>
 </div>
@@ -8129,14 +8136,14 @@ extra rows:          12
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">before_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &lt; 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">after_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &gt;= 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">from_2022</span> <span class="o">=</span> <span class="n">bread_rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"year &gt;= 2022"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">before_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"before 2022"</span>
-<span class="n">after_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"after 2022"</span>
+<span class="n">from_2022</span><span class="p">[</span><span class="s2">"era"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"from 2022"</span>
 
-<span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">before_2022</span><span class="p">,</span> <span class="n">after_2022</span><span class="p">],</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">before_2022</span><span class="p">,</span> <span class="n">from_2022</span><span class="p">],</span>
                  <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"before 2022:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">before_2022</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"after 2022: "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">after_2022</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"from 2022: "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">from_2022</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"together:   "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">))</span>
 </code></pre></div>
 </div>
@@ -8151,7 +8158,7 @@ extra rows:          12
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>before 2022: 37
-after 2022:  39
+from 2022:  39
 together:    76
 </pre>
 </div>
@@ -8238,7 +8245,43 @@ together:    76
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="how-different-joins-behave">How different JOINs behave<a class="anchor-link headerlink" href="#how-different-joins-behave">¶</a></h3>
-<p>To see the difference between the types of join, Anna takes two small cuts from the tables she has already calculated: the bread price for 2019–2022 and the rate for 2020–2023. The years do not overlap completely: the first has no 2023, the second has no 2019.</p>
+<p>“Can I have those seven months back?” Solomiia asked. “Marta Petrivna pays for bread in hryvnias. She still needs the prices even if we don’t have the rates.”</p>
+<p>Anna covered part of the table with her hand.</p>
+<p>“Try four years. Bread prices for 2019–2022 on the left, rates for 2020–2023 on the right. Which year would you hate to lose?”</p>
+<p>“For Marta Petrivna, 2019. If I were checking both files, I’d want 2023 as well.”</p>
+<p>In <code>pd.merge</code>, the <code>how</code> argument makes that choice. In SQL this operation is called a JOIN. Before running each cell, try naming the years you expect to see.</p>
+<table>
+<thead>
+<tr>
+<th><code>how</code></th>
+<th>SQL</th>
+<th>Which years stay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inner</code></td>
+<td>INNER JOIN</td>
+<td>Years in both tables</td>
+</tr>
+<tr>
+<td><code>left</code></td>
+<td>LEFT JOIN</td>
+<td>All years in the price table</td>
+</tr>
+<tr>
+<td><code>right</code></td>
+<td>RIGHT JOIN</td>
+<td>All years in the rate table</td>
+</tr>
+<tr>
+<td><code>outer</code></td>
+<td>FULL OUTER JOIN</td>
+<td>All years from either table</td>
+</tr>
+</tbody>
+</table>
+<p>A missing match leaves a <code>NaN</code>. To get those seven months back for Marta Petrivna, try <code>how="left"</code> in a copy of the monthly example with <code>bread_monthly</code> on the left.</p>
 </div>
 </div>
 </div>
@@ -8359,7 +8402,10 @@ together:    76
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="is-the-exchange-rate-to-blame">Is the exchange rate to blame?<a class="anchor-link headerlink" href="#is-the-exchange-rate-to-blame">¶</a></h2>
-<p>Taras does not give up: "And what if we look wider, not only at bread?" WFP also runs a global market monitor (<code>global-market-monitor.csv</code>): for each country and main staple food it gives the yearly price change in percent (<code>YoYChangeMonth</code>) and an assessment of the trend. Anna takes Ukraine from it:</p>
+<p>Taras replied almost immediately.</p>
+<p>“What about potatoes?”</p>
+<p>“Just once he could say thank you,” Solomiia laughed and opened <code>global-market-monitor.csv</code>.</p>
+<p>The WFP global market monitor has a column called <code>YoYChangeMonth</code>. It gives the percentage change in price compared with the same month a year earlier. Solomiia selects Ukraine and checks which products the file covers.</p>
 </div>
 </div>
 </div>
@@ -8551,7 +8597,10 @@ products: ['Pasta', 'Oil (sunflower)', 'Potatoes']
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now Anna adds the rate to each month of the monitor. <code>how="left"</code> keeps all rows of the monitor, even if there is no rate for some month:</p>
+<p>“Now I’ve got oil, pasta and potatoes in the same month. More duplicates?”</p>
+<p>“How many exchange rates do you need for those three prices?”</p>
+<p>“One will do for all three.”</p>
+<p>This time <code>validate="many_to_one"</code> allows repeated months on the left and checks that each month is unique on the right. With <code>left</code>, Solomiia keeps every monitoring row, counts missing rates and only then selects complete pairs for the calculation.</p>
 </div>
 </div>
 </div>
@@ -8570,6 +8619,7 @@ products: ['Pasta', 'Oil (sunflower)', 'Potatoes']
 <span class="n">with_rate</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
     <span class="n">ukraine</span><span class="p">,</span> <span class="n">rates_monthly</span><span class="p">,</span>
     <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"month"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+    <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"after the merge:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">with_rate</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"without a rate: "</span><span class="p">,</span>
@@ -8678,7 +8728,10 @@ without a rate:  0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Are the exchange rate and the price growth linked? The correlation coefficient shows how much two columns move together: from −1 (in opposite directions) through 0 (not at all) to +1 (in step).</p>
+<p>“I want to know whether food prices rose faster when the dollar went up.”</p>
+<p>“Show me where you’ve got the percentage rise in the dollar.”</p>
+<p>“I haven’t. I’ve got how many hryvnias it cost. Let me try again. When a dollar cost more hryvnias, did food prices tend to show a larger year-on-year percentage increase?”</p>
+<p>By default, <code>corr()</code> calculates Pearson’s correlation. Values close to +1 or −1 indicate a strong positive or negative linear relationship. A value near zero can still hide a relationship of a different shape.</p>
 </div>
 </div>
 </div>
@@ -8751,13 +8804,10 @@ without a rate:  0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>How to read the value:</p>
-<ul>
-<li>more than 0.7: a strong direct link (a more expensive dollar means more expensive food);</li>
-<li>from 0.3 to 0.7: moderate;</li>
-<li>less than 0.3: weak.</li>
-</ul>
-<p>One number is easy to misunderstand, so Anna splits the rate into ranges (<code>pd.cut</code> divides numbers into intervals, "bins") and looks at the average yearly price change in each:</p>
+<p>“Two ones and two lots of 0.236. Which number do I send Taras?”</p>
+<p>“Where you got a one, what did you compare the rate with?”</p>
+<p>“Itself. And 0.236 is the rate against the annual price change. Then the other way round. So there’s really only one number.”</p>
+<p>To see the price changes behind that number, Solomiia uses <code>pd.cut</code> to split exchange rates into bands. Within each band she averages the year-on-year percentage changes across all available rows.</p>
 </div>
 </div>
 </div>
@@ -8806,8 +8856,19 @@ Name: yoy_%, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A correlation of 0.236 is weak. But the split into ranges shows more: while the dollar cost 27–32 UAH, the prices of these products grew by 10.2% a year on average, at 32–40 UAH by 13.5%, and when the dollar went above 40 UAH, by 33.2%. The ranges <code>&lt;20</code> and <code>20-27</code> are empty, because the monitor for Ukraine starts in February 2022, when the dollar already cost more than 27 UAH.</p>
-<p>Anna honestly adds two warnings. The biggest jumps are potatoes in 2024 (+152%), and they depend on the harvest more than on the dollar. And correlation is not causation: the rate and the prices could grow together because both react to the war. So her answer to Taras is this: the dollar explains part of the price rise, but not all of it.</p>
+<p>“When the dollar cost more than forty hryvnias, potatoes went up 33.2 percent,” Solomiia read her message aloud.</p>
+<p>“Where did you put the pasta?”</p>
+<p>Solomiia looked at her <code>groupby</code>. All it said was <code>rate_band</code>.</p>
+<p>“The oil’s in there too. And in January 2026 potatoes were actually 51 percent cheaper than a year earlier. The rate was 42.69. Good thing I haven’t sent it yet.”</p>
+<p>The mean year-on-year changes in the three populated bands were 10.2%, 13.5% and 33.2%. The two lowest bands have no observations. A correlation of 0.236 indicates a weak positive linear relationship in this sample.</p>
+<p>“So what will you write?”</p>
+<blockquote>
+<p>Taras, in January potatoes were down 51% year on year and sunflower oil was up 20%. Same exchange rate for both. I can’t tell from these two columns how much of either price is down to the dollar.</p>
+</blockquote>
+<p>Her phone buzzed.</p>
+<blockquote>
+<p>Thank you.</p>
+</blockquote>
 </div>
 </div>
 </div>
@@ -8901,7 +8962,7 @@ CSV      info()            groupby()          where and when
 </tr>
 <tr>
 <td><strong>merge vs concat</strong></td>
-<td>JOIN sideways; stacking downwards</td>
+<td><code>merge</code> matches keys, <code>concat</code> here appends rows</td>
 </tr>
 </tbody>
 </table>
