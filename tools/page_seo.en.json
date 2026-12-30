@@ -1,7 +1,7 @@
 {
   "": {
-    "title": "Data Science with Python: a Free Book on pandas and Charts",
-    "description": "A free data science book in Python: pandas, Matplotlib, Seaborn, Plotly, DuckDB, Streamlit and Dash dashboards, 173 tasks with automatic checks."
+    "title": "Data Science with Python — Free Book and 173 Exercises",
+    "description": "Learn data analysis with Anna and Solomiia in Viktor Nikoriak’s free book. Try pandas, statistics, SQL and charts with 173 exercises in Colab."
   },
   "practice/": {
     "title": "Data Science Practice in Python: 173 Exercises, Solutions",
@@ -214,5 +214,109 @@
   "reference/data_analytics/": {
     "title": "Data Analytics Basics: 4 Types with Examples in pandas",
     "description": "Four types of data analytics with examples in pandas: descriptive, diagnostic, predictive and prescriptive, analysis patterns, signal and noise."
+  },
+  "01a_statistics/": {
+    "title": "Descriptive Statistics in Python — Mean, Median and Mode",
+    "description": "Compare five incomes and bread prices across 21 markets. See how outliers affect the mean and when the median better represents a group."
+  },
+  "01b_sampling/": {
+    "title": "Sampling Bias in Python — Who Is Missing from the List?",
+    "description": "Would more phone calls help if some families never made the list? Explore how sample size and the way you select households affect your estimates."
+  },
+  "01c_probability/": {
+    "title": "Probability Distributions in Python — Drawing a Sample",
+    "description": "Choose three households out of twelve. Enumerate all 220 samples in Python and find the distribution of the number of families who ran short of bread."
+  },
+  "01d_confidence/": {
+    "title": "What Does a 95% Confidence Interval Mean? A Python Example",
+    "description": "Anna has three calls to go on. Build confidence intervals for all 220 possible samples and count how often they cover the true value."
+  },
+  "01e_clt/": {
+    "title": "The Central Limit Theorem Explained with Python",
+    "description": "Can an average wait tell Olha if she’ll catch her bus? Simulate bakery queues and compare individual waiting times with the distribution of sample means."
+  },
+  "01f_p_value/": {
+    "title": "What Is a p-Value? A Step-by-Step Python Example",
+    "description": "Four long waits in ten bakery visits. Calculate the probability of observing four or more delays under the null hypothesis and explain what it means."
+  },
+  "01g_errors/": {
+    "title": "Type I and Type II Errors Explained with Python",
+    "description": "When will the charity raise a false alarm or miss a real change at the bakery? Adjust the threshold to compare error rates and statistical power."
+  },
+  "01h_significance/": {
+    "title": "Statistical vs Practical Significance — The Sign Test",
+    "description": "Would a saving of 12 kopecks per loaf justify switching bakeries? Run a sign test and see how a second delivery changes the cost of 20,000 loaves."
+  },
+  "01i_causality/": {
+    "title": "Correlation and Causation — What Can the Data Tell Us?",
+    "description": "The figures changed after food parcels arrived. Explore two scenarios for what might have happened without aid and decide what Anna can tell the board."
+  },
+  "01j_simpson/": {
+    "title": "Simpson’s Paradox in Python — Delivery Rates by District",
+    "description": "How can the overall on-time rate rise when both districts do worse? Compare the groups and change their relative weights to see the reversal."
+  },
+  "01k_ab_test/": {
+    "title": "A/B Testing in Python — Comparing Two Proportions",
+    "description": "Which message helps families reply on time? Randomly assign groups, define success before the first reply and test the difference in response rates."
+  },
+  "01l_power/": {
+    "title": "A/B Test Sample Size and Statistical Power in Python",
+    "description": "How many families should join an A/B test? Simulate 20,000 trials to see how often the test detects a difference large enough to matter."
+  },
+  "01m_bootstrap/": {
+    "title": "Bootstrapping in Python — A Confidence Interval from 12 Bills",
+    "description": "Can the charity afford 100 lunches? Resample 12 receipts with replacement and learn why an interval for the mean cannot guarantee the final bill."
+  },
+  "01n_tests/": {
+    "title": "Paired t-Test in Python with SciPy — Comparing Wait Times",
+    "description": "Match the same 12 drivers across two lunch arrangements, run SciPy’s ttest_rel and decide whether a second serving window is worth paying for."
+  },
+  "02a_visual_checks/": {
+    "title": "Data Visualization Principles — Scale, Color and Uncertainty",
+    "description": "See how a truncated axis changes a bar chart, add a confidence interval and check whether readers can follow intersecting lines on a grayscale printout."
+  },
+  "05a_quality/": {
+    "title": "Data Quality Checks in Python — Beyond Matching Totals",
+    "description": "The report accounts for all 24 parcels. Is it safe to load the van? Find the error hidden by the total and test whether your automated checks catch it."
+  },
+  "05b_replay/": {
+    "title": "Reproducible Data Analysis — Recreating a Report in Python",
+    "description": "Why did the same report show 8 and later 24? Save the inputs and reproduce exactly what the charity knew at 10 a.m. on another computer."
+  },
+  "06_ethics/": {
+    "title": "Data Ethics and Privacy — Can You Identify a Family?",
+    "description": "Anna removed the names, yet Taras recognized a family. Investigate which details identify people together and decide what belongs on the board’s slide."
+  },
+  "07_briefing/": {
+    "title": "How to Present Data Analysis to Decision Makers",
+    "description": "Twelve requests, ten places in the van. Prepare a short briefing that explains when to reserve another vehicle and who makes the final call."
+  },
+  "08_capstone/": {
+    "title": "Data Analysis Capstone Project with Python and DuckDB",
+    "description": "Work independently with WFP food prices. Join purchase records, investigate a missing price, check the budget and prepare one screen for a decision."
+  },
+  "08a_defence/": {
+    "title": "Python Data Analysis Capstone — Worked Solution",
+    "description": "Follow Solomiia’s defence, recover a missing batch of bread, calculate the price limit for Dnipro and check whether one kopeck changes the decision."
+  },
+  "epilogue/": {
+    "title": "Anna and Solomiia — A Data Science Story, Epilogue",
+    "description": "Why does Solomiia leave the August price blank even after the call? The Bread Basket story closes as Anna returns to table seven at Smachno."
+  },
+  "reference/statistical_tests/": {
+    "title": "Which Statistical Test Should I Use? A Decision Table",
+    "description": "Choose a test for paired or independent observations, means or proportions. Compare Welch’s t-test, McNemar’s test, Fisher’s exact test and the sign test."
+  },
+  "reference/board_brief/": {
+    "title": "How to Adapt a Data Report for Three Audiences",
+    "description": "Rehearse a one-minute briefing and tailor the same delivery figures to three audiences. Make clear how an approved limit differs from actual spending."
+  },
+  "reference/dispatch/": {
+    "title": "Dispatch Checklist — Data Quality and Report Timing",
+    "description": "Check the figures before departure and keep a record afterwards. Distinguish when an event occurred from when the team learned about it."
+  },
+  "reference/capstone/": {
+    "title": "Data Analysis Capstone Rubric — 100 Points",
+    "description": "Assess your project before the defence. See how 100 points are divided among data checks, price calculations, visualization and reasoning."
   }
 }
