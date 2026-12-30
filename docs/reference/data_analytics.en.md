@@ -51,6 +51,26 @@ Twelve rows, three markets, four months. On this small table we will go all the 
 
 ---
 
+### One call before the meeting
+
+Later, Anna handed the same table to Solomiia. Her first pencil note was still on the back. “Kharkiv. Call back.”
+
+“Why Kharkiv?” Solomiia asked.
+
+“See if you can reconstruct my calculation. Look at January and April.”
+
+**Cover the answer with your hand.** How much did the price of one loaf go up in each market? Now suppose the foundation buys 100 loaves in Kyiv, 200 in Lviv and 10 in Kharkiv every month. Where did spending rise the most from January to April?
+
+“Kharkiv went up by eight hryvnias, Kyiv by one and a half, Lviv by one. But for all the loaves … Kyiv, a hundred and fifty. Lviv, two hundred. Kharkiv, eighty. I’d call Lviv.”
+
+“I’d asked Anna to check whether Taras had mixed up the loaf weights,” Marta Petrivna put in. “Which market would you check first?”
+
+Solomiia turned the sheet over. After “Call back” she added “Check loaf weight”. On a separate line she wrote “Get actual purchase quantities for the budget”.
+
+**Check yourself.** If Kharkiv confirms the weight, can you sign off on the budget? Go back to the question and find three numbers missing from Taras’s file.
+
+---
+
 ## 🎯 Three ideas from “Storytelling with Data” that you will need everywhere
 
 Cole Nussbaumer Knaflic's book “Storytelling with Data” (and its workbook “Let's Practice!”) does not start with charts. It starts with **context**. We will start there too.

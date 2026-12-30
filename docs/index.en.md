@@ -39,6 +39,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Probability** | [Probability and distributions](01c_probability.ipynb) · [Confidence intervals](01d_confidence.ipynb) | All 220 possible samples of three households · Exact coverage |
 | **At the bakery** | [Central limit theorem](01e_clt.ipynb) · [p-value](01f_p_value.ipynb) | Who waited four minutes? · Four long waits in ten visits |
 | **Two envelopes** | [Type I and Type II errors](01g_errors.ipynb) | False alarms · Missed changes · Statistical power |
+| **Twelve kopiykas** | [Statistical and practical significance](01h_significance.ipynb) | Sign test · Effect size · Delivery costs |
 | **Matplotlib** | [Figure, Axes, charts and histograms](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
 | **Seaborn and Plotly** | [Distributions, correlations, interactive charts](03_seaborn_plotly.ipynb) | [5 practice notebooks](practice/03_seaborn_plotly/index.md) |
 | **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |

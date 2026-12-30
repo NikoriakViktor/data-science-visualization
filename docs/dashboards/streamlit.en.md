@@ -1441,6 +1441,22 @@ Solomiia waited.
 
 “Let me work this out,” Taras said. “The page says ‘Where to deliver’. What did I actually calculate? Where bread prices rose and by how much between 2021 and 2025. That’s my title. And I’ll ask Marta Petrivna who collected today’s requests and stock figures.”
 
+Taras turned in the doorway.
+
+“Half past six tomorrow?”
+
+“It’s my day off.”
+
+“Oh. Well, then …”
+
+“Taras, just once, let’s have coffee when it’s light out.”
+
+He smiled.
+
+“Eleven?”
+
+Solomiia nodded.
+
 When Taras left, Anna asked a question.
 
 “You knew what to tell him straight away. What were you waiting for?”
