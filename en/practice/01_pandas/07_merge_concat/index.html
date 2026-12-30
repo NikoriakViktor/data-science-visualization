@@ -1890,6 +1890,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#warm-up-did-bread-get-more-expensive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Warm-up. Did bread get more expensive?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3122,6 +3133,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#warm-up-did-bread-get-more-expensive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Warm-up. Did bread get more expensive?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3887,6 +3909,91 @@
 
 <p><strong>In short.</strong> <code>merge</code> joins two tables side by side by a shared key, like <code>JOIN</code> in SQL. <code>concat</code> puts tables one under another when the columns are the same. In <code>merge</code> the <code>how</code> parameter decides what to do with rows without a pair.</p>
 <p>You will join bread prices with the dollar rate (<code>merge</code>), compare the types of JOIN and stack tables vertically (<code>concat</code>). This practises the sections <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/">“In hryvnias or in dollars: merge and concat”</a> and “Is the exchange rate to blame?”.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-scene">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="warm-up-did-bread-get-more-expensive">Warm-up. Did bread get more expensive?<a class="anchor-link headerlink" href="#warm-up-did-bread-get-more-expensive">¶</a></h2>
+<p>“Up ten hryvnias.” Anna was already typing her reply to Marta Petrivna.</p>
+<p>Solomiia reread Taras’s message. “I missed Central today but got to Station Market.” He had added, “Thanks for waiting up for me.” She read that line twice.</p>
+<p>“Anna, North hasn’t changed. Neither has South. Where exactly did bread get more expensive?”</p>
+<p>Anna deleted her reply.</p>
+<p>“I don’t know. I can’t even tell you what a loaf cost at Station last month. Put the two lists side by side.”</p>
+<p>“I’ll pair the markets by name, then. Taras sends the rows in a different order every time!”</p>
+<p><strong>Before running</strong>, match the rows on paper. These are fictional prices in hryvnias for the same loaf in one city. Predict the difference between the monthly averages and the change at markets observed twice.</p>
+<p>January — North 50, Central 40, South 60. February — South 60, Station 70, North 50.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=story-run">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">jan</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"market"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"North"</span><span class="p">,</span> <span class="s2">"Central"</span><span class="p">,</span> <span class="s2">"South"</span><span class="p">],</span> <span class="s2">"jan"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">]})</span>
+<span class="n">feb</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"market"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"South"</span><span class="p">,</span> <span class="s2">"Station"</span><span class="p">,</span> <span class="s2">"North"</span><span class="p">],</span> <span class="s2">"feb"</span><span class="p">:</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">50</span><span class="p">]})</span>
+
+<span class="n">gap</span> <span class="o">=</span> <span class="n">feb</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">jan</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">jan</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">feb</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">)</span>
+<span class="n">pairs</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span> <span class="o">-</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-change">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“The lists cover different markets,” Solomiia said. “Prices held steady at both markets we visited twice. I’ll ask Taras about the others.”</p>
+<p>This is an <strong>inner join</strong>. The key <code>market</code> identifies each pair. The <code>one_to_one</code> check stops the calculation if a market appears twice in either list.</p>
+<p><strong>Your turn.</strong> Change February’s South price from 60 to 66. Rearrange the February rows, keeping each price with its market. Predict both differences, rerun the code and write one sentence for Marta Petrivna. Can you draw a conclusion about the whole city?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=story-check">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">expected</span> <span class="o">=</span> <span class="n">feb</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">jan</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"jan"</span><span class="p">])</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_series_equal</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"change"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span>
+                               <span class="n">expected</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span> <span class="n">check_names</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_dtype</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">gap</span> <span class="o">==</span> <span class="n">feb</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">jan</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-answer">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Check your prediction</summary>
+<p>Initially the gap is 10 UAH and the matched change is zero. After the edit they are 12 and 3 UAH respectively. Report the 3 UAH average increase for the two matched markets only.</p>
+</details>
 </div>
 </div>
 </div>

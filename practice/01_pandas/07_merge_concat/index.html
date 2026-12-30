@@ -1893,6 +1893,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Розминка. Хліб подорожчав?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -1957,7 +1968,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3125,6 +3136,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Розминка. Хліб подорожчав?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -3189,7 +3211,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3891,6 +3913,91 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-scene">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Розминка. Хліб подорожчав?<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>— На десять гривень, — Анна вже набирала відповідь Марті Петрівні.</p>
+<p>Соломія перечитала повідомлення Тараса. «На Центральному сьогодні не був. Зате дістався Вокзального». Після крапки він дописав «Дякую, що дочекалась». Цей рядок вона прочитала двічі.</p>
+<p>— Анно, на Північному ціна та сама. І на Південному теж. То де хліб подорожчав?</p>
+<p>Анна стерла відповідь.</p>
+<p>— Не знаю. Я навіть не можу сказати, скільки він коштував на Вокзальному минулого місяця. Поклади два списки поряд.</p>
+<p>— Тоді я знайду кожному ринку пару за назвою. Рядки ж у Тараса щоразу в іншому порядку!</p>
+<p><strong>Перед запуском</strong> знайди пари на папері. Це навчальні ціни в гривнях за той самий буханець в одному місті. Що покаже різниця двох середніх і що покаже порівняння тих самих ринків?</p>
+<p>Січень — North 50, Central 40, South 60. Лютий — South 60, Station 70, North 50.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=story-run">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">jan</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"market"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"North"</span><span class="p">,</span> <span class="s2">"Central"</span><span class="p">,</span> <span class="s2">"South"</span><span class="p">],</span> <span class="s2">"jan"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">]})</span>
+<span class="n">feb</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"market"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"South"</span><span class="p">,</span> <span class="s2">"Station"</span><span class="p">,</span> <span class="s2">"North"</span><span class="p">],</span> <span class="s2">"feb"</span><span class="p">:</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">50</span><span class="p">]})</span>
+
+<span class="n">gap</span> <span class="o">=</span> <span class="n">feb</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">jan</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">jan</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">feb</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">)</span>
+<span class="n">pairs</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span> <span class="o">-</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-change">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>— У двох списках різні ринки, — сказала Соломія. — На обох ринках, які ми відвідали двічі, ціна не змінилась. Про решту треба запитати Тараса.</p>
+<p>Це <strong>внутрішнє з’єднання</strong> (<code>inner join</code>). Ключ <code>market</code> визначає пару. Перевірка <code>one_to_one</code> зупинить розрахунок, якщо в одному списку ринок трапиться двічі.</p>
+<p><strong>Твоя черга.</strong> Зміни лютневу ціну на Південному (<code>South</code>) з 60 на 66. Перестав рядки лютого разом із цінами. Передбач обидві різниці, перезапусти код і склади одне речення для Марти Петрівни. Чи вистачить цих даних для висновку про все місто?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=story-check">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">expected</span> <span class="o">=</span> <span class="n">feb</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">jan</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"jan"</span><span class="p">])</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_series_equal</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"market"</span><span class="p">)[</span><span class="s2">"change"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span>
+                               <span class="n">expected</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span> <span class="n">check_names</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_dtype</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">gap</span> <span class="o">==</span> <span class="n">feb</span><span class="p">[</span><span class="s2">"feb"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">jan</span><span class="p">[</span><span class="s2">"jan"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=story-answer">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details><summary>Звір прогноз</summary>
+<p>Спершу різниця середніх дорівнює 10 грн, а в парах — 0. Після зміни маємо 12 грн і 3 грн відповідно. У звіті вкажи, що середнє зростання на 3 грн стосується лише двох спільних ринків.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53c00fe7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -3981,7 +4088,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Обидві таблиці спершу приводять до спільного ключа — рік і місяць. <code>pd.merge(left, right, on=[...], how=...)</code> — JOIN по горизонталі.</p>
 </div>
 </div>
@@ -4437,7 +4544,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_2">Що далі<a class="anchor-link headerlink" href="#_2">¶</a></h3>
+<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
 <p>Наступна практика: <a href="https://nikoriak.dev/data-science-visualization/practice/02_matplotlib/">Розділ 2. Matplotlib</a>.</p>
 </div>
 </div>
