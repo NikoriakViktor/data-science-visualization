@@ -1,10 +1,140 @@
 # Streamlit vs Dash: Which Is Better for a Python Dashboard
 
-**In short.** Choose Streamlit if this is your first dashboard or it must be shown quickly: it is written as an ordinary script. Choose Dash if there are many filters, they depend on each other or the calculations are heavy. Streamlit reruns the whole script on every action, and Dash calls only the function it needs.
+“Chernivtsi,” Marta Petrivna said.
 
-What you already have: in five chapters Anna found answers in pandas and charts, and in chapter 5 she put the data into a lake with gold data marts. The finished dashboard of the book is described in the section [“Dash application”](../intro_pandas.md#architecture). Now you will learn how to build such a screen yourself.
+“Lviv,” Solomiia said at the same time.
 
-Notebooks are Anna's desk. Marta Petrivna needs **one screen**: how much bread costs, where it gets more expensive the fastest and whether this can be trusted. This part of the book has two step-by-step guides to building such a screen in Python. They go from an empty folder to an app on the internet, on the same data as in the chapters.
+Anna turned the laptop towards herself. There were three bars on the screen. The longest one did belong to Chernivtsi.
+
+“Marta Petrivna, what were you looking for?”
+
+“Where bread costs the most.”
+
+“I was trying to show where the price went up the most,” Solomiia said.
+
+“Where did you write that?”
+
+Solomiia looked at her title. “Bread.”
+
+## Who will open the dashboard and what will they do next? { #audience }
+
+Marta Petrivna put a sheet of paper with three phone numbers next to the laptop.
+
+“My meeting starts in ten minutes. I have time to call one bakery. I want to check whether we need to revise the budget for our next purchase.”
+
+“What if Chernivtsi was expensive last month too?”
+
+“We’ve already allowed for that. Where did the price rise most in percentage terms?”
+
+Here’s the first draft of the dashboard, in one sentence.
+
+> Before the meeting, Marta compares two consecutive months across three cities to decide which supplier to call first for a price check.
+
+A dispatcher sending out a van would also need stock levels, requests and travel times. A retail market price gives Marta a reason to call. The bakery will tell her the contract price.
+
+## Which number goes at the top? { #metrics }
+
+Look at the [WFP file](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/wfp_food_prices_ukr.csv). We’ll use retail rye bread prices in hryvnias per kilogram. Some rows give a price per loaf. Skipping `unit` could leave us comparing different amounts of bread.
+
+| Market | July 2026, UAH/kg | August 2026, UAH/kg | Monthly change |
+|---|---:|---:|---:|
+| Chernivtsi | 80.39 | 80.44 | +0.06% |
+| Lviv | 56.20 | 59.13 | +5.21% |
+| Ternopil | 47.92 | 47.92 | 0.00% |
+
+“Lviv went up by two hryvnias and ninety-three kopecks. Five percent of what?”
+
+“Of July’s price. If you hadn’t asked, I’d have left just the percentage on the screen.”
+
+For Lviv, `(59.13 - 56.20) / 56.20 × 100 ≈ 5.21%`. This **relative change** is the key performance indicator (KPI) for deciding whom to call. Both prices stay beside it so Marta can check the calculation. A third number, **3 of 3**, tells her how many selected cities have both prices.
+
+## What catches the eye first? { #hierarchy }
+
+Solomiia covered the bottom of the screen with her hand. Try it yourself. Can Marta pick the right number to dial with what’s left?
+
+![Rye bread in August 2026. Lviv leads on price growth at 5.21%, Chernivtsi on price at 80.44 UAH per kg. All three cities have data.](bread-comparison.en.svg)
+
+“Lviv,” Marta Petrivna said. “But Chernivtsi still has the longest bar.”
+
+“Yes. Read the heading above the bars.”
+
+“August price. I see it now.”
+
+That’s **visual hierarchy**. Position, size and contrast suggest what to read first and where to check the answer.
+
+- **At the top**, the product, month and unit survive a screenshot even when the filters are hidden.
+- **On the dark background**, the city and percentage form one answer. On a phone, put the two prices underneath.
+- **Below**, bar lengths compare prices from a common zero, sorted by price. Percentages have their own heading and column.
+- **Colour** helps locate Lviv again. The city name in the headline and the exact value in the row still identify it in a black-and-white printout.
+
+### Test the design on another month
+
+“Now select April,” Anna said.
+
+“Lviv is 53.91. And March… The last price I can find is December’s. Should I compare with December?”
+
+“What would the heading above the percentage say?”
+
+For April 2026, keep Lviv’s price and label it **“March price unavailable”**. Only 2 of 3 cities can be compared. Ternopil really had a 0% change in August. Lviv’s April change is unknown. Make that distinction visible.
+
+### One calculation for both apps
+
+Run this from the project folder containing `data/wfp_food_prices_ukr.csv` with pandas installed. The file spells Ternopil as `Ternopyl`. The function takes two calendar months and returns every selected market even if rows are missing.
+
+```python
+import pandas as pd
+
+raw = pd.read_csv("data/wfp_food_prices_ukr.csv")
+rye = raw.loc[
+    raw["commodity"].eq("Bread (rye)") & raw["unit"].eq("KG")
+    & raw["currency"].eq("UAH") & raw["pricetype"].eq("Retail")
+    & raw["priceflag"].eq("actual")
+].copy()
+rye["month"] = pd.to_datetime(rye["date"]).dt.to_period("M")
+
+def compare(month, markets):
+    end = pd.Period(month, freq="M")
+    months = [end - 1, end]
+    selected = rye.loc[rye["market"].isin(markets) & rye["month"].isin(months)]
+    prices = selected.pivot(index="market", columns="month", values="price")
+    prices = prices.reindex(index=markets, columns=months)
+    prices.columns = ["previous", "current"]
+    base = prices["previous"].where(prices["previous"] > 0)
+    prices["change_pct"] = (prices["current"] - base) / base * 100
+    return prices
+
+cities = ["Chernivtsi", "Lviv", "Ternopyl"]
+aug = compare("2026-08", cities)
+apr = compare("2026-04", cities)
+print(aug.round(2))
+print(apr.round(2))
+assert aug["current"].idxmax() == "Chernivtsi"
+assert aug["change_pct"].idxmax() == "Lviv"
+assert round(aug.loc["Lviv", "change_pct"], 2) == 5.21
+assert aug.loc["Ternopyl", "change_pct"] == 0
+assert pd.isna(apr.loc["Lviv", "change_pct"])
+assert apr["change_pct"].count() == 2
+```
+
+`pivot` expects one price per market and month. If it finds two, it stops. Inspect the source before deciding how to average. `reindex` keeps a place for the missing month. Round for display after comparing values.
+
+### Try to break your dashboard
+
+Select only Lviv in April. Then clear the city selection. What must disappear from the previous screen? Write both messages before opening the answer.
+
+??? success "What Marta should see"
+
+    For Lviv show “53.91 UAH/kg. March price unavailable.” Coverage is 0 of 1. With no cities selected, clear the previous prices and chart and prompt “Select at least one city”. Before looking for a leader, check for positive changes. If all prices fell or stayed flat, say “No increase among comparable cities”. Show all cities tied for the largest increase.
+
+## From sketch to app { #implementation }
+
+“Can I write the code for the buttons now?” Solomiia asked.
+
+“Which buttons?”
+
+Solomiia looked at the sheet. She’d circled the month and the cities. Everything else should update together.
+
+This mock-up is a three-market exercise. The tutorials extend the task to regions and other products. The first Streamlit example compares annual averages. Change the period labels and coverage checks along with the calculation.
 
 | Guide | What we build | Steps | Code |
 |---|---|---|---|
@@ -19,7 +149,7 @@ Each chapter shows the whole path: whose question it is, the first attempt and w
 
 | Dashboard | Who Anna builds it for | Data | Chapter | Code |
 |---|---|---|---|---|
-| **Bread by region** | Marta Petrivna, head of the fund: where to take bread first | WFP prices, 24 oblasts | [Streamlit step by step](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
+| **Bread by region** | Marta Petrivna, head of the fund: where to check rising prices | WFP prices, 24 oblasts | [Streamlit step by step](streamlit.md) | [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) |
 | **Bistro Analytics** in Streamlit | Iryna, owner of the “Smachno” café: how much Saturday brings | 244 restaurant receipts | [Streamlit from zero](../reference/streamlit_zero_to_hero.md) | [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) |
 | **Bistro Analytics** in Dash | Iryna too: press Friday and see its bills | the same 244 receipts | [Dash from zero](../reference/dash_zero_to_hero.md) | [`projects/dash_bistro/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bistro) |
 | **Bread basket** | Marta Petrivna: the price of a product over the years and next to the dollar rate | WFP prices, FAO exchange rate | [Dash step by step](dash.md) | [`projects/dash_bread/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread) |
@@ -28,7 +158,7 @@ Each chapter shows the whole path: whose question it is, the first attempt and w
 
 ## How they differ
 
-The main difference is what happens when the user changes a filter.
+Change the month in our sketch. The heading, city, prices, percentages and coverage count must update together. Imagine the result if you forget the heading. The diagram below shows a simpler case with one chart and a product filter.
 
 ```mermaid
 flowchart TD
@@ -61,39 +191,21 @@ flowchart TD
 | | Streamlit | Dash |
 |---|---|---|
 | How you write it | an ordinary script from top to bottom | a layout made of components + callbacks |
-| What happens on an action | the whole script runs again | only the needed callback is called |
+| Filter change in this example | the script runs from top to bottom | callbacks that depend on the filter run |
 | State between actions | `st.session_state` | component values, `dcc.Store` |
 | Control over the interface and behaviour | less | more: every component and every dependency is explicit |
 | Server | Streamlit's own server | Flask: `gunicorn app:server` |
-| Free hosting out of the box | Streamlit Community Cloud | any hosting for Python web apps |
+| Example hosting option | Streamlit Community Cloud | Render |
 
 ## How to choose
 
-```mermaid
-flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+Solomiia chose **Streamlit** for the first version. After the month and cities are selected, she calls `compare` once and builds the screen from the resulting table. She can cache the CSV read separately.
 
-    Q1{"show an analysis<br>quickly, to one person?"}
-    Q2{"many connected<br>filters and widgets?"}
-    Q3{"heavy computation<br>on every action?"}
-    ST["Streamlit"]
-    DA["Dash"]
-    Q1 -->|yes| Q3
-    Q1 -->|no| Q2
-    Q3 -->|no| ST
-    Q3 -->|yes| DA
-    Q2 -->|yes| DA
-    Q2 -->|no| ST
+“Now I want to click Lviv and see its prices for the whole year,” Marta Petrivna said. “Keep the other cities where they are.”
 
-    class Q1,Q2,Q3 decision
-    class ST,DA success
-```
+Try **Dash** for that interaction. One function (a callback) takes the month and cities and updates the overview. Another takes the selected point and period and shows the market history. If Lviv leaves the selection, clear its history too. Dash lets you spell out these dependencies.
 
-Start with Streamlit if you have not built web apps yet: your first working screen will be ready in a few steps. Move to Dash when running the whole script again becomes slow, or when you need complex dependencies between elements. This is why the book's dashboard with eight tabs ([“Dash application”](../intro_pandas.md#architecture)) is built with Dash.
+See how the [book’s Dash app](../intro_pandas.md#architecture) handles interactions.
 
 Reference pages to go deeper: [Streamlit: all functions](../reference/streamlit.md), [Streamlit from zero](../reference/streamlit_zero_to_hero.md), [Dash from zero](../reference/dash_zero_to_hero.md), [Dash architecture](../reference/dash_architecture.md).
 
