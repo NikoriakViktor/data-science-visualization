@@ -4,18 +4,16 @@
 
 ![Data analysis with Dash and pandas: charts, a table and a dashboard](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
-**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 27 December 2026
+**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 30 December 2026
 
 An open book about data analysis and visualization in Python: the way from a table in pandas, through charts in Matplotlib, Seaborn and Plotly and SQL in DuckDB, to your own interactive dashboards in Streamlit and Dash.
-All of it on real open datasets about Ukraine: food prices, salaries, exchange rates, ports, climate.
+Examples draw on open Ukrainian data about food prices, salaries, exchange rates, ports and climate, alongside fictional scenarios.
 
-Every chapter is a Jupyter notebook: read it here, or open it in Google Colab with the button
-<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> at the top of the page.
-The first cell of the notebook downloads the data it needs.
+Read the book online. To run code, use **Open in Colab** at the top of each notebook. Some data is embedded in the notebooks and the code downloads the rest.
 
 **What you need to know first:** Python at the level of the book [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/): lists and dictionaries, functions and `lambda`, files and CSV, modules and `pip`. The book explains pandas, charts and SQL from zero.
 
-After every chapter there is [**Practice**](practice/index.md): 31 short notebooks and 173 tasks with automatic checks and solutions, one notebook per topic.
+[**Practice**](practice/index.md) includes 31 short notebooks and 173 tasks with automatic checks and solutions, one notebook per topic.
 
 ## The story that runs through the book
 
@@ -54,6 +52,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
 | **At the board meeting** | [Data ethics](06_ethics.ipynb) · [Presenting findings](07_briefing.ipynb) | [One report, three audiences](reference/board_brief.md) |
 | **Capstone** | [Who gets the call before nine?](08_capstone.ipynb) · [Solomiia’s defence](08a_defence.ipynb) | [100-point assessment](reference/capstone.md) |
+| **Epilogue** | [A long one, please](epilogue.md) | [Back to the first row](01_pandas_foundation.ipynb) |
 
 Do you want to refresh your Python before the dashboards? [Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/) explains the syntax that caching in Streamlit is built on; [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) will help you understand how callbacks are registered.
 

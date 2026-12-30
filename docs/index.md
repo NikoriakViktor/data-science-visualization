@@ -4,18 +4,16 @@
 
 ![Аналітика даних з Dash і pandas: діаграми, таблиця й дашборд](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
-**Автор:** Viktor Nikoriak · **Видання:** 1.0 · **Python:** 3.12 · **Оновлено:** 27.12.2026
+**Автор:** Viktor Nikoriak · **Видання:** 1.0 · **Python:** 3.12 · **Оновлено:** 30.12.2026
 
 Відкрита книга українською про аналіз і візуалізацію даних на Python: шлях від таблиці в pandas через графіки Matplotlib, Seaborn і Plotly та SQL у DuckDB до власних інтерактивних дашбордів на Streamlit і Dash —
 на реальних відкритих датасетах про Україну (ціни на продукти, зарплати, курси валют, порти, клімат).
 
-Кожен розділ — це ноутбук Jupyter: читай його тут або відкрий у Google Colab кнопкою
-<img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> на початку сторінки.
-Перша клітинка ноутбука сама завантажує потрібні дані.
+Читай книгу на сайті. Щоб запустити код, відкрий навчальний ноутбук кнопкою **Open in Colab** на початку сторінки. Частину даних вбудовано в ноутбуки, решту завантажує код.
 
 **Що потрібно знати заздалегідь:** Python на рівні книги [«Основи Python»](https://nikoriak.dev/python-fundamentals/) — списки й словники, функції та `lambda`, файли й CSV, модулі й `pip`. Pandas, графіки й SQL книга пояснює з нуля.
 
-Після кожного розділу — [**Практика**](practice/index.md): 31 короткий ноутбук і 173 задачі з автоматичною перевіркою і розв'язками, по одному ноутбуку на тему.
+Окремо — [**Практика**](practice/index.md): 31 короткий ноутбук і 173 задачі з автоматичною перевіркою і розв'язками, по одному ноутбуку на тему.
 
 ## Історія, яка веде книгою
 
@@ -54,6 +52,7 @@
 | **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
 | **Перед правлінням** | [Етика даних](06_ethics.ipynb) · [Презентація результатів](07_briefing.ipynb) | [Один звіт для трьох аудиторій](reference/board_brief.md) |
 | **Дипломний проєкт** | [Кому зателефонувати до дев’ятої?](08_capstone.ipynb) · [Захист Соломії](08a_defence.ipynb) | [Оцінювання зі 100 балів](reference/capstone.md) |
+| **Епілог** | [Тільки довге, добре?](epilogue.md) | [Повернутися до першого рядка](01_pandas_foundation.ipynb) |
 
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 
