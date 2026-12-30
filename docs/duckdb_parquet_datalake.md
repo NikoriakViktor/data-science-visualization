@@ -510,16 +510,33 @@ duckdb.execute("INSTALL httpfs; LOAD httpfs;")
 result = duckdb.query("SELECT * FROM 's3://bucket/data.parquet' LIMIT 100").df()
 ```
 
-**Для geospatial аналізу** — розширення `spatial`:
+**До якої зупинки від центру Києва не більше 10 км?**
+
+— До обох, — сказала Анна. — Я ж обидві точки посунула на одну десяту градуса.
+
+— А чому тоді водій каже, що до північної далі? — Соломія намалювала два меридіани. — Що буде з відстанню між ними, якщо рухатися на північ?
+
+Візьмемо дві умовні зупинки. Виміряємо найкоротшу відстань по поверхні кулі без урахування доріг. У DuckDB функція [ST_Distance_Sphere](https://duckdb.org/docs/current/core_extensions/spatial/functions#st_distance_sphere) приймає координати WGS84 у порядку **широта, довгота** й повертає метри. Поріг перевіряємо до округлення.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Знайти всі точки в радіусі 10 км від Києва
-SELECT name, ST_Distance(geom, ST_Point(30.5234, 50.4501)) AS dist_km
-FROM cities
-WHERE ST_DWithin(geom, ST_Point(30.5234, 50.4501), 0.1);
+WITH points(name, lat, lon) AS (
+    VALUES ('east', 50.4501, 30.6234),
+           ('north', 50.5501, 30.5234)
+), distances AS (
+    SELECT name, ST_Distance_Sphere(
+        ST_Point2D(50.4501, 30.5234),
+        ST_Point2D(lat, lon)
+    ) AS distance_m
+    FROM points
+)
+SELECT name, round(distance_m / 1000, 2) AS dist_km
+FROM distances
+WHERE distance_m <= 10000;
 ```
+
+У межах 10 км лише `east` (7,08 км). Прибери останній рядок і побачиш `north` (11,12 км). Тепер постав межу 8 км. Чи пообіцяєш водієві, що він проїде не більш як 8 км, не глянувши на карту доріг?
 
 ---
 
