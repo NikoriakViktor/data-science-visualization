@@ -1028,6 +1028,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-minute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One minute and seven seconds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1192,6 +1203,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Practice
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#socratic-dialogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What would you ask next?
       </span>
     </span>
   </a>
@@ -1516,6 +1538,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-minute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One minute and seven seconds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1687,6 +1720,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#socratic-dialogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What would you ask next?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1792,15 +1836,26 @@
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
 <p><strong>In short.</strong> A Streamlit dashboard is an ordinary Python file: <code>st.title</code>, <code>st.selectbox</code> and <code>st.plotly_chart</code> from top to bottom, started with <code>streamlit run</code>. After every action of the user the script runs again, so reading the data is wrapped in <code>st.cache_data</code>. Here are 13 steps from an empty folder to a site on the internet.</p>
-<div class="admonition note">
-<p class="admonition-title">📖 Story · one screen</p>
-<p>The notebooks of chapters 1–5 are Anna's desk. Marta Petrivna will not open them. She needs <strong>one screen</strong> where in a minute she sees three things: how much bread costs now, where it gets more expensive the fastest, and whether this can be trusted. And if Taras asks "what about oil?", she picks another product and gets the same answer for it.</p>
-<p>Anna decides to build this screen with <strong>Streamlit</strong>: an ordinary Python script that becomes a web page. No HTML, no callbacks, only <code>st.title</code>, <code>st.metric</code>, <code>st.plotly_chart</code> from top to bottom.</p>
-</div>
+<p>At 6:14 a.m. a brief buzz from her phone woke Anna. It had been two days since she’d heard from Maksym at the front.</p>
 <blockquote>
-<p><strong>The main question of the chapter</strong> (Marta Petrivna asks): "Can I have one screen where I pick the product myself and in a minute see where to deliver first, with numbers I can trust, whatever I click there?"</p>
+<p><strong>Maksym</strong><br />
+I’m here. I’m okay.</p>
 </blockquote>
-<p>Anna does not know the answer right away. At each step below one question leads her, from Taras, from Marta Petrivna or her own, and only then comes the code that answers it.</p>
+<p>Anna sat up in bed. Only then did she notice she was holding the phone in both hands.</p>
+<blockquote>
+<p><strong>Maksym</strong><br />
+Anna, could you record a bit of you all at work sometime? Just a minute.</p>
+<p><strong>Anna</strong><br />
+The screen?</p>
+<p><strong>Maksym</strong><br />
+No. You guys.</p>
+</blockquote>
+<p>That morning Solomiia brought in a printout of the <a href="../">dashboard sketch</a>. In the corner, in Marta Petrivna’s handwriting, were the words “What about cooking oil?”</p>
+<p>“I’ll make her the same chart for oil.”</p>
+<p>“Then she’ll ask for flour,” Anna said.</p>
+<p>Solomiia had already reached for the mouse. She let go.</p>
+<p>“Let me make it so she can choose for herself.”</p>
+<p>The sketch compared two months in three cities. Here Marta will be able to choose a product, regions and years. We’ll start with <strong>Streamlit</strong>. Solomiia will write a Python file and see the result in a browser.</p>
 <p>On this page we start from an empty folder, build the dashboard "Bread by region" on the book's data (<code>data/wfp_food_prices_ukr.csv</code>) and take it all the way to deployment. Each step is a separate working file in the <a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a> repository: run it, look at what changed, and only then read the explanation.</p>
 <!-- en-only -->
 <div class="admonition info">
@@ -2034,6 +2089,9 @@
     class UI,BR step</code></pre>
 <p>The logic (<code>bread_data.py</code>, <code>charts.py</code>) knows nothing about Streamlit: an ordinary <code>pytest</code> checks it. The Streamlit files only read the widgets and show the result. This separation is the same idea as in the reference page, section <a href="../../reference/streamlit/#architecture">"Architecture: the interface apart from the logic"</a>.</p>
 <h2 id="setup">Environment<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>“I made an empty folder. Do I need another one inside it with the project name?”</p>
+<p>“Open a terminal in the empty folder. After the first command, take a look inside.”</p>
+<p><code>git clone</code> downloads the project into a new folder called <code>streamlit-bread-dashboard</code>. The <code>cd</code> command takes the terminal into that folder. It contains <code>requirements.txt</code>, the list of libraries. If you’ve already downloaded the project and opened a terminal alongside that file, start by creating <code>.venv</code>.</p>
 <p>You need Python 3.12, as in the whole book, and a clone of the dashboard repository. It is self-contained: the code, the data in the <code>data/</code> folder, the tests and the <code>Dockerfile</code> are all together, so you do not have to download the whole book.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label><label for="__tabbed_1_3">Windows (cmd)</label></div>
 <div class="tabbed-content">
@@ -2093,7 +2151,9 @@
 </code></pre></div>
 <hr />
 <h2 id="step-1">Step 1. The first run<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h2>
-<p>Anna asks herself: "What is the least that must appear in the browser so that I know the environment is alive?" The answer: a title and two lines of text, without data.</p>
+<p>“It opened! Where’s the bread?”</p>
+<p>“Which line of your file was supposed to read the prices?”</p>
+<p>Solomiia read the file again. A title and two lines of text. All three were there. Enough for a first run.</p>
 <p>The first file is three lines of text. The goal of this step is to make sure the environment works and to remember the run command.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># step_01_hello.py — first run: a page of three lines</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
@@ -2125,7 +2185,9 @@
 </div>
 <hr />
 <h2 id="step-2">Step 2. The rerun model<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h2>
-<p>Taras watches Anna add a slider and asks: "And what does Python do while Marta Petrivna drags the slider? Does it wait for her, like <code>input()</code>?" Anna is not sure, and she decides not to guess but to print it in the terminal.</p>
+<p>Taras pulled up a chair.</p>
+<p>“When Marta Petrivna moves the slider, does Python wait for her like it does for <code>input()</code>?”</p>
+<p>“Let’s see.” Solomiia put a <code>print</code> at the very top of the file. “If it starts over, we’ll see it in the terminal.”</p>
 <p>This is the most important step. We add a year slider and print to the terminal what happens on every action. For now we read the data with the <code>read_prices()</code> function from <code>bread_data.py</code> (we will look at it in step 3), <strong>without a cache</strong>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># step_02_rerun.py — the rerun model: every action runs the file from the first line</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -2360,8 +2422,18 @@
 <p>What each widget returns and what traps they have is in the reference page, section <a href="../../reference/streamlit/#widgets">"Input widgets"</a>.</p>
 <hr />
 <h2 id="step-5">Step 5. KPI: three numbers on cards<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h2>
-<p>Anna asks herself: "Which of these 1,348 rows will Marta Petrivna manage to read in a minute before the trip?"</p>
-<p>Marta Petrivna does not need 1,348 rows. She needs three numbers: how much it costs, where the growth is the largest, and how many regions this was counted over.</p>
+<p>Anna remembered the request from that morning.</p>
+<p>“Mind if I record a minute for Maksym?”</p>
+<p>“What should I say?” Taras sat up straight.</p>
+<p>“He just wanted to hear us work.”</p>
+<p>All three fell silent. Anna was the first to laugh.</p>
+<p>“I’ve got 1,348 rows here,” Solomiia finally said. “What do I keep at the top?”</p>
+<p>“How much time does Marta Petrivna have?”</p>
+<p>“A minute. I’d put the average price of bread and the percentage change on the first card. On the second, the region with the biggest increase.”</p>
+<p>“And the third card?”</p>
+<p>The kettle began to rumble. Solomiia scrolled through the table. Anna opened her mouth to give her a hint, then picked up her cup instead.</p>
+<p>“How many regions we could compare,” Solomiia said at last. “I’m looking at two years and the row counts are different.”</p>
+<p>The phone read one minute and seven seconds. Anna sent the whole recording.</p>
 <p><strong>The naive attempt.</strong> The first thing that comes to mind is the average bread price over all regions for 2021 and for 2025, and their ratio. Anna does exactly that, and Taras asks at once: "Wait, do you have as many regions for 2025 as for 2021?" No: for 2021 there are prices from 24 regions, for 2025 from 21 (Donetsk, Luhansk and Odesa oblasts drop out). Here is what this does to the answer (mean of the regional means, first grade bread):</p>
 <table>
 <thead>
@@ -2469,8 +2541,32 @@
 <li><strong>The mean is only over the 21 regions with both years.</strong> If we computed the 2021 mean over 24 regions and the 2025 mean over 21, the change would depend on which regions disappeared from the data, not on prices.</li>
 </ul>
 <hr />
+<h2 id="one-minute">One minute and seven seconds<a class="headerlink" href="#one-minute" title="Permanent link">&para;</a></h2>
+<p>That evening Anna got a reply.</p>
+<blockquote>
+<p><strong>Maksym</strong><br />
+You held out a long time.</p>
+<p><strong>Anna</strong><br />
+I didn’t give her a hint in the end.</p>
+<p><strong>Maksym</strong><br />
+I know. I nearly blurted it out for you.</p>
+</blockquote>
+<p>Anna smiled. “Typing…” appeared again, then vanished. A minute later another message came through.</p>
+<blockquote>
+<p><strong>Maksym</strong><br />
+Anna, when the kettle boiled, I forgot where I was for a second.</p>
+</blockquote>
+<p>Anna played the recording again. She could hear herself setting the cup down on the table.</p>
+<blockquote>
+<p><strong>Anna</strong><br />
+Want me to record another one tomorrow?</p>
+<p><strong>Maksym</strong><br />
+Yes. I’ll have my tea with you.</p>
+</blockquote>
 <h2 id="step-6">Step 6. Plotly charts<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h2>
-<p>Before the charts Anna asks herself a question from the Matplotlib chapter: "What one sentence must Marta Petrivna read from the chart, even without looking at the axes?" That sentence becomes the title.</p>
+<p>“I wrote ‘Where bread prices rose the most’.”</p>
+<p>“What if Marta chooses oil?”</p>
+<p>Solomiia went back to the filter. She changed the product, then the years. Now she had a simple test for each chart. Take a screenshot without the sidebar. Can you tell what’s being compared, over what period and in what units?</p>
 <p>Two answers to two questions: "how did the price move" (a line) and "where is the largest growth" (bars). The charts are in <code>charts.py</code>, in the book's style: grey context, one accent colour, and <strong>the title is a conclusion</strong>, not a description.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># charts.py</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="sd">"""Plotly charts for the dashboard: grey context and one accent colour, as in the book."""</span>
@@ -2871,7 +2967,10 @@
 <p><code>set_page_config</code>, secrets in <code>.streamlit/secrets.toml</code> and other settings are in the reference page, section <a href="../../reference/streamlit/#config">"Settings and secrets"</a>.</p>
 <hr />
 <h2 id="step-12">Step 12. Tests<a class="headerlink" href="#step-12" title="Permanent link">&para;</a></h2>
-<p>Taras asks: "You changed <code>bread_data.py</code> yesterday. How do you know that step 4 still works? Do you open all nine steps in the browser one by one?" Anna does not want to click by hand every time and looks for a way to make Python do it.</p>
+<p>“I changed <code>bread_data.py</code> yesterday,” Solomiia said. “I checked the last page this morning. Everything works.”</p>
+<p>“Can I still choose oil in step four?”</p>
+<p>Solomiia reached to open the fourth example and stopped.</p>
+<p>“Anna, could I write down what to click and what I expect to see just once, then have Python check it for me?”</p>
 <p>Two kinds of tests, for the two layers of the app:</p>
 <ul>
 <li>the <strong>logic</strong> (<code>bread_data.py</code>): ordinary <code>pytest</code>, without Streamlit;</li>
@@ -2941,7 +3040,10 @@
 <p><code>pytest.ini</code> in the project folder adds it to <code>sys.path</code> (<code>pythonpath = .</code>), so the tests import <code>bread_data</code> without installing a package. More about <code>AppTest</code> is in the reference page, section <a href="../../reference/streamlit/#testing">"Tests: <code>AppTest</code>"</a>.</p>
 <hr />
 <h2 id="step-13">Step 13. Deployment<a class="headerlink" href="#step-13" title="Permanent link">&para;</a></h2>
-<p>Marta Petrivna asks: "Can I have a link, so that I open this on my phone on the road? I will not take your laptop with me." Anna thinks: "What from my computer must end up on the server so that the app starts there the same way?"</p>
+<p>“I sent Marta Petrivna the link, but she can’t open it.”</p>
+<p>“Read me the address.”</p>
+<p>“<code>localhost</code>… Oh.”</p>
+<p>On Marta’s phone, <code>localhost</code> means the phone itself. So far the app has been running on Solomiia’s laptop. To let Marta open it on the road, we’ll run the app on a server and give her its web address.</p>
 <h3 id="streamlit-community-cloud">Streamlit Community Cloud<a class="headerlink" href="#streamlit-community-cloud" title="Permanent link">&para;</a></h3>
 <p>A free hosting service from the Streamlit developers. It takes the code straight from a GitHub repository, so Marta Petrivna gets a link, and Anna updates the dashboard with an ordinary <code>git push</code>.</p>
 <ol>
@@ -3138,12 +3240,36 @@
 </details>
 <h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
 <p>There is no separate practice notebook for this chapter: practice here means changing the dashboard itself in your fork of the <code>streamlit-bread-dashboard</code> repository.</p>
-<p><strong>Task.</strong> Marta Petrivna asks for a fourth card on the "Where to deliver" page: <strong>where the product became expensive the least</strong>, so the truck can wait there. Add it next to the three existing cards, and a test in <code>tests/test_bread_data.py</code> checking that for first grade bread 2021 → 2025 the smallest growth is in Sumy oblast, +55.2%.</p>
+<p><strong>Task.</strong> Marta Petrivna asks for a fourth card on the "Where to deliver" page: <strong>where the product became expensive the least</strong>. Add it next to the three existing cards, and a test in <code>tests/test_bread_data.py</code> checking that for first grade bread 2021 → 2025 the smallest growth is in Sumy oblast, +55.2%.</p>
 <details class="tip">
 <summary>Hint</summary>
 <p>The <code>change_by_oblast</code> table is already sorted from the largest growth to the smallest, so the row you need is the last one: <code>table.iloc[-1]</code>. Add two keys to the <code>kpis()</code> dictionary (for example, <code>"slowest"</code> and <code>"slowest_pct"</code>), also in the <code>if table.empty</code> branch, with the value <code>None</code>. In <code>app_pages/regions.py</code> use <code>st.columns(4)</code> and a fourth <code>metric</code> with <code>delta_color="inverse"</code>.</p>
 <p>After the change <code>pytest</code> shows one red test, <code>test_first_page_answers_where_to_go</code>: it checks that there are exactly three cards. That is the test doing its job; add <code>"Найменше зростання"</code> ("Smallest growth") to its list. We checked this path: with the fourth card <code>AppTest</code> shows <code>Найменше зростання · Сумська · +55,2%</code>.</p>
 </details>
+<h2 id="socratic-dialogue">What would you ask next?<a class="headerlink" href="#socratic-dialogue" title="Permanent link">&para;</a></h2>
+<p>Taras turned the laptop towards Solomiia.</p>
+<p>“Bread prices rose least in Sumy oblast. I’d send the truck there last.”</p>
+<p>Solomiia glanced at Anna. Anna waited.</p>
+<p><strong>Pause for a moment.</strong> You’re in Solomiia’s place. What one question could help Taras test his decision? Put it into words before you read on.</p>
+<p>“Taras, how many days will their bread last?”</p>
+<p>“How would I know? All I’ve got here is prices.”</p>
+<p>“How little would they have to have left for you to send the truck there first?”</p>
+<p>“If they only had enough for today… I’d send it right now.”</p>
+<p>“What would change on your chart?”</p>
+<p>Taras ran his finger along the shortest bar.</p>
+<p>“Nothing. Hang on. I’d be looking at the same 55.2% both times.”</p>
+<p>Solomiia waited.</p>
+<p>“Let me work this out,” Taras said. “The page says ‘Where to deliver’. What did I actually calculate? Where bread prices rose and by how much between 2021 and 2025. That’s my title. And I’ll ask Marta Petrivna who collected today’s requests and stock figures.”</p>
+<p>When Taras left, Anna asked a question.</p>
+<p>“You knew what to tell him straight away. What were you waiting for?”</p>
+<p>“I wanted to hear what he’d ask himself.”</p>
+<p>You’ve just seen <strong>Socratic maieutics</strong> in practice. Solomiia invited Taras to imagine a different situation and test whether his conclusion still held. Keep the question he came up with for your own work. “What did I actually calculate?”</p>
+<p><strong>Your turn.</strong> Taras says that with prices for 21 of 24 regions, the conclusion is almost certainly right for the whole country. What two questions would you ask him? Which part of your own answer would you reconsider depending on what you hear?</p>
+<hr />
+<p>On Monday Marta Petrivna found the cooking oil herself. She didn’t even call. She just sent a screenshot and a thumbs-up.</p>
+<p>“Anna,” Solomiia called from the kitchen. “I’ve put the kettle on.”</p>
+<p>“Coming.”</p>
+<p>“Bring your phone.”</p>
 <h2 id="docs">Documentation<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://docs.streamlit.io/get-started/fundamentals/main-concepts">Streamlit: Main concepts</a>: the "Data flow" section, why the file runs from top to bottom on every action.</li>
