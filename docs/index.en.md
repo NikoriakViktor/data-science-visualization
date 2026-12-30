@@ -52,6 +52,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Before dispatch** | [Data quality](05a_quality.ipynb) · [Reproducing a report](05b_replay.ipynb) | [Dispatch checklist](reference/dispatch.md) |
 | **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
+| **At the board meeting** | [Data ethics](06_ethics.ipynb) · [Presenting findings](07_briefing.ipynb) | [One report, three audiences](reference/board_brief.md) |
 
 Do you want to refresh your Python before the dashboards? [Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/) explains the syntax that caching in Streamlit is built on; [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) will help you understand how callbacks are registered.
 

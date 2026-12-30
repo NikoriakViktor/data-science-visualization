@@ -1870,3 +1870,6 @@ docker run --rm -p 8050:8050 dash-bread       # → http://127.0.0.1:8050
 - Сторітелінг: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019)
 - Дані: [HDX — Ukraine Food Prices (WFP)](https://data.humdata.org/dataset/wfp-food-prices-for-ukraine), [HDX — Ukraine](https://data.humdata.org/group/ukr); опис файлів — [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md)
 
+## Далі
+
+[Етика даних. Я ж прибрала імена](../06_ethics.ipynb). Анна готує слайд для правління. Тарас упізнає родину, хоча не бачить жодного імені.
