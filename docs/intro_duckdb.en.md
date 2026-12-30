@@ -1,52 +1,169 @@
 # OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB
 
-**In short.** OLTP is many small changes, for example new orders in PostgreSQL. OLAP is few queries, but each one goes through the whole table, like a report in DuckDB. A data warehouse keeps clean tables with a strict schema, while a data lake accepts any files, and whoever reads them applies the schema.
+Start with [SQL basics](#sql-basics) or jump to [OLTP and OLAP](#oltp-olap), [the lake and warehouse](#data-lake) or [practice](#practice).
 
-[Chapter 5](05_duckdb_data_lake.ipynb) is behind you: the logs of "Smachno" and "Taxi", SQL in DuckDB, a bronze → silver → gold lake and a report for Marta Petrivna from a gold data mart. This page shows the same road in one overview, from the side of the fund's partner, the "Smachno" delivery service. It has comparison tables, a summary and a self-check to help the chapter stick. There is no new code here: all examples and results come from the notebook of Chapter 5.
+“I handed in the report yesterday,” Solomiia said. “This morning Marta Petrivna asked to see one order. I opened the data mart and spent five minutes looking for the order number.”
 
-The "Smachno + Taxi" dispatch office already has **PostgreSQL** for the orders that are happening right now, and **Redis** for the cache, counters and queues. But the owner now asks different questions:
+“What did one row stand for?”
 
-- "What is the revenue of each district over two months? And how did it change day by day?"
-- "Who are the three best couriers in each district?"
-- "Keep the whole history of orders and taxi rides, even the 'dirty' one. The analysts will sort it out later."
-- "And the report must not slow down the database that is taking orders right now."
+“A day and a district. Oh. I grouped them that way myself.”
 
-This is **analytics**: there are few queries, but each one goes through hundreds of thousands of rows. There is a separate class of tools for it, **column-oriented** (columnar) engines. **DuckDB** is the easiest of them to start with: `pip install duckdb`, and that is all. And history is cheaper to keep in **files** than in tables on a server. This is how a **data lake** appears, with its own patterns: Parquet, splitting into folders, bronze / silver / gold layers, idempotent loading, the star schema.
+“If I gave you just the day’s total, could you reconstruct every receipt?”
 
-**What you need to know beforehand:** SQL, `GROUP BY`, `JOIN`, transactions and parameters instead of f-strings, Redis and "what to store where", pandas: `groupby`, `merge`, `pivot` (the part ["Data analysis with pandas"](intro_pandas.md)), modules and packages, pytest. In this book, SQL appears in Chapter 5 (the table "SQL with one table" compares it with pandas). PostgreSQL and Redis are only neighbours of DuckDB in the architecture, and the book does not cover them separately.
+Solomiia turned yesterday’s report over and wrote five orders on the back.
 
-**After this part you will be able to:**
+## SQL basics in five orders { #sql-basics }
 
-- explain the difference between OLTP and OLAP, row and column storage, and show it with a measurement;
-- work with DuckDB from Python: queries to a DataFrame by name, a database file, `?` parameters, `GROUP BY ALL`, `SUMMARIZE`, `PIVOT`, `EXPLAIN ANALYZE`;
-- write window functions (`sum … OVER`, `rank`, `lag`) and filter them with `QUALIFY`;
-- choose a file format (CSV, JSON, Parquet) and explain projection and predicate pushdown;
-- lay out the lake's data with Hive partitioning and avoid the small files problem;
-- build a bronze → silver → gold pipeline with quarantine, idempotent and incremental loading, quality checks and tests;
-- design a star schema (facts and dimensions) and data marts for reports;
-- explain where PostgreSQL, Redis and DuckDB belong in the architecture, and when you must not use DuckDB.
+SQL is a language for describing the data we want from tables. Open a blank Python notebook. If you need DuckDB, run `%pip install duckdb` in a separate cell. Then run the cells below in order. This example runs independently of the [chapter notebook](05_duckdb_data_lake.ipynb).
 
+```python
+import duckdb
+
+db = duckdb.connect(":memory:")
+db.execute("""
+    CREATE TABLE shops (shop_id INTEGER PRIMARY KEY, district VARCHAR);
+    INSERT INTO shops VALUES (1, 'Podil'), (2, 'Obolon');
+
+    CREATE TABLE receipts (
+        id INTEGER PRIMARY KEY,
+        shop_id INTEGER,
+        amount INTEGER,
+        status VARCHAR
+    );
+    INSERT INTO receipts VALUES
+        (101, 1, 120, 'delivered'),
+        (102, 1, 200, 'cancelled'),
+        (103, 2, 180, 'delivered'),
+        (104, 1, 120, 'delivered'),
+        (105, 3,  90, 'delivered');
+""")
+```
+
+The database lives in memory. Rerun this cell to start fresh. The triple quotes hold SQL. `CREATE TABLE` defines columns, `INTEGER` means a whole number and `VARCHAR` means text. `INSERT INTO` adds rows. Amounts are in whole hryvnias. A `PRIMARY KEY` must be unique and cannot be null.
+
+### One receipt
+
+```python
+print(db.execute("SELECT id, amount FROM receipts WHERE id = ?", [102]).fetchall())
+```
+
+“Two hundred hryvnias. Shall I add it to revenue?”
+
+“What did you forget to ask?”
+
+Add `status` after `amount`. `SELECT` picks columns, `FROM` names the table and `WHERE` keeps rows that match a condition. Python supplies 102 for `?` and `.fetchall()` returns a list. You should now see `[(102, 200, 'cancelled')]`.
+
+### The two largest delivered orders
+
+```python
+print(db.sql("""
+    SELECT id, amount FROM receipts
+    WHERE status = 'delivered'
+    ORDER BY amount DESC, id ASC
+    LIMIT 2
+""").fetchall())
+```
+
+“103 and 101. Why didn’t we get 104? It’s also 120.”
+
+“Read what you wrote after the comma.”
+
+`ORDER BY` sorts amounts from highest to lowest (`DESC`), breaking ties by increasing ID (`ASC`). `LIMIT 2` keeps the first two rows. Reverse the second direction and predict the result.
+
+### What a row means now
+
+```python
+print(db.sql("""
+    SELECT shop_id, count(*) AS orders, sum(amount) AS revenue
+    FROM receipts
+    WHERE status = 'delivered'
+    GROUP BY shop_id
+    HAVING count(*) >= 2
+""").fetchall())
+```
+
+“Five receipts. I set the cancelled one aside. Four receipts gave me three restaurants. Why is there only one on screen?”
+
+Remove the `HAVING` line and check the totals by hand. `WHERE` filters receipts before grouping. `GROUP BY` groups them by restaurant. `count(*)` counts rows, `sum(amount)` adds amounts and `AS` names the results. `HAVING` keeps groups with at least two deliveries. That leaves `[(1, 2, 240)]`.
+
+### Where did 90 hryvnias go?
+
+```python
+print(db.sql("""
+    SELECT count(*), sum(amount) FROM receipts WHERE status = 'delivered'
+""").fetchall())
+
+report = """
+    SELECT s.district, count(*), sum(r.amount)
+    FROM receipts AS r
+    INNER JOIN shops AS s ON r.shop_id = s.shop_id
+    WHERE r.status = 'delivered'
+    GROUP BY s.district
+    ORDER BY sum(r.amount) DESC
+"""
+print(db.sql(report).fetchall())
+```
+
+“Four deliveries worth 510. Podil has 240 and Obolon has 180. That makes 420. Anna, I didn’t round anything this time.”
+
+“Which restaurant made order 105?”
+
+`r` and `s` are short names for the tables. `ON` specifies which IDs to match. `INNER JOIN` keeps only matching pairs. Restaurant 3 is missing from the directory. `LEFT JOIN` keeps every receipt on the left and fills missing fields on the right with `NULL`.
+
+```python
+print(db.sql(report.replace("INNER JOIN", "LEFT JOIN")).fetchall())
+print(db.sql("""
+    SELECT r.id, r.shop_id, r.amount
+    FROM receipts AS r LEFT JOIN shops AS s ON r.shop_id = s.shop_id
+    WHERE r.status = 'delivered' AND s.shop_id IS NULL
+""").fetchall())
+```
+
+`AND` requires both conditions to hold. Use `IS NULL` to find a missing value. Python displays it as `None`. The second query returns `[(105, 3, 90)]`. The primary key keeps each restaurant ID unique. With two matches, a single receipt could count twice.
+
+“I’ll draw a third bar labelled ‘Unknown district’.”
+
+“What if tomorrow you learn the restaurant is in Podil?”
+
+“Then Podil will have 330 and the total will still be 510.”
+
+### Three bars and a check
+
+Install Matplotlib with `%pip install matplotlib` if needed. Start the axis at zero because we compare bar lengths. Label the unknown district in words so it stands out even in a black-and-white printout.
+
+```python
+import matplotlib.pyplot as plt
+
+rows = db.sql(report.replace("INNER JOIN", "LEFT JOIN")).fetchall()
+assert sum(n for _, n, _ in rows) == 4
+assert sum(value for _, _, value in rows) == 510
+labels = [name or "Unknown" for name, _, _ in rows]
+fig, ax = plt.subplots(figsize=(6, 2.6))
+bars = ax.barh(labels, [value for _, _, value in rows],
+               color=["#19647E" if name else "#966115" for name, _, _ in rows])
+ax.bar_label(bars, padding=4)
+ax.invert_yaxis()
+ax.set_xlim(0, 380)
+ax.set_xlabel("UAH")
+ax.set_title("Delivered orders by restaurant district")
+fig.tight_layout()
+plt.show()
+```
+
+**Try it.** Add restaurant 3 to the directory and rerun the query. Could you title the chart “Where our customers live”?
+
+??? success "Check your answer"
+
+    Run `db.execute("INSERT INTO shops VALUES (3, 'Podil')")` once. Now `db.sql(report).fetchall()` gives `[('Podil', 3, 330), ('Obolon', 1, 180)]`. A suitable title is “Revenue from delivered orders by restaurant district, UAH”. Neither table contains customer addresses.
 **The task of the chapter.** A "Smachno + Taxi" data lake on synthetic data (330 thousand orders and 166 thousand rides for September and October 2026): from "dirty" CSV and JSON to data marts for a dashboard. The full walkthrough is in the [Practice](#practice) section.
 
-**Notebook:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb). The data is generated inside the notebook, so no network is needed. All examples on this page come from there, with their real results.
+**Notebook:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb)
 
 **Practise SQL:** [seven DuckDB notebooks](practice/05_duckdb/index.md). When the data is prepared, compare the [Streamlit dashboard](dashboards/streamlit.md) and the [Dash dashboard](dashboards/dash.md): both can show the results of analytical queries.
 
-## Quick reminder
+## From five receipts to two months { #data }
 
-1. What does `GROUP BY` do with the rows of a table, and where do you filter groups: in `WHERE` or in `HAVING`?
-2. Why is `f"... WHERE name = '{name}'"` dangerous?
-3. Why does Redis not replace PostgreSQL?
-
-??? success "Answers"
-
-    1. It collapses rows into groups, one row per group. Groups are filtered by `HAVING`, because at the `WHERE` step there are no groups yet. A third filter will appear here: `QUALIFY`, for window functions.
-    2. The user's text becomes part of the SQL: an injection. In DuckDB, as in psycopg, you pass values as parameters (`?`).
-    3. Redis keeps data in memory and is built for simple fast operations on keys. Data rules, transactions and complex queries belong to PostgreSQL. It is the same here: DuckDB does not replace PostgreSQL, it stands next to it for a different task.
-
-## The data { #data }
-
-We have no real orders, so the notebook **generates** them: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets `np.random.default_rng(42)`: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.
+The remaining snippets come from the chapter notebook. Run it from the start to define the functions and tables. We have no real orders, so the notebook **generates** them: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets `np.random.default_rng(42)`: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.
 
 ```python
 rng = np.random.default_rng(42)
@@ -76,9 +193,19 @@ orders: 329 894, taxi rides: 166 186
 | `orders` | 329 894 | `order_id`, `ts`, `order_date`, `restaurant_id`, `driver_id`, `customer_id`, `items`, `total`, `status` |
 | `rides` | 166 186 | `ride_id`, `ts`, `ride_date`, `driver_id`, `from_district`, `to_district`, `distance_km`, `fare` |
 
-## OLTP and OLAP: rows against columns { #oltp-olap }
+## OLTP and OLAP. Who is waiting? { #oltp-olap }
 
-Databases solve two very different tasks.
+“Imagine a courier taps Delivered,” Anna said. “What do they expect to see?”
+
+“That the order is closed. And if they tap again, they shouldn’t get credit for a second delivery.”
+
+“And Marta Petrivna?”
+
+“She needs the weekly count. Sunday night’s figures will do. I wouldn’t ask the courier to wait until Monday.”
+
+**OLTP** (online transaction processing) handles day-to-day operations. The app can change the order status and record the delivery time in one transaction. Either both changes stick or neither does. Preventing double credit takes a separate rule allowing just one delivery record per order.
+
+**OLAP** (online analytical processing) helps us compare and summarise data. Even the district query over our five receipts was analytical. One database can handle both workloads. Smachno runs heavy reports on a separate copy to free up resources for dispatch. Here are typical examples.
 
 | | **OLTP**: transactions | **OLAP**: analytics |
 |---|---|---|
@@ -89,7 +216,7 @@ Databases solve two very different tasks.
 | tool | PostgreSQL, MySQL, SQLite | DuckDB, ClickHouse, BigQuery, Snowflake |
 | storage | **row-oriented**: record after record | **column-oriented**: column after column |
 
-This is how the same three orders are laid out on disk:
+A simplified layout for three sample records on disk.
 
 ```mermaid
 flowchart TB
@@ -106,7 +233,7 @@ flowchart TB
         direction LR
         C1["order_id<br>1 · 2 · 3"] --> C2["total<br>412.50 · 610.00 · 198.20"] --> C3["status<br>delivered · delivered · cancelled"] --> C4["district<br>Podil · Obolon · Podil"]
     end
-    Q["sum(total)"] -. "reads ALL fields<br>of every record" .-> ROW
+    Q["sum(total)"] -. "reads pages of rows" .-> ROW
     Q -. "reads only<br>the total column" .-> C2
 
     class R1,R2,R3 step
@@ -115,7 +242,7 @@ flowchart TB
     class Q decision
 ```
 
-To calculate `sum(total)`, a row store reads every record completely. A column store reads only the `total` column. Besides, values of the same type lie next to each other: they are easy to **compress** (`status` has only three different words) and to process in **vectors**, packs of 2048 values in one processor operation instead of one at a time.
+A full row-store scan usually brings neighbouring fields into memory along with total. A column engine can read just total. Values of the same type compress well and can be processed in batches. Indexes and filters can change the read plan.
 
 ### We measure: the same GROUP BY
 
@@ -159,7 +286,11 @@ print(f"SQLite (rows): {t_lite:.4f} s | DuckDB (columns): {t_duck:.4f} s | DuckD
 SQLite (rows): 0.1013 s | DuckDB (columns): 0.0037 s | DuckDB is 28 times faster
 ```
 
-The result is the same to the kopiika, but DuckDB computes it dozens of times faster: it reads the 4 columns it needs out of 9, processes them in vectors and uses all processor cores. Your time will be different. What matters is the ratio.
+“Thirty-one times faster! That goes on the slide.”
+
+“Which query did you time?”
+
+“This report. On this dataset. All right, I’ll put that in the title. And show both timings.”
 
 ### Small transactions: here the row database wins
 
@@ -196,7 +327,7 @@ DuckDB: 2000 INSERT — 0.900 s, 2000 lookups by id — 0.450 s
 on small operations SQLite is 660 times faster
 ```
 
-The picture has flipped: on small operations the row database is hundreds of times faster, because a column store has to split every new row into columns. So this is not a "better" and a "worse" database, but two tools for two kinds of load:
+SQLite was faster here. Transaction boundaries, settings and the overhead of each Python call affect timing. For a fair insert comparison, check that both databases commit equally often.
 
 !!! tip "The rule"
     **Orders that are happening now** (OLTP) go to PostgreSQL. **Analytics over history** (OLAP) goes to a column engine. A report must not scan the database that is taking orders at that moment.
@@ -1091,6 +1222,20 @@ This is already a step towards a data lake: **a table is a folder with files**, 
 
 ## Data lake { #data-lake }
 
+“If we have the finished report, why keep September’s file?” Solomiia asked.
+
+“Remember those 180 rows on September first? How many were copies?”
+
+“A hundred. We set another eighty aside. And if I worked out how to fix one of those errors today… I’d need the old file.”
+
+A **data lake** holds original files and processed datasets. In a **data warehouse**, the team agrees on what rows mean and how tables relate. In our project a SQL view exposes the fact data directly over lake files. The same delivery can appear in both places without a second physical copy.
+
+“So where would I look for the receipt?”
+
+“You tell me.”
+
+“In the facts by order ID. In the mart for the daily total. And if the order disappeared during cleaning, I’d check quarantine and the original file.”
+
 | | **data warehouse** | **data lake** | **lakehouse** |
 |---|---|---|---|
 | what it stores | cleaned tables with a strict schema | any files: raw and clean, CSV, JSON, Parquet, images | files in a lake + a layer of tables on top |
@@ -1433,7 +1578,7 @@ SELECT *,
         WHEN restaurant_id NOT IN (SELECT restaurant_id FROM known) THEN 'unknown_restaurant'
         WHEN total IS NULL                                          THEN 'bad_total'
         WHEN total <= 0                                             THEN 'non_positive_total'
-        WHEN NOT list_contains(?, status)                           THEN 'bad_status'
+        WHEN status IS NULL OR NOT list_contains(?, status)                           THEN 'bad_status'
     END AS reject_reason
 FROM typed
 """
@@ -1527,11 +1672,10 @@ The last test is the main invariant of any cleaning: **clean + rejected = unique
 
 ### Idempotent loading
 
-The pipeline gets restarted: it crashed halfway, a rule was fixed, a day was loaded again. An **idempotent** load is one where a repeated run for the same day gives the same result, not doubled data. In a file lake the easiest way is to **overwrite the whole partition of the day**: we write the new file into a temporary folder next to it, then delete the old partition and rename the temporary one.
+An idempotent load gives the same result on repeated runs with identical inputs. Here one process replaces one local file in each partition.
 
 ```python title="smachno_lake/pipeline.py"
 """Extract and load: everything that touches files. The cleaning logic is in transform.py."""
-import shutil
 from datetime import date
 from pathlib import Path
 
@@ -1552,16 +1696,20 @@ def pending_days(lake: Path) -> list[date]:
     done = set(silver_days(lake))
     return [day for day in bronze_days(lake) if day not in done]
 # …
-def write_partition(data: pd.DataFrame, target: Path, select_sql: str = "SELECT * FROM data") -> Path:
-    """Write a partition idempotently: first into target.tmp, then replace target as a whole."""
-    tmp = target.with_name(target.name + ".tmp")
-    shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir(parents=True)
-    with duckdb.connect() as con:
-        con.register("data", data)
-        con.execute(f"COPY ({select_sql}) TO '{tmp / 'data.parquet'}' (FORMAT PARQUET)")
-    shutil.rmtree(target, ignore_errors=True)
-    tmp.rename(target)
+def write_partition(data: pd.DataFrame, target: Path,
+                    select_sql: str = "SELECT * FROM data"
+                    ) -> Path:
+    """Replace one file in a local partition."""
+    target.mkdir(parents=True, exist_ok=True)
+    tmp = target / "data.parquet.tmp"
+    try:
+        with duckdb.connect() as con:
+            con.register("data", data)
+            con.execute(f"COPY ({select_sql}) TO '{tmp}' "
+                        "(FORMAT PARQUET)")
+        tmp.replace(target / "data.parquet")
+    finally:
+        tmp.unlink(missing_ok=True)
     return target
 
 
@@ -1592,11 +1740,11 @@ idempotent, run 1: 4955 rows
 idempotent, run 2: 4955 rows
 ```
 
-The naive load doubled the day, and would double the revenue in every report. Writing through `.tmp` also protects against a crash halfway: until the new file is complete, the old partition is intact.
+The previous file stays in place while the temporary file is written. Silver and quarantine are replaced separately. If a failure occurs between them, reload the entire day.
 
 ### Incremental loading
 
-`pending_days` compares the days in bronze and in silver, and `run_pending` loads only the missing ones. The first run skips 1 September (it is already there):
+Explicitly rerun `load_day` for a corrected file from a day already processed. `pending_days` compares the days in bronze and in silver, and `run_pending` loads only the missing ones. The first run skips 1 September (it is already there):
 
 ```python
 start = time.perf_counter()
@@ -2179,7 +2327,7 @@ The query ran without a single error. What is wrong with it?
 
 | concept | what to remember |
 |---|---|
-| OLTP / OLAP | many small transactions (PostgreSQL) / a few large scans (DuckDB) |
+| OLTP / OLAP | process a transaction / analyse outcomes across transactions |
 | row / column storage | read a whole record / only the needed columns, compress, process in vectors |
 | DuckDB | an embedded analytical database: `duckdb.sql`, `duckdb.connect('file.duckdb')`, a DataFrame by name |
 | result | `.df()`, `.fetchall()`, `.to_arrow_table()` |
@@ -2212,16 +2360,24 @@ The query ran without a single error. What is wrong with it?
 
 ??? success "Answers"
 
-    1. A column store reads only the needed columns and processes them in vectors on all cores. But every small insert has to be split into columns, so a row database is simpler and faster here.
+    1. Grouping benefits from column selection and batch processing. For inserts, call overhead and commit frequency matter.
     2. DuckDB works in the Python process and looks for `orders` among the variables: it is a pandas DataFrame (replacement scan). The same goes for Arrow tables. PostgreSQL is a separate server and sees only its own tables.
     3. `WHERE` filters rows before grouping, `HAVING` filters groups after `GROUP BY`, `QUALIFY` filters rows after window functions.
     4. The values of one column compress well (dictionary, differences), and the types are already stored, so nothing has to be parsed. Projection pushdown means reading only the needed columns; predicate pushdown means filtering while reading and skipping row groups by their min / max.
     5. The schema is applied by the reader, not by the writer. We read as text so that no row is lost because of a type error: we convert ourselves with `TRY_CAST` and see what exactly is broken.
     6. So that a query with a filter on the key reads only the needed folders (partition pruning). Too fine a partitioning gives thousands of tiny files: more metadata than data, and each file means a separate open (and in S3, a separate request).
-    7. A repeated run gives the same result. Overwriting the whole partition of a day (through a temporary folder), or `DELETE` of the day's rows + `INSERT` in one transaction.
+    7. Repeating the load gives the same result. Replace the local file or run DELETE and INSERT in one transaction.
     8. So that nothing is lost silently: the loss is visible and can be counted, you can look into the source, fix the rule and reload (bronze is still there).
     9. Facts are events with numbers, a long table (order, amount). Dimensions are descriptions you group and filter by (restaurant, courier, date).
     10. When many clients write small transactions at the same time (a service backend): use PostgreSQL there. Only one process can open a `.duckdb` file for writing; for petabytes on a cluster, use Spark, Trino or cloud warehouses.
+
+“So what did you tell Marta Petrivna?” Anna asked.
+
+“I gave her the order number and showed her which total included it.”
+
+“That was it?”
+
+“No. She asked to see another one. This time I knew which table to open.”
 
 ### What's next
 
