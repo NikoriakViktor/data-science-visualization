@@ -1,6 +1,6 @@
 # OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB
 
-Start with [SQL basics](#sql-basics) or jump to [OLTP and OLAP](#oltp-olap), [the lake and warehouse](#data-lake) or [practice](#practice).
+Start with [SQL basics](#sql-basics), [joins, CTEs and windows](#sql-joins) or jump to [OLTP and OLAP](#oltp-olap), [the lake and warehouse](#data-lake) or [practice](#practice).
 
 “I handed in the report yesterday,” Solomiia said. “This morning Marta Petrivna asked to see one order. I opened the data mart and spent five minutes looking for the order number.”
 
@@ -155,6 +155,230 @@ plt.show()
 ??? success "Check your answer"
 
     Run `db.execute("INSERT INTO shops VALUES (3, 'Podil')")` once. Now `db.sql(report).fetchall()` gives `[('Podil', 3, 330), ('Obolon', 1, 180)]`. A suitable title is “Revenue from delivered orders by restaurant district, UAH”. Neither table contains customer addresses.
+
+## Four rows in, four rows out { #sql-joins }
+
+“Anna, I’m thirty hryvnias over this time.”
+
+“What did you add?”
+
+“Tea. Marta Petrivna wanted to see what was in each order. I joined the list of items. I checked the row count like you said. Four.”
+
+Anna moved her cup so Solomiia could spread the receipts out on the table.
+
+“Show me those four.”
+
+Keep using the same notebook. If you’re starting here, run the first cell in [SQL basics](#sql-basics). You only need `db` and `receipts`. The district exercise won’t affect the results.
+
+### Two lines on one receipt
+
+```python
+db.execute("""
+    CREATE OR REPLACE TEMP TABLE bill_lines (
+        receipt_id INTEGER,
+        line_no INTEGER,
+        item VARCHAR,
+        price INTEGER,
+        PRIMARY KEY (receipt_id, line_no)
+    );
+    INSERT INTO bill_lines VALUES
+        (101, 1, 'soup',  80),
+        (101, 2, 'tea',   40),
+        (103, 1, 'pizza', 180),
+        (104, 1, 'salad', 120);
+""")
+```
+
+In `receipts`, each row represents a whole order. In `bill_lines`, each row represents one item on a receipt. This is a **one-to-many relationship**. Receipt numbers repeat, but each pair `(receipt_id, line_no)` is unique. That’s a composite key. `receipt_id` refers to `receipts.id`. We haven’t declared a `FOREIGN KEY` constraint on this temporary table, so the database won’t check whether the receipt exists.
+
+Before running the query, write down the receipt IDs you expect to see.
+
+```python
+joined = """
+    SELECT r.id, r.amount, b.item, b.price
+    FROM receipts AS r
+    INNER JOIN bill_lines AS b ON b.receipt_id = r.id
+    WHERE r.status = 'delivered'
+"""
+print(db.sql(joined + " ORDER BY r.id, b.line_no").fetchall())
+print(db.sql(f"""
+    SELECT count(*), count(DISTINCT id), sum(amount), sum(DISTINCT amount)
+    FROM ({joined}) AS detail
+""").fetchall())
+```
+
+| Receipt | Receipt total, UAH | Item | Item price, UAH |
+|---|---:|---|---:|
+| 101 | 120 | Soup | 80 |
+| 101 | 120 | Tea | 40 |
+| 103 | 180 | Pizza | 180 |
+| 104 | 120 | Salad | 120 |
+
+“Soup and tea. I added the whole 120 twice. That should give me 630. Why did I get 540?”
+
+“Which receipt is missing from the table?”
+
+“105. Its ninety hryvnias disappeared. That’s why I’m only thirty over.”
+
+The second query returns `[(4, 3, 540, 300)]`. Four rows contain just three distinct IDs. `SUM(DISTINCT amount)` adds each **amount** once. The salad and the lunch with tea cost the same, so only one of two genuine 120 UAH receipts contributes to that sum.
+
+### A subquery. What should we ask the restaurant for?
+
+“I’ll ask them to send all the receipts again.”
+
+“What if there were thirty thousand?”
+
+```python
+missing = """
+    SELECT r.id, r.amount
+    FROM receipts AS r
+    WHERE r.status = 'delivered'
+      AND NOT EXISTS (
+          SELECT 1 FROM bill_lines AS b WHERE b.receipt_id = r.id
+      )
+    ORDER BY r.id
+"""
+print(db.sql(missing).fetchall())
+```
+
+The query in parentheses is a **subquery**. It refers to `r.id` from the outer query, making it a correlated subquery. Try 101. Does any line match? Yes, so `NOT EXISTS` excludes that receipt. Nothing matches 105, leaving `[(105, 90)]`. The 1 in `SELECT 1` is arbitrary. Only the existence of a row matters. The status filter excludes cancelled receipt 102.
+
+### A CTE. Put the receipt back together first
+
+“I want 101 to say ‘two items, total 120’. And for 105…”
+
+“Zero?”
+
+“I don’t know what was in it. I’ll leave it blank.”
+
+```python
+audit = """
+    WITH per_receipt AS (
+        SELECT receipt_id, count(*) AS n, sum(price) AS subtotal
+        FROM bill_lines
+        GROUP BY receipt_id
+    )
+    SELECT r.id, r.amount, p.n, p.subtotal
+    FROM receipts AS r
+    LEFT JOIN per_receipt AS p ON p.receipt_id = r.id
+    WHERE r.status = 'delivered'
+    ORDER BY r.id
+"""
+checks = db.sql(audit).fetchall()
+print(checks)
+expected = db.sql("""
+    SELECT id, amount FROM receipts WHERE status = 'delivered' ORDER BY id
+""").fetchall()
+assert [(row[0], row[1]) for row in checks] == expected
+assert sum(row[1] for row in checks) == 510
+```
+
+`WITH` names an intermediate result within one statement. This is a **CTE** (common table expression). To inspect it, keep `WITH per_receipt AS (...)` and replace the entire outer query with `SELECT * FROM per_receipt ORDER BY receipt_id`.
+
+Now the right side has at most one row per receipt. `LEFT JOIN` retains 105 with two `None` values. A direct `LEFT JOIN` to individual items would keep 105 but still double 101. The first assertion checks every ID and amount against the original. The second checks the total.
+
+### Window functions. How much of lunch was tea?
+
+Marta Petrivna called back just as Solomiia was closing her laptop.
+
+“Could you put each item’s share of the bill next to it?”
+
+“I just got it all onto one row. Now I need both the soup and the tea again.”
+
+Cover every row except those for 101. How much was the tea? How much was lunch? You need both numbers on the same row.
+
+```python
+shares = """
+    WITH priced AS (
+        SELECT receipt_id, line_no, item, price,
+               sum(price) OVER (PARTITION BY receipt_id) AS subtotal,
+               rank() OVER (
+                   PARTITION BY receipt_id ORDER BY price DESC
+               ) AS place
+        FROM bill_lines
+    )
+    SELECT receipt_id, item, price, subtotal,
+           round(100.0 * price / nullif(subtotal, 0), 1) AS pct,
+           place
+    FROM priced
+    ORDER BY receipt_id, place, line_no
+"""
+print(db.sql(shares).fetchall())
+```
+
+`OVER` defines a window for the calculation. `PARTITION BY receipt_id` starts a separate calculation for each receipt. `GROUP BY` would collapse lunch into one row. Here both soup and tea carry the same 120 UAH subtotal. `NULLIF` turns a zero denominator into `NULL`.
+
+“Tea is 33.3%. And pizza takes first place all by itself. I wasn’t comparing it with everyone’s lunch, was I?”
+
+“Remove just `PARTITION BY receipt_id` from `rank()`. Where does the soup rank now?”
+
+Soup moves from first to third. `ORDER BY price DESC` inside the window determines rank by price. The final `ORDER BY` arranges the displayed rows. With a tie, `rank()` assigns the same rank and skips the next place. Keep the sum window unordered so every row shows the full group total.
+
+### Why the chart shows three receipts out of four
+
+“Pizza is a hundred percent and so is salad. I’ll draw an empty bar for 105.”
+
+“How much would you think I’d paid for it?”
+
+Solomiia erased the title “Order value”. They had already checked the totals. Marta was asking about the contents.
+
+```python
+import matplotlib.pyplot as plt
+
+def plot_mix():
+    details = db.sql(shares).fetchall()
+    verified = [rid for rid, amount, n, subtotal in db.sql(audit).fetchall()
+                if subtotal == amount and amount > 0]
+    fig, ax = plt.subplots(figsize=(7, 2.8))
+    for y, rid in enumerate(verified):
+        left = 0
+        for key, item, price, subtotal, pct, place in details:
+            if key != rid:
+                continue
+            width = 100 * price / subtotal
+            ax.barh(y, width, left=left, height=0.65,
+                    color="#15576C" if left == 0 else "#87421E")
+            ax.text(left + width / 2, y, f"{item} {pct:g}%",
+                    ha="center", va="center", color="white")
+            left += width
+    ax.set_yticks(range(len(verified)), [f"#{rid}" for rid in verified])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of receipt total (%)")
+    ax.set_title(f"Item mix in {len(verified)} of {len(expected)} delivered orders")
+    fig.tight_layout()
+    plt.show()
+
+plot_mix()
+```
+
+Each bar has the same length because the whole is 100% of one receipt. Length can’t tell you whether pizza cost more than salad. Colour separates adjacent items, which are labelled directly. Widths use unrounded values. The title tells you how many receipts made it into the chart. This example has no discounts or separate delivery fees. Matching totals check the arithmetic but can’t verify the name of each dish.
+
+### Exercise. Two coffees
+
+The restaurant sent a photo. Two coffees at 45 hryvnias each, on separate lines. Before adding them, predict what will happen to revenue, the number of bars and the two drinks’ ranks.
+
+```python
+db.execute("""
+    INSERT INTO bill_lines VALUES
+        (105, 1, 'coffee', 45), (105, 2, 'coffee', 45)
+    ON CONFLICT DO NOTHING
+""")
+print(db.sql(missing).fetchall())
+print(db.sql(shares).fetchall()[-2:])
+plot_mix()
+```
+
+??? success "Check your answer"
+
+    Revenue is still 510 UAH. The `missing` query returns an empty list. The chart has four bars. Both coffees have 50% and share first place. `ON CONFLICT DO NOTHING` lets you repeat the insert without duplicating a composite key. It won’t correct a wrong price in an existing row.
+
+“Two identical coffees,” Anna said. “Shall we remove one?”
+
+Solomiia slid the second cup across the table to her.
+
+“Just try.”
+
 **The task of the chapter.** A "Smachno + Taxi" data lake on synthetic data (330 thousand orders and 166 thousand rides for September and October 2026): from "dirty" CSV and JSON to data marts for a dashboard. The full walkthrough is in the [Practice](#practice) section.
 
 **Notebook:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb)
