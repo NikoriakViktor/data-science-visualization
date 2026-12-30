@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="📖 Статистика · 3 · Відкрити цей розділ у книзі · Зміст книги Анна замовила в пекарні дві хлібини. Одну для Олі, другу для її мами. Коли хлопець із…">
+        <meta name="description" content="Вибери три адреси з дванадцяти. Перебери всі 220 комбінацій у Python і побудуй розподіл кількості родин, яким забракло хліба.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Імовірність. Картка, яку Анна не хотіла відпускати</title>
+        <title>Імовірність і розподіли в Python на прикладі жеребкування</title>
       
     
     
@@ -87,8 +87,8 @@
 <script defer src="/javascripts/python-lab.js"></script><meta property="og:type" content="article">
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Імовірність. Картка, яку Анна не хотіла відпускати">
-<meta property="og:description" content="📖 Статистика · 3 · Відкрити цей розділ у книзі · Зміст книги Анна замовила в пекарні дві хлібини. Одну для Олі, другу для її мами. Коли хлопець із…">
+<meta property="og:title" content="Імовірність і розподіли в Python на прикладі жеребкування">
+<meta property="og:description" content="Вибери три адреси з дванадцяти. Перебери всі 220 комбінацій у Python і побудуй розподіл кількості родин, яким забракло хліба.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/01c_probability/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -96,11 +96,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Імовірність. Картка, яку Анна не хотіла відпускати">
-<meta name="twitter:description" content="📖 Статистика · 3 · Відкрити цей розділ у книзі · Зміст книги Анна замовила в пекарні дві хлібини. Одну для Олі, другу для її мами. Коли хлопець із…">
+<meta name="twitter:title" content="Імовірність і розподіли в Python на прикладі жеребкування">
+<meta name="twitter:description" content="Вибери три адреси з дванадцяти. Перебери всі 220 комбінацій у Python і побудуй розподіл кількості родин, яким забракло хліба.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/01c_probability/#chapter", "headline": "Імовірність. Картка, яку Анна не хотіла відпускати", "name": "Імовірність. Картка, яку Анна не хотіла відпускати", "description": "📖 Статистика · 3 · Відкрити цей розділ у книзі · Зміст книги Анна замовила в пекарні дві хлібини. Одну для Олі, другу для її мами. Коли хлопець із…", "url": "https://nikoriak.dev/data-science-visualization/01c_probability/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/01c_probability/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Імовірність. Картка, яку Анна не хотіла відпускати", "item": "https://nikoriak.dev/data-science-visualization/01c_probability/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/01c_probability/#chapter", "headline": "Імовірність. Картка, яку Анна не хотіла відпускати", "name": "Імовірність. Картка, яку Анна не хотіла відпускати", "description": "Вибери три адреси з дванадцяти. Перебери всі 220 комбінацій у Python і побудуй розподіл кількості родин, яким забракло хліба.", "url": "https://nikoriak.dev/data-science-visualization/01c_probability/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/01c_probability/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Імовірність. Картка, яку Анна не хотіла відпускати", "item": "https://nikoriak.dev/data-science-visualization/01c_probability/"}]}]}</script>
 </head>
   
   
