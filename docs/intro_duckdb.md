@@ -1,6 +1,6 @@
 # OLTP і OLAP, data lake і warehouse: різниця з прикладами
 
-Почни з [основ SQL](#sql-basics) або перейди до [OLTP і OLAP](#oltp-olap), [озера та сховища](#data-lake) чи [практики](#practice).
+Почни з [основ SQL](#sql-basics), [зв’язків, CTE і віконних функцій](#sql-joins) або перейди до [OLTP і OLAP](#oltp-olap), [озера та сховища](#data-lake) чи [практики](#practice).
 
 — Я вчора здала звіт, — сказала Соломія. — А сьогодні Марта Петрівна попросила показати одне замовлення. Я відкрила вітрину і хвилин п’ять шукала його номер.
 
@@ -155,6 +155,230 @@ plt.show()
 ??? success "Перевір себе"
 
     Виконай `db.execute("INSERT INTO shops VALUES (3, 'Podil')")` один раз. Тепер `db.sql(report).fetchall()` дає `[('Podil', 3, 330), ('Obolon', 1, 180)]`. Підійде назва «Виторг від доставлених замовлень за районом ресторану, грн». Адрес клієнтів у таблицях немає.
+
+## Чотири рядки було, чотири й лишилося { #sql-joins }
+
+— Анно, у мене тепер на тридцять гривень більше.
+
+— Що додала?
+
+— Чай. Марта Петрівна попросила показати, що було в замовленні. Я приєднала перелік страв. Кількість рядків перевірила, як ти казала. Чотири.
+
+Анна відсунула чашку, щоб Соломія могла розкласти на столі чеки.
+
+— Покажи мені ці чотири.
+
+Продовжуй у тому самому ноутбуці. Якщо починаєш тут, виконай першу клітинку з [основ SQL](#sql-basics). Знадобляться тільки `db` і `receipts`. Вправа з районами на результат не впливає.
+
+### Два рядки на один чек
+
+```python
+db.execute("""
+    CREATE OR REPLACE TEMP TABLE bill_lines (
+        receipt_id INTEGER,
+        line_no INTEGER,
+        item VARCHAR,
+        price INTEGER,
+        PRIMARY KEY (receipt_id, line_no)
+    );
+    INSERT INTO bill_lines VALUES
+        (101, 1, 'soup',  80),
+        (101, 2, 'tea',   40),
+        (103, 1, 'pizza', 180),
+        (104, 1, 'salad', 120);
+""")
+```
+
+У `receipts` один рядок означає ціле замовлення. У `bill_lines` один рядок означає позицію чека. Це **зв’язок один до багатьох**. Номер чека повторюється, а пара `(receipt_id, line_no)` унікальна. Такий ключ називають складеним. `receipt_id` посилається на `receipts.id`. У цій тимчасовій таблиці ми не задали обмеження `FOREIGN KEY`, тому база сама не перевірить, чи існує відповідний чек.
+
+Перш ніж запускати запит, спробуй виписати номери чеків, які він поверне.
+
+```python
+joined = """
+    SELECT r.id, r.amount, b.item, b.price
+    FROM receipts AS r
+    INNER JOIN bill_lines AS b ON b.receipt_id = r.id
+    WHERE r.status = 'delivered'
+"""
+print(db.sql(joined + " ORDER BY r.id, b.line_no").fetchall())
+print(db.sql(f"""
+    SELECT count(*), count(DISTINCT id), sum(amount), sum(DISTINCT amount)
+    FROM ({joined}) AS detail
+""").fetchall())
+```
+
+| Чек | Сума чека, грн | Позиція | Ціна позиції, грн |
+|---|---:|---|---:|
+| 101 | 120 | Суп | 80 |
+| 101 | 120 | Чай | 40 |
+| 103 | 180 | Піца | 180 |
+| 104 | 120 | Салат | 120 |
+
+— Суп і чай. Я двічі додала весь чек на 120. Тоді мало б бути 630. Чому 540?
+
+— Якого номера на столі немає?
+
+— Сто п’ятого. Його дев’яносто гривень зникли. Тому й різниця всього тридцять.
+
+Другий запит дає `[(4, 3, 540, 300)]`. У чотирьох рядках лишилося три різні номери. `SUM(DISTINCT amount)` додає кожну **суму** один раз. Салат і обід із чаєм коштували однаково, тож із двох справжніх чеків по 120 грн у такій сумі залишиться один.
+
+### Підзапит. Що попросити в ресторану?
+
+— Я попрошу надіслати всі чеки ще раз.
+
+— А якби їх було тридцять тисяч?
+
+```python
+missing = """
+    SELECT r.id, r.amount
+    FROM receipts AS r
+    WHERE r.status = 'delivered'
+      AND NOT EXISTS (
+          SELECT 1 FROM bill_lines AS b WHERE b.receipt_id = r.id
+      )
+    ORDER BY r.id
+"""
+print(db.sql(missing).fetchall())
+```
+
+Запит у дужках — **підзапит**. Він звертається до `r.id` із зовнішнього запиту, тому його називають корельованим. Подумки підстав 101. Є хоча б одна позиція? Так, отже `NOT EXISTS` відсіює чек. Для 105 збігів немає, тож отримуємо `[(105, 90)]`. Одиниця в `SELECT 1` тут умовна, важлива сама наявність рядка. Скасований 102 ми відсіяли за статусом.
+
+### CTE. Спочатку скласти чек
+
+— Мені треба, щоб навпроти 101 стояло «дві позиції, разом 120». А навпроти 105…
+
+— Нуль?
+
+— Я не знаю, що там було. Залишу порожньо.
+
+```python
+audit = """
+    WITH per_receipt AS (
+        SELECT receipt_id, count(*) AS n, sum(price) AS subtotal
+        FROM bill_lines
+        GROUP BY receipt_id
+    )
+    SELECT r.id, r.amount, p.n, p.subtotal
+    FROM receipts AS r
+    LEFT JOIN per_receipt AS p ON p.receipt_id = r.id
+    WHERE r.status = 'delivered'
+    ORDER BY r.id
+"""
+checks = db.sql(audit).fetchall()
+print(checks)
+expected = db.sql("""
+    SELECT id, amount FROM receipts WHERE status = 'delivered' ORDER BY id
+""").fetchall()
+assert [(row[0], row[1]) for row in checks] == expected
+assert sum(row[1] for row in checks) == 510
+```
+
+`WITH` дає ім’я проміжному результату в межах одного запиту. Це **CTE** (common table expression). Щоб перевірити його окремо, залиш частину `WITH per_receipt AS (...)` і заміни весь зовнішній запит на `SELECT * FROM per_receipt ORDER BY receipt_id`.
+
+Тепер справа є щонайбільше один рядок на чек. `LEFT JOIN` зберігає 105 з двома `None`. Сам по собі `LEFT JOIN` до окремих позицій зберіг би 105, але знову подвоїв би 101. Перша перевірка звіряє кожен номер і суму з оригіналом. Друга перевіряє підсумок.
+
+### Віконні функції. Скільки в обіді чаю?
+
+Марта Петрівна передзвонила, коли Соломія вже закривала ноутбук.
+
+— А можна поряд із кожною стравою написати, яку частину чека вона займає?
+
+— Я щойно зібрала все в один рядок. Тепер мені знову потрібні і суп, і чай.
+
+Затули долонею всі рядки, крім 101. Скільки коштує чай? А весь обід? Саме ці два числа потрібні в одному рядку.
+
+```python
+shares = """
+    WITH priced AS (
+        SELECT receipt_id, line_no, item, price,
+               sum(price) OVER (PARTITION BY receipt_id) AS subtotal,
+               rank() OVER (
+                   PARTITION BY receipt_id ORDER BY price DESC
+               ) AS place
+        FROM bill_lines
+    )
+    SELECT receipt_id, item, price, subtotal,
+           round(100.0 * price / nullif(subtotal, 0), 1) AS pct,
+           place
+    FROM priced
+    ORDER BY receipt_id, place, line_no
+"""
+print(db.sql(shares).fetchall())
+```
+
+`OVER` задає вікно для обчислення. `PARTITION BY receipt_id` починає окремий розрахунок для кожного чека. `GROUP BY` згорнув би обід в один рядок, а тут біля супу й біля чаю видно ті самі 120 грн. `NULLIF` перетворює нульовий знаменник на `NULL`.
+
+— Чай — 33,3 %. А піца сама на першому місці. Я ж не порівнювала її з усіма обідами?
+
+— Забери у `rank()` тільки `PARTITION BY receipt_id`. Де тепер суп?
+
+Суп переміститься з першого місця на третє. `ORDER BY price DESC` усередині вікна визначає місце за ціною, а останній `ORDER BY` розкладає готові рядки на екрані. За однакової ціни `rank()` дає однакове місце й пропускає наступне. Для суми залиш вікно без сортування, щоб бачити повну суму групи в кожному рядку.
+
+### Чому на графіку три чеки з чотирьох
+
+— У піци сто відсотків і в салату сто. А для 105 намалюю порожній стовпчик.
+
+— Скільки, на твою думку, я за нього заплатила б?
+
+Соломія стерла заголовок «Вартість замовлень». За ціною чека вони вже звірилися. Тепер Марта питала про склад.
+
+```python
+import matplotlib.pyplot as plt
+
+def plot_mix():
+    details = db.sql(shares).fetchall()
+    verified = [rid for rid, amount, n, subtotal in db.sql(audit).fetchall()
+                if subtotal == amount and amount > 0]
+    fig, ax = plt.subplots(figsize=(7, 2.8))
+    for y, rid in enumerate(verified):
+        left = 0
+        for key, item, price, subtotal, pct, place in details:
+            if key != rid:
+                continue
+            width = 100 * price / subtotal
+            ax.barh(y, width, left=left, height=0.65,
+                    color="#15576C" if left == 0 else "#87421E")
+            ax.text(left + width / 2, y, f"{item} {pct:g}%",
+                    ha="center", va="center", color="white")
+            left += width
+    ax.set_yticks(range(len(verified)), [f"#{rid}" for rid in verified])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of receipt total (%)")
+    ax.set_title(f"Item mix in {len(verified)} of {len(expected)} delivered orders")
+    fig.tight_layout()
+    plt.show()
+
+plot_mix()
+```
+
+Кожна смуга має однакову довжину, бо ціле тут — 100 % одного чека. Ціну піци й салату за довжиною порівняти неможливо. Колір розділяє сусідні позиції, назви стоять на самих смугах. Ширину рахуємо до округлення. У заголовку видно, скільки чеків увійшло до графіка. У цьому прикладі немає знижок чи окремої плати за доставку. Збіг сум дає змогу перевірити арифметику, але не підтверджує назву кожної страви.
+
+### Вправа. Дві кави
+
+Із ресторану надійшло фото. Дві кави по 45 гривень, кожна окремим рядком. Перш ніж додати їх до таблиці, передбач, як зміняться виторг, кількість смуг і місця обох напоїв.
+
+```python
+db.execute("""
+    INSERT INTO bill_lines VALUES
+        (105, 1, 'coffee', 45), (105, 2, 'coffee', 45)
+    ON CONFLICT DO NOTHING
+""")
+print(db.sql(missing).fetchall())
+print(db.sql(shares).fetchall()[-2:])
+plot_mix()
+```
+
+??? success "Перевір себе"
+
+    Виторг досі 510 грн. Запит `missing` повертає порожній список. На графіку чотири смуги. Обидві кави мають по 50 % і ділять перше місце. `ON CONFLICT DO NOTHING` дозволяє повторити вставку без дублів за складеним ключем. Якщо ціна в наявному рядку помилкова, ця команда її не виправить.
+
+— Дві однакові кави, — сказала Анна. — Одну прибираємо?
+
+Соломія посунула до неї другу чашку.
+
+— Спробуй.
+
 **Задача розділу.** Озеро даних «Смачно + Таксі» на синтетичних даних (330 тисяч замовлень і 166 тисяч поїздок за вересень–жовтень 2026 року): від «брудних» CSV і JSON до вітрин для дашборду. Повний розбір — у розділі [«Практика»](#practice).
 
 **Ноутбук:** [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb)
