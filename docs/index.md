@@ -36,6 +36,7 @@
 |---|---|---|
 | **Pandas** | [Series, DataFrame, CSV, фільтри, groupby](01_pandas_foundation.ipynb) | [7 практичних ноутбуків](practice/01_pandas/index.md) |
 | **Статистика** | [Кого описує середнє?](01a_statistics.ipynb) · [Вибірка і невизначеність](01b_sampling.ipynb) | Порівняння 21 ринку й вибірки з 12 домогосподарств |
+| **Імовірність** | [Імовірність і розподіли](01c_probability.ipynb) · [Довірчі інтервали](01d_confidence.ipynb) | Усі 220 трійок домогосподарств · Перевірка покриття |
 | **Matplotlib** | [Figure, Axes, графіки та гістограми](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
 | **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
