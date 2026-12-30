@@ -113,6 +113,8 @@ plugins:
             "Реальні дані": "Real data"
             "DuckDB і data lake": "DuckDB and the data lake"
             "Розділ 1. Pandas": "Chapter 1. pandas"
+            "Описова статистика": "Descriptive Statistics"
+            "Вибірка і невизначеність": "Sampling and Uncertainty"
             "Розділ 2. Matplotlib": "Chapter 2. Matplotlib"
             "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
@@ -178,6 +180,8 @@ validation:
 nav:
   - Про книгу: index.md
   - "Розділ 1. Pandas": 01_pandas_foundation.ipynb
+  - "Описова статистика": 01a_statistics.ipynb
+  - "Вибірка і невизначеність": 01b_sampling.ipynb
   - "Розділ 2. Matplotlib": 02_matplotlib.ipynb
   - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
   - "Розділ 4. Очищення реальних даних": 04_real_datasets.ipynb
