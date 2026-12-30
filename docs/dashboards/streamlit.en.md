@@ -2,14 +2,33 @@
 
 **In short.** A Streamlit dashboard is an ordinary Python file: `st.title`, `st.selectbox` and `st.plotly_chart` from top to bottom, started with `streamlit run`. After every action of the user the script runs again, so reading the data is wrapped in `st.cache_data`. Here are 13 steps from an empty folder to a site on the internet.
 
-!!! note "📖 Story · one screen"
-    The notebooks of chapters 1–5 are Anna's desk. Marta Petrivna will not open them. She needs **one screen** where in a minute she sees three things: how much bread costs now, where it gets more expensive the fastest, and whether this can be trusted. And if Taras asks "what about oil?", she picks another product and gets the same answer for it.
+At 6:14 a.m. a brief buzz from her phone woke Anna. It had been two days since she’d heard from Maksym at the front.
 
-    Anna decides to build this screen with **Streamlit**: an ordinary Python script that becomes a web page. No HTML, no callbacks, only `st.title`, `st.metric`, `st.plotly_chart` from top to bottom.
+> **Maksym**  
+> I’m here. I’m okay.
 
-> **The main question of the chapter** (Marta Petrivna asks): "Can I have one screen where I pick the product myself and in a minute see where to deliver first, with numbers I can trust, whatever I click there?"
+Anna sat up in bed. Only then did she notice she was holding the phone in both hands.
 
-Anna does not know the answer right away. At each step below one question leads her, from Taras, from Marta Petrivna or her own, and only then comes the code that answers it.
+> **Maksym**  
+> Anna, could you record a bit of you all at work sometime? Just a minute.
+
+> **Anna**  
+> The screen?
+
+> **Maksym**  
+> No. You guys.
+
+That morning Solomiia brought in a printout of the [dashboard sketch](index.md). In the corner, in Marta Petrivna’s handwriting, were the words “What about cooking oil?”
+
+“I’ll make her the same chart for oil.”
+
+“Then she’ll ask for flour,” Anna said.
+
+Solomiia had already reached for the mouse. She let go.
+
+“Let me make it so she can choose for herself.”
+
+The sketch compared two months in three cities. Here Marta will be able to choose a product, regions and years. We’ll start with **Streamlit**. Solomiia will write a Python file and see the result in a browser.
 
 On this page we start from an empty folder, build the dashboard "Bread by region" on the book's data (`data/wfp_food_prices_ukr.csv`) and take it all the way to deployment. Each step is a separate working file in the [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) repository: run it, look at what changed, and only then read the explanation.
 
@@ -105,6 +124,12 @@ The logic (`bread_data.py`, `charts.py`) knows nothing about Streamlit: an ordin
 
 ## Environment { #setup }
 
+“I made an empty folder. Do I need another one inside it with the project name?”
+
+“Open a terminal in the empty folder. After the first command, take a look inside.”
+
+`git clone` downloads the project into a new folder called `streamlit-bread-dashboard`. The `cd` command takes the terminal into that folder. It contains `requirements.txt`, the list of libraries. If you’ve already downloaded the project and opened a terminal alongside that file, start by creating `.venv`.
+
 You need Python 3.12, as in the whole book, and a clone of the dashboard repository. It is self-contained: the code, the data in the `data/` folder, the tests and the `Dockerfile` are all together, so you do not have to download the whole book.
 
 === "Linux / macOS"
@@ -181,7 +206,11 @@ streamlit-bread-dashboard/
 
 ## Step 1. The first run { #step-1 }
 
-Anna asks herself: "What is the least that must appear in the browser so that I know the environment is alive?" The answer: a title and two lines of text, without data.
+“It opened! Where’s the bread?”
+
+“Which line of your file was supposed to read the prices?”
+
+Solomiia read the file again. A title and two lines of text. All three were there. Enough for a first run.
 
 The first file is three lines of text. The goal of this step is to make sure the environment works and to remember the run command.
 
@@ -230,7 +259,11 @@ The browser opens by itself; if not, open `http://localhost:8501`. To stop the s
 
 ## Step 2. The rerun model { #step-2 }
 
-Taras watches Anna add a slider and asks: "And what does Python do while Marta Petrivna drags the slider? Does it wait for her, like `input()`?" Anna is not sure, and she decides not to guess but to print it in the terminal.
+Taras pulled up a chair.
+
+“When Marta Petrivna moves the slider, does Python wait for her like it does for `input()`?”
+
+“Let’s see.” Solomiia put a `print` at the very top of the file. “If it starts over, we’ll see it in the terminal.”
 
 This is the most important step. We add a year slider and print to the terminal what happens on every action. For now we read the data with the `read_prices()` function from `bread_data.py` (we will look at it in step 3), **without a cache**.
 
@@ -502,9 +535,29 @@ What each widget returns and what traps they have is in the reference page, sect
 
 ## Step 5. KPI: three numbers on cards { #step-5 }
 
-Anna asks herself: "Which of these 1,348 rows will Marta Petrivna manage to read in a minute before the trip?"
+Anna remembered the request from that morning.
 
-Marta Petrivna does not need 1,348 rows. She needs three numbers: how much it costs, where the growth is the largest, and how many regions this was counted over.
+“Mind if I record a minute for Maksym?”
+
+“What should I say?” Taras sat up straight.
+
+“He just wanted to hear us work.”
+
+All three fell silent. Anna was the first to laugh.
+
+“I’ve got 1,348 rows here,” Solomiia finally said. “What do I keep at the top?”
+
+“How much time does Marta Petrivna have?”
+
+“A minute. I’d put the average price of bread and the percentage change on the first card. On the second, the region with the biggest increase.”
+
+“And the third card?”
+
+The kettle began to rumble. Solomiia scrolled through the table. Anna opened her mouth to give her a hint, then picked up her cup instead.
+
+“How many regions we could compare,” Solomiia said at last. “I’m looking at two years and the row counts are different.”
+
+The phone read one minute and seven seconds. Anna sent the whole recording.
 
 **The naive attempt.** The first thing that comes to mind is the average bread price over all regions for 2021 and for 2025, and their ratio. Anna does exactly that, and Taras asks at once: "Wait, do you have as many regions for 2025 as for 2021?" No: for 2021 there are prices from 24 regions, for 2025 from 21 (Donetsk, Luhansk and Odesa oblasts drop out). Here is what this does to the answer (mean of the regional means, first grade bread):
 
@@ -607,9 +660,39 @@ The cards are labelled `Середня ціна` (Average price), `Найбіл�
 
 ---
 
+## One minute and seven seconds { #one-minute }
+
+That evening Anna got a reply.
+
+> **Maksym**  
+> You held out a long time.
+
+> **Anna**  
+> I didn’t give her a hint in the end.
+
+> **Maksym**  
+> I know. I nearly blurted it out for you.
+
+Anna smiled. “Typing…” appeared again, then vanished. A minute later another message came through.
+
+> **Maksym**  
+> Anna, when the kettle boiled, I forgot where I was for a second.
+
+Anna played the recording again. She could hear herself setting the cup down on the table.
+
+> **Anna**  
+> Want me to record another one tomorrow?
+
+> **Maksym**  
+> Yes. I’ll have my tea with you.
+
 ## Step 6. Plotly charts { #step-6 }
 
-Before the charts Anna asks herself a question from the Matplotlib chapter: "What one sentence must Marta Petrivna read from the chart, even without looking at the axes?" That sentence becomes the title.
+“I wrote ‘Where bread prices rose the most’.”
+
+“What if Marta chooses oil?”
+
+Solomiia went back to the filter. She changed the product, then the years. Now she had a simple test for each chart. Take a screenshot without the sidebar. Can you tell what’s being compared, over what period and in what units?
 
 Two answers to two questions: "how did the price move" (a line) and "where is the largest growth" (bars). The charts are in `charts.py`, in the book's style: grey context, one accent colour, and **the title is a conclusion**, not a description.
 
@@ -1082,7 +1165,13 @@ textColor = "#1a1a1a"
 
 ## Step 12. Tests { #step-12 }
 
-Taras asks: "You changed `bread_data.py` yesterday. How do you know that step 4 still works? Do you open all nine steps in the browser one by one?" Anna does not want to click by hand every time and looks for a way to make Python do it.
+“I changed `bread_data.py` yesterday,” Solomiia said. “I checked the last page this morning. Everything works.”
+
+“Can I still choose oil in step four?”
+
+Solomiia reached to open the fourth example and stopped.
+
+“Anna, could I write down what to click and what I expect to see just once, then have Python check it for me?”
 
 Two kinds of tests, for the two layers of the app:
 
@@ -1163,7 +1252,13 @@ pytest
 
 ## Step 13. Deployment { #step-13 }
 
-Marta Petrivna asks: "Can I have a link, so that I open this on my phone on the road? I will not take your laptop with me." Anna thinks: "What from my computer must end up on the server so that the app starts there the same way?"
+“I sent Marta Petrivna the link, but she can’t open it.”
+
+“Read me the address.”
+
+“`localhost`… Oh.”
+
+On Marta’s phone, `localhost` means the phone itself. So far the app has been running on Solomiia’s laptop. To let Marta open it on the road, we’ll run the app on a server and give her its web address.
 
 ### Streamlit Community Cloud
 
@@ -1310,13 +1405,61 @@ A week later Marta Petrivna uses the dashboard every day, and Taras, who also wa
 
 There is no separate practice notebook for this chapter: practice here means changing the dashboard itself in your fork of the `streamlit-bread-dashboard` repository.
 
-**Task.** Marta Petrivna asks for a fourth card on the "Where to deliver" page: **where the product became expensive the least**, so the truck can wait there. Add it next to the three existing cards, and a test in `tests/test_bread_data.py` checking that for first grade bread 2021 → 2025 the smallest growth is in Sumy oblast, +55.2%.
+**Task.** Marta Petrivna asks for a fourth card on the "Where to deliver" page: **where the product became expensive the least**. Add it next to the three existing cards, and a test in `tests/test_bread_data.py` checking that for first grade bread 2021 → 2025 the smallest growth is in Sumy oblast, +55.2%.
 
 ??? tip "Hint"
 
     The `change_by_oblast` table is already sorted from the largest growth to the smallest, so the row you need is the last one: `table.iloc[-1]`. Add two keys to the `kpis()` dictionary (for example, `"slowest"` and `"slowest_pct"`), also in the `if table.empty` branch, with the value `None`. In `app_pages/regions.py` use `st.columns(4)` and a fourth `metric` with `delta_color="inverse"`.
 
     After the change `pytest` shows one red test, `test_first_page_answers_where_to_go`: it checks that there are exactly three cards. That is the test doing its job; add `"Найменше зростання"` ("Smallest growth") to its list. We checked this path: with the fourth card `AppTest` shows `Найменше зростання · Сумська · +55,2%`.
+
+## What would you ask next? { #socratic-dialogue }
+
+Taras turned the laptop towards Solomiia.
+
+“Bread prices rose least in Sumy oblast. I’d send the truck there last.”
+
+Solomiia glanced at Anna. Anna waited.
+
+**Pause for a moment.** You’re in Solomiia’s place. What one question could help Taras test his decision? Put it into words before you read on.
+
+“Taras, how many days will their bread last?”
+
+“How would I know? All I’ve got here is prices.”
+
+“How little would they have to have left for you to send the truck there first?”
+
+“If they only had enough for today… I’d send it right now.”
+
+“What would change on your chart?”
+
+Taras ran his finger along the shortest bar.
+
+“Nothing. Hang on. I’d be looking at the same 55.2% both times.”
+
+Solomiia waited.
+
+“Let me work this out,” Taras said. “The page says ‘Where to deliver’. What did I actually calculate? Where bread prices rose and by how much between 2021 and 2025. That’s my title. And I’ll ask Marta Petrivna who collected today’s requests and stock figures.”
+
+When Taras left, Anna asked a question.
+
+“You knew what to tell him straight away. What were you waiting for?”
+
+“I wanted to hear what he’d ask himself.”
+
+You’ve just seen **Socratic maieutics** in practice. Solomiia invited Taras to imagine a different situation and test whether his conclusion still held. Keep the question he came up with for your own work. “What did I actually calculate?”
+
+**Your turn.** Taras says that with prices for 21 of 24 regions, the conclusion is almost certainly right for the whole country. What two questions would you ask him? Which part of your own answer would you reconsider depending on what you hear?
+
+---
+
+On Monday Marta Petrivna found the cooking oil herself. She didn’t even call. She just sent a screenshot and a thumbs-up.
+
+“Anna,” Solomiia called from the kitchen. “I’ve put the kettle on.”
+
+“Coming.”
+
+“Bring your phone.”
 
 ## Documentation { #docs }
 
