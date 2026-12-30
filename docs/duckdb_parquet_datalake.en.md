@@ -510,16 +510,33 @@ duckdb.execute("INSTALL httpfs; LOAD httpfs;")
 result = duckdb.query("SELECT * FROM 's3://bucket/data.parquet' LIMIT 100").df()
 ```
 
-**For geospatial analysis** there is the `spatial` extension:
+**Which stop is within 10 km of the centre of Kyiv?**
+
+“Both,” Anna said. “I moved each point by a tenth of a degree.”
+
+“Then why does the driver say the northern stop is farther away?” Solomiia drew two meridians. “What happens to the gap between them as you go north?”
+
+Use two fictional stops and measure straight across the Earth’s surface, ignoring roads. DuckDB’s [ST_Distance_Sphere](https://duckdb.org/docs/current/core_extensions/spatial/functions#st_distance_sphere) takes WGS84 points in **latitude, longitude** order and returns metres. Filter before rounding.
 
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Find all points within 10 km of Kyiv
-SELECT name, ST_Distance(geom, ST_Point(30.5234, 50.4501)) AS dist_km
-FROM cities
-WHERE ST_DWithin(geom, ST_Point(30.5234, 50.4501), 0.1);
+WITH points(name, lat, lon) AS (
+    VALUES ('east', 50.4501, 30.6234),
+           ('north', 50.5501, 30.5234)
+), distances AS (
+    SELECT name, ST_Distance_Sphere(
+        ST_Point2D(50.4501, 30.5234),
+        ST_Point2D(lat, lon)
+    ) AS distance_m
+    FROM points
+)
+SELECT name, round(distance_m / 1000, 2) AS dist_km
+FROM distances
+WHERE distance_m <= 10000;
 ```
+
+Only `east` qualifies at 7.08 km. Remove the last line to see `north` at 11.12 km. Now try an 8 km limit. Would you promise the driver an 8 km trip without checking the road map?
 
 ---
 
