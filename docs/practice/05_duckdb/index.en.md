@@ -1,5 +1,7 @@
 # DuckDB SQL Exercises: 37 Practice Problems, Solutions
 
+**[Try a story warm-up](https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/03_window_functions/)** Marta Petrivna wants revenue after each trip. Anna returns a single total. “Where did the first trip go?”
+
 **In short.** These are 37 problems on analytical SQL. No database server is needed: DuckDB works right in the notebook. The first four notebooks are about queries, the last three about storing data: Parquet, the bronze, silver, gold layers and a star schema.
 
 Short notebooks for [chapter 5](../../05_duckdb_data_lake.ipynb). Each one has a quick reminder on the "Smachno" and "Taxi" logs (the same generator with seed 42 as in the chapter) and 5–6 tasks with automatic checks and a hidden solution. Each notebook works on its own, also in Colab. It writes files to a temporary folder and deletes them at the end.
