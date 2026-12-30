@@ -1,5 +1,7 @@
 # Seaborn and Plotly Exercises: 27 Tasks with Solutions
 
+**[Try a story warm-up](https://nikoriak.dev/data-science-visualization/en/practice/03_seaborn_plotly/02_heatmaps/)** A pale heatmap cell convinced Anna there was no relationship. Solomiia plotted the points. Why does each deviation still determine the penalty?
+
 **In short.** These are 27 tasks in five notebooks. The first three are about Seaborn: distributions, correlations and pairs of variables. The last two are about Plotly: interactive charts and their settings. Every task checks itself and has a solution.
 
 Short notebooks for [Chapter 3](../../03_seaborn_plotly.ipynb). Each one has a quick reminder, an example on the chapter's data, and 5–6 tasks with automatic checks and a hidden solution. Open them in Colab with the button, or read them here.

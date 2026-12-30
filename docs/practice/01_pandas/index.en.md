@@ -1,5 +1,7 @@
 # pandas Exercises: 41 Practice Problems with Solutions
 
+**[Try a story warm-up](https://nikoriak.dev/data-science-visualization/en/practice/01_pandas/01_series_dataframe/)** “Lviv is first.” Taras reordered the cities and Solomiia nearly sent the wrong price. Anna asked what would survive a change of order.
+
 **Story in code.** [Solomiia matches markets across two months](07_merge_concat.ipynb). The average bread price rose even though both shared markets stayed flat. What did she spot in Taras’s message?
 
 **In short.** These are 41 pandas problems in seven notebooks: from creating a DataFrame to joining tables. Each one checks itself and has a solution. Go through them in order: you need filters for `groupby`, and `groupby` for dates.

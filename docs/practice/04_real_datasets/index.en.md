@@ -1,5 +1,7 @@
 # Data Analysis Practice in Python: 42 Tasks on Real Data
 
+**[Try a story warm-up](https://nikoriak.dev/data-science-visualization/en/practice/04_real_datasets/01_read_formats/)** “Taras sent one column again.” Anna opened the attachment in a text editor. Solomiia blushed and deleted “again” from her draft. What separates the fields?
+
 **In short.** These are 42 tasks on real files: official salaries, food prices, the work of ports. First the file has to be read correctly and cleaned, and only then you calculate. If pandas is still new to you, start with its basics.
 
 Short notebooks for the chapter [“Chapter 4. Cleaning Real Data”](../../04_real_datasets.ipynb). Each one has a quick reminder, an example on real data, and tasks with an automatic check and a hidden solution. Each notebook works on its own, also in Colab.
