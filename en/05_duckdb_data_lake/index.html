@@ -1130,6 +1130,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#where-did-180-rows-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where did 180 rows go?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-test-for-the-transformation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1319,6 +1330,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="The report for Marta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-much-goes-to-the-fund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How much goes to the fund?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-keep-with-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What to keep with the report
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2009,6 +2048,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#where-did-180-rows-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where did 180 rows go?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-test-for-the-transformation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2198,6 +2248,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="The report for Marta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-much-goes-to-the-fund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How much goes to the fund?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-keep-with-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What to keep with the report
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2773,14 +2851,14 @@
 <h1 id="duckdb-tutorial-in-python-sql-parquet-and-a-data-lake">DuckDB Tutorial in Python: SQL, Parquet and a Data Lake<a class="anchor-link headerlink" href="#duckdb-tutorial-in-python-sql-parquet-and-a-data-lake">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p><strong>In short.</strong> DuckDB is an analytical database that works inside your Python program, without a server: <code>pip install duckdb</code> is enough. It runs SQL directly over a DataFrame, CSV and Parquet. Keep big tables in Parquet: the file is smaller than CSV, and a query reads only the columns it needs.</p>
-<p>The first part of the book is behind you: Anna answers Marta Petrivna with numbers
-from pandas and with charts. In chapter 4 she already came close to the limit: she
-read the file of world prices, 245 thousand rows, with only five of its 17 columns,
-so as not to keep extra data in memory, because pandas, as you remember from
-chapter 1, keeps the whole table in RAM.
-What this chapter adds: <strong>DuckDB</strong> for queries and a <strong>data lake</strong> for storage,
-for the time when there are not hundreds of thousands of rows but millions.</p>
+<p>“Anna, where did you save the report we signed?”</p>
+<p>“What did you lose?”</p>
+<p>“Nothing. I’ve got three copies. All three have ‘final’ in the name.”</p>
+<p>Anna moved her mug away from the keyboard.</p>
+<p>“If you lost all three, could you make the report again?”</p>
+<p>“Yes. I have the files and a record of what I did. I could have it by lunchtime.”</p>
+<p>“Marta Petrivna wants it by nine. Every Monday.”</p>
+<p>Solomiia typed ‘final_3’ into the filename box, looked at it and pressed Escape.</p>
 <p>In the autumn of 2026 the "Bread Basket" fund gets two partners in Kyiv. The
 delivery service <strong>"Smachno"</strong> gives the fund a percentage of every delivered order,
 and its couriers drop off food parcels on the way. The <strong>"Taxi"</strong> cooperative
@@ -2795,30 +2873,9 @@ promises to send the logs of orders and rides every day.</p>
 <li>"Which couriers should we thank? The three best in every district."</li>
 <li>"And keep the whole history, even the 'dirty' one. We will need it some day."</li>
 </ul>
-<blockquote>
-<p><strong>The main question of the chapter:</strong> how can Anna calculate the partners' donation
-by district for Marta every Monday, in seconds, while the logs grow to millions of
-rows, and not lose a single raw record on the way?</p>
-</blockquote>
-<p>In two months the logs grow to hundreds of thousands of rows, and if "Smachno"
-connects other cities, there will be millions. Anna understands that a pandas report
-which she recalculates from raw CSV files every time will not last long. She needs
-two things: a tool for <strong>analytics</strong>, which is <strong>DuckDB</strong>, and a way to <strong>store</strong>
-data, which is a <strong>data lake</strong>: Parquet files in folders, not tables on a server.
-This chapter is about how Anna builds such a lake, so that the report for Marta is
-calculated in seconds.</p>
-<p>Nobody gives Anna ready answers, but people ask her the right questions.
-Ihor knows how "Smachno" works and tests every idea of hers. Taras, who sorts out
-dirty tables of market prices every week, is the first to ask: "And what is broken
-here?" Before the key cells you guess the result together with Anna
-(🤔 <strong>Predict first</strong>), and the answer is hidden under "Check yourself" after the
-output.</p>
-<p>Your running times will differ from the ones in the text. What matters is the
-<strong>ratio</strong> ("30 times faster"), not "0.004 s". The notebook creates all the files
-itself in the <code>duckdb_lab/</code> folder next to it, and no network is needed; every run
-erases this folder and starts with a clean lake. A one-page overview of the chapter,
-with theory, diagrams and comparison tables, is in the part
-<a href="https://nikoriak.dev/data-science-visualization/en/intro_duckdb/">DuckDB and the data lake</a> right after this chapter. Tasks to do on your own are in the
+<p><strong>What the system needs to do.</strong> For any figure in the report, Solomiia wants to find the day, district and orders behind it. If Ihor sends the same day twice, the amount must stay the same.</p>
+<p>DuckDB runs SQL inside Python. It can read pandas tables, CSV and Parquet. Our <strong>data lake</strong> starts with an ordinary folder. Solomiia will decide what belongs in it, how to recognise duplicates and when the results are ready for Marta Petrivna.</p>
+<p>Start a fresh kernel for a repeat run. The previous <code>duckdb_lab</code> directory is kept under a unique name starting with <code>duckdb_lab_previous_</code>. Saved copies take disk space. For an overview see <a href="https://nikoriak.dev/data-science-visualization/en/intro_duckdb/">DuckDB and the data lake</a> right after this chapter. Tasks to do on your own are in the
 "Practice" section at the end.</p>
 </div>
 </div>
@@ -2830,9 +2887,7 @@ with theory, diagrams and comparison tables, is in the part
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="the-workspace">The workspace<a class="anchor-link headerlink" href="#the-workspace">¶</a></h2>
-<p>You need <code>duckdb</code>, <code>pyarrow</code>, <code>pandas</code> and <code>pytest</code>. Google Colab already has
-them, but its DuckDB may be older. The cell checks the versions <strong>before</strong>
-importing and installs only what is missing. The code was tested on DuckDB 1.5 and 2.0.</p>
+<p>We need <code>duckdb</code>, <code>pyarrow</code>, <code>pandas</code>, <code>matplotlib</code> and <code>pytest</code>. We check versions before importing. Installing missing packages requires a connection. We generate all data locally.</p>
 </div>
 </div>
 </div>
@@ -2850,7 +2905,7 @@ importing and installs only what is missing. The code was tested on DuckDB 1.5 a
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 <span class="n">NEED</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"duckdb"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"pyarrow"</span><span class="p">:</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
-        <span class="s2">"pandas"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"pytest"</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">)}</span>
+        <span class="s2">"pandas"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"pytest"</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"matplotlib"</span><span class="p">:</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">)}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">):</span>
@@ -2899,9 +2954,10 @@ importing and installs only what is missing. The code was tested on DuckDB 1.5 a
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>duckdb 2.0.1
-pyarrow 26.0.1
-pandas 3.1.2
+pyarrow 25.0.1
+pandas 2.2.3
 pytest 9.2.0
+matplotlib 3.10.8
 </pre>
 </div>
 </div>
@@ -2931,7 +2987,8 @@ pytest 9.2.0
 
 <span class="n">LAB</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"duckdb_lab"</span><span class="p">)</span>       <span class="c1"># all files of the chapter are here</span>
 <span class="k">if</span> <span class="n">LAB</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">LAB</span><span class="p">)</span>         <span class="c1"># every run starts with a clean lake</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
+    <span class="n">LAB</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">LAB</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="sa">f</span><span class="s2">"duckdb_lab_previous_</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
 <span class="n">LAB</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"DuckDB"</span><span class="p">,</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span> <span class="s2">"| working folder:"</span><span class="p">,</span> <span class="n">LAB</span><span class="p">)</span>
 </code></pre></div>
@@ -2959,11 +3016,9 @@ pytest 9.2.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="the-partners-logs">The partners' logs<a class="anchor-link headerlink" href="#the-partners-logs">¶</a></h2>
-<p>The real "Smachno" logs contain people's addresses and phone numbers, so the book
-replaces them with a <strong>generator</strong> that has the same patterns: 36 restaurants
-(6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi
-rides for September and October 2026. The generator gets <code>rng = np.random.default_rng(42)</code>: the same seed gives the same data on every run, so your
-numbers will match the book.</p>
+<p>“Do you need real addresses?” Ihor asked.</p>
+<p>“I don’t even need surnames yet. Show me what one order looks like.”</p>
+<p>We generate orders and rides for September and October 2026, with 36 restaurants in six Kyiv districts and 60 couriers and drivers. All events are simulated. With <code>np.random.default_rng(42)</code> we can repeat the experiment in the same environment.</p>
 <p>Ihor described to Anna how customers behave, and the generator reproduces it: on
 weekends there are 30% more orders; restaurants differ in popularity; the average
 order value depends on the cuisine (sushi costs more than borshch); 90% of orders
@@ -3222,9 +3277,13 @@ same sequence. With another seed the counts and amounts change, but the patterns
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="why-not-just-postgresql-oltp-and-olap">Why not just PostgreSQL: OLTP and OLAP<a class="anchor-link headerlink" href="#why-not-just-postgresql-oltp-and-olap">¶</a></h2>
-<p>The first thing Ihor suggests is: "Why files? I will give you access to our
-PostgreSQL, everything is there." Anna agrees to have a look, and finds out that
-databases solve two very different tasks.</p>
+<p>“I can give you access to PostgreSQL,” Ihor offered. “What do you need?”</p>
+<p>“The order they just cancelled. How much was it?”</p>
+<p>He answered while Solomiia was still looking for a pen.</p>
+<p>“Now all the deliveries over two months. By district. And the average bill.”</p>
+<p>“How often are you going to ask me that?”</p>
+<p>“Every Monday.”</p>
+<p>The first question involves a single transaction. The second reads many transactions and summarises them. These are two workloads. PostgreSQL can handle both. Ihor wants the report to run without holding up incoming orders.</p>
 <table>
 <thead>
 <tr>
@@ -3514,6 +3573,9 @@ without it.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“What will one row of the result mean?” Anna asked.</p>
+<p>“One order. Wait, I want six rows. One district per row.”</p>
+<p>Solomiia wrote <code>GROUP BY r.district</code> in the margin. Then she went back to “delivered” and added <code>WHERE</code>. Before running the query, find where the district comes from. Do we know where the order went?</p>
 <p>The first report for Marta: for every district, the number of delivered orders, the
 revenue and the average order value. The SQL is <strong>the same</strong> for both databases. For
 DuckDB, Anna creates a database in memory with <code>duckdb.connect()</code> and copies the same
@@ -3631,6 +3693,10 @@ lookups by primary key?</p>
 </ul>
 <p>Anna imitates the work of the application (OLTP): 2000 inserts of one order each and
 2000 lookups by primary key.</p>
+<p>“Pechersk. Is that where people order the most?”</p>
+<p>“Which table does the letter <code>r</code> stand for?”</p>
+<p>“<code>restaurants</code>. We know where the food left from. I was already deciding where the customers lived.”</p>
+<p>We’ll label this <strong>restaurant district</strong> in the report. The table has no recipient address.</p>
 </div>
 </div>
 </div>
@@ -4558,12 +4624,11 @@ grouping (<code>Hash Group By</code>). Now <code>ANALYZE</code>: the same nodes,
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="day-over-day-and-the-best-couriers-window-functions">Day over day and the best couriers: window functions<a class="anchor-link headerlink" href="#day-over-day-and-the-best-couriers-window-functions">¶</a></h2>
-<p>Two of Marta's questions do not fit into <code>GROUP BY</code>. "How does revenue change from
-day to day?" and "who is the best in every district?" require calculating over a
-group <strong>without folding</strong> the rows. <code>GROUP BY</code> folds them: of the 366 rows of
-<code>daily</code>, only 6 would be left (one per district). A <strong>window function</strong> calculates
-over a group, but every row stays in place and gets an extra column: a running total,
-a place in a ranking, the value of the previous day.</p>
+<p>“I’ve got Friday’s revenue. Saturday’s too. How do I put the month-to-date total beside each day?”</p>
+<p>“Show me what you have.”</p>
+<p>“One total for Podil. Friday’s gone.”</p>
+<p>“Which words took it away?”</p>
+<p>Solomiia found <code>GROUP BY</code>. This time she wanted <strong>a separate row for every day</strong>. A window function preserves those rows. Inside <code>OVER</code>, specify which rows belong together with <code>PARTITION BY</code> and their order with <code>ORDER BY</code>. The example accumulates from the first date in the selection. To restart every month, include the year and month in the partition.</p>
 <div class="highlight"><pre><span></span>function(...) OVER (
     PARTITION BY district  -- a separate "window" per district
     ORDER BY order_date)   -- the order inside the window
@@ -5053,8 +5118,10 @@ inside the district. <code>QUALIFY</code> keeps the first <code>n</code> places,
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Eighteen names, three per district. Anna will send this list to Marta every month,
-and Marta will sign the postcards.</p>
+<p>“Eighteen cards. Three per district. Shall I order them?” Taras was already looking up the printer’s number.</p>
+<p>“What if two couriers tie for third place on revenue?”</p>
+<p>Solomiia read <code>rank()</code> again. Both would get third place. This run gives 18 rows. Next time there could be more.</p>
+<p>“And let’s say what we’re thanking them for. I can see revenue from delivered orders. The file doesn’t say who carried parcels up nine flights when the lift was out.”</p>
 </div>
 </div>
 </div>
@@ -5297,10 +5364,11 @@ is the "common language" of column tools in memory; Parquet is the same thing, b
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="which-format-to-store-data-in-csv-parquet-json">Which format to store data in: CSV, Parquet, JSON<a class="anchor-link headerlink" href="#which-format-to-store-data-in-csv-parquet-json">¶</a></h2>
-<p>Ihor asks: "In which format should I send you the daily logs? And how are you going
-to store them?" Analytical data often lives not in a database but in <strong>files</strong>: this
-way it is cheap to store, easy to hand over to another team and readable with any
-tool. DuckDB reads and writes CSV, JSON and Parquet directly with an SQL query.</p>
+<p>“What format should I send tomorrow’s orders in?” Ihor asked.</p>
+<p>“The one you received today.”</p>
+<p>“Didn’t you want Parquet?”</p>
+<p>“I did. For my copy. If a decimal comma goes missing again next month, I’ll need to see exactly what you sent.”</p>
+<p>Solomiia writes the same table in different formats. Compare file size, the type of the money column and read time. Which of those would change if a query needed only two columns?</p>
 <table>
 <thead>
 <tr>
@@ -6459,8 +6527,10 @@ minutes), <strong>compact</strong> them from time to time: rewrite the partition
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="bronze-silver-gold-a-pipeline-for-the-daily-logs">Bronze → silver → gold: a pipeline for the daily logs<a class="anchor-link headerlink" href="#bronze-silver-gold-a-pipeline-for-the-daily-logs">¶</a></h2>
-<p>Now Anna has everything she needs to put the lake in order. The most common way is
-<strong>three layers</strong>, like medals:</p>
+<p>“I found a mistake in yesterday’s figures,” Solomiia said. “Where do I fix it?”</p>
+<p>“What if Ihor asks next week what he sent?”</p>
+<p>“Then I’ll leave his file alone. Fix the rule. Recalculate that day. And the report too, because Marta Petrivna has already seen the old total.”</p>
+<p>Solomiia labelled three folders. What Ihor sent goes into <strong>bronze</strong>. Checked orders go into <strong>silver</strong>. Report summaries go into <strong>gold</strong>. Records that can’t be counted yet need a separate place with the reason attached.</p>
 <div class="highlight"><pre><span></span> sources        BRONZE          SILVER            GOLD
  "Smachno" ─CSV─► raw files ──► cleaned,     ─► data marts
  "Taxi" ──JSON─► as is          typed,          for reports:
@@ -6837,7 +6907,7 @@ that the function does not depend on outside state.</p>
 <span class="s2">      THEN 'unknown_restaurant'</span>
 <span class="s2">    WHEN total IS NULL THEN 'bad_total'</span>
 <span class="s2">    WHEN total &lt;= 0 THEN 'non_positive_total'</span>
-<span class="s2">    WHEN NOT list_contains(?, status) THEN 'bad_status'</span>
+<span class="s2">    WHEN status IS NULL OR NOT list_contains(?, status) THEN 'bad_status'</span>
 <span class="s2">  END AS reject_reason</span>
 <span class="s2">FROM typed</span>
 <span class="s2">"""</span>
@@ -6973,15 +7043,82 @@ status                      str
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=order-balance">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="where-did-180-rows-go">Where did 180 rows go?<a class="anchor-link headerlink" href="#where-did-180-rows-go">¶</a></h3>
+<p>“Five thousand one hundred and thirty-five minus four thousand nine hundred and fifty-five. A hundred and eighty. There are only eighty in quarantine.”</p>
+<p>Anna said nothing. Solomiia had already opened the log.</p>
+<p>“A hundred orders came through twice. And I thought we had a hundred people going without dinner.”</p>
+<p><strong>Reconcile 1 September.</strong> In this generator, repeats are exact copies with the same ID. Account for all incoming rows, then examine why some distinct orders were rejected. Which reason would you take up with Ihor first?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-178">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">unique_day</span> <span class="o">=</span> <span class="n">raw_day</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="n">copies</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">-</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">+</span> <span class="n">copies</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="n">copies</span><span class="p">)</span>
+
+<span class="n">reasons</span> <span class="o">=</span> <span class="n">rejected_day</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">reasons</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#176961"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.25</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Why orders went into quarantine · 1 September"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Distinct orders · simulated data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[:]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>5135 = 4955 + 80 + 100
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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9/cXU6ZMkX8XpqieiIgIsW7dOlGnTh1haGgoGjRooPExuDExMaJGjRpCR0en2HjZunWraNmypTA1NRWmpqaibt26IiIiQqSkpMh9SjrOJf378vS/uUWPmz1//rx45513hLm5ubC2thaRkZEa/41VUhMRVQ6SEK/QnYxEL1FBQQEcHBwQEhKCb7/9Vtvl0BvIxcUFbdq0kX+dmuhpkiQhIiLipTxcgojoZeM9FvTG2LFjB/79918MGDBA26UQERERvXZ4jwW99k6cOIEzZ84gJiYGDRo0KPXGWyIiIiJ6PjxjQa+9r776Ch9++CGqVauGNWvWaLscIiIiotcS77EgIiIiIiLFeMaCiIiIiIgUY7AgIiIiIiLFGCyIiIiIiEgxBgsiIiIiIlKMwYKIiIiIiBRjsCAiIiIiIsUYLIiIiIiISDEGCyIiIiIiUozBgoiIiIiIFGOwICIiIiIixRgsiIiIiIhIMQYLIiIiIiJSjMGCiIiIiIgUY7AgIiIiIiLF9LRdAL157IYN0nYJRERE9JyuL12p7RLoFcUzFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERESkGIMFEREREREpxmBBRERERESKMVgQEREREZFiDBZERERERKQYgwURERERESnGYEFERERERIoxWBARERERkWIMFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERPRCTJ8+HY0bN4a5uTmqVauGHj16ICUlRa1PWloaevbsCVtbW1hYWCA0NBT//POPliqmF4nB4iVr06YNRo4c+ULXGRcXB0mSkJ2d/ULX+yK8yrURERHRyxUfH4+IiAgcP34cBw4cQH5+Pjp27Ijc3FwAQG5uLjp27AhJknDo0CEkJCTg0aNHCAkJgUql0nL1pBSDxWsuNjYWVlZWFbYcERERvbn27t2L8PBweHt7w8/PD7GxscjIyEBSUhIAICEhAenp6YiNjYWvry98fX2xevVqnDp1CocOHdJy9aQUgwURERERvRR37twBANjY2AAAHj58CEmSYGhoKPcxMjKCjo4OfvnlF63USC8Og0UFKCgoQGRkJCwtLVG1alVMmjQJQggAwNq1a9GoUSOYm5vDzs4O/fr1Q1ZWltrye/bsgbu7O4yNjdG2bVukp6eXabtxcXEYOHAg7ty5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3bt3w9PTs9z7qEhsbCwKCwvRtGlTmJiYYN26dTA2Noazs/Nzr/Np7dq1w+zZs7FmzRo0b94c69atw7lz59CgQQON/Z2cnGBgYIBFixZh6NChOHfuHGJiYtT6aDqG5ubmiIqKwqhRo6BSqdCyZUvcuXMHCQkJsLCwQFhYGIYOHYq5c+dizJgx+OCDD5CUlKT2BDNN2rdvD3d3d4SFhWH27Nm4e/euWoAAgDp16iAjIwMbN25E48aN8eOPP8pnWYq4uLjg8uXLSE5ORs2aNWFubg43Nzfk5+dj0aJFCAkJQUJCApYtW1b+nUxEz6btmzyIiEizsLAwAUAAEHp6esLW1la0b99erFy5UhQWFqr1xRM3uX799deifv36wtTUVFhYWIigoCDx22+/yX137dol3NzchJ6ennB2dhZCaL55+1k3A9+/f1+MGjVK2NvbCwMDA+Hm5iZWrlwpz586daqws7MTkiSJsLCwEt/nli1bhJeXl9DX1xdOTk5i9uzZavOfvrm5yLfffitq1qwpjI2NRUhIiJgzZ47azdtCCLF3714REBAgjI2NhYWFhWjSpInaE5mg4ebgmJgY4enpKYyNjYWNjY3o3r27+Ouvv0qs/1m2b98umjZtKiwsLISpqalo1qyZ+Pnnn0t8f0/XdPnyZQFA/P7773KbphurP/vsM1G9enVhaWkpRo0aJSIjI0u9eXvDhg3CxcVFGBoaiubNm4tdu3YV246mY6hSqcSCBQuEh4eH0NfXF7a2tqJTp04iPj5eXu6HH34Qbm5uwtDQULRq1UqsXLnymTfzp6SkiJYtWwoDAwPh7u4u9u7dW2xfjBkzRlSpUkWYmZmJPn36iPnz56sd8wcPHohevXoJKysr+elnQggxb948YW9vL4yNjUWnTp3EmjVryvRwASIqH0mIpy7KJCIiIiIiKifevE1ERERERIoxWBARERERkWIMFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERESkGIMFEREREREpxmBBRERERESKMVgQEREREZFiDBZERERERKQYgwURERERESn2/wA4Ih9dTLILRwAAAABJRU5ErkJggg=="/>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a53f6c3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Every raw row turned into either a clean one or a rejected one with a reason; the
-duplicates disappeared. <code>total</code> has the type <code>float64</code> in pandas (DuckDB converts
-<code>DECIMAL</code> for pandas), so when writing to silver Anna will bring back the exact type
-<code>DECIMAL(10, 2)</code>.</p>
+<p>“Twenty-nine amounts we couldn’t read. Twenty-four records without a restaurant. Where would you start?” Anna asked.</p>
+<p>“With Ihor. Maybe he exported the wrong column. If I fill in those amounts with the average bill, he’ll get an invoice for my guess.”</p>
+<p>Labels beside the bars let us read the counts without a legend. For each order, <code>CASE</code> reports the first reason that applies. An order could have another problem too.</p>
+<p>The duplicates in this exercise are identical. In a live log, a repeated <code>order_id</code> could record a change of status. If amounts or statuses differ, find out how the source identifies a newer version. Keeping the first row could leave a cancelled order among the deliveries.</p>
+<p>Here pandas receives the DuckDB amount as <code>float64</code>. When writing silver we restore <code>DECIMAL(10, 2)</code> so subsequent sums keep two decimal places.</p>
 <h3 id="a-test-for-the-transformation">A test for the transformation<a class="anchor-link headerlink" href="#a-test-for-the-transformation">¶</a></h3>
 <p>A pure function is tested with a <strong>small</strong> DataFrame in which every row is known, with
 ordinary pytest tests. The test lives in a file, and it is run with the command
@@ -6995,7 +7132,7 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">tests</span><span class="o">/</span><span class="n">test_transform</span><span class="o">.</span><span class="n">py</span>
@@ -7037,6 +7174,14 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
     <span class="n">good</span><span class="p">,</span> <span class="n">rejected</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
     <span class="n">unique</span> <span class="o">=</span> <span class="n">RAW</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_missing_status_is_rejected</span><span class="p">():</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">RAW</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">bad</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">empty</span>
+    <span class="k">assert</span> <span class="n">bad</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"bad_status"</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -7061,7 +7206,7 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
@@ -7082,7 +7227,7 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>3 passed in 0.34s
+<pre>4 passed, 1 warning in 1.59s
 </pre>
 </div>
 </div>
@@ -7094,16 +7239,12 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Three tests: the duplicates are removed and the values fixed; every bad row has a
-reason; not a single row is lost (clean + rejected = unique). The last one is the main
-invariant of any cleaning.</p>
+<p>“I broke one more row,” Solomiia said. “I erased the status. The row got through.”</p>
+<p>“What happens when the comparison involves <code>NULL</code>?”</p>
+<p>Solomiia checked her <code>CASE</code>. If a condition evaluates to unknown, SQL moves to the next branch. She now checks <code>status IS NULL</code> explicitly.</p>
+<p>Four tests cover cleaning and duplicates, rejection reasons, the count of distinct orders and a missing status. The last test stays with the rule to catch a regression.</p>
 <h3 id="extract-and-load-idempotent-loading">Extract and load: idempotent loading<a class="anchor-link headerlink" href="#extract-and-load-idempotent-loading">¶</a></h3>
-<p>The pipeline will be restarted: it may crash in the middle, Anna may fix a rule, Ihor
-may send a day again. <strong>Idempotent</strong> loading means that running it again for the same
-day gives the same result, not doubled data. The simplest way in a file lake is to
-<strong>overwrite the partition of the day as a whole</strong>: we write the new file into a
-temporary folder next to it, then delete the old partition and rename the temporary
-one.</p>
+<p>Ihor might resend a file. Predict what will change after a second run. When processing the same input again leaves the same result, the operation is <strong>idempotent</strong>.</p>
 </div>
 </div>
 </div>
@@ -7113,7 +7254,7 @@ one.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[74]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">smachno_lake</span><span class="o">/</span><span class="n">pipeline</span><span class="o">.</span><span class="n">py</span>
@@ -7121,7 +7262,6 @@ one.</p>
 
 <span class="sd">The cleaning logic is in transform.py.</span>
 <span class="sd">"""</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -7172,18 +7312,17 @@ one.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_partition</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
                     <span class="n">select_sql</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"SELECT * FROM data"</span>
                     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Write a partition idempotently: first into target.tmp,</span>
-<span class="sd">    then replace target as a whole."""</span>
-    <span class="n">tmp</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".tmp"</span><span class="p">)</span>
-    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">tmp</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">con</span><span class="p">:</span>
-        <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
-        <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"COPY (</span><span class="si">{</span><span class="n">select_sql</span><span class="si">}</span><span class="s2">) TO "</span>
-                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">tmp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s1">'data.parquet'</span><span class="si">}</span><span class="s2">' "</span>
-                    <span class="s2">"(FORMAT PARQUET)"</span><span class="p">)</span>
-    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">tmp</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Replace one file in a local partition."""</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="n">target</span> <span class="o">/</span> <span class="s2">"data.parquet.tmp"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">con</span><span class="p">:</span>
+            <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+            <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"COPY (</span><span class="si">{</span><span class="n">select_sql</span><span class="si">}</span><span class="s2">) TO '</span><span class="si">{</span><span class="n">tmp</span><span class="si">}</span><span class="s2">' "</span>
+                        <span class="s2">"(FORMAT PARQUET)"</span><span class="p">)</span>
+        <span class="n">tmp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">target</span> <span class="o">/</span> <span class="s2">"data.parquet"</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">tmp</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">target</span>
 
 
@@ -7247,7 +7386,7 @@ twice for 1 September.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[74]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[75]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
@@ -7285,7 +7424,7 @@ twice for 1 September.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[75]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[76]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">day</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -7329,10 +7468,11 @@ idempotent, run 2: 4955 rows
 <p>(b). The naive version quietly, without a single error, appended the same 4955 rows
 once more.</p>
 </details>
-<p>The naive load doubled the day, and it would have doubled the donation in every report
-for Marta. The idempotent one gave the same rows. Writing through <code>.tmp</code> also protects
-from a crash in the middle: until the new file is fully written, the old partition
-stays whole.</p>
+<p>“I got 4,955 twice,” Solomiia said.</p>
+<p>“How many are in the files?”</p>
+<p>“9,910 in the first folder. 4,955 in the other one. Good thing I hadn’t sent the first figure.”</p>
+<p><strong>Idempotence</strong> is about the result of running the same load again. Each local partition here holds a single <code>data.parquet</code>. We write a temporary file beside it, close it and replace the previous file with <code>Path.replace()</code>. If the write fails before replacement, the previous file survives.</p>
+<p>This example assumes one writer. Silver and quarantine are updated separately. If the process stops between them, reload that day and check both results.</p>
 <p>Another common way to be idempotent is in a database table: <code>DELETE</code> the rows of a day
 and <code>INSERT</code> the new ones <strong>in one transaction</strong>. Anna will get to it in the gold
 layer.</p>
@@ -7348,7 +7488,7 @@ there, so the pipeline skips it.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[76]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[77]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
@@ -7400,7 +7540,7 @@ compares the days in bronze and in silver.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[77]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[78]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">LAST_WEEK</span><span class="p">:</span>
@@ -7431,7 +7571,7 @@ compares the days in bronze and in silver.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[78]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[79]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">new</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run_pending</span><span class="p">(</span><span class="n">LAKE</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
@@ -7465,16 +7605,15 @@ second run: [] — nothing new
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A "by days" increment works because every day is a separate partition. If the data of
-a day can be <strong>late</strong> (a ride from yesterday evening arrived today), you reload the
-last few days: thanks to idempotency this is safe.</p>
+<p>“Looks like we’re done. The list is empty.”</p>
+<p>Her phone lit up. Ihor wrote that an order from yesterday had been returned and he’d sent a correction.</p>
+<p>“The list is still empty,” Solomiia said.</p>
+<p>“Did you compare the dates or the contents?”</p>
+<p><code>pending_days</code> sees only missing days. For a correction, keep both source versions, identify the current one and reprocess the affected day with <code>load_day</code>. Refresh the dependent marts as well. We’re discussing a correction here and leaving the input files unchanged.</p>
 <h3 id="quality-checks-as-code">Quality checks as code<a class="anchor-link headerlink" href="#quality-checks-as-code">¶</a></h3>
-<p>Anna asks herself: <strong>how can I know that the cleaning worked without looking through
-300 thousand rows with my own eyes?</strong> Write every rule as a function. A quality check
-is a function that counts the violations of a rule and returns a description of the
-problem, or <code>None</code>. A set of such functions is run after every load: it is better to
-fail with a message than to silently show Marta a wrong donation amount. This is how
-<code>dbt tests</code>, Great Expectations and Soda work; Anna makes the simplest version.</p>
+<p>“What will you show Marta if you find a duplicate?”</p>
+<p>“I’ll tell her which day is holding up the report. If I put a warning below a finished total, she’ll have copied the number already.”</p>
+<p><code>run_checks</code> collects violations. After checking silver we stop with <code>raise ValueError</code> if any remain. In bronze we expect errors and display them for comparison.</p>
 </div>
 </div>
 </div>
@@ -7484,7 +7623,7 @@ fail with a message than to silently show Marta a wrong donation amount. This is
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[79]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[80]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">smachno_lake</span><span class="o">/</span><span class="n">quality</span><span class="o">.</span><span class="n">py</span>
@@ -7573,7 +7712,7 @@ fail with a message than to silently show Marta a wrong donation amount. This is
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[80]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[81]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.quality</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -7618,7 +7757,7 @@ fail with a message than to silently show Marta a wrong donation amount. This is
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[81]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[82]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">SILVER_VIEW</span><span class="p">)</span>
@@ -7629,6 +7768,8 @@ fail with a message than to silently show Marta a wrong donation amount. This is
 <span class="nb">print</span><span class="p">(</span><span class="s2">"bronze:"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">problem</span> <span class="ow">in</span> <span class="n">run_checks</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">order_checks</span><span class="p">(</span><span class="s2">"bronze_orders"</span><span class="p">)):</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"  !"</span><span class="p">,</span> <span class="n">problem</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">silver_problems</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">silver_problems</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -7657,9 +7798,7 @@ bronze:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The same rules find three problems in bronze and none in silver: the cleaning worked.
-In a real pipeline, <code>run_checks</code> raises an exception after loading, and data with
-errors never reaches gold.</p>
+<p>Silver has an empty list of violations. The same checks find three issues in bronze. Is that enough to sign the report? Solomiia decides to check whether all expected orders reached silver.</p>
 <h3 id="checking-against-the-truth">Checking against the "truth"<a class="anchor-link headerlink" href="#checking-against-the-truth">¶</a></h3>
 <p>Here bronze was spoiled by the generator, so Anna knows the answer: silver must hold
 <strong>all</strong> orders except the ones spoiled beyond repair, without a single duplicate, and
@@ -7673,7 +7812,7 @@ with the same amounts.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[82]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[83]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">silver_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT order_id FROM silver_orders"</span><span class="p">)</span>
@@ -7738,7 +7877,7 @@ text.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[83]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[84]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">RIDE_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"{ride_id: 'VARCHAR', ts: 'VARCHAR', "</span>
@@ -7791,7 +7930,7 @@ Rejected rows get a reason: <code>'no_fare'</code> (no price), <code>'bad_distan
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[84]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[85]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">RIDES_CHECKED_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
@@ -7845,7 +7984,7 @@ Rejected rows get a reason: <code>'no_fare'</code> (no price), <code>'bad_distan
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[85]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[86]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">good_rides</span><span class="p">,</span> <span class="n">rejected_rides</span> <span class="o">=</span> <span class="n">clean_rides</span><span class="p">(</span><span class="n">raw_rides</span><span class="p">,</span>
@@ -7904,12 +8043,11 @@ on the clean rides without any changes.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="gold-and-the-star-schema-a-report-calculated-in-seconds">Gold and the star schema: a report calculated in seconds<a class="anchor-link headerlink" href="#gold-and-the-star-schema-a-report-calculated-in-seconds">¶</a></h2>
-<p>Silver holds clean <strong>events</strong>. But Marta needs answers: "the donation by district for
-a week", "revenue on weekends", "the best courier of the month". Anna writes them in a
-column and asks herself: <strong>what repeats in these questions?</strong> Every time there is a
-number that you add up (orders, hryvnias) and a slice that you group by (district,
-day, courier). For such queries, data is organized as a <strong>star schema</strong> (Ralph
-Kimball):</p>
+<p>“One order. What could you add up?” Anna asked.</p>
+<p>“The amount. The number of items. I wouldn’t add up the district.”</p>
+<p>“What would you do with it?”</p>
+<p>“Group by it. Only it’s in the restaurant table.”</p>
+<p>Solomiia put the order card in the middle and placed the restaurant, date and courier around it. Each row in the <strong>fact table</strong> represents one order. <strong>Dimensions</strong> supply descriptions. We join them by key to form a star schema. If one restaurant has two descriptions with the same key, its orders could be counted twice after the join. That’s why we’ll reconcile the total against the facts.</p>
 <div class="highlight"><pre><span></span>      dim_date                  dim_restaurant
  (date_key, weekday,       (restaurant_id, name,
   is_weekend)               cuisine, district)
@@ -7943,7 +8081,7 @@ lakehouse.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[86]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[87]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">WAREHOUSE</span> <span class="o">=</span> <span class="n">LAB</span> <span class="o">/</span> <span class="s2">"warehouse.duckdb"</span>
@@ -7988,7 +8126,7 @@ lakehouse.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[87]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[88]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">wh</span> <span class="o">=</span> <span class="n">build_warehouse</span><span class="p">(</span><span class="n">WAREHOUSE</span><span class="p">)</span>
@@ -8004,7 +8142,7 @@ lakehouse.</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[87]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[88]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <table class="dataframe"><thead><tr><th>table_name<br/><small>VARCHAR</small></th><th>table_type<br/><small>VARCHAR</small></th></tr></thead><tbody><tr><td>dim_date</td><td>BASE TABLE</td></tr><tr><td>dim_driver</td><td>BASE TABLE</td></tr><tr><td>dim_restaurant</td><td>BASE TABLE</td></tr><tr><td>fact_orders</td><td>VIEW</td></tr></tbody></table>
 </div>
@@ -8029,7 +8167,7 @@ order value?"</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[88]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[89]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">WEEKDAY_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
@@ -8054,7 +8192,7 @@ order value?"</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[88]</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[89]</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <table class="dataframe"><thead><tr><th>weekday_num<br/><small>BIGINT</small></th><th>weekday<br/><small>VARCHAR</small></th><th>orders_per_day<br/><small>INTEGER</small></th><th>avg_check<br/><small>DOUBLE</small></th></tr></thead><tbody><tr><td>1</td><td>Mon</td><td>4383</td><td>337.24</td></tr><tr><td>2</td><td>Tue</td><td>4434</td><td>339.06</td></tr><tr><td>3</td><td>Wed</td><td>4435</td><td>338.81</td></tr><tr><td>4</td><td>Thu</td><td>4420</td><td>340.36</td></tr><tr><td>5</td><td>Fri</td><td>4419</td><td>339.46</td></tr><tr><td>6</td><td>Sat</td><td>5763</td><td>339.31</td></tr><tr><td>7</td><td>Sun</td><td>5748</td><td>338.89</td></tr></tbody></table>
 </div>
@@ -8085,7 +8223,7 @@ Marta's report) and the monthly totals of couriers (for the thank-you notes).</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[89]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[90]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">GOLD</span> <span class="o">=</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"gold"</span>
@@ -8126,7 +8264,7 @@ Marta's report) and the monthly totals of couriers (for the thank-you notes).</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[90]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[91]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">publish_marts</span><span class="p">(</span><span class="n">wh</span><span class="p">)</span>
@@ -8177,9 +8315,9 @@ Marta's report) and the monthly totals of couriers (for the thank-you notes).</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <code>daily_district</code> data mart has 366 rows instead of 330 thousand, and the report by
-district from it is the same one that Anna calculated in SQLite and DuckDB at the very
-beginning, but without a <code>JOIN</code> or a scan of the facts.</p>
+<p>“Sixty-one days, six districts. I’ve only got 366 rows now. Where’s the courier?”</p>
+<p>“Did you keep the courier in your grouping?”</p>
+<p>For the district report, <code>daily_district</code> is enough. For thank-you cards we need a different mart or the facts. We calculated the first report from all generated orders. This mart covers only checked records.</p>
 <h3 id="idempotent-publication-into-a-table-delete-insert">Idempotent publication into a table: DELETE + INSERT<a class="anchor-link headerlink" href="#idempotent-publication-into-a-table-delete-insert">¶</a></h3>
 <p>If a data mart lives as a <strong>table</strong> in a database, a transaction gives idempotency:
 delete the rows of a day and insert new ones, both or neither. A second run gives the
@@ -8193,7 +8331,7 @@ same result.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[91]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[92]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">MART_TABLE</span> <span class="o">=</span> <span class="s2">"""</span>
@@ -8238,7 +8376,7 @@ same result.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[92]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[93]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">wh</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">MART_TABLE</span><span class="p">)</span>
@@ -8294,7 +8432,7 @@ catalogs, do the same at the scale of a company.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[93]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[94]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">QUARANTINE</span> <span class="o">=</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"quarantine"</span> <span class="o">/</span> <span class="s2">"orders"</span>
@@ -8353,7 +8491,7 @@ catalogs, do the same at the scale of a company.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[94]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[95]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">build_catalog</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"catalog.json"</span><span class="p">)</span>
@@ -8410,7 +8548,7 @@ folder name (Hive partitioning).</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[95]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[96]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_rides_day</span><span class="p">(</span><span class="n">rides</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">lake</span><span class="p">):</span>
@@ -8431,7 +8569,7 @@ folder name (Hive partitioning).</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[96]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[97]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">RIDES_SILVER</span> <span class="o">=</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"silver"</span> <span class="o">/</span> <span class="s2">"rides"</span>
@@ -8536,7 +8674,7 @@ not affected.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[97]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[98]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LAB</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">)</span>
@@ -8557,10 +8695,10 @@ not affected.</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>smachno_lake/__init__.py         1 lines
-smachno_lake/pipeline.py        87 lines
-smachno_lake/quality.py         61 lines
-smachno_lake/transform.py       74 lines
-tests/test_transform.py         38 lines
+smachno_lake/pipeline.py        84 lines
+smachno_lake/quality.py         60 lines
+smachno_lake/transform.py       73 lines
+tests/test_transform.py         45 lines
 </pre>
 </div>
 </div>
@@ -8600,7 +8738,7 @@ while <code>wh</code> is open?</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[98]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[99]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">WRITER</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
@@ -8638,7 +8776,7 @@ while <code>wh</code> is open?</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[99]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[100]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"wh is open, the second process writes:"</span><span class="p">)</span>
@@ -8727,9 +8865,78 @@ the path and the code are the same as for a folder on disk.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="the-report-for-marta">The report for Marta<a class="anchor-link headerlink" href="#the-report-for-marta">¶</a></h2>
-<p>Monday. Anna opens the notebook and calculates the report for the last week, 25–31
-October, straight from the gold data mart. "Smachno" gives the fund 1% of every
-delivered order.</p>
+<p>At 8:47 Marta Petrivna offered coffee. Solomiia declined.</p>
+<p>“Running out of time?”</p>
+<p>“I’ve got the figures. I’m checking whether Sunday’s there.”</p>
+<p>“On the calendar?”</p>
+<p>“It’s on the calendar.”</p>
+<p>For 25–31 October 2026 we expect seven days and six restaurant districts. In our simulated data every combination had deliveries. That gives 42 distinct keys. Even 42 rows could hide a missing pair if another pair appeared twice.</p>
+<p><strong>Before reporting</strong>, compare expected and observed keys. Then compute the delivered order count and revenue independently from <code>fact_orders</code> and <code>daily_district</code>. A real service can have days with no deliveries. We’d need confirmation from the source to distinguish that from a missing file.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-180">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[101]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="n">week_start</span><span class="p">,</span> <span class="n">week_end</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<span class="n">daily</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">    SELECT date_key, district, orders, revenue</span>
+<span class="s2">    FROM '</span><span class="si">{</span><span class="n">DAILY_MART</span><span class="si">}</span><span class="s2">'</span>
+<span class="s2">    WHERE date_key BETWEEN ? AND ?</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="p">[</span><span class="n">week_start</span><span class="p">,</span> <span class="n">week_end</span><span class="p">])</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+<span class="n">days</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">week_start</span><span class="p">,</span> <span class="n">week_end</span><span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_product</span><span class="p">([</span><span class="n">days</span><span class="p">,</span> <span class="n">DISTRICTS</span><span class="p">])</span>
+<span class="n">actual</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">([</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">daily</span><span class="p">[</span><span class="s2">"date_key"</span><span class="p">]),</span> <span class="n">daily</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]])</span>
+<span class="k">assert</span> <span class="n">actual</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">actual</span><span class="o">.</span><span class="n">symmetric_difference</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span><span class="o">.</span><span class="n">empty</span>
+
+<span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">WAREHOUSE</span><span class="p">),</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">audit_db</span><span class="p">:</span>
+    <span class="n">facts</span> <span class="o">=</span> <span class="n">audit_db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">        SELECT count(*), sum(total) FROM fact_orders</span>
+<span class="s2">        WHERE status = 'delivered' AND date_key BETWEEN ? AND ?</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="p">[</span><span class="n">week_start</span><span class="p">,</span> <span class="n">week_end</span><span class="p">])</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="n">mart</span> <span class="o">=</span> <span class="n">audit_db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">        SELECT sum(orders), sum(revenue) FROM '</span><span class="si">{</span><span class="n">DAILY_MART</span><span class="si">}</span><span class="s2">'</span>
+<span class="s2">        WHERE date_key BETWEEN ? AND ?</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="p">[</span><span class="n">week_start</span><span class="p">,</span> <span class="n">week_end</span><span class="p">])</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">facts</span> <span class="o">==</span> <span class="n">mart</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">actual</span><span class="p">),</span> <span class="n">facts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">facts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>42 33734 11424992.03
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=contribution">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="how-much-goes-to-the-fund">How much goes to the fund?<a class="anchor-link headerlink" href="#how-much-goes-to-the-fund">¶</a></h3>
+<p>“Forty-two keys. 33,734 deliveries. Eleven million four hundred and twenty-four thousand nine hundred and ninety-two hryvnias and three kopecks. Any coffee left?”</p>
+<p>“Yes. How much of that is ours?”</p>
+<p>Smachno contributes 1% of revenue from delivered orders. Solomiia first rounded each district’s contribution to a whole hryvnia. Before running the query, consider whether adding all the revenue first would give the same result.</p>
 </div>
 </div>
 </div>
@@ -8739,7 +8946,7 @@ delivered order.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[100]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[102]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">WEEKLY_SQL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
@@ -8756,7 +8963,7 @@ delivered order.</p>
 <span class="n">weekly</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">WEEKLY_SQL</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
 <span class="n">spent</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">weekly</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"total for the fund:"</span><span class="p">,</span> <span class="n">weekly</span><span class="p">[</span><span class="s2">"to_fund"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"UAH"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum of rounded district amounts:"</span><span class="p">,</span> <span class="n">weekly</span><span class="p">[</span><span class="s2">"to_fund"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"UAH"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the report was calculated in </span><span class="si">{</span><span class="n">spent</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </code></pre></div>
 </div>
@@ -8777,9 +8984,78 @@ delivered order.</p>
     Obolon    4188  1664737    16647
  Darnytsia    4675  1516415    15164
 Sviatoshyn    2606   981886     9819
-total for the fund: 114249 UAH
-the report was calculated in 0.004 s
+sum of rounded district amounts: 114249 UAH
+the report was calculated in 0.006 s
 </pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=rounding">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“I get 114,249,” Solomiia said.</p>
+<p>“I’ve got another ninety-two kopecks,” Marta Petrivna said. She was still holding her phone with the calculator open.</p>
+<p>“Wait. Did you take a percentage of the whole week?”</p>
+<p>For the second calculation we use the exact total from the fact table. <code>Decimal("0.01")</code> represents one percent. <code>quantize</code> rounds the result to kopecks. The chart shows deliveries per day. Do the two tallest bars fall on the weekend?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-182">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[103]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROUND_HALF_UP</span>
+
+<span class="n">amount</span> <span class="o">=</span> <span class="p">(</span><span class="n">facts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.01"</span><span class="p">))</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span>
+    <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.01"</span><span class="p">),</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_HALF_UP</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">weekly</span><span class="p">[</span><span class="s2">"orders"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">facts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">rounded_districts</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">weekly</span><span class="p">[</span><span class="s2">"to_fund"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rounded by district, UAH"</span><span class="p">,</span> <span class="n">rounded_districts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1</span><span class="si">% o</span><span class="s2">f weekly revenue, UAH"</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+
+<span class="n">counts</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"date_key"</span><span class="p">)[</span><span class="s2">"orders"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"</span><span class="si">%d</span><span class="s2">.%m"</span><span class="p">),</span> <span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+              <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#a64b24"</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">weekday</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">"#176961"</span>
+                     <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">index</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Delivered orders · 25–31 October 2026"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Weekend days · 25 and 31 October · simulated data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[:]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Rounded by district, UAH 114249
+1% of weekly revenue, UAH 114249.92
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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JyIiIiKiSlGuxCI1NRX9+vVDUlISjIyM4OrqiiNHjqBt27YAgAULFkBVVRXdunVDTk4OfH198csvv0jTq6mpYf/+/Rg2bBjc3d2hp6cHf39/zJgxQ4pxcHDAgQMHMGbMGCxatAg2NjZYvXo1HzVLRERERPQBK1disWbNmhLrtbW1sXTpUixdurTYGHt7exw8eLDEdjw8PBAXF1eerhERERER0Xsk+x4LIiIiIiIiJhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkGxMLIiIiIiKSjYkFERERERHJxsSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREclWrsTixx9/xKeffgoDAwNYWFigc+fOSEhIUIrJzs5GUFAQzMzMoK+vj27duiElJUUp5sGDB/Dz84Ouri4sLCwwfvx4vHr1SikmIiICjRo1gpaWFhwdHbF+/fqKjZCIiIiIiN66ciUWkZGRCAoKwtmzZxEaGoq8vDz4+PggKytLihkzZgz27duH7du3IzIyEo8ePULXrl2l+vz8fPj5+SE3NxdnzpzBhg0bsH79ekydOlWKuXv3Lvz8/ODp6Yn4+HiMHj0agwcPxpEjRyphyEREREREVNnUyxN8+PBhpe/r16+HhYUFYmNj0apVK6Snp2PNmjXYvHkzvLy8AADr1q2Ds7Mzzp49i6ZNm+Lo0aO4du0ajh07BktLSzRs2BAzZ87ExIkTMW3aNGhqamL58uVwcHDA/PnzAQDOzs44deoUFixYAF9f30oaOhERERERVRZZ91ikp6cDAExNTQEAsbGxyMvLQ5s2baSYOnXqwM7ODlFRUQCAqKgouLi4wNLSUorx9fVFRkYGrl69KsW83oYiRtEGERERERF9WCqcWBQUFGD06NFo3rw56tevDwBITk6GpqYmjI2NlWItLS2RnJwsxbyeVCjqFXUlxWRkZODly5cV7TIREREREb0l5boU6nVBQUG4cuUKTp06VZn9ISIiIiKij1CFzliMGDEC+/fvR3h4OGxsbKRyKysr5ObmIi0tTSk+JSUFVlZWUsybT4lSfC8txtDQEDo6OhXpMhERERERvUXlSiyEEBgxYgR2796NsLAwODg4KNW7ublBQ0MDx48fl8oSEhLw4MEDuLu7AwDc3d1x+fJlpKamSjGhoaEwNDRE3bp1pZjX21DEKNogIiIiIqIPS7kuhQoKCsLmzZuxd+9eGBgYSPdEGBkZQUdHB0ZGRhg0aBDGjh0LU1NTGBoaYuTIkXB3d0fTpk0BAD4+Pqhbty769u2LOXPmIDk5GZMnT0ZQUBC0tLQAAIGBgViyZAkmTJiAgQMHIiwsDCEhIThw4EAlD5+IiIiIiCpDuc5YLFu2DOnp6fDw8IC1tbX02bZtmxSzYMECfPbZZ+jWrRtatWoFKysr7Nq1S6pXU1PD/v37oaamBnd3d3z55Zfo168fZsyYIcU4ODjgwIEDCA0NRYMGDTB//nysXr2aj5olIiIiIvpAleuMhRCi1BhtbW0sXboUS5cuLTbG3t4eBw8eLLEdDw8PxMXFlad7RERERET0nsh6jwURERERERHAxIKIiIiIiCoBEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkGxMLIiIiIiKSjYkFERERERHJxsSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGQrd2Jx4sQJdOjQAVWrVoWKigr27NmjVC+EwNSpU2FtbQ0dHR20adMGt27dUop5+vQp+vTpA0NDQxgbG2PQoEHIzMxUirl06RJatmwJbW1t2NraYs6cOeUfHRERERERvRPlTiyysrLQoEEDLF26tMj6OXPmYPHixVi+fDmio6Ohp6cHX19fZGdnSzF9+vTB1atXERoaiv379+PEiRMYMmSIVJ+RkQEfHx/Y29sjNjYWc+fOxbRp07By5coKDJGIiIiIiN429fJO0L59e7Rv377IOiEEFi5ciMmTJ6NTp04AgF9//RWWlpbYs2cPvvjiC1y/fh2HDx9GTEwMGjduDAD4+eef8d///hfz5s1D1apVsWnTJuTm5mLt2rXQ1NREvXr1EB8fj59++kkpASEiIiIiog9Dpd5jcffuXSQnJ6NNmzZSmZGREZo0aYKoqCgAQFRUFIyNjaWkAgDatGkDVVVVREdHSzGtWrWCpqamFOPr64uEhAQ8e/asMrtMRERERESVoFITi+TkZACApaWlUrmlpaVUl5ycDAsLC6V6dXV1mJqaKsUU1cbr8yAiIiIiog8HnwpFRERERESyVWpiYWVlBQBISUlRKk9JSZHqrKyskJqaqlT/6tUrPH36VCmmqDZenwcREREREX04KjWxcHBwgJWVFY4fPy6VZWRkIDo6Gu7u7gAAd3d3pKWlITY2VooJCwtDQUEBmjRpIsWcOHECeXl5UkxoaCicnJxgYmJSmV0mIiIiIqJKUO7EIjMzE/Hx8YiPjwfw9w3b8fHxePDgAVRUVDB69Gh8//33+P3333H58mX069cPVatWRefOnQEAzs7OaNeuHQICAnDu3DmcPn0aI0aMwBdffIGqVasCAHr37g1NTU0MGjQIV69exbZt27Bo0SKMHTu20gZORERERESVp9yPmz1//jw8PT2l74qdfX9/f6xfvx4TJkxAVlYWhgwZgrS0NLRo0QKHDx+Gtra2NM2mTZswYsQIeHt7Q1VVFd26dcPixYuleiMjIxw9ehRBQUFwc3NDlSpVMHXqVD5qloiIiIjoA1XuxMLDwwNCiGLrVVRUMGPGDMyYMaPYGFNTU2zevLnE+bi6uuLkyZPl7R4REREREb0HfCoUERERERHJxsSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkGxMLIiIiIiKSjYkFERERERHJxsSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZPujEYunSpahevTq0tbXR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"/>
 </div>
 </div>
 </div>
@@ -8790,11 +9066,18 @@ the report was calculated in 0.004 s
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The report reads a small data mart, not hundreds of thousands of raw rows, so its time
-does not depend on how many orders pile up over a year. The raw logs have not gone
-anywhere either: they are in bronze, and if Anna finds a mistake in the cleaning rules,
-she will recalculate silver and gold from scratch.</p>
-<p>Anna looks over what she measured on the way; every number comes from the runs above:</p>
+<p>“Where do we put the ninety-two kopecks?” Solomiia asked.</p>
+<p>“First, find the line in the agreement that tells us when to round.”</p>
+<p>Solomiia read the sentence about one percent again. Nothing about rounding. She kept the district amounts for reference and wrote a separate note beneath the table.</p>
+<blockquote>
+<p>From 25 to 31 October 2026 the checked Smachno records show 33,734 delivered orders worth 11,424,992.03 UAH. Taking 1% for the week and rounding once to kopecks gives an expected contribution of <strong>114,249.92 UAH</strong>. Restaurants in Pechersk recorded the highest revenue. Please confirm the rounding rule and reconcile the amount with the transfer.</p>
+</blockquote>
+<p>“Where does it say we received the money?”</p>
+<p>“Nowhere. I changed ‘received’ to ‘expect’ yesterday.”</p>
+<p>Both weekend bars are taller than the weekdays. We built that pattern into the generator. One week gives us little evidence for deciding how many couriers to schedule next Saturday.</p>
+<h3 id="what-to-keep-with-the-report">What to keep with the report<a class="anchor-link headerlink" href="#what-to-keep-with-the-report">¶</a></h3>
+<p>Solomiia kept the period, source, <code>delivered</code> filter, rounding rule, delivery count and revenue before rounding. She kept the rejected records too. If Ihor corrects an order, she’ll be able to explain the difference between report versions.</p>
+<p>The measurements below come from one practice run. Timings and speed ratios vary across machines. Compare queries that produce equivalent results.</p>
 <table>
 <thead>
 <tr>
@@ -8837,17 +9120,6 @@ she will recalculate silver and gold from scratch.</p>
 </tr>
 </tbody>
 </table>
-<p>What impresses Anna most is not the speed but the line about naive appending: there was
-no error, yet the donation in the report would have silently doubled. Idempotency
-protects from exactly this.</p>
-<p>The Big Idea that Anna brings to Marta:</p>
-<blockquote>
-<p>"In the last week of October the partners gave the fund 114 249 UAH, most of it from
-Pechersk. The report is now calculated from the data lake in a fraction of a second,
-no matter how many logs 'Smachno' and 'Taxi' send. I suggest we keep it this way:
-Ihor exports the logs every night, the pipeline cleans the new days itself, and every
-Monday you get the donation amount by district and the list of couriers to thank."</p>
-</blockquote>
 <p>What Anna took away from this chapter:</p>
 <table>
 <thead>
@@ -8934,7 +9206,7 @@ Monday you get the donation amount by district and the list of couriers to thank
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[101]</div>
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[104]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -9030,6 +9302,7 @@ write of a day, a gold data mart and three dozen more tasks on the same "Smachno
 "Taxi" logs are in
 <a href="https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/">7 short notebooks for this chapter</a>:
 37 tasks with automatic checks and solutions, each one opens in Colab.</p>
+<p><strong>Break a copy of the week.</strong> Replace the last row of <code>daily</code> with a copy of the first. Check row count, key uniqueness and missing pairs. Then add one hryvnia to one day’s revenue in a fresh copy. Which checks still pass? How could you detect the discrepancy against the facts?</p>
 </div>
 </div>
 </div>
@@ -9063,6 +9336,22 @@ who can write into a <code>.duckdb</code> file, <code>read_only</code> and why t
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A message appeared on her phone.</p>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+Monday. How did it go?</p>
+</blockquote>
+<p>Anna took a picture of two cups and the sheet where Marta Petrivna had circled the ninety-two kopecks.</p>
+<blockquote>
+<p><strong>Anna</strong><br/>
+Solomiia handed in the report before nine. First time I didn’t open her file.</p>
+</blockquote>
+<p>The reply came that evening.</p>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+Remember the first time I didn’t open yours?</p>
+</blockquote>
+<p>Anna remembered. She’d spent that whole day thinking he’d forgotten.</p>
 <h2 id="next">Next<a class="anchor-link headerlink" href="#next">¶</a></h2>
 <p>The lake works, and the report for Marta is calculated in seconds. The next page is
 <a href="https://nikoriak.dev/data-science-visualization/en/intro_duckdb/">OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB</a>:
