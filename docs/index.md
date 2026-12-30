@@ -35,6 +35,7 @@
 | Технологія | Теорія та навчальний маршрут | Практика і довідники |
 |---|---|---|
 | **Pandas** | [Series, DataFrame, CSV, фільтри, groupby](01_pandas_foundation.ipynb) | [7 практичних ноутбуків](practice/01_pandas/index.md) |
+| **Статистика** | [Кого описує середнє?](01a_statistics.ipynb) · [Вибірка і невизначеність](01b_sampling.ipynb) | Порівняння 21 ринку й вибірки з 12 домогосподарств |
 | **Matplotlib** | [Figure, Axes, графіки та гістограми](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
 | **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
@@ -42,7 +43,6 @@
 | **DuckDB і Data Lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
 | **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
-| **Описова статистика** | [Розділ 6. Кого описує середнє?](06_statistics.ipynb) | Середнє, медіана, розсіювання й викиди · Порівняння 21 ринку |
 
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.
 
