@@ -113,6 +113,7 @@ fig = go.Figure(go.Bar(
     y=[r[metric] for r in rows],
     customdata=[r["day"] for r in rows],          # код дня: він повернеться з кліком
     marker_color=[ACCENT if r["day"] == accent else GREY for r in rows],
+))
 ```
 
 Do not worry about `customdata` yet: here Anna left herself a hint for [step 5](#step-5).
@@ -266,8 +267,12 @@ Anna adds a button and a second function that also writes the chosen day:
 
 ```python
 @app.callback(Output("day", "data"), Input("by-day", "clickData"))
-...
+def select_day(click):
+    return click["points"][0]["customdata"] if click else None
+
 @app.callback(Output("day", "data"), Input("reset", "n_clicks"))
+def reset_day(_):
+    return None
 ```
 
 The page opens with a red mark, and it says:
@@ -303,6 +308,9 @@ def choose_day(click, _):
 
 @app.callback(Output("by-day", "figure"), Output("bills", "figure"), Input("day", "data"))
 def show_day(day):
+    bills = [o.total_bill for o in rich if day in (None, o.day)]
+    title = f"{DAY_UA[day] if day else 'Усі дні'}, чеків: {len(bills)}"
+    return day_figure(group_by_day(rich), selected=day), bills_figure(bills, title)
 ```
 
 **How it works.** Three new things appeared, and each answers its own question:

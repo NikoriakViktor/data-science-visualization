@@ -1231,6 +1231,8 @@ Starlette — та сама основа, на якій побудований F
 
 ## Шпаргалка
 
+Це окремі зразки викликів. Вибери потрібний рядок. Якщо запустити їх підряд, виконання зупиниться на `st.stop()`.
+
 ```python
 import streamlit as st
 
@@ -1258,13 +1260,25 @@ st.dataframe(df, hide_index=True); st.bar_chart(df, x="a", y="b"); st.plotly_cha
 # стан і кеш
 st.session_state.setdefault("count", 0)
 @st.cache_data(ttl="10m")       # дані — копія для кожного
+def load_data():
+    ...
+
 @st.cache_resource              # ресурс — один на всіх
+def open_connection():
+    ...
+
 
 # потік виконання
 st.stop(); st.rerun()
 with st.form("f"): ...; st.form_submit_button("OK")
 @st.fragment                    # перезапуск лише функції
+def draw_panel():
+    ...
+
 @st.dialog("Заголовок")         # модальне вікно
+def ask_user():
+    ...
+
 
 # кілька сторінок
 pg = st.navigation([st.Page("views/a.py"), st.Page("views/b.py")]); pg.run()

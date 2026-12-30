@@ -4,7 +4,7 @@
 
 Four chapters are behind you. Anna read the WFP and FAO files with pandas (Chapter 1), showed the answers in Matplotlib charts (Chapter 2), checked “is the exchange rate to blame?” in Seaborn and Plotly (Chapter 3) and cured the dirty files from the State Statistics Service, the ports and world prices (Chapter 4). This page brings that part of the book together in one overview: the route, the key results, a summary table of techniques — and a **Dash app** where Anna's story becomes a single screen for Marta Petrivna. If Chapters 1–4 are still ahead of you, start with [Chapter 1](01_pandas_foundation.ipynb) and come back here after Chapter 4.
 
-Python today is first of all about **data science**: most jobs and tasks that choose it are about data analysis, charts, dashboards and machine learning. So the book starts with analysis: before we put data into a database or a data lake, we learn to **understand** it.
+Between the first table and the charts, Anna and Solomiia worked through [statistics, from averages to choosing a test](01a_statistics.ipynb). One question from those conversations returns here. Whom will we miss if we keep only complete rows?
 
 This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries. The material: three notebooks and a Dash app; plus a fourth notebook on extra datasets.
 
@@ -15,7 +15,7 @@ This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 tho
 
     Marta Petrivna has five minutes between phone calls. She does not need a table of 112 thousand rows — she needs a **conclusion** she can trust, and an **action**. Anna has the WFP files, the hryvnia rate and a volunteer, **Taras**, who brings “raw” tables full of surprises.
 
-    This whole part is Anna's way from a question to an answer. Each notebook is a chapter of her story.
+    Solomiia writes the two questions on separate pages of her notebook. She leaves the rest of the second page blank.
 
 The idea of storytelling comes from Cole Nussbaumer Knaflic's book *“Storytelling with Data: Let's Practice!”* (SWD). First the analyst **explores** the data (exploratory: opens a hundred “oysters” to find two “pearls”), then **explains** (explanatory: shows the audience only the pearls). Notebooks 1–4 are exploration; the dashboard and the final conclusion for Marta Petrivna are explanation. The plot follows a **narrative arc**:
 
@@ -27,7 +27,7 @@ flowchart LR
     classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     P["plot<br>Marta's question,<br>WFP files<br>(notebook 1)"] --> T["tension<br>National Average<br>disappears after 2017,<br>units differ"]
-    T --> C["climax<br>oil ×6, the break of 2022,<br>the rate pulls prices<br>(notebooks 2–3)"]
+    T --> C["climax<br>oil ×6, the break of 2022,<br>prices alongside the rate<br>(notebooks 2–3)"]
     C --> F["falling action<br>salaries, ports,<br>the world — we check<br>(notebook 4)"]
     F --> R["resolution<br>dashboard and Big Idea<br>for Marta<br>(Dash)"]
 
@@ -440,10 +440,10 @@ since 2022          0.78             0.43
 {'before 2022': 82, 'since 2022': 49} months
 ```
 
-After 2022 the price of pork follows the rate more closely (0.68 → 0.78), and the price of oil more weakly (0.69 → 0.43): oil was affected more strongly by its own market factors. Correlation is not causation: both prices and the rate grow over time, so part of the link is a shared trend (see the reference guide, [“Relationship Analysis”](reference/data_analytics.md#-37-relationship-analysis)).
+From 2022 onwards the correlation with the exchange rate rose from 0.68 to 0.78 for pork and fell from 0.69 to 0.43 for oil. A shared trend can also produce a high [correlation](01i_causality.ipynb).
 
 !!! tip "Section takeaway"
-    The answer to Taras: **“The exchange rate explains pork better than oil: after 2022 pork follows the dollar more closely (r = 0.78) and oil more weakly (0.43). So 'it's all the exchange rate' is only half true.”** A good data story does not confirm the first hypothesis that comes to mind — it tests it.
+    “Taras, if all we knew were prices and exchange rates, which row would tell us what oil would have cost if the rate had stayed the same?”
 
 ## Notebook 4. Real data, real problems { #extra }
 
@@ -548,9 +548,25 @@ The “Prices and exchange rate” tab — the product price next to the UAH/USD
 ![Dash, the “Prices and exchange rate” tab: sugar versus the UAH/USD rate, r = 0.863](img/bonus_pandas_dash_correlation.png)
 
 !!! tip "The Big Idea for Marta Petrivna"
-    After all the notebooks, Anna fits the answer into one sentence — **a position + what is at stake**:
+    “First we deliver where bread prices rose the most,” Anna dictated.
 
-    > “Since 2022 basic products have been getting more expensive faster than before the war (oil is 6 times its 2014 price), and prices differ between oblasts — so parcels should go first where the price of the basket is rising fastest, and the contents of the set should shift towards the products that have become most expensive.”
+    Solomiia opened the second page.
+
+    “Suppose they handed out a month’s supply yesterday. And over here nobody’s answered in three days. Where do we go?”
+
+    “Then perhaps to the ones who haven’t called back. Except… I don’t know anything about them either.”
+
+    Marta Petrivna laid two forms side by side.
+
+    “One is my call list. Taras signs the other when he takes the cargo. Which can we fill in?”
+
+    Solomiia took the first. Alongside the steepest price rises she listed communities with missing data.
+
+    “Now I know what to ask. How many parcels do you have left, and how many days will they last?”
+
+    Anna crossed out “Route” and wrote **“Call list”**.
+
+    > We’ll check stocks and requests with the communities before we send the van.
 
     Which oblasts exactly, you will work out yourself in the [“Try it yourself”](#practice) task: that is the piece of the story Anna is still missing.
 
@@ -595,7 +611,9 @@ Now both series are on one scale of “how many times since the start”, and th
 
 ### Try it yourself
 
-Marta Petrivna is waiting for the last piece of the story: **where to take the parcels first**. Calculate how the **price of bread in the oblasts** changed between 2021 and 2025: the yearly average price of `Bread (first grade flour)` in each oblast (`admin1`), the change in percent, and the top 5 oblasts by growth. One oblast — one row; sort with `sort_values`. Hint: `pivot_table(index="admin1", columns="рік", values="price")`, where `рік` is your year column.
+Marta Petrivna is waiting for the last piece of the story: **whose stocks to check**. Calculate how the **price of bread in the oblasts** changed between 2021 and 2025: the yearly average price of `Bread (first grade flour)` in each oblast (`admin1`), the change in percent, and the top 5 oblasts by growth. One oblast — one row; sort with `sort_values`. Hint: `pivot_table(index="admin1", columns="рік", values="price")`, where `рік` is your year column.
+
+**Change one condition.** The top region has a month’s supply. The sixth has two parcels for ten requests. What changes in your call list? What stays the same in the price table?
 
 **How to check yourself:** the table contains only oblasts that have both years; percentages with one decimal place; explain why front-line oblasts may “drop out” of the comparison. At the end write a **takeaway title** in one sentence (for example, “Bread got more expensive fastest in …: +…% over 2021–2025”) — as if it were the first line of a message to Marta Petrivna.
 

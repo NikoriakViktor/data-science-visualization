@@ -8,7 +8,7 @@
 
 “Nothing. That’s why I’m calling.”
 
-Solomiia opened yesterday’s file. Marta had been clicking a screenshot.
+Solomiia opened the chat. Below yesterday’s Streamlit screenshot Anna had sent a mock-up of the map. Marta Petrivna had been tapping the mock-up.
 
 “I’d like to open a map and check bread prices myself. And if I picked milk on the previous page, I’d like it to stay milk.”
 
@@ -1432,11 +1432,11 @@ python app.py
 
 ![The "Ціни і курс" page for milk in litres: the title "Ціна «Молоко» з 03.2014 зросла у 2.3 раза, курс долара — у 2.8 раза" (the price of milk grew 2.3 times since 03.2014, the dollar rate 2.8 times), a grey rate line and an orange price line](img/dash_final_kurs.png)
 
-For bread made of first grade flour (86 common months, 12.2018 to 01.2026) the same page says: **the price grew 2.8 times, the dollar rate 1.5 times**. So Taras is wrong about bread: the rate explains only part of the price rise. For milk in 2014–2017 it is the opposite: the dollar grew more (2.8 times) than the price (2.3 times).
+For bread made of first grade flour (86 common months, 12.2018 to 01.2026) the same page says: **the price grew 2.8 times, the dollar rate 1.5 times**. Bread prices rose faster. These two indices cannot tell us how much of the increase the exchange rate caused. For milk in 2014–2017 it is the opposite: the dollar grew more (2.8 times) than the price (2.3 times).
 
 ??? success "Check yourself"
 
-    Option 2. `data.price_vs_rate("Bread (first grade flour)", "KG")` in the last common month gives a price index of 282 and a rate index of 154: price ×2.82, rate ×1.54. The rate explains only part of the rise of bread. But for milk in litres (45 months, 03.2014 to 12.2017) option 3 would be right: rate ×2.77, price ×2.33. One question gives different answers for different products, which is why the page has a menu and not one chart.
+    Option 2. `data.price_vs_rate("Bread (first grade flour)", "KG")` in the last common month gives a price index of 282 and a rate index of 154: price ×2.82, rate ×1.54. The indices show different rates of growth. But for milk in litres (45 months, 03.2014 to 12.2017) option 3 would be right: rate ×2.77, price ×2.33. One question gives different answers for different products, which is why the page has a menu and not one chart.
 
 !!! warning "Typical mistake: `register_page` outside the app"
     Importing a page module before `Dash(..., use_pages=True)` is created, for example `import pages.home` in a test or a notebook, fails:
@@ -1830,7 +1830,7 @@ The dashboard works, and now the questions come from those it was built for. Try
 
 ??? success "Answer"
 
-    The Dash server is one for everybody. A global variable is shared by all users and all gunicorn workers: Taras would choose oil, and Marta Petrivna would get oil too. And with several gunicorn workers each process has its own copy of the variable, so the answer would also depend on which process took the request. `dcc.Store` keeps the choice in each user's browser and sends it with every request.
+    Users served by the same process share its global variable. Taras could select oil and change Marta Petrivna’s selection too. Each gunicorn worker has its own copy, so the next request could reach a different value. `dcc.Store` keeps the selection in the browser and sends it to a callback that reads `data` as an `Input` or `State`.
 
 **4. Anna asks herself:** "Why did `update_trend` fire although the unit stayed `KG`?"
 

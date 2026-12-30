@@ -21,10 +21,12 @@ In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym t
 
 **Solomiia**, a young volunteer who takes calls from local communities, wants to understand how those conversations turn into delivery decisions. Anna helps her work out what one row represents, which prices they can compare and what a chart leaves out.
 
-**Marta Petrivna** runs the charity and decides where to send food parcels. **Taras** collects prices at markets. Sometimes the only way to answer Marta Petrivna’s question is to call the people who collected the figures.
+**Marta Petrivna** runs the charity and decides where to send food parcels. **Taras** drives the charity’s van and collects market prices. Sometimes the only way to answer Marta Petrivna’s question is to call the people who collected the figures.
 
 Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
 (chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
+
+When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit.md), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb), Anna must decide whether to step in when the room goes quiet.
 
 ## What is inside
 

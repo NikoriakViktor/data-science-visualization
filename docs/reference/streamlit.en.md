@@ -1231,6 +1231,8 @@ The main difference from Dash: in Dash you state explicitly which callback updat
 
 ## Cheat sheet
 
+These are separate examples. Pick the call you need. Running them in sequence would stop at `st.stop()`.
+
 ```python
 import streamlit as st
 
@@ -1258,13 +1260,25 @@ st.dataframe(df, hide_index=True); st.bar_chart(df, x="a", y="b"); st.plotly_cha
 # state and cache
 st.session_state.setdefault("count", 0)
 @st.cache_data(ttl="10m")       # data — a copy for each caller
+def load_data():
+    ...
+
 @st.cache_resource              # a resource — one for all
+def open_connection():
+    ...
+
 
 # execution flow
 st.stop(); st.rerun()
 with st.form("f"): ...; st.form_submit_button("OK")
 @st.fragment                    # rerun only the function
+def draw_panel():
+    ...
+
 @st.dialog("Title")             # a modal window
+def ask_user():
+    ...
+
 
 # several pages
 pg = st.navigation([st.Page("views/a.py"), st.Page("views/b.py")]); pg.run()
