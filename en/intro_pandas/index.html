@@ -2533,7 +2533,7 @@
 
 <p><strong>In short.</strong> Data analysis in Python goes like this: read the file, look at the table and clean it, group and compare, show it as a chart and state the conclusion in one sentence. This page shows the whole way on food prices in Ukraine, and at the end the result becomes a Dash dashboard.</p>
 <p>Four chapters are behind you. Anna read the WFP and FAO files with pandas (Chapter 1), showed the answers in Matplotlib charts (Chapter 2), checked “is the exchange rate to blame?” in Seaborn and Plotly (Chapter 3) and cured the dirty files from the State Statistics Service, the ports and world prices (Chapter 4). This page brings that part of the book together in one overview: the route, the key results, a summary table of techniques — and a <strong>Dash app</strong> where Anna's story becomes a single screen for Marta Petrivna. If Chapters 1–4 are still ahead of you, start with <a href="../01_pandas_foundation/">Chapter 1</a> and come back here after Chapter 4.</p>
-<p>Python today is first of all about <strong>data science</strong>: most jobs and tasks that choose it are about data analysis, charts, dashboards and machine learning. So the book starts with analysis: before we put data into a database or a data lake, we learn to <strong>understand</strong> it.</p>
+<p>Between the first table and the charts, Anna and Solomiia worked through <a href="../01a_statistics/">statistics, from averages to choosing a test</a>. One question from those conversations returns here. Whom will we miss if we keep only complete rows?</p>
 <p>This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries. The material: three notebooks and a Dash app; plus a fourth notebook on extra datasets.</p>
 <div class="admonition note">
 <p class="admonition-title">📖 The story</p>
@@ -2542,7 +2542,7 @@
 <p>“What happened to food prices in Ukraine over these years? And where should we take help first?”</p>
 </blockquote>
 <p>Marta Petrivna has five minutes between phone calls. She does not need a table of 112 thousand rows — she needs a <strong>conclusion</strong> she can trust, and an <strong>action</strong>. Anna has the WFP files, the hryvnia rate and a volunteer, <strong>Taras</strong>, who brings “raw” tables full of surprises.</p>
-<p>This whole part is Anna's way from a question to an answer. Each notebook is a chapter of her story.</p>
+<p>Solomiia writes the two questions on separate pages of her notebook. She leaves the rest of the second page blank.</p>
 </div>
 <p>The idea of storytelling comes from Cole Nussbaumer Knaflic's book <em>“Storytelling with Data: Let's Practice!”</em> (SWD). First the analyst <strong>explores</strong> the data (exploratory: opens a hundred “oysters” to find two “pearls”), then <strong>explains</strong> (explanatory: shows the audience only the pearls). Notebooks 1–4 are exploration; the dashboard and the final conclusion for Marta Petrivna are explanation. The plot follows a <strong>narrative arc</strong>:</p>
 <pre class="mermaid"><code>flowchart LR
@@ -2552,7 +2552,7 @@
     classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     P["plot&lt;br&gt;Marta's question,&lt;br&gt;WFP files&lt;br&gt;(notebook 1)"] --&gt; T["tension&lt;br&gt;National Average&lt;br&gt;disappears after 2017,&lt;br&gt;units differ"]
-    T --&gt; C["climax&lt;br&gt;oil ×6, the break of 2022,&lt;br&gt;the rate pulls prices&lt;br&gt;(notebooks 2–3)"]
+    T --&gt; C["climax&lt;br&gt;oil ×6, the break of 2022,&lt;br&gt;prices alongside the rate&lt;br&gt;(notebooks 2–3)"]
     C --&gt; F["falling action&lt;br&gt;salaries, ports,&lt;br&gt;the world — we check&lt;br&gt;(notebook 4)"]
     F --&gt; R["resolution&lt;br&gt;dashboard and Big Idea&lt;br&gt;for Marta&lt;br&gt;(Dash)"]
 
@@ -2956,10 +2956,10 @@
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>since 2022          0.78             0.43
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>{'before 2022': 82, 'since 2022': 49} months
 </code></pre></div>
-<p>After 2022 the price of pork follows the rate more closely (0.68 → 0.78), and the price of oil more weakly (0.69 → 0.43): oil was affected more strongly by its own market factors. Correlation is not causation: both prices and the rate grow over time, so part of the link is a shared trend (see the reference guide, <a href="../reference/data_analytics/#-37-relationship-analysis">“Relationship Analysis”</a>).</p>
+<p>From 2022 onwards the correlation with the exchange rate rose from 0.68 to 0.78 for pork and fell from 0.69 to 0.43 for oil. A shared trend can also produce a high <a href="../01i_causality/">correlation</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Section takeaway</p>
-<p>The answer to Taras: <strong>“The exchange rate explains pork better than oil: after 2022 pork follows the dollar more closely (r = 0.78) and oil more weakly (0.43). So 'it's all the exchange rate' is only half true.”</strong> A good data story does not confirm the first hypothesis that comes to mind — it tests it.</p>
+<p>“Taras, if all we knew were prices and exchange rates, which row would tell us what oil would have cost if the rate had stayed the same?”</p>
 </div>
 <h2 id="extra">Notebook 4. Real data, real problems<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
@@ -3082,9 +3082,17 @@
 <p><img alt="Dash, the “Prices and exchange rate” tab: sugar versus the UAH/USD rate, r = 0.863" src="../img/bonus_pandas_dash_correlation.png" /></p>
 <div class="admonition tip">
 <p class="admonition-title">The Big Idea for Marta Petrivna</p>
-<p>After all the notebooks, Anna fits the answer into one sentence — <strong>a position + what is at stake</strong>:</p>
+<p>“First we deliver where bread prices rose the most,” Anna dictated.</p>
+<p>Solomiia opened the second page.</p>
+<p>“Suppose they handed out a month’s supply yesterday. And over here nobody’s answered in three days. Where do we go?”</p>
+<p>“Then perhaps to the ones who haven’t called back. Except… I don’t know anything about them either.”</p>
+<p>Marta Petrivna laid two forms side by side.</p>
+<p>“One is my call list. Taras signs the other when he takes the cargo. Which can we fill in?”</p>
+<p>Solomiia took the first. Alongside the steepest price rises she listed communities with missing data.</p>
+<p>“Now I know what to ask. How many parcels do you have left, and how many days will they last?”</p>
+<p>Anna crossed out “Route” and wrote <strong>“Call list”</strong>.</p>
 <blockquote>
-<p>“Since 2022 basic products have been getting more expensive faster than before the war (oil is 6 times its 2014 price), and prices differ between oblasts — so parcels should go first where the price of the basket is rising fastest, and the contents of the set should shift towards the products that have become most expensive.”</p>
+<p>We’ll check stocks and requests with the communities before we send the van.</p>
 </blockquote>
 <p>Which oblasts exactly, you will work out yourself in the <a href="#practice">“Try it yourself”</a> task: that is the piece of the story Anna is still missing.</p>
 <p>The SWD check: can Anna tell this in <strong>3 minutes</strong> without slides? If yes, the story is ready. If not, it is too early to draw a dashboard.</p>
@@ -3120,7 +3128,8 @@
 <li>The threshold <code>місяців &gt;= 6</code> removes 2018 (December only). What will the chart show if you remove the threshold? Why would that be untrue?</li>
 </ol>
 <h3 id="try-it-yourself">Try it yourself<a class="headerlink" href="#try-it-yourself" title="Permanent link">&para;</a></h3>
-<p>Marta Petrivna is waiting for the last piece of the story: <strong>where to take the parcels first</strong>. Calculate how the <strong>price of bread in the oblasts</strong> changed between 2021 and 2025: the yearly average price of <code>Bread (first grade flour)</code> in each oblast (<code>admin1</code>), the change in percent, and the top 5 oblasts by growth. One oblast — one row; sort with <code>sort_values</code>. Hint: <code>pivot_table(index="admin1", columns="рік", values="price")</code>, where <code>рік</code> is your year column.</p>
+<p>Marta Petrivna is waiting for the last piece of the story: <strong>whose stocks to check</strong>. Calculate how the <strong>price of bread in the oblasts</strong> changed between 2021 and 2025: the yearly average price of <code>Bread (first grade flour)</code> in each oblast (<code>admin1</code>), the change in percent, and the top 5 oblasts by growth. One oblast — one row; sort with <code>sort_values</code>. Hint: <code>pivot_table(index="admin1", columns="рік", values="price")</code>, where <code>рік</code> is your year column.</p>
+<p><strong>Change one condition.</strong> The top region has a month’s supply. The sixth has two parcels for ten requests. What changes in your call list? What stays the same in the price table?</p>
 <p><strong>How to check yourself:</strong> the table contains only oblasts that have both years; percentages with one decimal place; explain why front-line oblasts may “drop out” of the comparison. At the end write a <strong>takeaway title</strong> in one sentence (for example, “Bread got more expensive fastest in …: +…% over 2021–2025”) — as if it were the first line of a message to Marta Petrivna.</p>
 <h3 id="find-bug">Find the bug<a class="headerlink" href="#find-bug" title="Permanent link">&para;</a></h3>
 <p>Taras found an old “WFP price analysis” notebook on the internet and happily runs it on a fresh file. The fragment worked on data up to 2018. And now:</p>

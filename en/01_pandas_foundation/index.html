@@ -3895,7 +3895,7 @@ Listened to it all. Last minute twice.</p>
 <p>A few months earlier, sitting at table seven at Smachno, Maksym had encouraged Anna to apply for a data analyst job at the Bread Basket charity. That café was where <a href="https://nikoriak.dev/python-fundamentals/en/">Python Fundamentals</a> began. Now Anna’s desk held a map of Ukraine marked with the communities the charity delivered food to.</p>
 <p>“They said you’d show me how you work all this out.”</p>
 <p>A young woman stood in the doorway holding a notebook. Anna knew her voice. Solomiia had spent the past month taking calls from local communities. She always ended by asking when it would be convenient to call back.</p>
-<p>“Marta Petrivna asked me to be your mentor. Where shall we start?”</p>
+<p>“I’m Anna. Marta Petrivna asked me to be your mentor. Where shall we start?”</p>
 <p>“On Friday I wrote ‘no bread left’. Then I saw my row in the report. It was blank. Where did my words go?”</p>
 <p>Anna moved her chair over to make room.</p>
 <p>“Show me how you wrote it down. I think you’ll have to teach me something first.”</p>
@@ -7862,7 +7862,10 @@ dtype: int64</pre>
 <p>“That one simply had no rows for those months. This one has the quarter, with <code>NaN</code> next to it. The line has nothing to hold on to.”</p>
 <p>“Which chart is more honest?”</p>
 <p>“This one. You see the hole at once.”</p>
-<p>Now we look for the quarters with the biggest price jump. <code>pct_change()</code> calculates the change of each value relative to the previous one:</p>
+<p>Now we look for the quarters with the biggest price jump. “I have a price for the last quarter of 2025,” Solomiia said. “Why can’t I put a percentage next to it?”</p>
+<p>“Which price would you divide it by?”</p>
+<p>“The third quarter’s. Oh. If I copy the last price we saw into every gap, I’ve just invented nine months of steady prices.”</p>
+<p>With <code>pct_change(fill_method=None)</code>, a change needs prices in both adjacent quarters. The check below covers all four quarters of 2025.</p>
 </div>
 </div>
 </div>
@@ -7876,7 +7879,9 @@ dtype: int64</pre>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">quarterly</span><span class="p">[</span><span class="s2">"change_%"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">quarterly</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">quarterly</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">changes_2025</span> <span class="o">=</span> <span class="n">quarterly</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">,</span> <span class="s2">"change_%"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">changes_2025</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">changes_2025</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="n">quarterly</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"change_%"</span><span class="p">)</span>
 </code></pre></div>
 </div>

@@ -2835,12 +2835,21 @@
 <div class="admonition note">
 <p class="admonition-title">📖 The story · a dashboard for the “Smachno” cafe</p>
 <p>Anna already works at the fund, and Marta Petrivna opens her bread dashboard every morning. In the evening Anna drops into the “Smachno” cafe, where she once wrote her first program, and shows it to Iryna, the owner. Iryna scrolls the page on her phone and asks: “Can I have that too? The till prints a report, but I want to pick a Saturday myself and see how much we earned.”</p>
-<p>Anna can already calculate. She wrote the functions for the bills back then, with Maksym, a developer friend (the book <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/01_functions/">“Python Fundamentals”</a>). Only the screen is missing.</p>
+<p>Anna can already calculate. She wrote the functions for the bills back then, with Maksym (the book <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/01_functions/">“Python Fundamentals”</a>). Anna sits down at table seven. For a moment she turns her laptop towards the empty chair opposite. Then she takes a picture of the screen.</p>
+<blockquote>
+<p><strong>Anna</strong><br>
+Remember spending half an evening looking for the missing kopeck in my receipts?</p>
+</blockquote>
+<p>The reply from the front comes the next morning.</p>
+<blockquote>
+<p><strong>Maksym</strong><br>
+I found it straight away. You hadn’t finished your coffee.</p>
+</blockquote>
 </div>
 <blockquote>
 <p><strong>The main question of this chapter</strong> (Iryna asks): “Can I choose the days and shifts myself and see the revenue at once, without asking you to run the program every time?”</p>
 </blockquote>
-<p><strong>Why the data is not from the cafe.</strong> Anna does not take the guests' bills home. Maksym suggests the open <code>tips</code> dataset: 244 bills of one restaurant, with the bill, the tip, the day, the shift and the number of guests. The bills there are in dollars. The columns are the same ones Iryna needs, so we build the dashboard on open data, and Iryna will upload her own file into it at <a href="#step-9">step 9</a>.</p>
+<p><strong>Why the data is not from the cafe.</strong> Anna does not take the guests' bills home. Anna remembers Maksym recommending the open <code>tips</code> dataset: 244 bills of one restaurant, with the bill, the tip, the day, the shift and the number of guests. The bills there are in dollars. The columns are the same ones Iryna needs, so we build the dashboard on open data, and Iryna will upload her own file into it at <a href="#step-9">step 9</a>.</p>
 <p>Each step is a separate working file in the <a href="https://github.com/NikoriakViktor/streamlit-restaurant-dashboard"><code>streamlit-restaurant-dashboard</code></a> repository. Run it, look at the result, compare it with the previous step — and only then read the explanation.</p>
 <!-- en-only -->
 <p>The code on this page has English text. The files in the repository and the screenshots below have a Ukrainian interface; the structure and the numbers are the same.</p>
@@ -2852,7 +2861,7 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>streamlit<span class="w"> </span>run<span class="w"> </span>step_01_run.py
 </code></pre></div>
 <h2 id="tools">Which tools, and why these<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
-<p>Before writing code, Anna makes a list. Next to each tool Maksym asks her to add why it is there and what would happen without it.</p>
+<p>Before writing code, Anna makes a list. As Maksym taught her, next to each tool she writes why it is there and what would happen without it.</p>
 <table>
 <thead>
 <tr>
@@ -3048,7 +3057,7 @@
 <p><strong>The rule.</strong> Run with <code>streamlit run file.py</code>, not <code>python file.py</code>. More, including this typical mistake: <a href="../streamlit/#run">reference, section 1</a>.</p>
 <hr />
 <h2 id="step-2">Step 2. The rerun model<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h2>
-<p>Iryna looks at the single bill: “And where are the others?” Anna adds a “Show a random bill” button. Maksym asks: “And what does Python do between two clicks? Does it wait for her, like <code>input()</code>?” Anna does not know, so she adds a <code>print</code> at the start of the file and looks at the terminal.</p>
+<p>Iryna looks at the single bill: “And where are the others?” Anna adds a “Show a random bill” button. Anna imagines Maksym asking, “And what does Python do between two clicks? Does it wait for her, like <code>input()</code>?” Anna does not know, so she adds a <code>print</code> at the start of the file and looks at the terminal.</p>
 <p><strong>Tools:</strong> <code>st.button</code> — the simplest user action — and an ordinary <code>print</code>, which writes to the terminal and not to the page, so it shows what the script itself does.</p>
 <p>🤔 <strong>Predict first:</strong> Iryna opened the page and pressed the button twice. How many times will the first line of the file run: once, twice or three times?</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># step_02_rerun.py — new compared with step 1</span>
@@ -3257,7 +3266,7 @@
 <p><strong>The rule.</strong> A value that must live longer than one click goes into <code>st.session_state</code>. Change a widget's value in a callback or before the widget is created; after that you get <code>StreamlitWidgetAlreadyInstantiatedError</code>. More: <a href="../streamlit/#state">reference, section 7</a>.</p>
 <hr />
 <h2 id="step-8">Step 8. Cache: the data once<a class="headerlink" href="#step-8" title="Permanent link">&para;</a></h2>
-<p>Maksym looks at the terminal from step 2 and asks: “Why do you read the bills again if Iryna only changed the day?” Anna measures: <code>load_orders()</code> takes about 7 ms for 244 bills. Not visible to the eye. “And if there are three years of bills and they are in a database?” Then Iryna will wait on every click.</p>
+<p>Solomiia notices the repeated lines in the terminal from step 2 and asks: “Why read the bills again if Iryna only changed the day?” Anna measures: <code>load_orders()</code> takes about 7 ms for 244 bills. Not visible to the eye. “And if there are three years of bills and they are in a database?” Then Iryna will wait on every click.</p>
 <p><strong>Tools:</strong> the <code>@st.cache_data</code> decorator. Anna could put the bills into <code>session_state</code>, but every visitor has their own, while the cache is shared: the second person who opens the page no longer waits for the reading.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># step_08_cache.py</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nd">@st</span><span class="o">.</span><span class="n">cache_data</span>
@@ -3394,7 +3403,7 @@
 <p><strong>The rule.</strong> What is shared goes before <code>page.run()</code>, what belongs to a page goes into its function. Pages from separate files, menu sections, <code>st.switch_page</code>: <a href="../streamlit/#pages">reference, section 14</a>.</p>
 <hr />
 <h2 id="step-11">Step 11. The full dashboard: <code>app.py</code><a class="headerlink" href="#step-11" title="Permanent link">&para;</a></h2>
-<p>Anna has ten small files, and each can do one thing. Maksym: “Now put them together. And tell me how many lines of logic you will write anew while doing it.” Anna assembles six filters, four KPIs, six charts, tables, a reset button and a “how it works” explanation. New lines of logic: zero — everything is already in <code>pipeline.py</code>.</p>
+<p>Anna has ten small files, and each can do one thing. Solomiia asks, “How many lines of logic will you have to rewrite to put it all together?” Anna assembles six filters, four KPIs, six charts, tables, a reset button and a “how it works” explanation. New lines of logic: zero — everything is already in <code>pipeline.py</code>.</p>
 <p><strong>Tools:</strong> the same as in steps 1–8.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>streamlit<span class="w"> </span>run<span class="w"> </span>app.py
 </code></pre></div>

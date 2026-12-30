@@ -3895,7 +3895,7 @@
 <p>Кілька місяців тому Максим порадив Анні податися на вакансію аналітикині даних у фонд «Хлібний кошик». Вони тоді ще сиділи за сьомим столиком у «Смачно». З того кафе почалися <a href="https://nikoriak.dev/python-fundamentals/">«Основи Python»</a>. Тепер на столі Анни лежала карта України з позначками громад, куди фонд возив продукти.</p>
 <p>— Мені сказали, що ви покажете, як це все рахується.</p>
 <p>У дверях стояла дівчина з блокнотом. Анна знала її голос. Соломія вже місяць приймала дзвінки з громад і завжди наприкінці перепитувала, коли людині зручно передзвонити.</p>
-<p>— Давай на «ти». Марта Петрівна попросила мене бути твоєю наставницею. Із чого почнемо?</p>
+<p>— Я Анна. Марта Петрівна попросила мене бути твоєю наставницею. Із чого почнемо?</p>
 <p>— У п’ятницю я записала «хліба немає». А потім бачила свій рядок у звіті. Там порожньо. Куди поділися мої слова?</p>
 <p>Анна відсунула свій стілець, щоб звільнити місце поруч.</p>
 <p>— Покажи, будь ласка, як ти це записала. Здається, спочатку тобі доведеться дечого навчити мене.</p>
@@ -7861,7 +7861,10 @@ dtype: int64</pre>
 <p>— Там рядків за ці місяці просто не було. А тут квартал є, і навпроти нього <code>NaN</code>. Лінії нема за що зачепитися.</p>
 <p>— Який графік чесніший?</p>
 <p>— Цей. Дірку видно одразу.</p>
-<p>Тепер шукаємо квартали з найбільшим стрибком ціни. <code>pct_change()</code> рахує зміну кожного значення відносно попереднього:</p>
+<p>Тепер шукаємо квартали з найбільшим стрибком ціни. — За останній квартал 2025-го я маю ціну, — сказала Соломія. — Чому поруч не можу поставити відсоток?</p>
+<p>— На яку ціну ділитимеш?</p>
+<p>— На ту, що за третій квартал. Ой. А якщо я скопіюю останню відому ціну в усі пропуски, то сама вигадаю дев’ять місяців без подорожчання.</p>
+<p>З <code>pct_change(fill_method=None)</code> для розрахунку потрібні ціни в обох сусідніх кварталах. Перевіримо всі чотири квартали 2025 року.</p>
 </div>
 </div>
 </div>
@@ -7875,7 +7878,9 @@ dtype: int64</pre>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">quarterly</span><span class="p">[</span><span class="s2">"change_%"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">quarterly</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">quarterly</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">changes_2025</span> <span class="o">=</span> <span class="n">quarterly</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2025"</span><span class="p">,</span> <span class="s2">"change_%"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">changes_2025</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">changes_2025</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="n">quarterly</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"change_%"</span><span class="p">)</span>
 </code></pre></div>
 </div>

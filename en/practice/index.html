@@ -3301,6 +3301,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#seven-steps-from-a-hunch-to-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seven steps from a hunch to a test
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3413,6 +3424,18 @@
 
 <p><strong>In short.</strong> Here are 173 data analysis exercises in 31 short notebooks. You write the answer in a cell, run the check under it, and it says what is wrong. The solution is hidden next to it. If you start from zero, take the pandas exercises: all the others rely on them.</p>
 <p>The five practice sections cover pandas, Matplotlib, Seaborn and Plotly, real datasets and DuckDB. Each notebook includes a worked example and exercises. Bring the skills together in the <a href="../08_capstone/">capstone</a> and see how Anna and Solomiia’s story ends in the <a href="../epilogue/">epilogue</a>.</p>
+<h2 id="seven-steps-from-a-hunch-to-a-test">Seven steps from a hunch to a test<a class="headerlink" href="#seven-steps-from-a-hunch-to-a-test" title="Permanent link">&para;</a></h2>
+<p>Try <a href="01_pandas/01_series_dataframe/">the first exercise</a> with two notes. One lists Lviv at UAH 50 and Kyiv at UAH 60. The other lists Kyiv at UAH 60 and Lviv at UAH 50. Cover the city names.</p>
+<ol>
+<li><strong>Assumption.</strong> Compare the first rows. How much more does bread cost in Lviv?</li>
+<li><strong>Counterexample.</strong> Uncover the names. Find both Lviv prices.</li>
+<li><strong>Aporia.</strong> How did the same notes give you both +10 and 0? Before writing code, try to explain both numbers.</li>
+<li><strong>Hint.</strong> What moved with each price when Taras rearranged the rows?</li>
+<li><strong>Discovery.</strong> Connect the pairs in pencil. Turn one note upside down. Did the pairs change?</li>
+<li><strong>Naming.</strong> When city names form the Series index, pandas calls this <em>alignment by label</em>.</li>
+<li><strong>Transfer.</strong> Replace Kyiv with Odesa on the second note. Which change can you still calculate? What will <code>NaN</code> mean for the other cities?</li>
+</ol>
+<p>In the next warm-up, try asking the fourth question yourself. If your first guess was right, find an example where it would fail.</p>
 <p>How a task works:</p>
 <ol>
 <li>An empty cell with <code>...</code> is for your answer.</li>
