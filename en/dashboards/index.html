@@ -1111,6 +1111,89 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#audience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Who will open the dashboard and what will they do next?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which number goes at the top?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What catches the eye first?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What catches the eye first?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-the-design-on-another-month" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test the design on another month
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-calculation-for-both-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One calculation for both apps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-to-break-your-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try to break your dashboard
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From sketch to app
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-they-differ" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1237,9 +1320,124 @@
 <h1 id="streamlit-vs-dash-which-is-better-for-a-python-dashboard">Streamlit vs Dash: Which Is Better for a Python Dashboard<a class="headerlink" href="#streamlit-vs-dash-which-is-better-for-a-python-dashboard" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p><strong>In short.</strong> Choose Streamlit if this is your first dashboard or it must be shown quickly: it is written as an ordinary script. Choose Dash if there are many filters, they depend on each other or the calculations are heavy. Streamlit reruns the whole script on every action, and Dash calls only the function it needs.</p>
-<p>What you already have: in five chapters Anna found answers in pandas and charts, and in chapter 5 she put the data into a lake with gold data marts. The finished dashboard of the book is described in the section <a href="../intro_pandas/#architecture">“Dash application”</a>. Now you will learn how to build such a screen yourself.</p>
-<p>Notebooks are Anna's desk. Marta Petrivna needs <strong>one screen</strong>: how much bread costs, where it gets more expensive the fastest and whether this can be trusted. This part of the book has two step-by-step guides to building such a screen in Python. They go from an empty folder to an app on the internet, on the same data as in the chapters.</p>
+<p>“Chernivtsi,” Marta Petrivna said.</p>
+<p>“Lviv,” Solomiia said at the same time.</p>
+<p>Anna turned the laptop towards herself. There were three bars on the screen. The longest one did belong to Chernivtsi.</p>
+<p>“Marta Petrivna, what were you looking for?”</p>
+<p>“Where bread costs the most.”</p>
+<p>“I was trying to show where the price went up the most,” Solomiia said.</p>
+<p>“Where did you write that?”</p>
+<p>Solomiia looked at her title. “Bread.”</p>
+<h2 id="audience">Who will open the dashboard and what will they do next?<a class="headerlink" href="#audience" title="Permanent link">&para;</a></h2>
+<p>Marta Petrivna put a sheet of paper with three phone numbers next to the laptop.</p>
+<p>“My meeting starts in ten minutes. I have time to call one bakery. I want to check whether we need to revise the budget for our next purchase.”</p>
+<p>“What if Chernivtsi was expensive last month too?”</p>
+<p>“We’ve already allowed for that. Where did the price rise most in percentage terms?”</p>
+<p>Here’s the first draft of the dashboard, in one sentence.</p>
+<blockquote>
+<p>Before the meeting, Marta compares two consecutive months across three cities to decide which supplier to call first for a price check.</p>
+</blockquote>
+<p>A dispatcher sending out a van would also need stock levels, requests and travel times. A retail market price gives Marta a reason to call. The bakery will tell her the contract price.</p>
+<h2 id="metrics">Which number goes at the top?<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>Look at the <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/wfp_food_prices_ukr.csv">WFP file</a>. We’ll use retail rye bread prices in hryvnias per kilogram. Some rows give a price per loaf. Skipping <code>unit</code> could leave us comparing different amounts of bread.</p>
+<table>
+<thead>
+<tr>
+<th>Market</th>
+<th style="text-align: right;">July 2026, UAH/kg</th>
+<th style="text-align: right;">August 2026, UAH/kg</th>
+<th style="text-align: right;">Monthly change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chernivtsi</td>
+<td style="text-align: right;">80.39</td>
+<td style="text-align: right;">80.44</td>
+<td style="text-align: right;">+0.06%</td>
+</tr>
+<tr>
+<td>Lviv</td>
+<td style="text-align: right;">56.20</td>
+<td style="text-align: right;">59.13</td>
+<td style="text-align: right;">+5.21%</td>
+</tr>
+<tr>
+<td>Ternopil</td>
+<td style="text-align: right;">47.92</td>
+<td style="text-align: right;">47.92</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table>
+<p>“Lviv went up by two hryvnias and ninety-three kopecks. Five percent of what?”</p>
+<p>“Of July’s price. If you hadn’t asked, I’d have left just the percentage on the screen.”</p>
+<p>For Lviv, <code>(59.13 - 56.20) / 56.20 × 100 ≈ 5.21%</code>. This <strong>relative change</strong> is the key performance indicator (KPI) for deciding whom to call. Both prices stay beside it so Marta can check the calculation. A third number, <strong>3 of 3</strong>, tells her how many selected cities have both prices.</p>
+<h2 id="hierarchy">What catches the eye first?<a class="headerlink" href="#hierarchy" title="Permanent link">&para;</a></h2>
+<p>Solomiia covered the bottom of the screen with her hand. Try it yourself. Can Marta pick the right number to dial with what’s left?</p>
+<p><img alt="Rye bread in August 2026. Lviv leads on price growth at 5.21%, Chernivtsi on price at 80.44 UAH per kg. All three cities have data." src="bread-comparison.en.svg" /></p>
+<p>“Lviv,” Marta Petrivna said. “But Chernivtsi still has the longest bar.”</p>
+<p>“Yes. Read the heading above the bars.”</p>
+<p>“August price. I see it now.”</p>
+<p>That’s <strong>visual hierarchy</strong>. Position, size and contrast suggest what to read first and where to check the answer.</p>
+<ul>
+<li><strong>At the top</strong>, the product, month and unit survive a screenshot even when the filters are hidden.</li>
+<li><strong>On the dark background</strong>, the city and percentage form one answer. On a phone, put the two prices underneath.</li>
+<li><strong>Below</strong>, bar lengths compare prices from a common zero, sorted by price. Percentages have their own heading and column.</li>
+<li><strong>Colour</strong> helps locate Lviv again. The city name in the headline and the exact value in the row still identify it in a black-and-white printout.</li>
+</ul>
+<h3 id="test-the-design-on-another-month">Test the design on another month<a class="headerlink" href="#test-the-design-on-another-month" title="Permanent link">&para;</a></h3>
+<p>“Now select April,” Anna said.</p>
+<p>“Lviv is 53.91. And March… The last price I can find is December’s. Should I compare with December?”</p>
+<p>“What would the heading above the percentage say?”</p>
+<p>For April 2026, keep Lviv’s price and label it <strong>“March price unavailable”</strong>. Only 2 of 3 cities can be compared. Ternopil really had a 0% change in August. Lviv’s April change is unknown. Make that distinction visible.</p>
+<h3 id="one-calculation-for-both-apps">One calculation for both apps<a class="headerlink" href="#one-calculation-for-both-apps" title="Permanent link">&para;</a></h3>
+<p>Run this from the project folder containing <code>data/wfp_food_prices_ukr.csv</code> with pandas installed. The file spells Ternopil as <code>Ternopyl</code>. The function takes two calendar months and returns every selected market even if rows are missing.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/wfp_food_prices_ukr.csv"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rye</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">raw</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Bread (rye)"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"KG"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"UAH"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"pricetype"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Retail"</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"priceflag"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">rye</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">markets</span><span class="p">):</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="p">]</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">selected</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rye</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">markets</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">months</span><span class="p">)]</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">markets</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">months</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">prices</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"previous"</span><span class="p">,</span> <span class="s2">"current"</span><span class="p">]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">prices</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">base</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">return</span> <span class="n">prices</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chernivtsi"</span><span class="p">,</span> <span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"Ternopyl"</span><span class="p">]</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">aug</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-08"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">apr</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-04"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Chernivtsi"</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Lviv"</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mf">5.21</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="k">assert</span> <span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Ternopyl"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="k">assert</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">])</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">assert</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
+</code></pre></div>
+<p><code>pivot</code> expects one price per market and month. If it finds two, it stops. Inspect the source before deciding how to average. <code>reindex</code> keeps a place for the missing month. Round for display after comparing values.</p>
+<h3 id="try-to-break-your-dashboard">Try to break your dashboard<a class="headerlink" href="#try-to-break-your-dashboard" title="Permanent link">&para;</a></h3>
+<p>Select only Lviv in April. Then clear the city selection. What must disappear from the previous screen? Write both messages before opening the answer.</p>
+<details class="success">
+<summary>What Marta should see</summary>
+<p>For Lviv show “53.91 UAH/kg. March price unavailable.” Coverage is 0 of 1. With no cities selected, clear the previous prices and chart and prompt “Select at least one city”. Before looking for a leader, check for positive changes. If all prices fell or stayed flat, say “No increase among comparable cities”. Show all cities tied for the largest increase.</p>
+</details>
+<h2 id="implementation">From sketch to app<a class="headerlink" href="#implementation" title="Permanent link">&para;</a></h2>
+<p>“Can I write the code for the buttons now?” Solomiia asked.</p>
+<p>“Which buttons?”</p>
+<p>Solomiia looked at the sheet. She’d circled the month and the cities. Everything else should update together.</p>
+<p>This mock-up is a three-market exercise. The tutorials extend the task to regions and other products. The first Streamlit example compares annual averages. Change the period labels and coverage checks along with the calculation.</p>
 <table>
 <thead>
 <tr>
@@ -1280,7 +1478,7 @@
 <tbody>
 <tr>
 <td><strong>Bread by region</strong></td>
-<td>Marta Petrivna, head of the fund: where to take bread first</td>
+<td>Marta Petrivna, head of the fund: where to check rising prices</td>
 <td>WFP prices, 24 oblasts</td>
 <td><a href="streamlit/">Streamlit step by step</a></td>
 <td><a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a></td>
@@ -1310,7 +1508,7 @@
 </table>
 <p><strong>Bistro Analytics is built twice, with both tools and the same <code>pipeline.py</code>.</strong> Go through the two stories one after the other, and you will see the difference in code, not in a description.</p>
 <h2 id="how-they-differ">How they differ<a class="headerlink" href="#how-they-differ" title="Permanent link">&para;</a></h2>
-<p>The main difference is what happens when the user changes a filter.</p>
+<p>Change the month in our sketch. The heading, city, prices, percentages and coverage count must update together. Imagine the result if you forget the heading. The diagram below shows a simpler case with one chart and a product filter.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -1351,9 +1549,9 @@
 <td>a layout made of components + callbacks</td>
 </tr>
 <tr>
-<td>What happens on an action</td>
-<td>the whole script runs again</td>
-<td>only the needed callback is called</td>
+<td>Filter change in this example</td>
+<td>the script runs from top to bottom</td>
+<td>callbacks that depend on the filter run</td>
 </tr>
 <tr>
 <td>State between actions</td>
@@ -1371,35 +1569,17 @@
 <td>Flask: <code>gunicorn app:server</code></td>
 </tr>
 <tr>
-<td>Free hosting out of the box</td>
+<td>Example hosting option</td>
 <td>Streamlit Community Cloud</td>
-<td>any hosting for Python web apps</td>
+<td>Render</td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-to-choose">How to choose<a class="headerlink" href="#how-to-choose" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    Q1{"show an analysis&lt;br&gt;quickly, to one person?"}
-    Q2{"many connected&lt;br&gt;filters and widgets?"}
-    Q3{"heavy computation&lt;br&gt;on every action?"}
-    ST["Streamlit"]
-    DA["Dash"]
-    Q1 --&gt;|yes| Q3
-    Q1 --&gt;|no| Q2
-    Q3 --&gt;|no| ST
-    Q3 --&gt;|yes| DA
-    Q2 --&gt;|yes| DA
-    Q2 --&gt;|no| ST
-
-    class Q1,Q2,Q3 decision
-    class ST,DA success</code></pre>
-<p>Start with Streamlit if you have not built web apps yet: your first working screen will be ready in a few steps. Move to Dash when running the whole script again becomes slow, or when you need complex dependencies between elements. This is why the book's dashboard with eight tabs (<a href="../intro_pandas/#architecture">“Dash application”</a>) is built with Dash.</p>
+<p>Solomiia chose <strong>Streamlit</strong> for the first version. After the month and cities are selected, she calls <code>compare</code> once and builds the screen from the resulting table. She can cache the CSV read separately.</p>
+<p>“Now I want to click Lviv and see its prices for the whole year,” Marta Petrivna said. “Keep the other cities where they are.”</p>
+<p>Try <strong>Dash</strong> for that interaction. One function (a callback) takes the month and cities and updates the overview. Another takes the selected point and period and shows the market history. If Lviv leaves the selection, clear its history too. Dash lets you spell out these dependencies.</p>
+<p>See how the <a href="../intro_pandas/#architecture">book’s Dash app</a> handles interactions.</p>
 <p>Reference pages to go deeper: <a href="../reference/streamlit/">Streamlit: all functions</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit from zero</a>, <a href="../reference/dash_zero_to_hero/">Dash from zero</a>, <a href="../reference/dash_architecture/">Dash architecture</a>.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Start with <a href="streamlit/">Streamlit Dashboard Tutorial: a Python App in 13 Steps</a>. You get a first working screen at the very first step. You will also need the model “the script runs again from top to bottom” later, to see what Dash changes.</p>

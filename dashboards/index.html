@@ -1111,6 +1111,89 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#audience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Хто відкриє дашборд і що зробить далі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Яке число винести нагору
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що око помітить першим
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Що око помітить першим">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#перевір-макет-на-іншому-місяці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевір макет на іншому місяці
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#один-розрахунок-для-обох-застосунків" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Один розрахунок для обох застосунків
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#спробуй-зламати-свій-дашборд" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спробуй зламати свій дашборд
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Від ескізу до застосунку
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#чим-вони-відрізняються" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1237,9 +1320,124 @@
 <h1 id="streamlit-чи-dash-різниця-і-що-обрати-для-дашборду">Streamlit чи Dash: різниця і що обрати для дашборду<a class="headerlink" href="#streamlit-чи-dash-різниця-і-що-обрати-для-дашборду" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
-<p><strong>Коротко.</strong> Обирай Streamlit, якщо це твій перший дашборд або його треба показати швидко: він пишеться як звичайний скрипт. Обирай Dash, якщо фільтрів багато, вони залежать один від одного або обчислення важкі. Streamlit на кожну дію перезапускає весь скрипт, а Dash викликає лише потрібну функцію.</p>
-<p>Що вже є: у п'яти розділах Анна знайшла відповіді в pandas і графіках, а в розділі 5 склала дані в озеро з gold-вітринами; готовий дашборд книги описано в розділі <a href="../intro_pandas/#architecture">«Dash-застосунок»</a>. Тепер — як зібрати такий екран самому.</p>
-<p>Ноутбуки — робочий стіл Анни. Марті Петрівні потрібен <strong>один екран</strong>: скільки коштує хліб, де він дорожчає найшвидше і чи можна цьому вірити. Ця частина книги — дві покрокові інструкції, як зібрати такий екран на Python. Від порожньої папки до застосунку в інтернеті, на тих самих даних, що й у розділах.</p>
+<p>— Чернівці, — сказала Марта Петрівна.</p>
+<p>— Львів, — одночасно з нею сказала Соломія.</p>
+<p>Анна повернула ноутбук до себе. На екрані було три смуги. Найдовша справді належала Чернівцям.</p>
+<p>— Марто Петрівно, а що ви щойно шукали?</p>
+<p>— Де хліб найдорожчий.</p>
+<p>— А я показувала, де він найбільше подорожчав, — сказала Соломія.</p>
+<p>— А де ти це написала?</p>
+<p>Соломія подивилася на заголовок. «Хліб».</p>
+<h2 id="audience">Хто відкриє дашборд і що зробить далі<a class="headerlink" href="#audience" title="Permanent link">&para;</a></h2>
+<p>Марта Петрівна поклала поряд із ноутбуком аркуш із трьома номерами телефонів.</p>
+<p>— За десять хвилин у мене нарада. До неї я встигну подзвонити в одну пекарню. Хочу перевірити, чи не доведеться переглянути суму, яку ми заклали на наступну закупівлю.</p>
+<p>— А якщо в Чернівцях і минулого місяця було дорого?</p>
+<p>— То ми це вже врахували. Де ціна найбільше зросла у відсотках?</p>
+<p>Ось перший ескіз дашборду — поки що одним реченням.</p>
+<blockquote>
+<p>Перед нарадою Марта порівнює два сусідні місяці у трьох містах і вибирає, де першою перевірити ціну в постачальника.</p>
+</blockquote>
+<p>Для диспетчера, який відправляє машину, цього екрана замало. Йому потрібні залишки хліба, заявки й час у дорозі. Роздрібна ціна на ринку дає Марті привід зателефонувати. Ціну за договором вона дізнається в пекарні.</p>
+<h2 id="metrics">Яке число винести нагору<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>Зазирни в <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/wfp_food_prices_ukr.csv">файл WFP</a>. Візьмемо житній хліб, роздріб, гривні за кілограм. У файлі трапляється і ціна за хлібину. Якби ми пропустили стовпець <code>unit</code>, то могли б порівняти різну кількість хліба.</p>
+<table>
+<thead>
+<tr>
+<th>Ринок</th>
+<th style="text-align: right;">Липень 2026, грн/кг</th>
+<th style="text-align: right;">Серпень 2026, грн/кг</th>
+<th style="text-align: right;">Зміна за місяць</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чернівці</td>
+<td style="text-align: right;">80,39</td>
+<td style="text-align: right;">80,44</td>
+<td style="text-align: right;">+0,06 %</td>
+</tr>
+<tr>
+<td>Львів</td>
+<td style="text-align: right;">56,20</td>
+<td style="text-align: right;">59,13</td>
+<td style="text-align: right;">+5,21 %</td>
+</tr>
+<tr>
+<td>Тернопіль</td>
+<td style="text-align: right;">47,92</td>
+<td style="text-align: right;">47,92</td>
+<td style="text-align: right;">0,00 %</td>
+</tr>
+</tbody>
+</table>
+<p>— У Львові на дві гривні дев’яносто три копійки більше. А п’ять відсотків від чого?</p>
+<p>— Від липневої ціни. Якби ви не спитали, я б залишила на екрані тільки відсоток.</p>
+<p>Для Львова маємо <code>(59.13 - 56.20) / 56.20 × 100 ≈ 5.21 %</code>. Саме ця <strong>відносна зміна</strong> стала ключовим показником (KPI) для дзвінка. Поруч залишимо обидві ціни, щоб Марта могла перевірити розрахунок. Третє число, <strong>3 із 3</strong>, показує, для скількох вибраних міст є обидві ціни.</p>
+<h2 id="hierarchy">Що око помітить першим<a class="headerlink" href="#hierarchy" title="Permanent link">&para;</a></h2>
+<p>Соломія закрила долонею нижню частину екрана. Спробуй і ти. Чи вистачить того, що залишилось, аби Марта взяла потрібний номер телефону?</p>
+<p><img alt="Житній хліб у серпні 2026 року. Львів лідирує за зростанням ціни на 5,21 %, Чернівці за ціною 80,44 грн за кг. Є дані для трьох міст." src="bread-comparison.svg" /></p>
+<p>— Львів, — сказала Марта Петрівна. — А смуга в Чернівців усе одно довша.</p>
+<p>— Так. Подивіться, що над смугами.</p>
+<p>— Ціна у серпні. Тепер бачу.</p>
+<p>Це і є <strong>візуальна ієрархія</strong>. Порядок, розмір і контраст підказують, що прочитати спочатку і де перевірити відповідь.</p>
+<ul>
+<li><strong>Угорі</strong> видно товар, місяць і одиницю виміру. Вони залишаться на знімку екрана, навіть якщо фільтри сховані.</li>
+<li><strong>На темному тлі</strong> одна відповідь. Назва міста й відсоток читаються разом. На телефоні перенеси пару цін під них.</li>
+<li><strong>Нижче</strong> порівнюємо ціни за довжиною смуг від спільного нуля. Смуги відсортовано за ціною. Відсотки мають власний підпис і окрему колонку.</li>
+<li><strong>Колір</strong> допомагає знайти Львів удруге. Навіть на чорно-білому роздруку лишаються назва міста в заголовку й точне число в рядку.</li>
+</ul>
+<h3 id="перевір-макет-на-іншому-місяці">Перевір макет на іншому місяці<a class="headerlink" href="#перевір-макет-на-іншому-місяці" title="Permanent link">&para;</a></h3>
+<p>— Тепер виберіть квітень, — попросила Анна.</p>
+<p>— У Львові 53,91. А за березень… Тут остання ціна за грудень. Мені порівняти з груднем?</p>
+<p>— Що в тебе буде написано над відсотком?</p>
+<p>Для квітня 2026 року залиш ціну Львова й підпиши поруч <strong>«Немає ціни за березень»</strong>. Порівняти можна 2 із 3 міст. У Тернополі в серпні справді було 0 % зміни. У Львові у квітні зміна невідома. Дай читачеві побачити різницю.</p>
+<h3 id="один-розрахунок-для-обох-застосунків">Один розрахунок для обох застосунків<a class="headerlink" href="#один-розрахунок-для-обох-застосунків" title="Permanent link">&para;</a></h3>
+<p>Запусти код у папці проєкту, де є <code>data/wfp_food_prices_ukr.csv</code> і встановлено pandas. У файлі Тернопіль записано як <code>Ternopyl</code>. Функція бере два календарні місяці й повертає всі вибрані ринки, навіть якщо в них бракує рядків.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/wfp_food_prices_ukr.csv"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rye</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">raw</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Bread (rye)"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"KG"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"UAH"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"pricetype"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Retail"</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"priceflag"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">rye</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">markets</span><span class="p">):</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="p">]</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">selected</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rye</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">markets</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">months</span><span class="p">)]</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">markets</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">months</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">prices</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"previous"</span><span class="p">,</span> <span class="s2">"current"</span><span class="p">]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">prices</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">base</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">return</span> <span class="n">prices</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chernivtsi"</span><span class="p">,</span> <span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"Ternopyl"</span><span class="p">]</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">aug</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-08"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">apr</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-04"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Chernivtsi"</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Lviv"</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mf">5.21</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="k">assert</span> <span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Ternopyl"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="k">assert</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">])</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">assert</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
+</code></pre></div>
+<p><code>pivot</code> очікує одну ціну на пару «ринок і місяць». Якщо знайде дві, зупиниться. Перевір джерело перед тим, як вибрати правило усереднення. <code>reindex</code> залишає місце для пропущеного місяця. Округлюємо числа для показу вже після порівняння.</p>
+<h3 id="спробуй-зламати-свій-дашборд">Спробуй зламати свій дашборд<a class="headerlink" href="#спробуй-зламати-свій-дашборд" title="Permanent link">&para;</a></h3>
+<p>Залиш лише Львів і вибери квітень. Потім очисть вибір міст. Що має зникнути з попереднього екрана? Спробуй написати обидва повідомлення до того, як відкриєш відповідь.</p>
+<details class="success">
+<summary>Що побачить Марта</summary>
+<p>Для Львова покажи «53,91 грн/кг. Немає ціни за березень». Покриття порівняння — 0 із 1. Якщо міст немає, прибери попередні ціни й графік та запропонуй «Виберіть хоча б одне місто». Перед пошуком лідера перевір, чи є додатні зміни. Якщо ціни тільки падали або стояли на місці, напиши «Серед порівнюваних міст зростання немає». За однакового найбільшого приросту покажи всі міста з цим результатом.</p>
+</details>
+<h2 id="implementation">Від ескізу до застосунку<a class="headerlink" href="#implementation" title="Permanent link">&para;</a></h2>
+<p>— А тепер можна писати код кнопок? — запитала Соломія.</p>
+<p>— Яких кнопок?</p>
+<p>Соломія поглянула на аркуш. Там були обведені місяць і міста. Решта мала змінюватися сама.</p>
+<p>Цей макет — вправа на трьох ринках. Наступні інструкції розширюють задачу до областей та інших товарів. У першому прикладі Streamlit порівнюємо річні середні. Підписи періодів і перевірку повноти даних потрібно змінити разом із розрахунком.</p>
 <table>
 <thead>
 <tr>
@@ -1280,7 +1478,7 @@
 <tbody>
 <tr>
 <td><strong>Хліб по областях</strong></td>
-<td>Марта Петрівна, керівниця фонду: куди везти хліб першим</td>
+<td>Марта Петрівна, керівниця фонду: де перевірити зростання цін</td>
 <td>ціни WFP, 24 області</td>
 <td><a href="streamlit/">Streamlit крок за кроком</a></td>
 <td><a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a></td>
@@ -1310,7 +1508,7 @@
 </table>
 <p><strong>Bistro Analytics зібрано двічі, на обох інструментах, з тим самим <code>pipeline.py</code>.</strong> Пройди обидві історії поспіль, і різниця буде видна в коді, а не в описі.</p>
 <h2 id="чим-вони-відрізняються">Чим вони відрізняються<a class="headerlink" href="#чим-вони-відрізняються" title="Permanent link">&para;</a></h2>
-<p>Головна різниця — що відбувається, коли користувач змінює фільтр.</p>
+<p>Зміни місяць у нашому ескізі. Одночасно мають оновитися заголовок, місто, ціни, відсотки й кількість доступних порівнянь. Уяви, що лишиться на екрані, якщо забути про заголовок. Нижче простіший приклад з одним графіком і фільтром товару.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -1351,9 +1549,9 @@
 <td>layout з компонентів + callbacks</td>
 </tr>
 <tr>
-<td>Що відбувається при дії</td>
-<td>скрипт перезапускається повністю</td>
-<td>викликається лише потрібний callback</td>
+<td>Зміна фільтра в прикладі</td>
+<td>скрипт виконується згори донизу</td>
+<td>запускаються функції, які залежать від фільтра</td>
 </tr>
 <tr>
 <td>Стан між діями</td>
@@ -1371,35 +1569,17 @@
 <td>Flask: <code>gunicorn app:server</code></td>
 </tr>
 <tr>
-<td>Безкоштовний хостинг з коробки</td>
+<td>Приклад розміщення</td>
 <td>Streamlit Community Cloud</td>
-<td>будь-який хостинг для Python-вебзастосунків</td>
+<td>Render</td>
 </tr>
 </tbody>
 </table>
 <h2 id="як-обрати">Як обрати<a class="headerlink" href="#як-обрати" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    Q1{"треба показати аналіз&lt;br&gt;швидко, одній людині?"}
-    Q2{"багато взаємопов'язаних&lt;br&gt;фільтрів і віджетів?"}
-    Q3{"важкі обчислення&lt;br&gt;на кожну дію?"}
-    ST["Streamlit"]
-    DA["Dash"]
-    Q1 --&gt;|так| Q3
-    Q1 --&gt;|ні| Q2
-    Q3 --&gt;|ні| ST
-    Q3 --&gt;|так| DA
-    Q2 --&gt;|так| DA
-    Q2 --&gt;|ні| ST
-
-    class Q1,Q2,Q3 decision
-    class ST,DA success</code></pre>
-<p>Почни зі Streamlit, якщо ще не робив вебзастосунків: перший робочий екран буде за кілька кроків. Переходь на Dash, коли перезапуск усього скрипту стає повільним або потрібні складні залежності між елементами. Дашборд книги з вісьмома вкладками (<a href="../intro_pandas/#architecture">«Dash-застосунок»</a>) зроблено на Dash саме тому.</p>
+<p>Для першої версії Соломія вибрала <strong>Streamlit</strong>. Після вибору місяця й міст вона викликає <code>compare</code> один раз і з отриманої таблиці будує весь екран. Читання CSV можна кешувати окремо.</p>
+<p>— А тепер я хочу натиснути на Львів і побачити всі його ціни за рік, — сказала Марта Петрівна. — Інші міста нехай залишаться.</p>
+<p>Для такої взаємодії спробуй <strong>Dash</strong>. Одна функція (callback) отримує місяць і міста й оновлює огляд. Друга бере вибрану на графіку точку й період та показує історію ринку. Якщо Львів прибрали з фільтра, очисть і його історію. Такі залежності зручно описувати явно.</p>
+<p>Знайди, як це зроблено в <a href="../intro_pandas/#architecture">Dash-застосунку книги</a>.</p>
 <p>Довідники для глибини: <a href="../reference/streamlit/">Streamlit: усі функції</a>, <a href="../reference/streamlit_zero_to_hero/">Streamlit від нуля</a>, <a href="../reference/dash_zero_to_hero/">Dash від нуля</a>, <a href="../reference/dash_architecture/">Архітектура Dash</a>.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Почни зі <a href="streamlit/">Streamlit Python: дашборд з нуля за 13 кроків</a>: перший робочий екран з'явиться вже на першому кроці, а модель «скрипт перезапускається згори донизу» знадобиться, щоб потім оцінити, що змінює Dash.</p>
