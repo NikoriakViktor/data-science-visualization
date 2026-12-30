@@ -2,16 +2,19 @@
 
 **In short.** A Dash dashboard has two parts: `app.layout` describes what is on the page, and functions with `@app.callback` change it after the user's actions. A Plotly chart goes into `dcc.Graph`. Here are 12 steps from the first application to several pages, tests and deployment.
 
-In the notebooks Anna has already found the answers: how food prices grew, where the break of 2022 is, how closely prices follow the exchange rate. On this page we turn these answers into a **web app**: from an empty folder to a dashboard with filters, KPIs, tabs, two pages, tests and deployment. The data is the same: WFP prices and the FAO exchange rate from the `data/` folder.
+“I clicked Chernivtsi,” Marta Petrivna said.
 
-!!! note "📖 Story · one screen for Marta Petrivna"
-    Marta Petrivna will not open notebooks. Before a trip she wants to glance at **one screen** and in a minute understand three things: how much bread costs now and how fast it is getting more expensive; **where it is the most expensive**, that is, where to deliver bread first; and whether Taras is right that "it is all the dollar rate". And if she is curious, she picks another product herself, for example milk or oil.
+“What happened?”
 
-    Anna builds such a screen with **Dash**: the interface is described with Python objects, **Plotly** draws the charts, and **callbacks**, ordinary Python functions, answer the user's actions.
+“Nothing. That’s why I’m calling.”
 
-> **The main question of the chapter** (Marta Petrivna asks, and Taras adds his own): "Where should we deliver bread first: where is it the most expensive and how fast is it getting more expensive? And is it true that it is all because of the dollar rate, as Taras says?"
+Solomiia opened yesterday’s file. Marta had been clicking a screenshot.
 
-Anna does not answer at once. At each step below there is one question, from Marta Petrivna, from Taras or her own, and only then the code that answers it.
+“I’d like to open a map and check bread prices myself. And if I picked milk on the previous page, I’d like it to stay milk.”
+
+Anna wrote down three questions. **What’s on screen? What should change? What should stay the same?** The first leads to the `layout`, the second to a `callback`, the third to state shared across pages.
+
+If `app.py` is running, try the [map of Ukraine](#leaflet). On a first pass, start with the [layout](#step-2), then trace [one invocation](#callback-trace) and [a button click](#callback-state). To publish the app, see [free hosting on Render](#render-free).
 
 <!-- en-only -->
 !!! info "The app speaks Ukrainian"
@@ -53,7 +56,7 @@ The theory, how Dash works inside, why callbacks should be small, what a depende
 | 7 | `step_07_chain.py` | a chain of callbacks | the unit menu depends on the product |
 | 8 | `step_08_kpi.py`, `components.py`, `assets/style.css` | KPI cards, styles | four numbers above the chart |
 | 9 | `step_09_tabs_store.py` | `dcc.Tabs`, `dcc.Store` | the tabs "Trend" and "Markets" |
-| 10 | `app.py`, `pages/` | several pages (`use_pages=True`) | the menu "Overview" / "Prices and exchange rate" |
+| 10 | `app.py`, `pages/` | several pages (`use_pages=True`) | the menu "Overview" / "Prices and exchange rate" / "Map of Ukraine" |
 | 11 | `tests/` | callback tests and a `dash_duo` browser test | `pytest` is green |
 | 12 | `requirements.txt`, `Dockerfile` | deployment: gunicorn, Render, Docker | the app at an internet address |
 
@@ -73,8 +76,10 @@ flowchart TD
     DATA --> FIG["figures.py<br>trend · market_bar · rate"]
     DATA --> COMP["components.py<br>KPI cards"]
     APP["app.py · Dash(use_pages=True)<br>server = app.server"] --> STORE["dcc.Store selection<br>product, unit, years"]
-    APP --> HOME["pages/home.py "Overview"<br>filters, KPIs, tabs"]
-    APP --> KURS["pages/kurs.py "Prices and rate""]
+    APP --> HOME["pages/home.py Overview<br>filters, KPIs, tabs"]
+    APP --> KURS["pages/kurs.py Prices and rate"]
+    APP --> MAP["pages/markets.py · Dash Leaflet"]
+    STORE --> MAP
     HOME -- "save_selection<br>writes" --> STORE
     STORE -- "read by<br>update_kpis, update_graph" --> HOME
     STORE -- "read by<br>update_rate" --> KURS
@@ -96,7 +101,7 @@ flowchart TD
 | `data.py` | find `data/`, read the CSV once, pandas filters and aggregates | no |
 | `figures.py` | Plotly figures in SWD style | no (only `plotly`) |
 | `components.py` | KPI cards made of `html.Div` | yes, only `html` |
-| `pages/home.py`, `pages/kurs.py` | the page layout and callbacks | yes |
+| `pages/home.py`, `pages/kurs.py`, `pages/markets.py` | the page layout and callbacks | yes |
 | `app.py` | create `Dash`, the shared layout, `server` for gunicorn | yes |
 
 You can call the first two rows of this table from a notebook or a test without any server, and that is why the tests in step 11 are so simple.
@@ -135,6 +140,7 @@ dash==4.5.2
 plotly==7.2.0
 pandas==3.1.2
 gunicorn==27.0.1   # server for deployment (Linux/macOS)
+dash-leaflet==1.1.3
 ```
 
 Check that you really have Dash 4:
@@ -159,7 +165,10 @@ data-science-visualization/
     ├── app.py                    ← the final app
     ├── pages/
     │   ├── home.py               ← the "Overview" page
-    │   └── kurs.py               ← the "Prices and rate" page
+    │   ├── kurs.py               ← the "Prices and rate" page
+    │   └── markets.py            ← Dash Leaflet
+    ├── ukraine.geojson
+    ├── render.yaml
     ├── data.py                   ← data (no Dash)
     ├── figures.py                ← Plotly figures
     ├── components.py             ← KPI cards
@@ -261,6 +270,32 @@ The menu already opens but does nothing: there is no link between the menu and t
 
 In `dcc.Dropdown` an option is a dictionary `{"label": ..., "value": ...}`: the user sees `label`, Python gets `value`. So Marta Petrivna reads `Хліб житній` ("Rye bread"), and the code works with `Bread (rye)`, as in the data. The full list of components is in the reference page, [section "Layout (the interface)"](../reference/dash_architecture.md#3-layout-the-interface).
 
+### Reading the tree from the leaves up { #layout-tree }
+
+“Show me where it says ‘Sugar’.”
+
+“In `options`. Why can’t I see it on the page?”
+
+“Open the menu. Now close it. Which property decides what stays visible?”
+
+Think of a component as an object with properties. Take a pencil to `step_02_layout.py`.
+
+| Expression | What Python does | What reaches the browser |
+|---|---|---|
+| `html.Div([...])` | builds the parent | a container with five children in list order |
+| `html.Label(..., htmlFor="commodity")` | associates a label with the field | a field label. The association itself does not invoke Python |
+| `options` | supplies the available pairs | the user reads `label`, the program receives `value` |
+| `value="Bread (first grade flour)"` | sets the initial selection | the menu starts on the Ukrainian label for bread |
+| `dcc.Graph(id="trend")` | reserves a place for the figure | an empty plot until `figure` is supplied |
+
+One `html.Div` contains the heading, paragraph, label, menu and graph. Wrap the label and menu in another `html.Div`. The outer container now has four direct children. The inner one has two. The callback still addresses the menu as `commodity.value`.
+
+**Try it.** In a copy of step 2, change only the sugar option’s `label` to “White sugar”. Then set the dropdown’s own `value="Sugar"`. The first edit renames the option, the second selects it. The graph stays empty. Being siblings in `children` creates no data dependency.
+
+In the [Layout documentation](https://dash.plotly.com/layout), look at `children` and `style`. Nesting defines structure. `className` assigns a CSS class and `style={"display": "flex", "gap": "12px"}` styles that container. Many elements can share a class. Our string IDs must be unique in the active layout.
+
+In step 2, `app.layout = html.Div(...)` builds the tree at module import. To prepare fresh content when the page loads, you can assign `app.layout = make_layout`. Dash then calls the function to obtain the tree, including during layout validation. Parentheses in `make_layout()` would call it immediately. Reacting to slider changes is a separate callback task.
+
 ## Step 3. Data: read it once { #step-3 }
 
 Taras asks: "Will you read the CSV every time Marta Petrivna clicks the menu? And if the file becomes ten times bigger?"
@@ -305,7 +340,7 @@ def load_prices() -> pd.DataFrame:
     """WFP prices: regional markets only (no National Average) and food only."""
     df = pd.read_csv(
         find_data_dir() / PRICES_FILE,
-        usecols=["date", "admin1", "market", "category", "commodity", "unit", "price"],
+        usecols=["date", "admin1", "market", "latitude", "longitude", "category", "commodity", "unit", "price"],
         parse_dates=["date"],
     )
     df = df[df["admin1"].notna() & (df["category"] != "non-food")]
@@ -654,6 +689,23 @@ The browser does not reload the page: it sends only the **changed value** to the
 
     Without `debug=True` the chart just silently does not update, so during development always run with `debug=True`.
 
+### Following one selection from mouse to chart { #callback-trace }
+
+“Find the line where we call `update_trend("Sugar")`.”
+
+“I see a `def`, but no call. I was about to add one at the bottom.”
+
+Look at the component and property pairs in [Basic Callbacks](https://dash.plotly.com/basic-callbacks). Follow step 5 in two places, Python on the server and the browser tab.
+
+1. **Registration.** Python reads the module. The decorator above `def` registers the function for `trend.figure`. Dash records its dependency on `commodity.value`. Marta hasn’t selected anything yet.
+2. **Initial load.** The browser receives the tree and dependency graph. The menu already has a value. By default Dash invokes the callback with that value, so bread appears without a click.
+3. **Event.** Marta picks sugar. The browser changes `commodity.value` to `"Sugar"`. The dependency identifies the server callback to request. The value travels to the server. The CSV stays there.
+4. **Argument.** In our positional syntax, the first `Input` becomes the first argument. Rename the variable `commodity` to `product` throughout the function if you like. The string `"commodity"` in the decorator must still match the menu ID.
+5. **Calculation.** `units_for("Sugar")[0]` yields `"KG"`. `select_prices` selects rows and `trend_figure` builds a figure. Returning just the title string would give `figure` the wrong type.
+6. **Response.** Dash serialises the result. The browser sets `trend.figure` and Plotly redraws the chart. The menu stays put. `Output` specifies the destination. It is not an argument to `update_trend`.
+
+**Experiment.** Insert `print("trend", repr(commodity), flush=True)` at the top of the function. Open the browser’s Network panel, clear it and select sugar. Find the `_dash-update-component` request. Compare `inputs` and `output` in its payload with the decorator. Locate `trend` and `figure` in the response. Now close the menu without changing its value. Did this particular function run again?
+
 ## Step 6. Several inputs, State and a button { #step-6 }
 
 Marta Petrivna wants to look only at the "war" years. We add a `dcc.RangeSlider` with years. Anna asks herself: "If the slider becomes an `Input`, how many times will the chart be recalculated while Marta Petrivna drags the handle from 2014 to 2022?" The answer: for every intermediate year, eight recalculations instead of one. So:
@@ -737,6 +789,25 @@ The callback has two `Output`s, and it returns a tuple of two values in the same
 
 !!! tip "`PreventUpdate` or `no_update`"
     `raise PreventUpdate` cancels the **whole** callback: no `Output` changes. If you need to update only some outputs, return `dash.no_update` in place of those that should stay as they were.
+
+### Why the years changed but the chart stayed put { #callback-state }
+
+“Taras, are you editing the filters or showing Marta the result?”
+
+“Editing. I’ve only set the first year.”
+
+Step 6 has two sets of values. The menu and slider hold a draft. The chart and message describe the last applied selection. Work in pairs. One person changes the page, the other predicts the arguments before the call.
+
+| Action | Step 6 call to `update_trend` | Result |
+|---|---|---|
+| Open | none, `prevent_initial_call=True` | initial figure from `layout` |
+| Select sugar and 2024–2026 | none, only `State` changed | previous chart |
+| Click once | `update_trend(1, "Sugar", [2024, 2026])` | new figure and message |
+| Clear selection and click | `update_trend(2, None, [2024, 2026])` | `PreventUpdate` preserves both previous outputs |
+
+An `Input` supplies a value and can trigger a call. A `State` supplies its current value when the function runs. It doesn’t persist anything across pages by itself. Here the arguments follow the decorator order after the outputs. `return figure, message` fills both outputs in declaration order.
+
+**Change the behaviour.** In a copy of step 6 add `from dash import no_update`. Replace `raise PreventUpdate` with `return no_update, "Select a product"`. The chart stays and the message changes. `None` is itself a value, so don’t use it to mean “leave untouched”. Compare the two approaches in [Advanced Callbacks](https://dash.plotly.com/advanced-callbacks).
 
 ## Step 7. A chain of callbacks { #step-7 }
 
@@ -864,6 +935,18 @@ Notice: `unit.value` did not change (it was `KG` and stayed `KG`), but `update_t
 ![Step 7: "Молоко" chosen, the unit menu open with the options KG and L; the milk chart in KG from 2018](img/dash_step_07_chain.png)
 
 `State("unit", "value")` in `update_units` is needed so as not to reset the unit for no reason: you chose milk in `L`, switched to sour cream, and you stay in `L`, because it exists there too.
+
+### With several inputs, which one changed?
+
+In step 7 temporarily add `from dash import ctx` and print `print(ctx.triggered_id, ctx.triggered_prop_ids)` inside `update_trend`. Click the button, then switch milk from kilograms to litres. Expect `show` and `unit`. On an initial call without an event, `triggered_id` is `None`. When several properties change together, inspect all keys of `triggered_prop_ids`. Context exists during a Dash invocation, so remove the diagnostic line before calling the function directly in a test.
+
+“I never clicked Show, but the new years took effect!”
+
+“What did you change just before that?”
+
+“The unit. Oh. It triggered the function, which read the years too.”
+
+This matters in the final app too. Moving the slider alone leaves `years.value` pending. Any input to `save_selection` can commit those years. If confirmation is mandatory, make the button the only `Input` and pass all form fields as `State`.
 
 ## Step 8. KPI cards and styles { #step-8 }
 
@@ -1175,7 +1258,7 @@ Choose oil and the `Ринки зараз` tab:
 Taras's question, "is it all the exchange rate?", deserves a screen of its own. Anna asks herself: "How do I compare a price in hryvnias per kilogram and an exchange rate in hryvnias per dollar, if they have different units and scales?" Hence the idea of the index below. Dash can do several pages out of the box: `Dash(__name__, use_pages=True)` imports all modules from the `pages/` folder, and each module registers itself with `dash.register_page`. The app becomes:
 
 ```python title="app.py"
-"""The final "Bread Basket" dashboard: two pages, a shared product choice in dcc.Store.
+"""The final "Bread Basket" dashboard: three pages, a shared product choice in dcc.Store.
 
 Run for development:   python app.py              → http://127.0.0.1:8050
 Run as on a server:    gunicorn app:server -b 0.0.0.0:8050
@@ -1200,7 +1283,7 @@ app.layout = html.Div(
         html.Header(
             className="header",
             children=[
-                html.H1("Хлібний кошик: куди везти хліб"),
+                html.H1("Хлібний кошик · ціни в Україні"),
                 html.Nav(
                     className="nav",
                     children=[dcc.Link(page["name"], href=page["relative_path"])
@@ -1367,6 +1450,69 @@ For bread made of first grade flour (86 common months, 12.2018 to 01.2026) the s
 !!! warning "Typical mistake: duplicate months in the exchange rate"
     `exchange-rates_ukr.csv` has two FAO series (`Local currency units per USD` and `Standard local currency units per USD`) and yearly `Annual value` rows whose `StartDate` is 1 January, like the January row. Without filtering by `Element` and `Months`, 33 months appear in the file twice or three times (63 extra rows), and a `merge` by month blows up the table: the chart gets "saw tooth" jumps in January. We checked on bread: a naive `merge` of the median prices with the raw rate file gives **100 rows instead of 86**: 14 months of bread were silently doubled, without any error. So `load_rates()` drops both the second series and `Annual value`, and the test `test_rates_have_one_row_per_month` watches that it stays so.
 
+### Page three. A map of Ukraine with Dash Leaflet { #leaflet }
+
+“I’ve got twenty-two markets,” Solomiia said. “But twenty-one dots.”
+
+“Which row did you lose?”
+
+“That’s what I thought too. Then I clicked Kyiv.”
+
+![Market map of Ukraine. In August 2026, 22 markets have 21 coordinate pairs.](img/dash_markets.png)
+
+Run `python app.py` from `projects/dash_bread`. Open the [local map](http://127.0.0.1:8050/map) in a fresh session. For first-grade flour bread in August 2026, the median is **55.82 UAH/kg**. The purple point holds two WFP entries at `[50.45, 30.52]`. These are `Kyiv` at 67.53 and `Kyiv city` at 66.83 UAH/kg. Both observations contribute separately to the median.
+
+#### Build the map one layer at a time
+
+Open [pages/markets.py](https://github.com/NikoriakViktor/data-science-visualization/blob/main/projects/dash_bread/pages/markets.py) alongside the [Dash Leaflet authors’ example](https://github.com/emilhe/dash-leaflet). First run this smaller version as a separate file in `projects/dash_bread`.
+
+```python
+import json
+from pathlib import Path
+import dash_leaflet as dl
+from dash import Dash
+
+app = Dash(__name__)
+border = json.loads(Path("ukraine.geojson").read_text(encoding="utf-8"))
+app.layout = dl.Map([
+    dl.GeoJSON(data=border, interactive=False),
+    dl.CircleMarker(center=[50.45, 30.52], radius=9,
+                    children=[dl.Tooltip("Kyiv"), dl.Popup("Kyiv · Kyiv city")]),
+], center=[48.5, 31.2], zoom=5, style={"height": "65vh"})
+
+if __name__ == "__main__":
+    app.run(port=8051)
+```
+
+1. `dl.Map` defines the viewport. `65vh` means 65% of browser height. If the map disappears, check the container height. In the full app `bounds` fits Ukraine and `zoomSnap` allows fractional zoom.
+2. `dl.GeoJSON` draws a local outline of Ukraine including Crimea. GeoJSON uses **longitude, latitude**. Leaflet’s `center` expects **latitude, longitude**. This background needs no key or tile service requests.
+3. The circle’s radius is in pixels. Hover for a `Tooltip` and click for a `Popup`. Leaflet handles these in the browser. Displaying an existing price requires no server callback.
+
+#### How the month reaches the map
+
+Our `app.py` places `selection` beside `dash.page_container` in [Dash Pages](https://dash.plotly.com/urls). Navigation replaces the contents of the container. Product, unit and years stay in `selection.data`. Only these settings go into browser storage. Individual requests leave the shared cached DataFrame unchanged.
+
+```mermaid
+flowchart TD
+    A["selection.data"] --> B["available_dates"]
+    B --> C["map-date.options"]
+    B --> D["map-date.value"]
+    D --> E["show_markets"]
+    A --> E
+    E --> F["market-points.children"]
+    E --> G["map-title.children"]
+    E --> H["map-summary.children"]
+    E --> I["market-table.children"]
+```
+
+Read the arrows as a debugging guide.
+
+- `available_dates` builds label and value pairs. The display shows `08.2026`, the request carries `2026-08-15`. A new selection uses the latest available month within the years. An empty selection gives `([], None)`.
+- `show_markets(day, selection)` receives both inputs. Dash sees the dependency through `map-date.value` and waits for the first callback. Changing only the month triggers the second. Check all four outputs.
+- The server selects one snapshot, calculates the median before grouping, restores coordinates by original row index and groups points. Replacing `market-points.children` preserves the border and zoom. With no prices, return empty lists for markers and table. `PreventUpdate` would leave stale prices under a new filter.
+
+**Why points?** WFP supplies market coordinates. A filled region might suggest we know the price in every village. Colour compares a market with **that month’s** median. It can change even when price stays flat. The table gives exact numbers without requiring a mouse hover.
+
 ## Step 11. Tests { #step-11 }
 
 Taras asks: "You just changed `data.py`. How do you know that the `Ціни і курс` page still shows 86 months? Do you open the browser and click again?" Anna asks herself: "And do I need a browser to check a callback?"
@@ -1466,9 +1612,9 @@ def test_rate_page():
     assert fig.layout.title.text.startswith("Ціна «Хліб (борошно 1 ґатунку)» з 12.2018")
 
 
-def test_two_pages_registered():
+def test_three_pages_registered():
     import dash
-    assert [p["path"] for p in dash.page_registry.values()] == ["/", "/kurs"]
+    assert [p["path"] for p in dash.page_registry.values()] == ["/", "/kurs", "/map"]
 ```
 
 `tests/conftest.py` adds the app folder to `sys.path`, and `tests/test_data.py` checks the data layer separately (finding `data/`, the cache, units, KPIs, the rate without doubled months).
@@ -1520,8 +1666,8 @@ pytest tests -q
 Without `chromedriver` the browser test is skipped (`s`), and the rest pass:
 
 ```text
-.............................s                                           [100%]
-29 passed, 1 skipped in 1.42s
+..................................s                                      [100%]
+34 passed, 1 skipped
 ```
 
 With Chrome and `chromedriver` in `PATH` (`--headless` means no browser window):
@@ -1530,10 +1676,7 @@ With Chrome and `chromedriver` in `PATH` (`--headless` means no browser window):
 pytest tests -q --headless
 ```
 
-```text
-..............................                                           [100%]
-30 passed in 5.32s
-```
+If the browser test passes too, expect 35 passing tests. In `tests/test_markets.py`, inspect the checks for two Kyiv prices, an empty period and a change of unit.
 
 !!! tip "`select_dcc_dropdown` and long menus"
     The helper `dash_duo.select_dcc_dropdown("#commodity", value="Молоко")` clicks an option in an open menu. In a menu of 33 products `Молоко` is below the visible part, and Selenium fails with `ElementClickInterceptedException: element click intercepted`. So the test first types the name into the menu search box (`.dash-dropdown-search`) and clicks the only option left.
@@ -1550,7 +1693,22 @@ gunicorn app:server --bind 0.0.0.0:8050 --workers 2
 
 `app:server` means "module `app.py`, variable `server`". Each worker is a separate process with its own copy of the data: two workers, two DataFrames in memory (the price table takes about 9 MB, so this is no problem; with gigabytes of data it would be). gunicorn works on Linux and macOS; on Windows check with `python app.py` or in WSL.
 
-### Render (free web service)
+### Free hosting on Render { #render-free }
+
+“If I close my laptop, will you still have the map?”
+
+“Send me the link. Let’s try it on my phone.”
+
+One `Free` web service is enough for a classroom demo. The repository includes a [Blueprint](https://github.com/NikoriakViktor/data-science-visualization/blob/main/projects/dash_bread/render.yaml) describing the environment and commands for Render. Choose **one** deployment method to avoid creating two services.
+
+1. Fork the book repository on GitHub. Make sure your branch includes `projects/dash_bread/render.yaml` and both CSV files under `data/`.
+2. In the [Render Dashboard](https://dashboard.render.com/) choose **New → Blueprint**, connect the fork and select the branch. Set **Blueprint Path** to `projects/dash_bread/render.yaml` relative to the repository root.
+3. Check that the preview creates one Web Service on **Free**. Adjust the service name in YAML if needed. Apply the configuration, wait for Live and copy the assigned `onrender.com` URL.
+4. Open the address with `/map` appended in a private tab on a phone. Change month, tap Kyiv and check both prices. If only the heading appears, inspect the service logs and `/_dash-update-component` responses.
+
+Under the [Free plan](https://render.com/docs/free) the web service sleeps after 15 minutes without inbound traffic. The first visit may take about a minute. The workspace shares 750 free hours per calendar month. Separate build and bandwidth limits apply. Open the page before class. Local file changes are ephemeral, so update CSVs through the repository. See [Blueprints](https://render.com/docs/infrastructure-as-code) and the [YAML specification](https://render.com/docs/blueprint-spec).
+
+#### Alternative. Configure a Web Service manually
 
 The app reads `data/` from the repository root, so the hosting must see the whole repository, not only the `projects/dash_bread` folder. What the repository must have: `projects/dash_bread/` (code, `requirements.txt`), `data/wfp_food_prices_ukr.csv` and `data/exchange-rates_ukr.csv`.
 
@@ -1563,7 +1721,7 @@ The app reads `data/` from the repository root, so the hosting must see the whol
     | Language | `Python 3` |
     | Root Directory | empty (the repository root, so that `data/` is visible) |
     | Build Command | `pip install -r projects/dash_bread/requirements.txt` |
-    | Start Command | `gunicorn --chdir projects/dash_bread app:server --bind 0.0.0.0:$PORT` |
+    | Start Command | `gunicorn --chdir projects/dash_bread app:server --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 90 --no-control-socket` |
     | Instance Type | `Free` |
 
 4. **Create Web Service**. Render builds the app and gives an address like `https://<name>.onrender.com`.
@@ -1697,6 +1855,39 @@ There is no separate practice notebook for this chapter: practice here means cha
     `data.latest_by_market()` already sorts the markets from the cheapest to the most expensive: the most expensive is `latest.iloc[-1]`, so the cheapest is `latest.iloc[0]`. Add two keys to the `data.kpis()` dictionary and one more `kpi_card(...)` in `components.kpi_cards()`; you do not need to change the callbacks, they already return the whole list of cards.
 
     After the change `pytest tests -q` shows two red tests: `test_kpi_cards_values` and `test_step_08_one_callback_two_outputs` check that there are exactly four cards. These tests are doing their job: update the expectations in them. We checked this path: `home.update_kpis(...)` returns the fifth card `['Найдешевше', 'Dnipropetrovsk', '40.81 грн/кг']`.
+
+## Socratic dialogue. What changed at the market? { #socratic-map }
+
+“Yesterday that dot was green. Today it’s orange. The price went up,” Taras said.
+
+“You switched months,” Solomiia reminded him. “How much was it?”
+
+“Let’s say fifty.”
+
+“And the median?”
+
+“Fifty-five.”
+
+“Keep the price at fifty. What median would change its colour?”
+
+**Pause and pick a number before reading on.**
+
+“Forty-five. Wait. I haven’t even looked at the second price.”
+
+“What will you check now?”
+
+Taras opened both months and wrote down the market name, the unit and the two prices. Then he went back to the list of markets.
+
+“What if a different set of cities reported prices this time?”
+
+They left that question on the board for the next lesson.
+
+That evening a voice message came from the front. Four seconds. A spoon clinked against a metal mug.
+
+> **Maksym**  
+> My turn. Can you hear it?
+
+Anna held the phone closer to the kettle and pressed record.
 
 ## Documentation { #docs }
 

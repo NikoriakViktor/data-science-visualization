@@ -71,7 +71,7 @@ def load_prices() -> pd.DataFrame:
     """Ціни WFP: лише регіональні ринки (без National Average) і лише їжа."""
     df = pd.read_csv(
         find_data_dir() / PRICES_FILE,
-        usecols=["date", "admin1", "market", "category", "commodity", "unit", "price"],
+        usecols=["date", "admin1", "market", "latitude", "longitude", "category", "commodity", "unit", "price"],
         parse_dates=["date"],
     )
     df = df[df["admin1"].notna() & (df["category"] != "non-food")]

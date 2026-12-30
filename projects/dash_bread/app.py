@@ -1,4 +1,4 @@
-"""Фінальний дашборд «Хлібний кошик»: дві сторінки, спільний вибір товару в dcc.Store.
+"""Фінальний дашборд «Хлібний кошик»: три сторінки, спільний вибір товару в dcc.Store.
 
 Запуск для розробки:   python app.py              → http://127.0.0.1:8050
 Запуск як на сервері:  gunicorn app:server -b 0.0.0.0:8050
@@ -23,7 +23,7 @@ app.layout = html.Div(
         html.Header(
             className="header",
             children=[
-                html.H1("Хлібний кошик: куди везти хліб"),
+                html.H1("Хлібний кошик · ціни в Україні"),
                 html.Nav(
                     className="nav",
                     children=[dcc.Link(page["name"], href=page["relative_path"])

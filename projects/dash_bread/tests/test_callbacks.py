@@ -90,6 +90,6 @@ def test_rate_page():
     assert fig.layout.title.text.startswith("Ціна «Хліб (борошно 1 ґатунку)» з 12.2018")
 
 
-def test_two_pages_registered():
+def test_three_pages_registered():
     import dash
-    assert [p["path"] for p in dash.page_registry.values()] == ["/", "/kurs"]
+    assert [p["path"] for p in dash.page_registry.values()] == ["/", "/kurs", "/map"]
