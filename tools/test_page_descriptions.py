@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from language_seo import EN_SOURCES, SERVICE
 from page_descriptions import MANIFEST, MANIFEST_EN, SITE_URL, SM, apply_curated, rewrite_head
 
 SAMPLE = '''<!doctype html><html lang="uk"><head>
@@ -46,9 +47,28 @@ class SEOMetadataTests(unittest.TestCase):
             ET.SubElement(entry, SM + "loc").text = base + route
         ET.ElementTree(sitemap).write(site / "sitemap.xml", encoding="utf-8")
 
+    def test_metadata_covers_every_published_source_in_its_language(self):
+        docs = MANIFEST.parent.parent / "docs"
+        routes = {MANIFEST: set(), MANIFEST_EN: set()}
+        for path in docs.rglob("*"):
+            if path.suffix not in {".md", ".ipynb"} or ".ipynb_checkpoints" in path.parts:
+                continue
+            if SERVICE.match(path.relative_to(docs).as_posix()):
+                continue
+            english = path.name.endswith(EN_SOURCES)
+            stem = path.stem.removesuffix(".en")
+            route = path.parent.relative_to(docs)
+            if stem.lower() not in {"index", "readme"}:
+                route /= stem
+            routes[MANIFEST_EN if english else MANIFEST].add(
+                route.as_posix() + "/" if route.parts else ""
+            )
+        for manifest, expected in routes.items():
+            with self.subTest(manifest=manifest.name):
+                self.assertSetEqual(set(json.loads(manifest.read_text(encoding="utf-8"))), expected)
+
     def test_manifest_unique_and_applies_to_all_declared_routes(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(manifest), 53)
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             self.fixture(site, manifest)
