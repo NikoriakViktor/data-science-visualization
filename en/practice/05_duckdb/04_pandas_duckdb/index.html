@@ -2911,6 +2911,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3219,6 +3230,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
@@ -3997,6 +4019,56 @@
 
 <p><strong>In short.</strong> You do not have to choose one: DuckDB reads a DataFrame directly and returns it with <code>.df()</code>. Grouping and joins are handy to write in SQL, small changes and charts in pandas. In a separate connection <code>con.register()</code> provides the table.</p>
 <p>You move reports between pandas and SQL, register a DataFrame in a separate database, and pass a table through Arrow. Practice for the section "pandas and DuckDB together" of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">DuckDB and the data lake</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-27-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>Solomiia corrected a pandas amount. Yesterday’s SQL table stayed the same. Ihor asked whether the query saw a live source or a copy.</p>
+<p>Cover the last line. What would you print to settle the question? Compare your idea with the experiment.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-27-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"fee"</span><span class="p">:[</span><span class="mi">10</span><span class="p">]})</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"live_fees"</span><span class="p">,</span><span class="n">source</span><span class="p">)</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE saved AS SELECT * FROM live_fees"</span><span class="p">)</span>
+    <span class="n">source</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="s2">"fee"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"live_fees"</span><span class="p">,</span><span class="n">source</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">db</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT * FROM live_fees CROSS JOIN saved"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-27-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What did Solomiia discover? Explain it to Anna in your own words before opening the note.</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>(20, 10)
+</pre></div>
+<p><strong>Solomiia’s note</strong> — The materialised table kept a snapshot.</p>
+</details>
+<p><strong>Your turn.</strong> Repeat with 30 and explain when to refresh the copy.</p>
 </div>
 </div>
 </div>

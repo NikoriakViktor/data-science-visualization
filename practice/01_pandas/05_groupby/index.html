@@ -1925,6 +1925,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Сюжетна розминка · Хлібний кошик
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -2000,7 +2011,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3224,6 +3235,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Сюжетна розминка · Хлібний кошик
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -3299,7 +3321,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -4001,6 +4023,52 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-4-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Сюжетна розминка · Хлібний кошик<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>Марта Петрівна нарахувала три візити, Анна — дві ціни. «То Тарас пропустив ринок?» Соломія розгорнула рядок із порожньою клітинкою.</p>
+<p>За якої умови обидва спостереження можливі? Пройди маленький приклад нижче на папері.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-4-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">visits</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"town"</span><span class="p">:[</span><span class="s2">"A"</span><span class="p">]</span><span class="o">*</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:[</span><span class="mi">50</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">60</span><span class="p">]})</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">visits</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"town"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-4-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Продовж думку героїні. «Я була певна, що… Але з прикладу видно…»</p>
+<details><summary>Звір відповідь і спробуй нову умову</summary>
+<div class="highlight"><pre><span></span>3 2
+</pre></div>
+<p><strong>Запис Соломії</strong> — size рахує рядки групи, count — заповнені ціни.</p>
+</details>
+<p><strong>Твоя черга.</strong> Додай візит без ціни в іншому місті й покажи обидві колонки.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1ee54f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -4062,7 +4130,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Split → Apply → Combine: <code>groupby("ключ")["стовпець"].агрегація()</code>. Житній хліб за кілограм на регіональних ринках з роком — як у розділі:</p>
 </div>
 </div>
@@ -4563,7 +4631,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_2">Що далі<a class="anchor-link headerlink" href="#_2">¶</a></h3>
+<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/01_pandas/06_dates/">Дати: .dt і resample</a>.</p>
 </div>
 </div>

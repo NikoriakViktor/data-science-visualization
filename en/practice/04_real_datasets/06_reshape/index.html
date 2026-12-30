@@ -2682,6 +2682,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3208,6 +3219,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
@@ -3975,6 +3997,51 @@
 
 <p><strong>In short.</strong> <code>pivot</code> makes a wide table from a long one when every pair of row and column occurs once. If there are several values, you need <code>pivot_table</code> with <code>aggfunc</code>: it aggregates them. <code>melt</code> turns the table back into a long one.</p>
 <p>You will turn a long table into a wide one (<code>pivot</code>, <code>pivot_table</code>) and back (<code>melt</code>), and check that nothing is lost. This is practice for the section “Table shape: data for the donor report” of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/04_real_datasets/">“Chapter 4. Cleaning Real Data”</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-22-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>“Each country has one indicator.” Reshaping stopped on a duplicate. Anna asked Solomiia to read the years too.</p>
+<p>Pause here. Which assumption are you least sure of? Try to disprove it using just these values.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-22-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"country"</span><span class="p">:[</span><span class="s2">"A"</span><span class="p">,</span><span class="s2">"A"</span><span class="p">],</span><span class="s2">"year"</span><span class="p">:[</span><span class="mi">2024</span><span class="p">,</span><span class="mi">2025</span><span class="p">],</span><span class="s2">"value"</span><span class="p">:[</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"country"</span><span class="p">,</span><span class="n">columns</span><span class="o">=</span><span class="s2">"year"</span><span class="p">,</span><span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-22-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Finish the thought for Solomiia — “I was assuming … but the example shows …”</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>(1, 2)
+</pre></div>
+<p><strong>Solomiia’s note</strong> — A pivot cell needs a pair of keys.</p>
+</details>
+<p><strong>Your turn.</strong> Duplicate 2025 and explain why silently averaging might be wrong.</p>
 </div>
 </div>
 </div>

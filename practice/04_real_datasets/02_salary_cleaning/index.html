@@ -2577,6 +2577,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Сюжетна розминка · Хлібний кошик
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -2652,7 +2663,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3224,6 +3235,17 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        Сюжетна розминка · Хлібний кошик
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         Нагадування
       </span>
     </span>
@@ -3299,7 +3321,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -4001,12 +4023,58 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-18-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Сюжетна розминка · Хлібний кошик<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>Анна попросила порахувати місяці із зарплатою. Соломія отримала один рядок на область. Де поділися місяці? Анна показала на заголовки.</p>
+<p>Зупинись на мить. У якому припущенні ти сумніваєшся найбільше? Спробуй спростувати його на цих даних.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-18-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">wide</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"area"</span><span class="p">:[</span><span class="s2">"A"</span><span class="p">],</span><span class="s2">"Jan"</span><span class="p">:[</span><span class="mi">10</span><span class="p">],</span><span class="s2">"Feb"</span><span class="p">:[</span><span class="kc">None</span><span class="p">]})</span>
+<span class="n">long</span> <span class="o">=</span> <span class="n">wide</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">"area"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">long</span><span class="p">),</span> <span class="n">long</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-18-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Що помітила Соломія? Сформулюй закономірність своїми словами, перш ніж відкривати пояснення.</p>
+<details><summary>Звір відповідь і спробуй нову умову</summary>
+<div class="highlight"><pre><span></span>2 1
+</pre></div>
+<p><strong>Запис Соломії</strong> — Після melt кожен місяць дістав рядок, навіть порожній.</p>
+</details>
+<p><strong>Твоя черга.</strong> Додай березень і порахуй лише наявні зарплати.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58bf65a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Нагадування<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Файл Держстату — не зовсім таблиця: cp1251, кожен рядок у <code>;…;;;;</code>, усередині — коми, тисячі через пробіл, <code>…</code> і <code>х</code> замість чисел, примітки внизу. Анна читає весь рядок в один стовпець і розбирає його сама.</p>
 </div>
 </div>
@@ -4507,7 +4575,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_2">Що далі<a class="anchor-link headerlink" href="#_2">¶</a></h3>
+<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/04_real_datasets/03_explore_filters/">Огляд таблиці й фільтри</a>.</p>
 </div>
 </div>

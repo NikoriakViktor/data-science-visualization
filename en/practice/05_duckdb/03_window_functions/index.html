@@ -2884,6 +2884,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3219,6 +3230,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
@@ -3997,6 +4019,50 @@
 
 <p><strong>In short.</strong> A window function calculates over a group but does not fold the rows: <code>sum(total) OVER (PARTITION BY district ORDER BY day)</code>. <code>rank()</code> gives the place in a group, <code>lag()</code> the value of the previous row. In DuckDB <code>QUALIFY</code> lets you select the first three places.</p>
 <p>You compute over groups without folding the rows: running revenue, a ranking of restaurants and couriers, the change from day to day, a moving average. Practice for the section "Day over day and the best couriers: window functions" of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">DuckDB and the data lake</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-26-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>Marta Petrivna wants revenue after each trip. Anna returns a single total. “Where did the first trip go?”</p>
+<p>Pause here. Which assumption are you least sure of? Try to disprove it using just these values.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-26-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duckdb</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT id, sum(fee) OVER (ORDER BY id) FROM (VALUES (2,30),(1,50)) t(id,fee) ORDER BY id"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-26-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What rule would you carry into the next exercise? Try saying it before you read on.</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>[(1, 50), (2, 80)]
+</pre></div>
+<p><strong>Solomiia’s note</strong> — A window sum preserves each row.</p>
+</details>
+<p><strong>Your turn.</strong> Add a district and restart the total with PARTITION BY.</p>
 </div>
 </div>
 </div>

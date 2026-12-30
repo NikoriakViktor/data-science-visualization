@@ -2968,7 +2968,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -2977,6 +2977,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -3059,7 +3070,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Прибрати за собою
@@ -3071,7 +3082,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3252,7 +3263,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -3261,6 +3272,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -3343,7 +3365,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Прибрати за собою
@@ -3355,7 +3377,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -4057,12 +4079,58 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-29-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Сюжетна розминка · Хлібний кошик<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>Тарас повторно надіслав файл із виправленням. «Залишила перший запис», — каже Анна. «Тоді навіщо він телефонував?» Соломія пам’ятає точний час дзвінка.</p>
+<p>Де прогноз уперше розходиться з даними? Запиши очікуваний вивід до запуску клітинки.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-29-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">bronze</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s2">"version"</span><span class="p">:[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s2">"price"</span><span class="p">:[</span><span class="mi">59</span><span class="p">,</span><span class="mi">50</span><span class="p">]})</span>
+<span class="n">silver</span> <span class="o">=</span> <span class="n">bronze</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"version"</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span><span class="n">keep</span><span class="o">=</span><span class="s2">"last"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bronze</span><span class="p">),</span> <span class="n">silver</span><span class="o">.</span><span class="n">price</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-29-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Яке правило візьмеш із собою в наступну задачу? Спробуй назвати його до підказки.</p>
+<details><summary>Звір відповідь і спробуй нову умову</summary>
+<div class="highlight"><pre><span></span>2 59
+</pre></div>
+<p><strong>Запис Соломії</strong> — В очищеному шарі лишаю останню версію за номером.</p>
+</details>
+<p><strong>Твоя черга.</strong> Перестав рядки й перевір, чи зберігся оригінал у bronze.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84af57a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Дані<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Дані<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Той самий генератор журналів «Смачно» і «Таксі», що й у розділі, з тим самим зерном <code>42</code>, тож числа збігаються з книгою.</p>
 </div>
 </div>
@@ -4340,7 +4408,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_3">Нагадування<a class="anchor-link headerlink" href="#_3">¶</a></h2>
 <p>Bronze читають <strong>текстом</strong> (<code>all_varchar = true</code>), щоб жоден рядок не загубився. <code>TRY_CAST</code> дає <code>NULL</code> замість помилки, <code>count(*) FILTER (WHERE …)</code> рахує лише рядки з умовою, <code>QUALIFY row_number() OVER (PARTITION BY id …) = 1</code> лишає один запис з повторів.</p>
 </div>
 </div>
@@ -4907,7 +4975,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_3">Прибрати за собою<a class="anchor-link headerlink" href="#_3">¶</a></h2>
+<h2 id="_4">Прибрати за собою<a class="anchor-link headerlink" href="#_4">¶</a></h2>
 <p>Файли зошита більше не потрібні — видаляємо робочу папку.</p>
 </div>
 </div>
@@ -4947,7 +5015,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_4">Що далі<a class="anchor-link headerlink" href="#_4">¶</a></h3>
+<h3 id="_5">Що далі<a class="anchor-link headerlink" href="#_5">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/07_star_schema/">Зіркова схема і gold-вітрини</a>.</p>
 </div>
 </div>

@@ -2372,6 +2372,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3210,6 +3221,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3971,6 +3993,51 @@
 
 <p><strong>In short.</strong> <code>sns.pairplot(df)</code> draws a chart for every pair of variables at once: distributions on the diagonal, points outside it. The <code>hue</code> parameter colors the groups. Check the correlation in each group separately: in all the data together it can be quite different.</p>
 <p>You will build pairplots with <code>hue</code>, compare the correlation with the exchange rate in two eras, and test the link on changes rather than on levels. This is practice for the section "Exchange rate and prices: pairplot" of <a href="https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/">Chapter 3</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-14-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>One scatterplot has four months, its neighbour three. “I used one table,” Solomiia insists. Anna asks which rows have both numbers.</p>
+<p>Pause here. Which assumption are you least sure of? Try to disprove it using just these values.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-14-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span><span class="s2">"b"</span><span class="p">:[</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s2">"c"</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="kc">None</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">[[</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">k</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"b"</span><span class="p">,</span><span class="s2">"c"</span><span class="p">]])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-14-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What rule would you carry into the next exercise? Try saying it before you read on.</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>[4, 3]
+</pre></div>
+<p><strong>Solomiia’s note</strong> — Variable pairs have different complete observations.</p>
+</details>
+<p><strong>Your turn.</strong> Use a common complete subset for a pairplot and explain the cost.</p>
 </div>
 </div>
 </div>

@@ -2574,6 +2574,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3219,6 +3230,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#quick-reminder" class="md-nav__link">
@@ -3997,6 +4019,52 @@
 
 <p><strong>In short.</strong> <code>df.melt(id_vars=...)</code> turns a wide table, where years are columns, into a long one. <code>pd.to_numeric(..., errors="coerce")</code> turns text into numbers: what is not a number becomes <code>NaN</code>. After that find out where every missing value came from.</p>
 <p>You will parse the “broken” file of the State Statistics Service of Ukraine by hand: lines → a wide table → <code>melt</code> → numbers. Then you will explain the missing values and compare the result with the Excel version. This is practice for the section “Salaries from the State Statistics Service” (“Parse the file step by step”, “The Excel version”) of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/04_real_datasets/">“Chapter 4. Cleaning Real Data”</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-18-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>Anna asked how many months contained wage data. Solomiia found one row per region. Where were the months? Anna pointed at the headers.</p>
+<p>Pause here. Which assumption are you least sure of? Try to disprove it using just these values.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-18-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">wide</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"area"</span><span class="p">:[</span><span class="s2">"A"</span><span class="p">],</span><span class="s2">"Jan"</span><span class="p">:[</span><span class="mi">10</span><span class="p">],</span><span class="s2">"Feb"</span><span class="p">:[</span><span class="kc">None</span><span class="p">]})</span>
+<span class="n">long</span> <span class="o">=</span> <span class="n">wide</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">"area"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">long</span><span class="p">),</span> <span class="n">long</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-18-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What did Solomiia discover? Explain it to Anna in your own words before opening the note.</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>2 1
+</pre></div>
+<p><strong>Solomiia’s note</strong> — After melt every month got a row, even the missing one.</p>
+</details>
+<p><strong>Your turn.</strong> Add March and count only recorded wages.</p>
 </div>
 </div>
 </div>

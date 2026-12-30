@@ -2830,6 +2830,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3219,6 +3230,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#story-warm-up-bread-basket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story warm-up · Bread Basket
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
@@ -3997,6 +4019,50 @@
 
 <p><strong>In short.</strong> DuckDB sees a DataFrame by the name of its variable: <code>duckdb.sql("SELECT count(*) FROM orders").df()</code>. Take the result as a table with <code>.df()</code> or as a list with <code>.fetchall()</code>. Pass a user's value as a <code>?</code> parameter, do not paste it into the string.</p>
 <p>You write SQL right over the pandas tables of the "Smachno" log: you count, find the maximum and unique values, and pass values with a <code>?</code> parameter. Practice for the section "First steps with DuckDB" of the chapter <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">DuckDB and the data lake</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-24-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="story-warm-up-bread-basket">Story warm-up · Bread Basket<a class="anchor-link headerlink" href="#story-warm-up-bread-basket">¶</a></h2>
+<p>Ihor sent two Smachno orders. “One return means one delivery,” Anna guessed. Solomiia pointed at the empty status.</p>
+<p>What would have to be true for both observations to fit? Trace the smallest example below by hand.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-24-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duckdb</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM (VALUES ('returned'), (NULL)) t(status) WHERE status &lt;&gt; 'returned'"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-24-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What did Solomiia discover? Explain it to Anna in your own words before opening the note.</p>
+<details><summary>Compare your answer and try a new case</summary>
+<div class="highlight"><pre><span></span>0
+</pre></div>
+<p><strong>Solomiia’s note</strong> — Comparisons with NULL yield unknown.</p>
+</details>
+<p><strong>Your turn.</strong> Use IS NULL and count confirmed deliveries separately.</p>
 </div>
 </div>
 </div>

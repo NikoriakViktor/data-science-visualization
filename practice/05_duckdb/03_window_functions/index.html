@@ -2887,7 +2887,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -2896,6 +2896,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -2962,7 +2973,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3224,7 +3235,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -3233,6 +3244,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -3299,7 +3321,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -4001,12 +4023,56 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-26-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Сюжетна розминка · Хлібний кошик<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>Марта Петрівна просить показати виторг після кожного рейсу. Анна повернула один підсумок. «Куди зник перший рейс?»</p>
+<p>Зупинись на мить. У якому припущенні ти сумніваєшся найбільше? Спробуй спростувати його на цих даних.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-26-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duckdb</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT id, sum(fee) OVER (ORDER BY id) FROM (VALUES (2,30),(1,50)) t(id,fee) ORDER BY id"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-26-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Яке правило візьмеш із собою в наступну задачу? Спробуй назвати його до підказки.</p>
+<details><summary>Звір відповідь і спробуй нову умову</summary>
+<div class="highlight"><pre><span></span>[(1, 50), (2, 80)]
+</pre></div>
+<p><strong>Запис Соломії</strong> — Віконна сума зберегла кожен рядок.</p>
+</details>
+<p><strong>Твоя черга.</strong> Додай район і починай підсумок заново через PARTITION BY.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84af57a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Дані<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Дані<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Той самий генератор журналів «Смачно» і «Таксі», що й у розділі, з тим самим зерном <code>42</code>, тож числа збігаються з книгою.</p>
 </div>
 </div>
@@ -4206,7 +4272,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_3">Нагадування<a class="anchor-link headerlink" href="#_3">¶</a></h2>
 <p>Віконна функція рахує по групі, <strong>не згортаючи</strong> рядки: <code>функція(...) OVER (PARTITION BY … ORDER BY …)</code>. <code>QUALIFY</code> — це <code>WHERE</code> для віконних функцій. <code>rank()</code> дає однаковим значенням одне місце, <code>row_number()</code> — різні номери, <code>lag()</code> — значення попереднього рядка.</p>
 </div>
 </div>
@@ -4649,7 +4715,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_3">Що далі<a class="anchor-link headerlink" href="#_3">¶</a></h3>
+<h3 id="_4">Що далі<a class="anchor-link headerlink" href="#_4">¶</a></h3>
 <p>Наступний зошит: <a href="https://nikoriak.dev/data-science-visualization/practice/05_duckdb/04_pandas_duckdb/">pandas і DuckDB разом</a>.</p>
 </div>
 </div>

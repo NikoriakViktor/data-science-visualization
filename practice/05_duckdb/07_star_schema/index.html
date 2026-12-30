@@ -2995,7 +2995,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -3004,6 +3004,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -3086,7 +3097,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Прибрати за собою
@@ -3098,7 +3109,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -3252,7 +3263,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Дані
+        Сюжетна розминка · Хлібний кошик
       </span>
     </span>
   </a>
@@ -3261,6 +3272,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Нагадування
@@ -3343,7 +3365,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Прибрати за собою
@@ -3355,7 +3377,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що далі
@@ -4057,12 +4079,56 @@
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-30-0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="_1">Сюжетна розминка · Хлібний кошик<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<p>Ігор обіцяв дві поїздки. Після приєднання календаря їх чотири. Соломія закрила таблицю рейсів. «Скільки разів у довіднику трапляється понеділок?»</p>
+<p>Зупинись на мить. У якому припущенні ти сумніваєшся найбільше? Спробуй спростувати його на цих даних.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=scene-30-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duckdb</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"WITH rides(d) AS (VALUES (1),(8)), days(d,weekday) AS (VALUES (1,'Mon'),(8,'Mon')) SELECT count(*) FROM rides JOIN days USING(d)"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=scene-30-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Що помітила Соломія? Сформулюй закономірність своїми словами, перш ніж відкривати пояснення.</p>
+<details><summary>Звір відповідь і спробуй нову умову</summary>
+<div class="highlight"><pre><span></span>2
+</pre></div>
+<p><strong>Запис Соломії</strong> — У зірковій схемі факт посилається на унікальний ключ дати.</p>
+</details>
+<p><strong>Твоя черга.</strong> Додай обом рейсам Mon і відтвори помилку через з’єднання за днем тижня.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84af57a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_1">Дані<a class="anchor-link headerlink" href="#_1">¶</a></h2>
+<h2 id="_2">Дані<a class="anchor-link headerlink" href="#_2">¶</a></h2>
 <p>Той самий генератор журналів «Смачно» і «Таксі», що й у розділі, з тим самим зерном <code>42</code>, тож числа збігаються з книгою.</p>
 </div>
 </div>
@@ -4263,7 +4329,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_2">Нагадування<a class="anchor-link headerlink" href="#_2">¶</a></h2>
+<h2 id="_3">Нагадування<a class="anchor-link headerlink" href="#_3">¶</a></h2>
 <p><strong>Факти</strong> (<code>fact_</code>) — події з числами, які сумують; <strong>виміри</strong> (<code>dim_</code>) — «хто, де, коли», за ними групують і фільтрують. Запит до зірки завжди однаковий: факти <code>JOIN</code> виміри → <code>WHERE</code> → <code>GROUP BY</code> атрибути вимірів → агрегати фактів.</p>
 </div>
 </div>
@@ -4804,7 +4870,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="_3">Прибрати за собою<a class="anchor-link headerlink" href="#_3">¶</a></h2>
+<h2 id="_4">Прибрати за собою<a class="anchor-link headerlink" href="#_4">¶</a></h2>
 <p>Файли зошита більше не потрібні — видаляємо робочу папку.</p>
 </div>
 </div>
@@ -4844,7 +4910,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="_4">Що далі<a class="anchor-link headerlink" href="#_4">¶</a></h3>
+<h3 id="_5">Що далі<a class="anchor-link headerlink" href="#_5">¶</a></h3>
 <p>Це останній зошит практики. Далі в меню — <a href="https://nikoriak.dev/data-science-visualization/reference/dash_architecture/">Довідник</a>: архітектура Dash, патерни аналізу даних і Streamlit, до яких зручно повертатися з будь-якого розділу. Або повертайся до <a href="https://nikoriak.dev/data-science-visualization/">змісту книги</a> — там усі розділи й практика до них.</p>
 </div>
 </div>
