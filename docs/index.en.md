@@ -49,6 +49,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |
 | **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
 | **DuckDB and the data lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [DuckDB overview](intro_duckdb.md) | [7 practice notebooks](practice/05_duckdb/index.md) · [Parquet and data lake reference](duckdb_parquet_datalake.md) |
+| **Before dispatch** | [Data quality](05a_quality.ipynb) · [Reproducing a report](05b_replay.ipynb) | [Dispatch checklist](reference/dispatch.md) |
 | **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
 

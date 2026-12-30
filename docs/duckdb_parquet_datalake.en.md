@@ -1484,4 +1484,4 @@ mindmap
 
 ## What's next
 
-The data sits in the lake, and reports are calculated in seconds. One last thing is left: to give Marta Petrivna not a table but **one screen** where she picks a product herself and sees the answer. Next comes [Streamlit vs Dash: Which Is Better for a Python Dashboard](dashboards/index.md): two dashboards on the data of the book step by step, from an empty folder to tests and deployment.
+The weekly report is ready. Two vans are waiting at the warehouse. The totals agree, but Taras is holding two slips for the same stop. [Check the load with Anna and Solomiia](05a_quality.ipynb), then [reproduce the morning report](05b_replay.ipynb). After that, return to bread prices and build [a dashboard for Marta Petrivna](dashboards/index.md).

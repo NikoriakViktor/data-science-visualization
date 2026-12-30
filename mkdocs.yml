@@ -135,6 +135,9 @@ plugins:
             "Розділ 5. DuckDB і data lake": "Chapter 5. DuckDB and the Data Lake"
             "OLTP, OLAP і data lake: огляд розділу 5": "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"
             "Довідник Parquet і Data Lake": "Parquet and Data Lake Reference"
+            "Якість даних перед виїздом": "Data Quality Before Dispatch"
+            "Як відтворити звіт": "Reproducing a Report"
+            "Пам’ятка диспетчера": "Dispatch Checklist"
             "Streamlit: дашборд за 13 кроків": "Streamlit: a Dashboard in 13 Steps"
             "Dash і Plotly: дашборд за 12 кроків": "Dash and Plotly: a Dashboard in 12 Steps"
             "Series і DataFrame": "Series and DataFrame"
@@ -216,6 +219,8 @@ nav:
   - "Розділ 5. DuckDB і data lake": 05_duckdb_data_lake.ipynb
   - "OLTP, OLAP і data lake: огляд розділу 5": intro_duckdb.md
   - "Довідник Parquet і Data Lake": duckdb_parquet_datalake.md
+  - "Якість даних перед виїздом": 05a_quality.ipynb
+  - "Як відтворити звіт": 05b_replay.ipynb
   - "Дашборди: Streamlit і Dash":
     - dashboards/index.md
     - "Streamlit: дашборд за 13 кроків": dashboards/streamlit.md
@@ -267,6 +272,7 @@ nav:
     - "Архітектура Dash": reference/dash_architecture.md
     - "Основи аналітики даних": reference/data_analytics.md
     - "Пам’ятка зі статистичних тестів": reference/statistical_tests.md
+    - "Пам’ятка диспетчера": reference/dispatch.md
     - "Довідник Streamlit": reference/streamlit.md
     - "Streamlit від нуля: дашборд ресторану": reference/streamlit_zero_to_hero.md
     - "Dash від нуля: клік по графіку": reference/dash_zero_to_hero.md
