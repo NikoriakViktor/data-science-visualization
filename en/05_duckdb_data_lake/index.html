@@ -418,6 +418,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="../01h_significance/" class="md-tabs__link">
+        
+  
+  Statistical and Practical Significance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../02_matplotlib/" class="md-tabs__link">
         
   
@@ -898,6 +914,32 @@
     
   
   Type I and Type II Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01h_significance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistical and Practical Significance
 
     
   </span>
@@ -3577,6 +3619,13 @@ same sequence. With another seed the counts and amounts change, but the patterns
 <p>“Now all the deliveries over two months. By district. And the average bill.”</p>
 <p>“How often are you going to ask me that?”</p>
 <p>“Every Monday.”</p>
+<p>Solomiia laid three receipts on the table. Two bore the stamp of the same restaurant. The third said “Cancelled”.</p>
+<p>“I’ll take this one out.” She set the third aside. “And put these two together.”</p>
+<p>“Because they’re from the same restaurant?” Anna asked.</p>
+<p>“For now. But if another restaurant opens across the road and someone orders there, that receipt goes in the same pile. Marta Petrivna asked for districts.”</p>
+<p>“How will you work out the average bill once there are two restaurants?”</p>
+<p>“Add up all the delivered orders in the pile and divide by the number of those orders. How do I tell the database what to sort them into piles by?”</p>
+<p>Anna wrote two words on the back of a receipt. <code>GROUP BY</code>.</p>
 <p>The first question involves a single transaction. The second reads many transactions and summarises them. These are two workloads. PostgreSQL can handle both. Ihor wants the report to run without holding up incoming orders.</p>
 <table>
 <thead>
@@ -6824,6 +6873,11 @@ minutes), <strong>compact</strong> them from time to time: rewrite the partition
 <p>“I found a mistake in yesterday’s figures,” Solomiia said. “Where do I fix it?”</p>
 <p>“What if Ihor asks next week what he sent?”</p>
 <p>“Then I’ll leave his file alone. Fix the rule. Recalculate that day. And the report too, because Marta Petrivna has already seen the old total.”</p>
+<p>“I’d just append the corrected orders to yesterday’s file,” Anna said, opening her laptop.</p>
+<p>“Could we try it on one order first? Yesterday dinner was recorded as two hundred hryvnias. Today we learn it was a hundred and eighty. You’ve appended it. What does the sum say?”</p>
+<p>Anna slowly closed the laptop.</p>
+<p>“Three hundred and eighty. I’m glad you stopped me. How would you check that it’s safe to run the correction again?”</p>
+<p>“I’ll rebuild the same day twice from the same inputs. Both reports should show one dinner at a hundred and eighty. And I’ll check the order ID. Someone else might have spent that much too.”</p>
 <p>Solomiia labelled three folders. What Ihor sent goes into <strong>bronze</strong>. Checked orders go into <strong>silver</strong>. Report summaries go into <strong>gold</strong>. Records that can’t be counted yet need a separate place with the reason attached.</p>
 <div class="highlight"><pre><span></span> sources        BRONZE          SILVER            GOLD
  "Smachno" ─CSV─► raw files ──► cleaned,     ─► data marts

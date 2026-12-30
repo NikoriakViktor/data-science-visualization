@@ -418,6 +418,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="../01h_significance/" class="md-tabs__link">
+        
+  
+  Statistical and Practical Significance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../02_matplotlib/" class="md-tabs__link">
         
   
@@ -898,6 +914,32 @@
     
   
   Type I and Type II Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01h_significance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistical and Practical Significance
 
     
   </span>
@@ -4104,6 +4146,11 @@ dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>“It’s 0.98 with the calendar. Should we budget for the risk of next month arriving?” Solomiia laughed and crossed out “96 percent” herself.</p>
+<p>“Shall we cross out the exchange rate too?” Anna held out the pencil.</p>
+<p>Solomiia didn’t take it.</p>
+<p>“If I told the supplier the dollar made no difference to him, he’d show me his fuel bill. If I told him exactly how much difference it made, he’d ask to see my calculations.”</p>
+<p>“What can you check without his bills?”</p>
+<p>“Whether there were months when the dollar was up more than usual on the year but bread had barely gone up. I need to compare how much each changed. Even then I won’t know how much fuel he bought.”</p>
 <p><strong>Change the question.</strong> First we asked whether bread generally cost more in months with a higher exchange rate. Now we ask whether months with larger year-on-year increases in the rate also saw larger year-on-year increases in the price.</p>
 <p><code>pct_change(12, fill_method=None)</code> looks twelve rows back. Here the index has one entry per month from January 2019 through January 2026. If a month is missing, twelve rows can span more than a year. Check the calendar first.</p>
 <div class="highlight"><pre><span></span><span class="n">expected</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="n">monthly</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">monthly</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
