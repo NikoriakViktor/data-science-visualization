@@ -4,6 +4,20 @@
 
 The five practice sections cover pandas, Matplotlib, Seaborn and Plotly, real datasets and DuckDB. Each notebook includes a worked example and exercises. Bring the skills together in the [capstone](../08_capstone.ipynb) and see how Anna and Solomiia’s story ends in the [epilogue](../epilogue.md).
 
+## Seven steps from a hunch to a test
+
+Try [the first exercise](01_pandas/01_series_dataframe.ipynb) with two notes. One lists Lviv at UAH 50 and Kyiv at UAH 60. The other lists Kyiv at UAH 60 and Lviv at UAH 50. Cover the city names.
+
+1. **Assumption.** Compare the first rows. How much more does bread cost in Lviv?
+2. **Counterexample.** Uncover the names. Find both Lviv prices.
+3. **Aporia.** How did the same notes give you both +10 and 0? Before writing code, try to explain both numbers.
+4. **Hint.** What moved with each price when Taras rearranged the rows?
+5. **Discovery.** Connect the pairs in pencil. Turn one note upside down. Did the pairs change?
+6. **Naming.** When city names form the Series index, pandas calls this *alignment by label*.
+7. **Transfer.** Replace Kyiv with Odesa on the second note. Which change can you still calculate? What will `NaN` mean for the other cities?
+
+In the next warm-up, try asking the fourth question yourself. If your first guess was right, find an example where it would fail.
+
 How a task works:
 
 1. An empty cell with `...` is for your answer.

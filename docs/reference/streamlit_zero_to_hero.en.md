@@ -5,11 +5,19 @@
 !!! note "📖 The story · a dashboard for the “Smachno” cafe"
     Anna already works at the fund, and Marta Petrivna opens her bread dashboard every morning. In the evening Anna drops into the “Smachno” cafe, where she once wrote her first program, and shows it to Iryna, the owner. Iryna scrolls the page on her phone and asks: “Can I have that too? The till prints a report, but I want to pick a Saturday myself and see how much we earned.”
 
-    Anna can already calculate. She wrote the functions for the bills back then, with Maksym, a developer friend (the book [“Python Fundamentals”](https://nikoriak.dev/python-fundamentals/en/03_functions/01_functions/)). Only the screen is missing.
+    Anna can already calculate. She wrote the functions for the bills back then, with Maksym (the book [“Python Fundamentals”](https://nikoriak.dev/python-fundamentals/en/03_functions/01_functions/)). Anna sits down at table seven. For a moment she turns her laptop towards the empty chair opposite. Then she takes a picture of the screen.
+
+    > **Anna**<br>
+    > Remember spending half an evening looking for the missing kopeck in my receipts?
+
+    The reply from the front comes the next morning.
+
+    > **Maksym**<br>
+    > I found it straight away. You hadn’t finished your coffee.
 
 > **The main question of this chapter** (Iryna asks): “Can I choose the days and shifts myself and see the revenue at once, without asking you to run the program every time?”
 
-**Why the data is not from the cafe.** Anna does not take the guests' bills home. Maksym suggests the open `tips` dataset: 244 bills of one restaurant, with the bill, the tip, the day, the shift and the number of guests. The bills there are in dollars. The columns are the same ones Iryna needs, so we build the dashboard on open data, and Iryna will upload her own file into it at [step 9](#step-9).
+**Why the data is not from the cafe.** Anna does not take the guests' bills home. Anna remembers Maksym recommending the open `tips` dataset: 244 bills of one restaurant, with the bill, the tip, the day, the shift and the number of guests. The bills there are in dollars. The columns are the same ones Iryna needs, so we build the dashboard on open data, and Iryna will upload her own file into it at [step 9](#step-9).
 
 Each step is a separate working file in the [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard) repository. Run it, look at the result, compare it with the previous step — and only then read the explanation.
 
@@ -26,7 +34,7 @@ streamlit run step_01_run.py
 
 ## Which tools, and why these { #tools }
 
-Before writing code, Anna makes a list. Next to each tool Maksym asks her to add why it is there and what would happen without it.
+Before writing code, Anna makes a list. As Maksym taught her, next to each tool she writes why it is there and what would happen without it.
 
 | Tool | What it does in the dashboard | Why this one | When to take another |
 |---|---|---|---|
@@ -136,7 +144,7 @@ Python ran the file and finished. But the page needs a server that waits for the
 
 ## Step 2. The rerun model { #step-2 }
 
-Iryna looks at the single bill: “And where are the others?” Anna adds a “Show a random bill” button. Maksym asks: “And what does Python do between two clicks? Does it wait for her, like `input()`?” Anna does not know, so she adds a `print` at the start of the file and looks at the terminal.
+Iryna looks at the single bill: “And where are the others?” Anna adds a “Show a random bill” button. Anna imagines Maksym asking, “And what does Python do between two clicks? Does it wait for her, like `input()`?” Anna does not know, so she adds a `print` at the start of the file and looks at the terminal.
 
 **Tools:** `st.button` — the simplest user action — and an ordinary `print`, which writes to the terminal and not to the page, so it shows what the script itself does.
 
@@ -427,7 +435,7 @@ sequenceDiagram
 
 ## Step 8. Cache: the data once { #step-8 }
 
-Maksym looks at the terminal from step 2 and asks: “Why do you read the bills again if Iryna only changed the day?” Anna measures: `load_orders()` takes about 7 ms for 244 bills. Not visible to the eye. “And if there are three years of bills and they are in a database?” Then Iryna will wait on every click.
+Solomiia notices the repeated lines in the terminal from step 2 and asks: “Why read the bills again if Iryna only changed the day?” Anna measures: `load_orders()` takes about 7 ms for 244 bills. Not visible to the eye. “And if there are three years of bills and they are in a database?” Then Iryna will wait on every click.
 
 **Tools:** the `@st.cache_data` decorator. Anna could put the bills into `session_state`, but every visitor has their own, while the cache is shared: the second person who opens the page no longer waits for the reading.
 
@@ -580,7 +588,7 @@ page.run()                       # run the chosen page
 
 ## Step 11. The full dashboard: `app.py` { #step-11 }
 
-Anna has ten small files, and each can do one thing. Maksym: “Now put them together. And tell me how many lines of logic you will write anew while doing it.” Anna assembles six filters, four KPIs, six charts, tables, a reset button and a “how it works” explanation. New lines of logic: zero — everything is already in `pipeline.py`.
+Anna has ten small files, and each can do one thing. Solomiia asks, “How many lines of logic will you have to rewrite to put it all together?” Anna assembles six filters, four KPIs, six charts, tables, a reset button and a “how it works” explanation. New lines of logic: zero — everything is already in `pipeline.py`.
 
 **Tools:** the same as in steps 1–8.
 

@@ -12,6 +12,8 @@
 This reference is not a list of definitions. It is the story of one analyst. You will see each idea the way it appears at work: first a question from a real person, then a table, then code, and only at the end a rule.
 
 !!! note "📖 Story"
+    Go back a few months to Anna’s first Monday at the charity. She hasn’t met Solomiia yet.
+
     **Anna** has just started as an analyst at the **“Bread Basket”** charity fund, which delivers food boxes across Ukraine. She knows Python and a little pandas: about as much as you do after the first notebook of the book.
 
     **Marta Petrivna** is the head of the fund. Every day she decides where the truck goes and what is in it. She has little time: she does not need a table with 112 thousand rows, she needs the answer to “where do we deliver and why”.

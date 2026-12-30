@@ -1457,6 +1457,12 @@ He smiled.
 
 Solomiia nodded.
 
+“Here in the kitchen?” she asked.
+
+Taras glanced at Anna, who had suddenly taken a great interest in the water level in the kettle.
+
+“Here,” he said. At the door he added, a little more quietly, “For now.”
+
 When Taras left, Anna asked a question.
 
 “You knew what to tell him straight away. What were you waiting for?”
