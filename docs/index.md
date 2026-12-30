@@ -1,6 +1,6 @@
 # Data Science на Python українською: безкоштовна книга
 
-**Коротко.** Це безкоштовна книга з аналізу даних на Python: Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди на Streamlit і Dash. Усе показано на справжніх відкритих даних про Україну. Якщо основи Python уже знаєш, починай з розділу 1.
+**Коротко.** Це безкоштовна книга з аналізу даних на Python: Pandas, графіки Matplotlib, Seaborn і Plotly, SQL у DuckDB, дашборди на Streamlit і Dash. У книзі поєднано відкриті дані про Україну й навчальні приклади з вигаданими даними. Якщо основи Python уже знаєш, починай з розділу 1.
 
 ![Аналітика даних з Dash і pandas: діаграми, таблиця й дашборд](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
@@ -44,6 +44,7 @@
 | **Два повідомлення** | [A/B-тестування](01k_ab_test.ipynb) · [Розмір вибірки й потужність](01l_power.ipynb) | П’ять дзвінків · Скільки родин запросити? |
 | **Обіди для водіїв** | [Бутстреп](01m_bootstrap.ipynb) · [Вибір статистичного тесту](01n_tests.ipynb) | Дванадцять чеків · [Пам’ятка](reference/statistical_tests.md) |
 | **Matplotlib** | [Figure, Axes, графіки та гістограми](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
+| **Перевірка графіка** | [Шкала, невизначеність і колір](02a_visual_checks.ipynb) | Обрізані стовпчики · Довірчий інтервал · Одноколірний друк |
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
 | **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
 | **Аналіз даних** | [Огляд розділів 1–4 та Dash-застосунок](intro_pandas.md) | [Патерни Data Analytics](reference/data_analytics.md) |
