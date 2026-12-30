@@ -1,5 +1,7 @@
 # pandas Exercises: 41 Practice Problems with Solutions
 
+**Story in code.** [Solomiia matches markets across two months](07_merge_concat.ipynb). The average bread price rose even though both shared markets stayed flat. What did she spot in Taras’s message?
+
 **In short.** These are 41 pandas problems in seven notebooks: from creating a DataFrame to joining tables. Each one checks itself and has a solution. Go through them in order: you need filters for `groupby`, and `groupby` for dates.
 
 Short notebooks for [Chapter 1](../../01_pandas_foundation.ipynb): each one has a quick reminder, an example on WFP data and 5–6 tasks with an automatic check and a hidden solution. Open them in Colab or run them locally.
