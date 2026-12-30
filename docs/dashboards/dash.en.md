@@ -1880,6 +1880,22 @@ Taras opened both months and wrote down the market name, the unit and the two pr
 
 “What if a different set of cities reported prices this time?”
 
+Marta Petrivna paused by the board.
+
+“I sign off on the purchase at nine. If you haven’t matched the markets yet, what will I see on screen?”
+
+“I could take the colour off,” Taras offered.
+
+“How will I tell a market where the price stayed the same from one where you’re waiting for a reply?”
+
+**Try writing both labels.** In the first case we have two prices of 50 hryvnias per kilo. In the second we have only the first price.
+
+“‘Was 50, now 50 UAH/kg’ and ‘Waiting for second price’,” Taras read out. “I’ll add the time of the last call to the second one.”
+
+“Good. In the morning I’ll start with the people we need to call back.”
+
+Solomiia underlined Taras’s question about the cities.
+
 They left that question on the board for the next lesson.
 
 That evening a voice message came from the front. Four seconds. A spoon clinked against a metal mug.

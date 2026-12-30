@@ -48,6 +48,26 @@ Look at the [WFP file](https://github.com/NikoriakViktor/data-science-visualizat
 
 For Lviv, `(59.13 - 56.20) / 56.20 × 100 ≈ 5.21%`. This **relative change** is the key performance indicator (KPI) for deciding whom to call. Both prices stay beside it so Marta can check the calculation. A third number, **3 of 3**, tells her how many selected cities have both prices.
 
+“So Lviv is where we’ll have the biggest shortfall,” Anna said.
+
+“How many kilos do we order there?” Solomiia asked.
+
+Marta Petrivna picked up a napkin.
+
+“Suppose it’s ten. And a thousand in Chernivtsi. How much extra would we spend if we bought the same quantities at the prices on screen?”
+
+**Work out both amounts before reading on.**
+
+“Lviv, twenty-nine hryvnias and thirty kopiykas. Chernivtsi … five kopiykas times a thousand. Fifty hryvnias!”
+
+Anna looked at the napkin.
+
+“I was about to copy that ranking straight into the budget. I’m glad you asked about the kilos.”
+
+“So who do I call?” Marta Petrivna glanced at her watch.
+
+“For your first question, Lviv. For the budget, I need the purchasing plan and the contract prices. We just made those quantities up.”
+
 ## What catches the eye first? { #hierarchy }
 
 Solomiia covered the bottom of the screen with her hand. Try it yourself. Can Marta pick the right number to dial with what’s left?
