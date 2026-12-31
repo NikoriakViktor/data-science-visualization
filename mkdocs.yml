@@ -203,7 +203,32 @@ plugins:
             "Як відтворити звіт": "Reproducing a Report"
             "Пам’ятка диспетчера": "Dispatch Checklist"
             "Streamlit: дашборд за 13 кроків": "Streamlit: a Dashboard in 13 Steps"
+            "1. Streamlit з нуля за 13 уроків. Перший запуск": "1. Streamlit in 13 lessons. Run your first app"
+            "2. Чому Streamlit перезапускає скрипт": "2. Why Streamlit reruns your script"
+            "3. Як працює st.cache_data у Streamlit": "3. How st.cache_data works in Streamlit"
+            "4. Фільтри Streamlit у бічній панелі": "4. Streamlit sidebar filters"
+            "5. Картки KPI та зміна ціни зі st.metric": "5. Streamlit KPI cards and price changes with st.metric"
+            "6. Графіки Plotly у Streamlit": "6. Plotly charts in Streamlit"
+            "7. Таблиця Streamlit і завантаження CSV": "7. Streamlit tables and CSV downloads"
+            "8. Макет Streamlit із вкладками й колонками": "8. Streamlit layouts with tabs and columns"
+            "9. Скидання фільтрів через st.session_state": "9. Reset Streamlit filters with st.session_state"
+            "10. Кілька сторінок у Streamlit": "10. Build a multipage Streamlit app"
+            "11. Тема Streamlit у config.toml": "11. Set a Streamlit theme in config.toml"
+            "12. Тестування Streamlit із pytest і AppTest": "12. Test Streamlit with pytest and AppTest"
+            "13. Публікація Streamlit у Community Cloud і Docker": "13. Deploy Streamlit with Community Cloud and Docker"
             "Dash і Plotly: дашборд за 12 кроків": "Dash and Plotly: a Dashboard in 12 Steps"
+            "1. Dash і Plotly з нуля за 12 уроків. Перший застосунок": "1. Dash and Plotly in 12 lessons. Your first app"
+            "2. Dash layout і дерево компонентів": "2. Dash layout and the component tree"
+            "3. Як завантажувати дані CSV у Dash": "3. Loading CSV data in Dash"
+            "4. Графік Plotly у Dash через dcc.Graph": "4. Display a Plotly figure in Dash with dcc.Graph"
+            "5. Перший callback у Dash. Input та Output": "5. Your first Dash callback with Input and Output"
+            "6. Dash State і Input. Оновлення за кнопкою": "6. Dash State and Input. Update on a button click"
+            "7. Ланцюжок callbacks і залежні фільтри Dash": "7. Chained callbacks and dependent filters in Dash"
+            "8. Картки KPI та CSS у Dash": "8. Dash KPI cards and CSS"
+            "9. Вкладки й спільні дані в dcc.Store": "9. Dash tabs and shared data with dcc.Store"
+            "10. Dash Pages і карта України з Dash Leaflet": "10. Dash Pages and a map of Ukraine with Dash Leaflet"
+            "11. Тести Dash для даних, callbacks та інтерфейсу": "11. Testing Dash data, callbacks and the interface"
+            "12. Публікація Dash на Render і запуск у Docker": "12. Deploy Dash on Render and run it in Docker"
             "Series і DataFrame": "Series and DataFrame"
             "read_csv і перший погляд": "read_csv and a first look"
             "Типи даних і пам'ять": "Data types and memory"
@@ -344,8 +369,33 @@ nav:
   - "Як відтворити звіт": 05b_replay.ipynb
   - "Дашборди: Streamlit і Dash":
     - dashboards/index.md
-    - "Streamlit: дашборд за 13 кроків": dashboards/streamlit.md
-    - "Dash і Plotly: дашборд за 12 кроків": dashboards/dash.md
+    - "Streamlit: дашборд за 13 кроків":
+      - "1. Streamlit з нуля за 13 уроків. Перший запуск": dashboards/streamlit.md
+      - "2. Чому Streamlit перезапускає скрипт": dashboards/streamlit_02_rerun.md
+      - "3. Як працює st.cache_data у Streamlit": dashboards/streamlit_03_cache.md
+      - "4. Фільтри Streamlit у бічній панелі": dashboards/streamlit_04_filters.md
+      - "5. Картки KPI та зміна ціни зі st.metric": dashboards/streamlit_05_kpi.md
+      - "6. Графіки Plotly у Streamlit": dashboards/streamlit_06_charts.md
+      - "7. Таблиця Streamlit і завантаження CSV": dashboards/streamlit_07_csv.md
+      - "8. Макет Streamlit із вкладками й колонками": dashboards/streamlit_08_layout.md
+      - "9. Скидання фільтрів через st.session_state": dashboards/streamlit_09_state.md
+      - "10. Кілька сторінок у Streamlit": dashboards/streamlit_10_pages.md
+      - "11. Тема Streamlit у config.toml": dashboards/streamlit_11_theme.md
+      - "12. Тестування Streamlit із pytest і AppTest": dashboards/streamlit_12_tests.md
+      - "13. Публікація Streamlit у Community Cloud і Docker": dashboards/streamlit_13_deploy.md
+    - "Dash і Plotly: дашборд за 12 кроків":
+      - "1. Dash і Plotly з нуля за 12 уроків. Перший застосунок": dashboards/dash.md
+      - "2. Dash layout і дерево компонентів": dashboards/dash_02_layout.md
+      - "3. Як завантажувати дані CSV у Dash": dashboards/dash_03_data.md
+      - "4. Графік Plotly у Dash через dcc.Graph": dashboards/dash_04_graph.md
+      - "5. Перший callback у Dash. Input та Output": dashboards/dash_05_callback.md
+      - "6. Dash State і Input. Оновлення за кнопкою": dashboards/dash_06_state.md
+      - "7. Ланцюжок callbacks і залежні фільтри Dash": dashboards/dash_07_chain.md
+      - "8. Картки KPI та CSS у Dash": dashboards/dash_08_kpi.md
+      - "9. Вкладки й спільні дані в dcc.Store": dashboards/dash_09_store.md
+      - "10. Dash Pages і карта України з Dash Leaflet": dashboards/dash_10_pages.md
+      - "11. Тести Dash для даних, callbacks та інтерфейсу": dashboards/dash_11_tests.md
+      - "12. Публікація Dash на Render і запуск у Docker": dashboards/dash_12_deploy.md
   - "Розділ 6. Етика даних": 06_ethics.ipynb
   - "Розділ 7. Презентація результатів": 07_briefing.ipynb
   - "Дипломний проєкт":

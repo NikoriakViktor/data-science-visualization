@@ -612,7 +612,7 @@ sequenceDiagram
 
 ### 8. Caching: `st.cache_data` and `st.cache_resource` { #cache }
 
-To understand `@st.cache_data` and `@st.cache_resource`, first go over [Python decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/). Then use the cache in a real example in the [step-by-step Streamlit dashboard](../dashboards/streamlit.md#step-3).
+To understand `@st.cache_data` and `@st.cache_resource`, first go over [Python decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/). Then use the cache in a real example in the [step-by-step Streamlit dashboard](../dashboards/streamlit_03_cache.md#step-3).
 
 The script reruns on every click. Without a cache, every click would read the file, call the API or connect to the database again.
 

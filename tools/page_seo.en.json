@@ -176,12 +176,12 @@
     "description": "Why can one database find a receipt faster while another totals a month faster? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
   },
   "dashboards/streamlit/": {
-    "title": "Streamlit Dashboard Tutorial: a Python App in 13 Steps",
-    "description": "How to build a Streamlit dashboard: filters, KPIs, Plotly charts, st.cache_data, session_state, several pages, AppTest tests and deployment."
+    "title": "Streamlit in 13 lessons. Run your first app",
+    "description": "Run the Bread by Region dashboard. Change the title and find the line of Python that controls the text in the browser."
   },
   "dashboards/dash/": {
-    "title": "Plotly Dash Tutorial: a Python Dashboard in 12 Steps",
-    "description": "How to build a dashboard with Dash and Plotly: layout, dcc.Graph, callbacks, State, KPIs, tabs, dcc.Store, several pages, tests and gunicorn."
+    "title": "Dash and Plotly in 12 lessons. Your first app",
+    "description": "Run the Bread Basket dashboard locally. Check what Marta sees after you stop the server and refresh the browser."
   },
   "intro_duckdb/": {
     "title": "OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB",
@@ -522,5 +522,97 @@
   "03_plotly_07_world/": {
     "title": "Global food prices in Plotly. Presenting WFP data to donors",
     "description": "Compare annual price changes in Global Market Monitor. Highlight Ukraine on a Plotly chart and explain the limits of a volatility ranking to donors."
+  },
+  "dashboards/streamlit_02_rerun/": {
+    "title": "Why Streamlit reruns your script",
+    "description": "Move the year slider once. How many messages will the terminal show including the initial run? Test your prediction."
+  },
+  "dashboards/streamlit_03_cache/": {
+    "title": "How st.cache_data works in Streamlit",
+    "description": "Read the WFP price CSV once. Change the year and use terminal messages to check whether Streamlit opened the file again."
+  },
+  "dashboards/streamlit_04_filters/": {
+    "title": "Streamlit sidebar filters",
+    "description": "Select oil and one region. Distinguish a year with no records from a zero price in the filtered table."
+  },
+  "dashboards/streamlit_05_kpi/": {
+    "title": "Streamlit KPI cards and price changes with st.metric",
+    "description": "Change the starting year. Use two prices to check which amount belongs in the denominator when calculating percentage change."
+  },
+  "dashboards/streamlit_06_charts/": {
+    "title": "Plotly charts in Streamlit",
+    "description": "Switch from bread to oil. Check that the product name, unit and hover label on the Plotly chart change with the data."
+  },
+  "dashboards/streamlit_07_csv/": {
+    "title": "Streamlit tables and CSV downloads",
+    "description": "Filter two regions and download a CSV with st.download_button. Compare its region names and row count with the displayed table."
+  },
+  "dashboards/streamlit_08_layout/": {
+    "title": "Streamlit layouts with tabs and columns",
+    "description": "Place key figures above the charts with st.columns. What answer will Marta see without switching tabs?"
+  },
+  "dashboards/streamlit_09_state/": {
+    "title": "Reset Streamlit filters with st.session_state",
+    "description": "Change two filters, press Reset and move a slider. Check which values survive the next script run."
+  },
+  "dashboards/streamlit_10_pages/": {
+    "title": "Build a multipage Streamlit app",
+    "description": "Choose a product on the regions page and open the table. Where should the selection live so that every page shows the same product?"
+  },
+  "dashboards/streamlit_11_theme/": {
+    "title": "Set a Streamlit theme in config.toml",
+    "description": "Change the theme’s primary colour. Check whether a reader can tell a price rise from a fall without relying on colour."
+  },
+  "dashboards/streamlit_12_tests/": {
+    "title": "Test Streamlit with pytest and AppTest",
+    "description": "Test the price calculation and the product selector. Which test catches a card that still shows the previous value after a filter change?"
+  },
+  "dashboards/streamlit_13_deploy/": {
+    "title": "Deploy Streamlit with Community Cloud and Docker",
+    "description": "Prepare the app for deployment. Check the CSV path and explain why your localhost address does not open your dashboard on Marta’s phone."
+  },
+  "dashboards/dash_02_layout/": {
+    "title": "Dash layout and the component tree",
+    "description": "Trace a menu back to its parent container. Find the component by ID and identify the property the app reads."
+  },
+  "dashboards/dash_03_data/": {
+    "title": "Loading CSV data in Dash",
+    "description": "Prepare WFP prices for repeated queries. Check whether filtering for one product changes the original dataset."
+  },
+  "dashboards/dash_04_graph/": {
+    "title": "Display a Plotly figure in Dash with dcc.Graph",
+    "description": "Change a Plotly figure title and find it in the browser. Distinguish the figure object from the Dash component that displays it."
+  },
+  "dashboards/dash_05_callback/": {
+    "title": "Your first Dash callback with Input and Output",
+    "description": "Trace a product selection from Dropdown to chart. Identify the input property, function argument and output property."
+  },
+  "dashboards/dash_06_state/": {
+    "title": "Dash State and Input. Update on a button click",
+    "description": "Change the year range twice and click once. Predict when the callback runs and which years it receives."
+  },
+  "dashboards/dash_07_chain/": {
+    "title": "Chained callbacks and dependent filters in Dash",
+    "description": "Switch from bread to oil. Check the available units, selected value and chart label after the callbacks run."
+  },
+  "dashboards/dash_08_kpi/": {
+    "title": "Dash KPI cards and CSS",
+    "description": "Compare a KPI with the last chart point. Decide which date to display beside the price when data arrives late."
+  },
+  "dashboards/dash_09_store/": {
+    "title": "Dash tabs and shared data with dcc.Store",
+    "description": "Build two views of the same prices. After switching products, check that both views use the same selection from dcc.Store."
+  },
+  "dashboards/dash_10_pages/": {
+    "title": "Dash Pages and a map of Ukraine with Dash Leaflet",
+    "description": "Open the map of Ukraine, change the month and trace the selection to the GeoJSON layer. How should a region with no price appear?"
+  },
+  "dashboards/dash_11_tests/": {
+    "title": "Testing Dash data, callbacks and the interface",
+    "description": "Test the calculation, callback and milk selection in the browser. Why can the function return the right result while the chart stays unchanged?"
+  },
+  "dashboards/dash_12_deploy/": {
+    "title": "Deploy Dash on Render and run it in Docker",
+    "description": "Prepare Dash for Gunicorn. Check that the map and charts load from a direct link after a fresh start."
   }
 }

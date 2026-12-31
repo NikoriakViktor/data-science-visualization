@@ -612,7 +612,7 @@ sequenceDiagram
 
 ### 8. Кешування: `st.cache_data` і `st.cache_resource` { #cache }
 
-Для розуміння `@st.cache_data` і `@st.cache_resource` спершу повтори [декоратори Python](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/). Потім застосуй кеш на реальному прикладі в [покроковому дашборді Streamlit](../dashboards/streamlit.md#step-3).
+Для розуміння `@st.cache_data` і `@st.cache_resource` спершу повтори [декоратори Python](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/). Потім застосуй кеш на реальному прикладі в [покроковому дашборді Streamlit](../dashboards/streamlit_03_cache.md#step-3).
 
 Скрипт перезапускається на кожен клік. Без кешу кожен клік знову читав би файл, ходив у API чи підключався до бази.
 

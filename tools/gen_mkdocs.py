@@ -94,6 +94,39 @@ SEABORN_PLOTLY = [
     "03_plotly_07_world.ipynb",
 ]
 LABELS["Розділ 3. Seaborn і Plotly"] = "Chapter 3. Seaborn and Plotly"
+LABELS["Streamlit: дашборд за 13 кроків"] = "Streamlit: a Dashboard in 13 Steps"
+LABELS["Dash і Plotly: дашборд за 12 кроків"] = "Dash and Plotly: a Dashboard in 12 Steps"
+DASHBOARD_GROUPS = {
+    "Streamlit: дашборд за 13 кроків": [
+        "streamlit.md",
+        "streamlit_02_rerun.md",
+        "streamlit_03_cache.md",
+        "streamlit_04_filters.md",
+        "streamlit_05_kpi.md",
+        "streamlit_06_charts.md",
+        "streamlit_07_csv.md",
+        "streamlit_08_layout.md",
+        "streamlit_09_state.md",
+        "streamlit_10_pages.md",
+        "streamlit_11_theme.md",
+        "streamlit_12_tests.md",
+        "streamlit_13_deploy.md",
+    ],
+    "Dash і Plotly: дашборд за 12 кроків": [
+        "dash.md",
+        "dash_02_layout.md",
+        "dash_03_data.md",
+        "dash_04_graph.md",
+        "dash_05_callback.md",
+        "dash_06_state.md",
+        "dash_07_chain.md",
+        "dash_08_kpi.md",
+        "dash_09_store.md",
+        "dash_10_pages.md",
+        "dash_11_tests.md",
+        "dash_12_deploy.md",
+    ],
+}
 MENU = {
  "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
  "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
@@ -146,8 +179,31 @@ MENU = {
  "05_duckdb_10_report": ("10. Понеділок о 8:47", "10. Monday at 8:47"),
  "intro_duckdb": ("OLTP, OLAP і data lake: огляд розділу 5", "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"),
  "duckdb_parquet_datalake": ("Довідник Parquet і Data Lake", "Parquet and Data Lake Reference"),
- "dashboards/streamlit": ("Streamlit: дашборд за 13 кроків", "Streamlit: a Dashboard in 13 Steps"),
- "dashboards/dash": ("Dash і Plotly: дашборд за 12 кроків", "Dash and Plotly: a Dashboard in 12 Steps"),
+ "dashboards/streamlit": ("1. Streamlit з нуля за 13 уроків. Перший запуск", "1. Streamlit in 13 lessons. Run your first app"),
+ "dashboards/streamlit_02_rerun": ("2. Чому Streamlit перезапускає скрипт", "2. Why Streamlit reruns your script"),
+ "dashboards/streamlit_03_cache": ("3. Як працює st.cache_data у Streamlit", "3. How st.cache_data works in Streamlit"),
+ "dashboards/streamlit_04_filters": ("4. Фільтри Streamlit у бічній панелі", "4. Streamlit sidebar filters"),
+ "dashboards/streamlit_05_kpi": ("5. Картки KPI та зміна ціни зі st.metric", "5. Streamlit KPI cards and price changes with st.metric"),
+ "dashboards/streamlit_06_charts": ("6. Графіки Plotly у Streamlit", "6. Plotly charts in Streamlit"),
+ "dashboards/streamlit_07_csv": ("7. Таблиця Streamlit і завантаження CSV", "7. Streamlit tables and CSV downloads"),
+ "dashboards/streamlit_08_layout": ("8. Макет Streamlit із вкладками й колонками", "8. Streamlit layouts with tabs and columns"),
+ "dashboards/streamlit_09_state": ("9. Скидання фільтрів через st.session_state", "9. Reset Streamlit filters with st.session_state"),
+ "dashboards/streamlit_10_pages": ("10. Кілька сторінок у Streamlit", "10. Build a multipage Streamlit app"),
+ "dashboards/streamlit_11_theme": ("11. Тема Streamlit у config.toml", "11. Set a Streamlit theme in config.toml"),
+ "dashboards/streamlit_12_tests": ("12. Тестування Streamlit із pytest і AppTest", "12. Test Streamlit with pytest and AppTest"),
+ "dashboards/streamlit_13_deploy": ("13. Публікація Streamlit у Community Cloud і Docker", "13. Deploy Streamlit with Community Cloud and Docker"),
+ "dashboards/dash": ("1. Dash і Plotly з нуля за 12 уроків. Перший застосунок", "1. Dash and Plotly in 12 lessons. Your first app"),
+ "dashboards/dash_02_layout": ("2. Dash layout і дерево компонентів", "2. Dash layout and the component tree"),
+ "dashboards/dash_03_data": ("3. Як завантажувати дані CSV у Dash", "3. Loading CSV data in Dash"),
+ "dashboards/dash_04_graph": ("4. Графік Plotly у Dash через dcc.Graph", "4. Display a Plotly figure in Dash with dcc.Graph"),
+ "dashboards/dash_05_callback": ("5. Перший callback у Dash. Input та Output", "5. Your first Dash callback with Input and Output"),
+ "dashboards/dash_06_state": ("6. Dash State і Input. Оновлення за кнопкою", "6. Dash State and Input. Update on a button click"),
+ "dashboards/dash_07_chain": ("7. Ланцюжок callbacks і залежні фільтри Dash", "7. Chained callbacks and dependent filters in Dash"),
+ "dashboards/dash_08_kpi": ("8. Картки KPI та CSS у Dash", "8. Dash KPI cards and CSS"),
+ "dashboards/dash_09_store": ("9. Вкладки й спільні дані в dcc.Store", "9. Dash tabs and shared data with dcc.Store"),
+ "dashboards/dash_10_pages": ("10. Dash Pages і карта України з Dash Leaflet", "10. Dash Pages and a map of Ukraine with Dash Leaflet"),
+ "dashboards/dash_11_tests": ("11. Тести Dash для даних, callbacks та інтерфейсу", "11. Testing Dash data, callbacks and the interface"),
+ "dashboards/dash_12_deploy": ("12. Публікація Dash на Render і запуск у Docker", "12. Deploy Dash on Render and run it in Docker"),
  "reference/dash_architecture": ("Архітектура Dash", "Dash Architecture"),
  "reference/data_analytics": ("Основи аналітики даних", "Data Analytics Basics"),
  "reference/streamlit": ("Довідник Streamlit", "Streamlit Reference"),
@@ -197,7 +253,7 @@ def entries(folder: Path, indent: int):
     if idx.exists() and folder != docs: out.append(f'{pad}- {folder.relative_to(docs).as_posix()}/index.md')  # the root index is «Про книгу» already
     ORDER = {"01_start": ["python_mental_model.md", "zen_of_python.md", "colab.md", "jupyter.md", "environment_setup.md",
                           "pycharm.md", "vscode.md", "01_first_program.ipynb", "troubleshooting.md"],
-             "dashboards": ["streamlit.md", "dash.md"],
+             "dashboards": [name for group in DASHBOARD_GROUPS.values() for name in group],
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
@@ -209,7 +265,13 @@ def entries(folder: Path, indent: int):
         if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md" and ".en." not in p.name:
             en = p.with_name(f"{p.stem}.en{p.suffix}")
             if en.exists(): LABELS[label(p)] = label(en)
-            if folder == docs and p.name in PANDAS:
+            group = next((title for title, files in DASHBOARD_GROUPS.items()
+                          if folder == docs / "dashboards" and p.name in files), None)
+            if group:
+                if p.name == DASHBOARD_GROUPS[group][0]:
+                    out.append(f'{pad}- "{group}":')
+                out.append(f'{pad}  - "{label(p)}": dashboards/{p.name}')
+            elif folder == docs and p.name in PANDAS:
                 if p.name == PANDAS[0]:
                     out.append(f'{pad}- "Розділ 1. Pandas":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')

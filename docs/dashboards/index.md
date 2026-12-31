@@ -254,6 +254,37 @@ assert apr["change_pct"].count() == 2
 
 **Bistro Analytics зібрано двічі, на обох інструментах, з тим самим `pipeline.py`.** Пройди обидві історії поспіль, і різниця буде видна в коді, а не в описі.
 
+### Streamlit: дашборд за 13 кроків { #streamlit-lessons }
+
+- [1. Streamlit з нуля за 13 уроків. Перший запуск](streamlit.md)
+- [2. Чому Streamlit перезапускає скрипт](streamlit_02_rerun.md)
+- [3. Як працює st.cache_data у Streamlit](streamlit_03_cache.md)
+- [4. Фільтри Streamlit у бічній панелі](streamlit_04_filters.md)
+- [5. Картки KPI та зміна ціни зі st.metric](streamlit_05_kpi.md)
+- [6. Графіки Plotly у Streamlit](streamlit_06_charts.md)
+- [7. Таблиця Streamlit і завантаження CSV](streamlit_07_csv.md)
+- [8. Макет Streamlit із вкладками й колонками](streamlit_08_layout.md)
+- [9. Скидання фільтрів через st.session_state](streamlit_09_state.md)
+- [10. Кілька сторінок у Streamlit](streamlit_10_pages.md)
+- [11. Тема Streamlit у config.toml](streamlit_11_theme.md)
+- [12. Тестування Streamlit із pytest і AppTest](streamlit_12_tests.md)
+- [13. Публікація Streamlit у Community Cloud і Docker](streamlit_13_deploy.md)
+
+### Dash і Plotly: дашборд за 12 кроків { #dash-lessons }
+
+- [1. Dash і Plotly з нуля за 12 уроків. Перший застосунок](dash.md)
+- [2. Dash layout і дерево компонентів](dash_02_layout.md)
+- [3. Як завантажувати дані CSV у Dash](dash_03_data.md)
+- [4. Графік Plotly у Dash через dcc.Graph](dash_04_graph.md)
+- [5. Перший callback у Dash. Input та Output](dash_05_callback.md)
+- [6. Dash State і Input. Оновлення за кнопкою](dash_06_state.md)
+- [7. Ланцюжок callbacks і залежні фільтри Dash](dash_07_chain.md)
+- [8. Картки KPI та CSS у Dash](dash_08_kpi.md)
+- [9. Вкладки й спільні дані в dcc.Store](dash_09_store.md)
+- [10. Dash Pages і карта України з Dash Leaflet](dash_10_pages.md)
+- [11. Тести Dash для даних, callbacks та інтерфейсу](dash_11_tests.md)
+- [12. Публікація Dash на Render і запуск у Docker](dash_12_deploy.md)
+
 ## Чим вони відрізняються
 
 Зміни місяць у нашому ескізі. Одночасно мають оновитися заголовок, місто, ціни, відсотки й кількість доступних порівнянь. Уяви, що лишиться на екрані, якщо забути про заголовок. Нижче простіший приклад з одним графіком і фільтром товару.

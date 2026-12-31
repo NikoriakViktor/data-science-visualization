@@ -28,7 +28,7 @@ In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym t
 Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
 (chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
 
-When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit.md), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb), Anna must decide whether to step in when the room goes quiet.
+When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit_13_deploy.md#socratic-dialogue), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb), Anna must decide whether to step in when the room goes quiet.
 
 ## What is inside
 
@@ -59,8 +59,8 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
 | **DuckDB and the data lake** | [10 SQL and data lake lessons](05_duckdb_data_lake.ipynb) · [Marta’s report](05_duckdb_10_report.ipynb) · [DuckDB overview](intro_duckdb.md) | [7 practice notebooks](practice/05_duckdb/index.md) · [Parquet and data lake reference](duckdb_parquet_datalake.md) |
 | **Before dispatch** | [Data quality](05a_quality.ipynb) · [Reproducing a report](05b_replay.ipynb) | [Dispatch checklist](reference/dispatch.md) |
-| **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
-| **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
+| **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) · [13 lessons](dashboards/index.md#streamlit-lessons) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
+| **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) · [12 lessons](dashboards/index.md#dash-lessons) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
 | **At the board meeting** | [Data ethics](06_ethics.ipynb) · [Presenting findings](07_briefing.ipynb) | [One report, three audiences](reference/board_brief.md) |
 | **Capstone** | [Who gets the call before nine?](08_capstone.ipynb) · [Solomiia’s defence](08a_defence.ipynb) | [100-point assessment](reference/capstone.md) |
 | **Epilogue** | [A long one, please](epilogue.md) | [Back to the first row](01_pandas_foundation.ipynb) |

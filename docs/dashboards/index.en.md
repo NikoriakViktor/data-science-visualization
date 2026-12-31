@@ -254,6 +254,37 @@ Each chapter shows the whole path: whose question it is, the first attempt and w
 
 **Bistro Analytics is built twice, with both tools and the same `pipeline.py`.** Go through the two stories one after the other, and you will see the difference in code, not in a description.
 
+### Streamlit: a Dashboard in 13 Steps { #streamlit-lessons }
+
+- [1. Streamlit in 13 lessons. Run your first app](streamlit.md)
+- [2. Why Streamlit reruns your script](streamlit_02_rerun.md)
+- [3. How st.cache_data works in Streamlit](streamlit_03_cache.md)
+- [4. Streamlit sidebar filters](streamlit_04_filters.md)
+- [5. Streamlit KPI cards and price changes with st.metric](streamlit_05_kpi.md)
+- [6. Plotly charts in Streamlit](streamlit_06_charts.md)
+- [7. Streamlit tables and CSV downloads](streamlit_07_csv.md)
+- [8. Streamlit layouts with tabs and columns](streamlit_08_layout.md)
+- [9. Reset Streamlit filters with st.session_state](streamlit_09_state.md)
+- [10. Build a multipage Streamlit app](streamlit_10_pages.md)
+- [11. Set a Streamlit theme in config.toml](streamlit_11_theme.md)
+- [12. Test Streamlit with pytest and AppTest](streamlit_12_tests.md)
+- [13. Deploy Streamlit with Community Cloud and Docker](streamlit_13_deploy.md)
+
+### Dash and Plotly: a Dashboard in 12 Steps { #dash-lessons }
+
+- [1. Dash and Plotly in 12 lessons. Your first app](dash.md)
+- [2. Dash layout and the component tree](dash_02_layout.md)
+- [3. Loading CSV data in Dash](dash_03_data.md)
+- [4. Display a Plotly figure in Dash with dcc.Graph](dash_04_graph.md)
+- [5. Your first Dash callback with Input and Output](dash_05_callback.md)
+- [6. Dash State and Input. Update on a button click](dash_06_state.md)
+- [7. Chained callbacks and dependent filters in Dash](dash_07_chain.md)
+- [8. Dash KPI cards and CSS](dash_08_kpi.md)
+- [9. Dash tabs and shared data with dcc.Store](dash_09_store.md)
+- [10. Dash Pages and a map of Ukraine with Dash Leaflet](dash_10_pages.md)
+- [11. Testing Dash data, callbacks and the interface](dash_11_tests.md)
+- [12. Deploy Dash on Render and run it in Docker](dash_12_deploy.md)
+
 ## How they differ
 
 Change the month in our sketch. The heading, city, prices, percentages and coverage count must update together. Imagine the result if you forget the heading. The diagram below shows a simpler case with one chart and a product filter.

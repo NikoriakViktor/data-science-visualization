@@ -119,6 +119,23 @@ class SEOMetadataTests(unittest.TestCase):
             for field in ("title", "description"):
                 self.assertEqual(len({pages[r][field] for r in routes}), len(routes))
 
+    def test_dashboard_steps_have_paired_pages_and_unique_metadata(self):
+        root = MANIFEST.parent.parent
+        nav = (root / "mkdocs.yml").read_text(encoding="utf-8")
+        for slug, count in (("streamlit", 13), ("dash", 12)):
+            pages = [p for p in (root / "docs/dashboards").glob(slug + "*.md")
+                     if not p.name.endswith(".en.md")]
+            self.assertEqual(len(pages), count)
+            for step, page in enumerate(sorted(pages), 1):
+                self.assertEqual(nav.count(": dashboards/" + page.name), 1)
+                for source in (page, page.with_suffix(".en.md")):
+                    self.assertIn("{ #step-%d }" % step, source.read_text(encoding="utf-8"))
+            for manifest in (MANIFEST, MANIFEST_EN):
+                entries = json.loads(manifest.read_text(encoding="utf-8"))
+                for field in ("title", "description"):
+                    values = {entries["dashboards/" + p.stem + "/"][field] for p in pages}
+                    self.assertEqual(len(values), count)
+
     def test_matplotlib_lesson_routes(self):
         root = MANIFEST.parent.parent
         menu = (root / "mkdocs.yml").read_text(encoding="utf-8")
