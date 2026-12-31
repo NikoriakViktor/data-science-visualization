@@ -58,31 +58,35 @@ Marta Petrivna handed her the phone.
 
 “Then the first call is yours.”
 
+Solomiia dialled. Anna reached for her notebook to remind her about the weight. She stopped. On the back of the sheet, under “If I get this wrong, who will notice first?” Solomiia had already written “500 loaves, 600 g each. Same price for the whole order?”
+
+Anna quietly closed her own notebook.
+
 ## Five minutes
 
-At lunchtime Taras brought back a loaf of rye bread from the market. Anna was looking for a knife when he asked Solomiia if she was free on Saturday.
+At lunchtime Taras brought back a loaf of rye bread from the market. Anna was looking for a knife when he asked Solomiia about Saturday.
 
-“Where are we driving to?”
+“I remember. Coffee at eleven,” she said. “And I’ll leave the laptop at home.”
 
-“I thought we’d walk.”
+“Fancy a walk after coffee?”
 
-“What do we need to carry?”
+“Where to? Do we need to pick something up?”
 
-“Solomiia, I’ve been trying to ask you out for three weeks.”
+“Solomiia, I’ve been trying to tell you for three weeks that this is a date.”
 
 Anna found the knife. She opened the same drawer again.
 
-“And I’ve kept the last three Saturdays free,” Solomiia said.
+“And I’ve been waiting three weeks for you to say it.”
 
 Taras cut off the heel of the loaf and handed it to her.
 
 “Eleven, then?”
 
-“Five to.”
+“I’ll be there at ten twenty-five.”
 
-“Why?”
+“Why so early?”
 
-“Just once I’d like to get there before you.”
+“You said you’d be there at half past ten. Just once I’d like to beat you by five minutes.”
 
 A few crumbs and a receipt were left on the table. Anna had already crumpled it when Solomiia held out her hand.
 

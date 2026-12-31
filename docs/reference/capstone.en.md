@@ -20,6 +20,19 @@ Submit one notebook that runs from top to bottom, one chart with a text summary 
 | Chart | Period and units, 5. Common zero, 5. Visible missing value, 5. Monochrome legibility and text conclusion, 5. | 20 |
 | Defence | Action and decision threshold, 5. Limits of the conclusion, 5. Rerun, versions, checksums and row order test, 5. | 15 |
 
+## Rehearse in pairs
+
+One person opens the chart and has [one minute to speak](../07_briefing.ipynb). The other plays the accountant. After the first answer the accountant changes **one assumption**. Before rerunning the analysis, the speaker predicts what will change and what will stay the same.
+
+| Question from the audience | What to listen for |
+|---|---|
+| Why aren’t we calling the market with the longest bar? | Can the speaker distinguish a known cost change from a missing price that could change the decision? |
+| Savings can’t be transferred. Which row can we no longer subtract? | Point to the negative change. Recalculate the balance and ceiling. Lot weights and July’s price should stay the same. |
+| The reserve exactly covers the known changes. Does that leave us with no money for the last market? | Explain what July’s budget already covers. Check the ceiling and one kopiyka above it. |
+| The supplier gave us today’s price. Can we close the August report? | Show where you’ll record the call date, unit and source. Explain what remains unknown. |
+
+**Final check.** Swap roles. Ask the listener to write down the supplier question and the condition that changes the decision without prompting. If they wrote only a number, add the unit, period and reserve policy to the slide. Assess these answers within the existing 15 points for the defence.
+
 ## Questions for a second defence
 
 - If two markets lack prices, is there a unique price threshold without further assumptions? Write an inequality with two unknowns.
