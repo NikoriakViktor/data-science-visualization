@@ -14,6 +14,26 @@ Solomiia reread the first line. “Please authorise up to 900 UAH.”
 | Board | Whether to authorise spending | Confirmed and pending counts, capacity, trip cost, deadline and decision owner |
 | Partners | How funds were used | Reconciled financial summary for the period, actual expenditure and reasons for variances |
 
+## Two slides side by side
+
+“I’ve covered that cell,” Solomiia said.
+
+Marta Petrivna laid two printouts from the same report side by side.
+
+| What the partner sees | Confirmations at the mill |
+|---|---:|
+| Slide 1. Whole day | 4 |
+| Slide 2. Morning | 4 |
+| Slide 2. Afternoon | Hidden |
+
+The mill has just two delivery windows. **What can someone who arranged the only three o’clock visit now tell about that household?**
+
+All four confirmations were for the morning. The household had yet to confirm at the time of the report. We have no evidence that they declined.
+
+Solomiia put both slides aside. To explain transport costs, she asked the accounts team how much the fund had actually spent over the period.
+
+**Before presenting**, open the materials with the recipient’s permissions. Compare slides, change filters, open tooltips and download the CSV. If the chart shows a total but the file contains individual requests, rebuild the export from the reviewed summary table.
+
 ## One-minute rehearsal
 
 1. **Decision.** “Please authorise … by …” Who can sign?
