@@ -140,6 +140,11 @@ plugins:
             "Ковзне середнє": "The Moving Average"
             "Накопичення": "The Running Total"
             "Рівні": "Levels"
+            "Статистика в Python": "Statistics in Python"
+            "Ціни на тих самих ринках": "Prices at the same markets"
+            "Статистика й невизначеність": "Statistics and uncertainty"
+            "Гіпотези та причинність": "Hypotheses and causality"
+            "A/B-тести й вибір методу": "A/B tests and method selection"
             "Описова статистика": "Descriptive Statistics"
             "Вибірка і невизначеність": "Sampling and Uncertainty"
             "Імовірність і розподіли": "Probability and Distributions"
@@ -306,20 +311,25 @@ nav:
     - "Ковзне середнє": patterns/05_moving_average.ipynb
     - "Накопичення": patterns/06_running_total.ipynb
     - "Рівні": patterns/07_levels.ipynb
-  - "Описова статистика": 01a_statistics.ipynb
-  - "Вибірка і невизначеність": 01b_sampling.ipynb
-  - "Імовірність і розподіли": 01c_probability.ipynb
-  - "Довірчі інтервали": 01d_confidence.ipynb
-  - "Центральна гранична теорема": 01e_clt.ipynb
-  - "p-value": 01f_p_value.ipynb
-  - "Помилки першого і другого роду": 01g_errors.ipynb
-  - "Статистична і практична значущість": 01h_significance.ipynb
-  - "Кореляція і причинність": 01i_causality.ipynb
-  - "Парадокс Сімпсона": 01j_simpson.ipynb
-  - "A/B-тестування": 01k_ab_test.ipynb
-  - "Розмір вибірки й потужність": 01l_power.ipynb
-  - "Бутстреп": 01m_bootstrap.ipynb
-  - "Вибір статистичного тесту": 01n_tests.ipynb
+  - "Статистика в Python": statistics_guide.md
+  - "Статистика й невизначеність":
+    - "Описова статистика": 01a_statistics.ipynb
+    - "Ціни на тих самих ринках": 01a_markets.ipynb
+    - "Вибірка і невизначеність": 01b_sampling.ipynb
+    - "Імовірність і розподіли": 01c_probability.ipynb
+    - "Довірчі інтервали": 01d_confidence.ipynb
+    - "Центральна гранична теорема": 01e_clt.ipynb
+  - "Гіпотези та причинність":
+    - "p-value": 01f_p_value.ipynb
+    - "Помилки першого і другого роду": 01g_errors.ipynb
+    - "Статистична і практична значущість": 01h_significance.ipynb
+    - "Кореляція і причинність": 01i_causality.ipynb
+    - "Парадокс Сімпсона": 01j_simpson.ipynb
+  - "A/B-тести й вибір методу":
+    - "A/B-тестування": 01k_ab_test.ipynb
+    - "Розмір вибірки й потужність": 01l_power.ipynb
+    - "Бутстреп": 01m_bootstrap.ipynb
+    - "Вибір статистичного тесту": 01n_tests.ipynb
   - "Розділ 2. Matplotlib":
     - "1. Ціни WFP і середнє по Україні": 02_matplotlib.ipynb
     - "2. Лінійний графік ціни хліба": 02_matplotlib_02_line.ipynb

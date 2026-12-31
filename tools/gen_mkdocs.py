@@ -127,7 +127,32 @@ DASHBOARD_GROUPS = {
         "dash_12_deploy.md",
     ],
 }
+STATISTICS = {
+    "Статистика й невизначеність": ['01a_statistics.ipynb', '01a_markets.ipynb', '01b_sampling.ipynb', '01c_probability.ipynb', '01d_confidence.ipynb', '01e_clt.ipynb'],
+    "Гіпотези та причинність": ['01f_p_value.ipynb', '01g_errors.ipynb', '01h_significance.ipynb', '01i_causality.ipynb', '01j_simpson.ipynb'],
+    "A/B-тести й вибір методу": ['01k_ab_test.ipynb', '01l_power.ipynb', '01m_bootstrap.ipynb', '01n_tests.ipynb'],
+}
+LABELS["Статистика й невизначеність"] = "Statistics and uncertainty"
+LABELS["Гіпотези та причинність"] = "Hypotheses and causality"
+LABELS["A/B-тести й вибір методу"] = "A/B tests and method selection"
 MENU = {
+ "statistics_guide": ("Статистика в Python", "Statistics in Python"),
+ "01a_statistics": ("Описова статистика", "Descriptive Statistics"),
+ "01a_markets": ("Ціни на тих самих ринках", "Prices at the same markets"),
+ "01b_sampling": ("Вибірка і невизначеність", "Sampling and Uncertainty"),
+ "01c_probability": ("Імовірність і розподіли", "Probability and Distributions"),
+ "01d_confidence": ("Довірчі інтервали", "Confidence Intervals"),
+ "01e_clt": ("Центральна гранична теорема", "Central Limit Theorem"),
+ "01f_p_value": ("p-value", "p-value"),
+ "01g_errors": ("Помилки першого і другого роду", "Type I and Type II Errors"),
+ "01h_significance": ("Статистична і практична значущість", "Statistical and Practical Significance"),
+ "01i_causality": ("Кореляція і причинність", "Correlation and Causation"),
+ "01j_simpson": ("Парадокс Сімпсона", "Simpson’s Paradox"),
+ "01k_ab_test": ("A/B-тестування", "A/B Testing"),
+ "01l_power": ("Розмір вибірки й потужність", "Sample Size and Power"),
+ "01m_bootstrap": ("Бутстреп", "Bootstrap"),
+ "01n_tests": ("Вибір статистичного тесту", "Choosing a Statistical Test"),
+
  "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
  "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
  "01_pandas_03_index": ("3. Індекси й перші графіки", "3. Indexes and first charts"),
@@ -257,7 +282,7 @@ def entries(folder: Path, indent: int):
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
-             "docs": [*PANDAS, *MATPLOTLIB, *SEABORN_PLOTLY, *REAL_DATA,
+             "docs": [*PANDAS, "statistics_guide.md", *(name for files in STATISTICS.values() for name in files), *MATPLOTLIB, *SEABORN_PLOTLY, *REAL_DATA,
                       "intro_pandas.md", *DUCKDB, "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
@@ -274,6 +299,11 @@ def entries(folder: Path, indent: int):
             elif folder == docs and p.name in PANDAS:
                 if p.name == PANDAS[0]:
                     out.append(f'{pad}- "Розділ 1. Pandas":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            elif folder == docs and any(p.name in files for files in STATISTICS.values()):
+                section = next(k for k, files in STATISTICS.items() if p.name in files)
+                if p.name == STATISTICS[section][0]:
+                    out.append(f'{pad}- "{section}":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')
             elif folder == docs and p.name in MATPLOTLIB:
                 if p.name == MATPLOTLIB[0]:

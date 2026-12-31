@@ -44,7 +44,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | | [The moving average](patterns/05_moving_average.ipynb) | What is really going on when the numbers jump every day. Donations, carrots, the port |
 | | [The running total](patterns/06_running_total.ipynb) | How many donors give half of the money, and are we collecting more than last year |
 | | [Levels](patterns/07_levels.ipynb) | Whom to call and whom to write to: where to draw the line. Donors, bread, the port |
-| **Statistics** | [Who does the average describe?](01a_statistics.ipynb) · [Sampling and uncertainty](01b_sampling.ipynb) | Compare 21 markets and draw samples from 12 households |
+| [**Statistics · 15 lessons**](statistics_guide.md) | [Who does the average describe?](01a_statistics.ipynb) · [2. Prices at the same markets](01a_markets.ipynb) · [Sampling and uncertainty](01b_sampling.ipynb) | Compare 21 markets and draw samples from 12 households |
 | **Probability** | [Probability and distributions](01c_probability.ipynb) · [Confidence intervals](01d_confidence.ipynb) | All 220 possible samples of three households · Exact coverage |
 | **At the bakery** | [Central limit theorem](01e_clt.ipynb) · [p-value](01f_p_value.ipynb) | Who waited four minutes? · Four long waits in ten visits |
 | **Two envelopes** | [Type I and Type II errors](01g_errors.ipynb) | False alarms · Missed changes · Statistical power |
