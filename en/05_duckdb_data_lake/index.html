@@ -6423,11 +6423,16 @@ is the "common language" of column tools in memory; Parquet is the same thing, b
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="which-format-to-store-data-in-csv-parquet-json">Which format to store data in: CSV, Parquet, JSON<a class="anchor-link headerlink" href="#which-format-to-store-data-in-csv-parquet-json">¶</a></h2>
-<p>“What format should I send tomorrow’s orders in?” Ihor asked.</p>
-<p>“The one you received today.”</p>
-<p>“Didn’t you want Parquet?”</p>
-<p>“I did. For my copy. If a decimal comma goes missing again next month, I’ll need to see exactly what you sent.”</p>
-<p>Solomiia writes the same table in different formats. Compare file size, the type of the money column and read time. Which of those would change if a query needed only two columns?</p>
+<p>“Ihor, just send me the cleaned Parquet file,” Solomiia said. “Why keep the CSV too?”</p>
+<p>“Sure. One thing, though. Did the amount on the second order come through with a comma or a point? Something changed after we updated the till.”</p>
+<p>Solomiia opened the table. <code>610.00</code>. She typed “a point”, then deleted it.</p>
+<p>“I replaced all the commas myself. Anna, I can tell you what they paid down to the last kopiika. But I can’t tell you what Ihor sent. How do I find the day the till started writing it differently?”</p>
+<p>Anna wrote <code>610,00</code> and <code>610.00</code> in the margin.</p>
+<p>“Write what your conversion gives you under each one.”</p>
+<p>“Two copies of <code>610.00</code>. I can’t recover the original spelling from the number. Ihor, send the file straight from the till. I still have yesterday’s. I’ll compare them and make my own Parquet file for reports.”</p>
+<p>“You’ve separated <strong>source data</strong> from <strong>processed data</strong>,” Anna said. “What if the taxi logs arrive as JSON tomorrow?”</p>
+<p>“I’ll keep that file too. And I’ll record which file and which rule produced each table.”</p>
+<p>Compare the order files by size, the type of <code>total</code> and query time. Which of those could change just by selecting two columns for a report instead of nine?</p>
 <table>
 <thead>
 <tr>
@@ -6566,10 +6571,7 @@ Parquet is 3.3 times smaller than CSV
 <p>(b). CSV is 22.4 MB, Parquet is 6.8 MB, 3.3 times smaller; with ZSTD it is
 3.7 MB.</p>
 </details>
-<p>Parquet is several times smaller. The <code>status</code> column with three values is stored as
-a <strong>dictionary</strong> (0, 1, 2 instead of the word), the sorted <code>order_id</code> and <code>ts</code> as
-differences between neighbouring values, and all of this is compressed on top. ZSTD
-compresses more than the default Snappy, but is a little slower.</p>
+<p>ZSTD produced the smallest file in this run. Repeated values like <code>status</code> can use dictionary encoding and successive numbers can use delta encoding. File size alone can’t tell us which encoding the writer chose for each column.</p>
 <p>The file path here is inserted with an f-string: it is <strong>our</strong> path from the code,
 not a user's text. For values that come from a user, use only <code>?</code>.</p>
 <p>Ihor does not give up: <strong>"Fine, it is smaller, so what? Disk is cheap."</strong> Anna answers
@@ -6654,11 +6656,7 @@ Parquet is 22 times faster
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>CSV has to be <strong>parsed</strong>, every character of every line, even if you need only two
-columns, and the types still have to be guessed. Parquet hands over two columns with
-their types ready. It is the same in pandas:
-<code>pd.read_parquet(path, columns=["status", "total"])</code> reads only these columns from
-disk, while <code>pd.read_csv(path, usecols=...)</code> still goes through the whole file.</p>
+<p>Solomiia checked counts and totals by status before comparing timings. This report needs <code>status</code> and <code>total</code>. The files on disk stayed the same size. A CSV reader locates field boundaries in text and, in our example, infers types. Parquet stores the types and lets us read selected columns separately. In pandas that’s <code>pd.read_parquet(path, columns=["status", "total"])</code>. CSV’s <code>usecols</code> also shrinks the result, but the reader still scans the text. The timer here covers the entire query, including grouping.</p>
 <h3 id="what-is-inside-parquet">What is inside Parquet<a class="anchor-link headerlink" href="#what-is-inside-parquet">¶</a></h3>
 <p>Parquet stores the <strong>schema</strong> (names and types of columns) and the <strong>metadata</strong> of
 row groups. DuckDB shows them with <code>DESCRIBE</code> and the <code>parquet_metadata</code> function.</p>
@@ -6773,6 +6771,12 @@ the file will DuckDB have to read?</p>
 <li>(b) one or two;</li>
 <li>(c) none: the answer is in the metadata.</li>
 </ul>
+<p>“If Parquet labels each group with its dates, 15 October will always be in one group,” Solomiia decided.</p>
+<p>Anna borrowed two envelopes of receipts from Taras. One said “1–14 October”, the other “15–31”. She moved the receipt for the first of the month into the second envelope and the one for the last day into the first.</p>
+<p>“Now both labels have to say ‘1–31’,” Solomiia said. “I know the receipt for the fifteenth is still in the second one. But how do I prove that from the labels?”</p>
+<p>“What if you’d arrived a minute later and seen only the envelopes?”</p>
+<p>“I’d have to open both. The bounds let me rule out groups that can’t match. I still have to check whether the date is actually there.”</p>
+<p>This is <strong>row group pruning</strong> using statistics. Test Solomiia’s idea. We’ll write another copy ordered by <code>hash(order_id)</code> to mix the dates. Predict what will happen to the number of candidate groups and to the day’s total.</p>
 </div>
 </div>
 </div>
@@ -6847,6 +6851,19 @@ the file will DuckDB have to read?</p>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">day_revenue</span><span class="si">}</span><span class="s2"> UAH"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"row groups that may contain this day: "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">groups</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">all_groups</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">mixed_path</span> <span class="o">=</span> <span class="n">PARQUET_PATH</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"mixed.parquet"</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">    COPY (SELECT * FROM read_parquet('</span><span class="si">{</span><span class="n">PARQUET_PATH</span><span class="si">}</span><span class="s2">')</span>
+<span class="s2">          ORDER BY hash(order_id), order_id)</span>
+<span class="s2">    TO '</span><span class="si">{</span><span class="n">mixed_path</span><span class="si">}</span><span class="s2">' (FORMAT PARQUET, ROW_GROUP_SIZE 20000)</span>
+<span class="s2">"""</span><span class="p">)</span>
+<span class="n">mixed_stats</span> <span class="o">=</span> <span class="n">ROW_GROUPS_SQL</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">PARQUET_PATH</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">mixed_path</span><span class="p">))</span>
+<span class="n">mixed_day</span> <span class="o">=</span> <span class="n">ONE_DAY_SQL</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">PARQUET_PATH</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">mixed_path</span><span class="p">))</span>
+<span class="n">bounds</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">mixed_stats</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lo</span> <span class="o">&lt;=</span> <span class="s1">'2026-10-15'</span> <span class="o">&lt;=</span> <span class="n">hi</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">mixed_day</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span> <span class="o">==</span> <span class="p">[(</span><span class="n">day_orders</span><span class="p">,</span> <span class="n">day_revenue</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">groups</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">all_groups</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">candidates</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -6861,6 +6878,7 @@ the file will DuckDB have to read?</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>15 October: 4898 orders, 1653786.18 UAH
 row groups that may contain this day: 1 of 17
+1/17 -&gt; 17/17
 </pre>
 </div>
 </div>
@@ -6874,16 +6892,11 @@ row groups that may contain this day: 1 of 17
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <details>
 <summary>Check yourself</summary>
-<p>(b). Judging by the minimum and maximum dates in the metadata, 15 October can only be
-in 1 group of 17. DuckDB still reads the rows themselves to calculate the sum, but
-only from this group.</p>
+<p>(b). One of the 17 groups in the date-sorted file qualifies.</p>
 </details>
-<p>The plan shows <code>Projections: total</code>: of the 9 columns, only one goes into the query
-(<code>order_date</code> is needed only by the filter, which runs inside the scan: the <code>Filters</code>
-line with a condition on <code>order_date</code>). According to the metadata, 15 October can be
-in only one row group of seventeen, and DuckDB does not even read the others from
-disk. So data that is often filtered by date is worth <strong>sorting by date</strong> before you
-write it to Parquet.</p>
+<p>This run gave us <code>1/17 → 17/17</code>. Both files returned 4,898 orders totalling 1,653,786.18 UAH on 15 October. The query includes every status, even cancellations. Revenue from delivered orders needs another filter.</p>
+<p><code>Projections: total</code> identifies the column for the sum, while the filter needs <code>order_date</code>. We counted groups that <strong>could</strong> contain the date. This experiment doesn’t measure bytes actually read from disk.</p>
+<p>“I’ll sort the taxi trips by date for weekly reports too,” Solomiia said. “And before I recommend it to Ihor, I’ll check the group bounds in his files.”</p>
 <h3 id="csv-types-are-guessed">CSV: types are guessed<a class="anchor-link headerlink" href="#csv-types-are-guessed">¶</a></h3>
 <p>Ihor says: "The easiest thing for me is to export CSV." Anna shows what you pay for
 it. CSV has no types. <code>read_csv</code> (or <code>read_csv_auto</code>, which is the same) reads the
@@ -7019,9 +7032,7 @@ and reads it with <code>read_json_auto</code>.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>JSON stores the key names in every line, so on the same data it is the largest of the
-three formats. DuckDB guessed the types, even <code>DATE</code> and <code>TIMESTAMP</code> from the look of
-the string <code>"2026-09-01"</code>, but <code>fare</code> became <code>DOUBLE</code>, as with CSV.</p>
+<p>Each record in this JSON repeats the field names. DuckDB inferred dates from text and assigned <code>DOUBLE</code> to <code>fare</code>. Comparing this file’s size with the earlier CSV would be misleading. This one contains trips and the CSV contains orders.</p>
 <h3 id="many-files-one-table">Many files, one table<a class="anchor-link headerlink" href="#many-files-one-table">¶</a></h3>
 <p>The logs arrive every day, so there are many files. The <code>*</code> pattern in a path reads
 <strong>all</strong> matching files as one table, and <code>filename = true</code> adds a column with the name
@@ -7106,8 +7117,10 @@ object inside a database.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="the-data-lake">The data lake<a class="anchor-link headerlink" href="#the-data-lake">¶</a></h2>
-<p>Anna decides: everything the partners send will be stored as files in folders, and
-DuckDB will read them. Before building, she compares three approaches.</p>
+<p>“I made a folder called Lake,” Solomiia said. “Now I’m trying to tell which Tuesday file came from Ihor and which one I rewrote.”</p>
+<p>“What would you leave me if I had to reproduce the report without you tomorrow?”</p>
+<p>“The original with its arrival time, the cleaning rule and a link to the result. If Ihor sends a correction, I’ll keep it as a separate version and record which one I used.”</p>
+<p>That’s how the fund organises its <strong>data lake</strong>. Source files and processed results have their own places, and the processing history lets us trace a total back to its source.</p>
 <table>
 <thead>
 <tr>

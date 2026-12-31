@@ -4085,7 +4085,8 @@
     style RG2 fill:#2a9d8f,color:#fff
     style RG3 fill:#e76f51,color:#fff</code></pre>
 <p><strong>Column Pruning (Projection Pushdown):</strong> we read only the needed columns (<code>year</code>, <code>sales</code>) and ignore the rest.</p>
-<p><strong>Predicate Pushdown (Filter Pushdown):</strong> we check the min/max statistics in the Footer metadata and skip whole Row Groups without reading them.</p>
+<p><strong>Predicate pushdown</strong> moves a query condition closer to the scan. If minimum and maximum values are available, the engine can prune groups that cannot match. For the 2023 query, imagine the second group contained only 2022 and 2024. The bounds span 2023. Is there a single sale from that year?</p>
+<p>“None,” Solomiia said. “But I couldn’t prove it from the bounds alone. I’d have to check the rows.”</p>
 <h3 id="encoding-and-compression">Encoding and compression<a class="headerlink" href="#encoding-and-compression" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     RAW["Raw data\n[A, A, A, B, B, C]"]
@@ -4424,8 +4425,7 @@
     style QUERY fill:#264653,color:#fff</code></pre>
 <hr />
 <h2 id="15-data-lake-in-detail">15. Data Lake in detail<a class="headerlink" href="#15-data-lake-in-detail" title="Permanent link">&para;</a></h2>
-<p>A <strong>Data Lake</strong> is a centralized storage that accepts and keeps huge volumes of data in their <strong>original, unchanged ("raw") format</strong>.</p>
-<p>Unlike a Data Warehouse (where data must first be cleaned and structured), a Data Lake accepts everything:</p>
+<p>A <strong>data lake</strong> brings together files from different sources and the results of processing them. The fund keeps incoming logs separate from cleaned tables. Reproducing a run requires the source version, processing rules and event cutoff. A file extension alone can’t tell you whether the data has been cleaned. Ihor could send the original records as Parquet too.</p>
 <table>
 <thead>
 <tr>
@@ -4436,11 +4436,11 @@
 <tbody>
 <tr>
 <td><strong>Structured</strong></td>
-<td>Relational tables, CSV</td>
+<td>Relational tables, CSV, Parquet</td>
 </tr>
 <tr>
 <td><strong>Semi-structured</strong></td>
-<td>JSON, XML, Parquet</td>
+<td>JSON, XML</td>
 </tr>
 <tr>
 <td><strong>Unstructured</strong></td>
@@ -4448,8 +4448,18 @@
 </tr>
 </tbody>
 </table>
-<p>The key principle is <strong>schema-on-read</strong>: the structure is applied not when writing, but only when reading and analyzing.</p>
+<p>For incoming CSV files the fund uses <strong>schema-on-read</strong>. At read time we decide which fields to interpret as dates or amounts. Parquet already records field types in the file. We still check that those types match what the report expects.</p>
 <hr />
+<p>Anna was about to close her laptop when a message came in from the front.</p>
+<blockquote>
+<p><strong>Maksym</strong></p>
+<p>Remember the film we were late for?</p>
+<p><strong>Anna</strong></p>
+<p>We weren’t late. You asked if I wanted to walk a little longer.</p>
+<p><strong>Maksym</strong></p>
+<p>I still have no idea what was playing.</p>
+</blockquote>
+<p>Neither did Anna. But she could still point to the crossing where he’d first taken her hand.</p>
 <h2 id="16-medallion-architecture">16. Medallion Architecture<a class="headerlink" href="#16-medallion-architecture" title="Permanent link">&para;</a></h2>
 <p>Modern Data Lakes are usually organized in levels, the <strong>Medallion Architecture</strong>, where data is cleaned and transformed step by step:</p>
 <pre class="mermaid"><code>flowchart LR

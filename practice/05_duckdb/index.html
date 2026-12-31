@@ -3442,6 +3442,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#де-загубилися-610-гривень" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Де загубилися 610 гривень?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3664,6 +3675,41 @@
 <p>— Чому <code>count(*)</code> у неділю дає два? — запитала Анна.</p>
 <p>— Бо замовлень уже було два. А час доставки стояв тільки в одному. Тому я рахую <code>count(delivered_at)</code>.</p>
 <p>Прибери <code>AND delivered_at IS NULL</code> і запусти всю клітинку знову. Яка перевірка спрацює першою? Подивись, чи змінилася кількість доставок і чи зберігся час першого натискання. Поверни умову й перенеси той самий принцип на повторну видачу продуктового набору за однією заявкою.</p>
+<h2 id="де-загубилися-610-гривень">Де загубилися 610 гривень?<a class="headerlink" href="#де-загубилися-610-гривень" title="Permanent link">&para;</a></h2>
+<p>Для цієї вправи Ігор підтвердив, що кома в журналі каси розділяє гривні й копійки. У першій версії правила Соломія спробувала перетворити текст на число без заміни коми.</p>
+<p>— Я вже виправила правило. Чому сума досі 412,50?</p>
+<p>— А з якого файлу ти почала другий запуск?</p>
+<p>Перш ніж виконувати код, знайди рядок, після якого в очищеній таблиці вже немає замовлення № 2. Спрогнозуй, чи допоможе зміна формату файлу повернути це замовлення.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">,</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"orders.csv"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">raw</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'id,total</span><span class="se">\n</span><span class="s1">1,412.50</span><span class="se">\n</span><span class="s1">2,"610,00"</span><span class="se">\n</span><span class="s1">3,n/a</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">original</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE source_rows AS SELECT * FROM read_csv(?, all_varchar=true)"</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">raw</span><span class="p">)])</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="n">expression</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="sa">f</span><span class="s1">'''</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="s1">            WITH typed AS (</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="s1">                SELECT id, try_cast(</span><span class="si">{</span><span class="n">expression</span><span class="si">}</span><span class="s1"> AS DECIMAL(10,2)) AS amount</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="s1">                FROM source_rows</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="s1">            )</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="s1">            SELECT id, amount FROM typed WHERE amount IS NOT NULL ORDER BY id</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="s1">        '''</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">first</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span><span class="s2">"total"</span><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">fixed</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span><span class="s2">"replace(total, ',', '.')"</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">assert</span> <span class="n">first</span> <span class="o">==</span> <span class="p">[(</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">'412.50'</span><span class="p">))]</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="k">assert</span> <span class="n">fixed</span> <span class="o">==</span> <span class="n">first</span> <span class="o">+</span> <span class="p">[(</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">'610.00'</span><span class="p">))]</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">assert</span> <span class="n">clean</span><span class="p">(</span><span class="s2">"replace(total, ',', '.')"</span><span class="p">)</span> <span class="o">==</span> <span class="n">fixed</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">assert</span> <span class="n">raw</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span> <span class="o">==</span> <span class="n">original</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">amount</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">))</span>
+</code></pre></div>
+<p>— Я почала з таблиці, де другого чека вже не було. Коли повернулася до джерела, отримала 1 022,50 грн. А суму третього чека досі не знаю.</p>
+<p>Обидва SQL-вирази задано в коді вправи. Не підставляй у них довільний текст користувача. Тепер зміни умову на <code>amount IS NULL</code> в окремому запиті й перевір, який номер треба повернути Ігореві для уточнення.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_first_queries/">Перші запити в DuckDB</a>. Після останнього — <a href="../../reference/dash_architecture/">Довідник</a>.</p>
 
