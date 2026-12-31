@@ -827,6 +827,22 @@ An `Input` supplies a value and can trigger a call. A `State` supplies its curre
 
 ## Step 7. A chain of callbacks { #step-7 }
 
+“I’ll draw the chart first, then update the units,” Solomiia said.
+
+“Marta has milk in litres on her screen. She picks bread. If you ask for a chart right now, what goes to the server?”
+
+“Bread and… litres. Both values really were on the screen. I can’t tell whether they ever made sense **together**.”
+
+Anna covered the chart with her hand.
+
+“Just fill in the second menu for now. Which choice can you keep?”
+
+“If the old unit is on the new list, I’ll keep it. Otherwise I’ll take the first available unit. Then I can send the pair to the chart.”
+
+“Those are **dependent filters**. In Dash, connecting the output of one function to the input of the next gives us a **chain of callbacks**.”
+
+Solomiia tried it in reverse. She switched from bread to milk. Kilograms stayed selected. As soon as she switched back to litres, the most recent years disappeared from the chart.
+
 Marta Petrivna picks milk and wonders: "Why does the chart start in 2018? Milk was sold before too." Anna looks into the data and asks herself: "In what was milk measured before 2018?"
 
 Milk and sour cream have prices in two units: until 2017 per litre (`L`), from 2018 per kilogram (`KG`). Mixing them in one chart is the same mistake as with bread in the [section about National Average](../intro_pandas.md#national-average-after-2017). So we add a unit menu whose options depend on the chosen product:
@@ -1477,6 +1493,34 @@ For bread made of first grade flour (86 common months, 12.2018 to 01.2026) the s
 ![Market map of Ukraine. In August 2026, 22 markets have 21 coordinate pairs.](img/dash_markets.png)
 
 Run `python app.py` from `projects/dash_bread`. Open the [local map](http://127.0.0.1:8050/map) in a fresh session. For first-grade flour bread in August 2026, the median is **55.82 UAH/kg**. The purple point holds two WFP entries at `[50.45, 30.52]`. These are `Kyiv` at 67.53 and `Kyiv city` at 66.83 UAH/kg. Both observations contribute separately to the median.
+
+#### Can you subtract two dots?
+
+“Easy. I’ll take the July price at the same coordinates and subtract it from the August price.”
+
+Anna wrote the July prices in the margin. `Kyiv`, 67.53. `Kyiv city`, 65.39.
+
+“Which one goes with August’s 66.83?”
+
+Solomiia had already written “−0.70”. Beside it she wrote “+1.44”.
+
+“I was about to tell Marta bread got cheaper. Now it’s gone up. I used the right coordinates both times. **I don’t know whose price I subtracted.**”
+
+“Fold up the map. Read me one row from the very beginning.”
+
+“`Kyiv city`. July 65.39, August 66.83. Up 1.44 UAH/kg. And `Kyiv` was 67.53 both times. Zero change there. I’ll pair each market with its own July price before I put them on the map.”
+
+“The market name is our **matching key** here. We’ve already picked one product and unit. In this file that leaves at most one quote per market per month.”
+
+Taras drew three boxes in the margin. June, 50. July, blank. August, 50.
+
+**What goes in the August Δ column?**
+
+“A dash.” Solomiia covered June with her finger. “We have no July price. If the August price were missing, the market would be missing from the August table altogether.”
+
+Check `with_changes`. It goes back **one calendar month** within the selected years. If the selection starts in January, the previous December is out of range. A dash alone can’t tell you whether the market missed a report.
+
+On the overview page pick 2026 alone and first-grade flour bread. Open the map and switch to January. Now include 2025, click Show and select January 2026 again. Which dashes disappeared? The browser passes the selected years through `selection.data`. The month menu is rebuilt. When you change just the month, `show_markets` gets a new date and the same selection from `dcc.Store`. Clicking a dot opens the prices the server already sent.
 
 #### Build the map one layer at a time
 

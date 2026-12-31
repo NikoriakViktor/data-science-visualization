@@ -368,6 +368,26 @@ The rest of the page follows from this: expensive operations must be cached ([st
 
 ## Step 3. Data and cache { #step-3 }
 
+“If we save the table, we’ll save Marta’s choice too,” Solomiia decided.
+
+Anna asked Taras to open the same app on his phone. Marta Petrivna kept two years on her screen. Taras picked one. Each saw a different chart.
+
+“I thought the server kept one answer ready for everyone. How can they have different numbers, then? And if there are two answers, how do I know how often we read the file?”
+
+“Hand me two bookmarks.” Anna opened a book. “I’m starting on page ten. How about you?”
+
+Solomiia slipped hers in at page twenty.
+
+“We share the book. So I can keep the whole table handy and let each person pick their own years. I’ll filter it after I read it.”
+
+“We call the place we keep a function’s result a **cache**. **Session state** keeps track of your page.”
+
+Solomiia turned to the reset button.
+
+“Then I’ll just take Marta’s bookmark out. Taras won’t even notice.”
+
+**Test her prediction.** Find the two `print` calls in step 3. One is inside `load_prices`, the other outside it. Start with an empty cache and rerun the script without editing it. Which message appears twice? In [step 9](#step-9), open two sessions and reset the years in just one.
+
 Before you read `@st.cache_data`, recall [Python decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/): a wrapper decides when to call the original function. If the data no longer fits into a convenient DataFrame, the next level is [DuckDB and a data lake](../intro_duckdb.md).
 
 After step 2 Anna asks herself: "The file is read on every click. Now this is 0.06 s, but what if Taras keeps adding data until there are a million rows?" Before speeding anything up, she separates two things: **where** the data comes from and **how many times** to read it.
