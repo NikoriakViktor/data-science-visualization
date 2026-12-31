@@ -3247,6 +3247,16 @@ No. You guys.</p>
 </div>
 <hr />
 <h2 id="step-2">Step 2. The rerun model<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h2>
+<p>Remember the <a href="../#dispatch">call to the school</a>? Solomiia put <code>print("start")</code> above the time selector in <code>projects/dispatch/streamlit_app.py</code>. The terminal printed <code>start</code> on the first run.</p>
+<p>“Now I’ll pick 10:03. We’ve already passed the line at the top, so it won’t print again.”</p>
+<p>It did.</p>
+<p>“Then why is School still selected? If the file starts over, who remembers what I chose?”</p>
+<p>Anna turned to a blank page in her notebook. She left a tab marked School on the cover.</p>
+<p>“Write the report again. Who’s it for?”</p>
+<p>“The school. The tab’s still there. Oh, the selection survived the new run. I just have to read it again and calculate the result.”</p>
+<p>In this app a widget change triggers a <strong>script rerun</strong>. Streamlit keeps the widget selection in the session. When the script reaches the same <code>selectbox</code> with key <code>place</code> again, it gets the current value.</p>
+<p>Solomiia tested it herself. She changed only the date to November 4. School stayed selected. A warning about the missing log replaced yesterday’s four parcels.</p>
+<p><strong>Try it with prices now.</strong> What will run again if you change only the year?</p>
 <p>Taras pulled up a chair.</p>
 <p>“When Marta Petrivna moves the slider, does Python wait for her like it does for <code>input()</code>?”</p>
 <p>“Let’s see.” Solomiia put a <code>print</code> at the very top of the file. “If it starts over, we’ll see it in the terminal.”</p>
@@ -3316,6 +3326,16 @@ No. You guys.</p>
 </details>
 <hr />
 <h2 id="step-3">Step 3. Data and cache<a class="headerlink" href="#step-3" title="Permanent link">&para;</a></h2>
+<p>“If we save the table, we’ll save Marta’s choice too,” Solomiia decided.</p>
+<p>Anna asked Taras to open the same app on his phone. Marta Petrivna kept two years on her screen. Taras picked one. Each saw a different chart.</p>
+<p>“I thought the server kept one answer ready for everyone. How can they have different numbers, then? And if there are two answers, how do I know how often we read the file?”</p>
+<p>“Hand me two bookmarks.” Anna opened a book. “I’m starting on page ten. How about you?”</p>
+<p>Solomiia slipped hers in at page twenty.</p>
+<p>“We share the book. So I can keep the whole table handy and let each person pick their own years. I’ll filter it after I read it.”</p>
+<p>“We call the place we keep a function’s result a <strong>cache</strong>. <strong>Session state</strong> keeps track of your page.”</p>
+<p>Solomiia turned to the reset button.</p>
+<p>“Then I’ll just take Marta’s bookmark out. Taras won’t even notice.”</p>
+<p><strong>Test her prediction.</strong> Find the two <code>print</code> calls in step 3. One is inside <code>load_prices</code>, the other outside it. Start with an empty cache and rerun the script without editing it. Which message appears twice? In <a href="#step-9">step 9</a>, open two sessions and reset the years in just one.</p>
 <p>Before you read <code>@st.cache_data</code>, recall <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/">Python decorators</a>: a wrapper decides when to call the original function. If the data no longer fits into a convenient DataFrame, the next level is <a href="../../intro_duckdb/">DuckDB and a data lake</a>.</p>
 <p>After step 2 Anna asks herself: "The file is read on every click. Now this is 0.06 s, but what if Taras keeps adding data until there are a million rows?" Before speeding anything up, she separates two things: <strong>where</strong> the data comes from and <strong>how many times</strong> to read it.</p>
 <p>Now the data layer. Everything to do with pandas lives in <code>bread_data.py</code>, with no <code>st.*</code> at all. The two most important functions find the <code>data/</code> folder and read the prices:</p>
@@ -3625,6 +3645,12 @@ Want me to record another one tomorrow?</p>
 <p><strong>Maksym</strong><br />
 Yes. I’ll have my tea with you.</p>
 </blockquote>
+<p>Anna had just put her phone down when another line came in from the front.</p>
+<blockquote>
+<p><strong>Maksym</strong></p>
+<p>Just sit a little closer to the phone. I can hear everyone else. I can barely hear you.</p>
+</blockquote>
+<p>Anna moved her cup to the place where she used to set his. Her phone was lying there by the socket.</p>
 <h2 id="step-6">Step 6. Plotly charts<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h2>
 <p>“I wrote ‘Where bread prices rose the most’.”</p>
 <p>“What if Marta chooses oil?”</p>

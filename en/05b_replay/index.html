@@ -1776,10 +1776,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#socratic-dialogue-eight-and-eight-again" class="md-nav__link">
+  <a href="#eight-parcels-who-needs-a-call" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socratic dialogue. Eight and eight again
+        Eight parcels. Who needs a call?
       </span>
     </span>
   </a>
@@ -2199,10 +2199,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#socratic-dialogue-eight-and-eight-again" class="md-nav__link">
+  <a href="#eight-parcels-who-needs-a-call" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socratic dialogue. Eight and eight again
+        Eight parcels. Who needs a call?
       </span>
     </span>
   </a>
@@ -2794,9 +2794,14 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>“By ten, eight plus four plus four had arrived. Sixteen!” Solomiia pushed the sheet towards Anna. “Now we’ve got three answers.”</p>
+<p>“I was sure I could just turn the clock back to ten. I did, and now I have twice what Marta told the board. I don’t even know which figure to correct.”</p>
 <p>Anna covered the last column.</p>
 <p>“Put yourself in Marta Petrivna’s place for a minute. At ten, did you already know R2 arrived at 09:45?”</p>
 <p>“No. I won’t know for another three minutes.”</p>
+<p>Solomiia took two sticky notes. She put one on a box and the other on Anna’s phone.</p>
+<p>“I’ll write 09:45 on the box and 10:03 on the phone. If I’d been sitting here in Marta’s place at ten, I’d still have been calling the school. But the box was already there. I’ll keep both numbers.”</p>
+<p>“The first timestamp is <strong>event time</strong>. The second is <strong>recording time</strong>. Which one will you use if Taras asks tomorrow whether he made it by ten?”</p>
+<p>“I’ll check when they received the parcels. If Marta asks why we hadn’t told her about the school yet, I’ll show her when the confirmation came in.”</p>
 <p><strong>Pause and label all three numbers.</strong> What title would make each report correct?</p>
 </div>
 </div>
@@ -2870,6 +2875,7 @@
 <p>Anna silently added “keep the file itself”.</p>
 <h2 id="hand-the-report-to-somebody-else">Hand the report to somebody else<a class="anchor-link headerlink" href="#hand-the-report-to-somebody-else">¶</a></h2>
 <p>For practice we reconstruct the morning snapshot from an append-only log. In production save the actual snapshot when the calculation runs. If records are later edited in place, a filter like this can’t recover their previous state.</p>
+<p>For Tuesday, 3 November 2026, Solomiia labelled three folders. She kept both times in <code>1000_as_of_1100</code>. First <code>known_at="11:00"</code> determines which records are available. Then <code>field="delivered"</code> and <code>cutoff="10:00"</code> select deliveries made by ten inclusive. With just the morning snapshot, the program couldn’t find R2 or R3.</p>
 <p>Anna writes a small program to run separately. It reads the data and settings from a folder. It has no access to our notebook variables.</p>
 </div>
 </div>
@@ -2915,9 +2921,15 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-I"</span><span class="p">,</span> <span class="s2">"report.py"</span><span class="p">],</span> <span class="n">cwd</span><span class="o">=</span><span class="n">folder</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">records</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"recorded"</span><span class="p">,</span> <span class="n">known_at</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">known_at</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">known_at</span> <span class="o">=</span> <span class="n">cutoff</span>
+    <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"recorded"</span><span class="p">}</span> <span class="ow">or</span> <span class="n">known_at</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check field and snapshot time"</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">known_at</span><span class="p">)</span>
     <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
-    <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="s2">"recorded"</span><span class="p">,</span> <span class="s2">"cutoff"</span><span class="p">:</span> <span class="n">cutoff</span><span class="p">}</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"cutoff"</span><span class="p">:</span> <span class="n">cutoff</span><span class="p">,</span> <span class="s2">"known_at"</span><span class="p">:</span> <span class="n">known_at</span><span class="p">,</span>
+                <span class="s2">"date"</span><span class="p">:</span> <span class="s2">"2026-11-03"</span><span class="p">,</span> <span class="s2">"timezone"</span><span class="p">:</span> <span class="s2">"Europe/Kyiv"</span><span class="p">}</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"input.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"settings.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"report.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">program</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
@@ -2941,7 +2953,7 @@
 <p>“The whole folder. See what you’d be missing if you only kept the last file.”</p>
 <ul>
 <li><code>input.csv</code> holds the frozen input.</li>
-<li><code>settings.json</code> records the time field and cut-off.</li>
+<li><code>settings.json</code> records the time field, report cutoff, snapshot time, date and time zone.</li>
 <li><code>report.py</code> contains the exact calculation.</li>
 <li><code>result.json</code> holds the answer and included IDs for comparison.</li>
 <li><code>manifest.json</code> records the Python version and file checksums.</li>
@@ -2974,13 +2986,22 @@
 <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
     <span class="n">morning</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1000"</span>
     <span class="n">later</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1100"</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">),</span> <span class="s2">"10:00"</span><span class="p">)</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">),</span> <span class="s2">"11:00"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">later</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">]}</span>
-    <span class="k">assert</span> <span class="n">replay</span><span class="p">(</span><span class="n">later</span><span class="p">)[</span><span class="s2">"boxes"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">24</span>
+    <span class="n">revised</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1000_as_of_1100"</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">revised</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="n">known_at</span><span class="o">=</span><span class="s2">"11:00"</span><span class="p">)</span>
 
+    <span class="k">for</span> <span class="n">folder</span><span class="p">,</span> <span class="n">boxes</span><span class="p">,</span> <span class="n">ids</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">revised</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]),</span>
+    <span class="p">]:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">replay</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="n">boxes</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="n">ids</span><span class="p">}</span>
+
+    <span class="n">all_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_ids</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)[</span><span class="s2">"requests"</span><span class="p">]))</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]</span>
     <span class="p">(</span><span class="n">morning</span> <span class="o">/</span> <span class="s2">"input.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)</span>
@@ -3001,8 +3022,9 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'boxes': 24, 'requests': ['R1', 'R2', 'R3', 'R4']}
-{'boxes': 8, 'requests': ['R1']}
+<pre>1000 {'boxes': 8, 'requests': ['R1']}
+1000_as_of_1100 {'boxes': 16, 'requests': ['R1', 'R2', 'R3']}
+1100 {'boxes': 24, 'requests': ['R1', 'R2', 'R3', 'R4']}
 input.csv
 </pre>
 </div>
@@ -3015,8 +3037,8 @@ input.csv
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The temporary folders disappear after the <code>with</code> block. To keep a practice archive, call <code>save_run(Path("morning_01"), snapshot(rows, "10:00"), "10:00")</code> after the cell. Use a fresh directory. Check it with <code>replay(Path("morning_01"))</code>. Only run code you wrote or reviewed. A separate process removes dependence on notebook memory but does not isolate code from the system.</p>
-<h2 id="socratic-dialogue-eight-and-eight-again">Socratic dialogue. Eight and eight again<a class="anchor-link headerlink" href="#socratic-dialogue-eight-and-eight-again">¶</a></h2>
+<p>The temporary folders disappear after the <code>with</code> block. To keep a practice archive, call <code>save_run(Path("morning_01"), rows, "10:00")</code> after the cell. Use a fresh directory. Check it with <code>replay(Path("morning_01"))</code>. Only run code you wrote or reviewed. A separate process removes dependence on notebook memory but does not isolate code from the system.</p>
+<h2 id="eight-parcels-who-needs-a-call">Eight parcels. Who needs a call?<a class="anchor-link headerlink" href="#eight-parcels-who-needs-a-call">¶</a></h2>
 <p>“Swapping the file stopped the check,” Solomiia said. “But even with the new file we’d still have eight confirmed by ten!”</p>
 <p>“What if eight came from two fours instead? What would you compare?”</p>
 <p><strong>Try it.</strong> In a copy of the log change the recording time for R1 to 10:05 and for R2 and R3 to 10:00. Predict both the total and the IDs.</p>
@@ -3036,10 +3058,12 @@ input.csv
 <span class="n">trial</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">recorded</span><span class="o">=</span><span class="n">times</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"request"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"recorded"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
 <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
     <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"trial"</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">),</span> <span class="s2">"10:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">replay</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">]}</span>
+    <span class="n">all_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_ids</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"requests"</span><span class="p">]))</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -3066,7 +3090,7 @@ input.csv
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>“I’d check the IDs. If my job at ten was to ring people who hadn’t confirmed, those two reports would have me calling different numbers.”</p>
 <p>Anna picked up the sheet with the mug ring.</p>
-<p>“Marta Petrivna, at ten we had confirmation for eight parcels. By eleven all twenty-four were confirmed. I’ll leave you both reports.”</p>
+<p>“Marta Petrivna, at ten we had confirmation for eight parcels. We now know sixteen had arrived by then. By eleven all twenty-four were confirmed. I’ll leave you all three reports.”</p>
 <p>“Could I choose the time on screen myself? And the month for prices too?”</p>
 <hr/>
 <p>At half past six Solomiia was still at her desk.</p>
@@ -3075,10 +3099,22 @@ input.csv
 <p>“And you?”</p>
 <p>“I told him he should …”</p>
 <p>Solomiia took her phone into the corridor.</p>
-<p>Anna found yesterday’s message from Maksym about the first report he’d left unopened. She’d spent all day wondering what to say. Now she held down the record button.</p>
+<p>“Taras, it’s me.”</p>
+<p>“Something wrong at the school?”</p>
+<p>“No. Remember you asked about afterwards?”</p>
+<p>“Yes.”</p>
+<p>“It’s afterwards for me now. How about you?”</p>
+<p>He laughed. She heard the same laugh a second time, just downstairs on the other side of the door.</p>
+<p>Anna found the message Maksym had sent from the front yesterday about the first report he’d left unopened. Yesterday she hadn’t told him what she’d been doing just before nine. Now she held down the record button.</p>
 <p>“Back then I thought you’d forgotten. Yesterday I must have hovered over her file five times.”</p>
 <p>The voice note lasted nine seconds. The next was shorter.</p>
 <p>“Maksym, I miss you.”</p>
+<p>His reply came as Anna was walking home.</p>
+<blockquote>
+<p><strong>Maksym</strong></p>
+<p>Can I hear you say my name again?</p>
+</blockquote>
+<p>She stopped under a streetlight and pressed record. This time she was in no hurry.</p>
 <p><a href="https://nikoriak.dev/data-science-visualization/en/reference/dispatch/">Dispatch checklist</a> · <a href="https://nikoriak.dev/data-science-visualization/en/dashboards/">Next, dashboards</a></p>
 </div>
 </div>

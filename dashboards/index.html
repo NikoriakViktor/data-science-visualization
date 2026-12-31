@@ -2173,6 +2173,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dispatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Кому ще телефонувати?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Кому ще телефонувати?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#спробуй-на-чотирьох-заявках" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спробуй на чотирьох заявках
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#де-хліб-найдорожчий" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Де хліб найдорожчий?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#audience" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2393,6 +2432,38 @@
 <h1 id="streamlit-чи-dash-різниця-і-що-обрати-для-дашборду">Streamlit чи Dash: різниця і що обрати для дашборду<a class="headerlink" href="#streamlit-чи-dash-різниця-і-що-обрати-для-дашборду" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<h2 id="dispatch">Кому ще телефонувати?<a class="headerlink" href="#dispatch" title="Permanent link">&para;</a></h2>
+<p>У середу Марта Петрівна прийшла з трьома вчорашніми роздруківками.</p>
+<p>— Я вже підписала всі три, — сказала Соломія. — Вісім, шістнадцять, двадцять чотири. Тепер зрозуміло?</p>
+<p>— Так. А кому я мала подзвонити о десятій нуль три, якби мене цікавила тільки школа?</p>
+<p>Соломія розгорнула <a href="../05b_replay/">журнал рейсу</a>. За хвилину показала на R4.</p>
+<p>— Можна я тепер сама? — Марта взяла мишку.</p>
+<p>Соломія відсунулася. Марта клацнула на цифрі вісім у відкритому звіті. Нічого не сталося.</p>
+<p>— Я ж учора перевірила, що будь-хто може повторити мій розрахунок, — тихо сказала Соломія. — А ви без мене навіть на три хвилини вперед не можете перейти.</p>
+<p>Анна дала їй два клаптики паперу.</p>
+<p>— Напиши на одному те, що Марта щойно змінила в запитанні. На другому — що довелося перерахувати тобі.</p>
+<p>— Час і громаду вона вибере сама. А я щоразу відбираю заявки, додаю набори й дивлюся, від кого немає відповіді. Це ж можна зробити однією функцією. І заголовок нехай вона теж змінює, бо інакше під новим числом лишиться стара година.</p>
+<p>— Тепер у тебе є задум <strong>інтерактивного дашборду</strong>, — сказала Анна.</p>
+<h3 id="спробуй-на-чотирьох-заявках">Спробуй на чотирьох заявках<a class="headerlink" href="#спробуй-на-чотирьох-заявках" title="Permanent link">&para;</a></h3>
+<p>Відкрий <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dispatch">два застосунки з однаковими даними</a>. Для цієї вправи зупинки «Млин» і «Школа» представляють дві умовні громади. У кожній по одній зупинці. Усі години за Києвом. Із кореня репозиторію книги у віртуальному середовищі Python 3.10 або новішого виконай команди нижче. Для першого знайомства досить одного застосунку.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>projects/dispatch
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>streamlit<span class="w"> </span>run<span class="w"> </span>streamlit_app.py
+</code></pre></div>
+<p>Для Dash в іншому терміналі з папки <code>projects/dispatch</code> виконай <code>python dash_app.py</code>. Відкрий адресу, яку покаже термінал. Мову можна перемикати вгорі сторінки.</p>
+<ol>
+<li>Залиш 3 листопада й 10:00. Перемкни підтверджені доставки на уточнені. Чому замість восьми бачимо шістнадцять, а список дзвінків зникає?</li>
+<li>Вибери «Школа». Повернися до підтверджень. Переведи час із 10:00 на 10:03. Хто зник зі списку?</li>
+<li>Вибери 4 листопада. Чи можна поставити нуль там, де вчора було число?</li>
+</ol>
+<details class="success">
+<summary>Що побачила Марта</summary>
+<p>О 10:00 про доставку R2 у фонд іще не повідомили. В уточненому журналі на 11:00 вона вже є. Для школи о 10:00 підтверджено нуль наборів, а о 10:03 — чотири. Залишилася R4. За 4 листопада журналу немає, тож рахувати нічого.</p>
+</details>
+<p>Марта повернула ноутбук Соломії.</p>
+<p>— А з цінами теж можна так? Щоб я сама вибрала місяць?</p>
+<p>— Зараз намалюю, — сказала Соломія. — А ви скажете, куди подивилися спочатку.</p>
+<h2 id="де-хліб-найдорожчий">Де хліб найдорожчий?<a class="headerlink" href="#де-хліб-найдорожчий" title="Permanent link">&para;</a></h2>
 <p>— Чернівці, — сказала Марта Петрівна.</p>
 <p>— Львів, — одночасно з нею сказала Соломія.</p>
 <p>Анна повернула ноутбук до себе. На екрані було три смуги. Найдовша справді належала Чернівцям.</p>
@@ -2476,38 +2547,38 @@
 <p>Для квітня 2026 року залиш ціну Львова й підпиши поруч <strong>«Немає ціни за березень»</strong>. Порівняти можна 2 із 3 міст. У Тернополі в серпні справді було 0 % зміни. У Львові у квітні зміна невідома. Дай читачеві побачити різницю.</p>
 <h3 id="один-розрахунок-для-обох-застосунків">Один розрахунок для обох застосунків<a class="headerlink" href="#один-розрахунок-для-обох-застосунків" title="Permanent link">&para;</a></h3>
 <p>Запусти код у папці проєкту, де є <code>data/wfp_food_prices_ukr.csv</code> і встановлено pandas. У файлі Тернопіль записано як <code>Ternopyl</code>. Функція бере два календарні місяці й повертає всі вибрані ринки, навіть якщо в них бракує рядків.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/wfp_food_prices_ukr.csv"</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rye</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">raw</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Bread (rye)"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"KG"</span><span class="p">)</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"UAH"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"pricetype"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Retail"</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"priceflag"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">rye</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">markets</span><span class="p">):</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="p">]</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">selected</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rye</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">markets</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">months</span><span class="p">)]</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">markets</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">months</span><span class="p">)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">prices</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"previous"</span><span class="p">,</span> <span class="s2">"current"</span><span class="p">]</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">prices</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">base</span> <span class="o">*</span> <span class="mi">100</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">return</span> <span class="n">prices</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chernivtsi"</span><span class="p">,</span> <span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"Ternopyl"</span><span class="p">]</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">aug</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-08"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">apr</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-04"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Chernivtsi"</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Lviv"</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mf">5.21</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="k">assert</span> <span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Ternopyl"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="k">assert</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">])</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">assert</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/wfp_food_prices_ukr.csv"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">rye</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">raw</span><span class="p">[</span><span class="s2">"commodity"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Bread (rye)"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"KG"</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"UAH"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"pricetype"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Retail"</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="o">&amp;</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"priceflag"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">rye</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">markets</span><span class="p">):</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="p">]</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">selected</span> <span class="o">=</span> <span class="n">rye</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rye</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">markets</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">rye</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">months</span><span class="p">)]</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"market"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">markets</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">months</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">prices</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"previous"</span><span class="p">,</span> <span class="s2">"current"</span><span class="p">]</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"previous"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">prices</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">base</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">return</span> <span class="n">prices</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chernivtsi"</span><span class="p">,</span> <span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"Ternopyl"</span><span class="p">]</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="n">aug</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-08"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="n">apr</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"2026-04"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Chernivtsi"</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="k">assert</span> <span class="n">aug</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Lviv"</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mf">5.21</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="k">assert</span> <span class="n">aug</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Ternopyl"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="k">assert</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">apr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Lviv"</span><span class="p">,</span> <span class="s2">"change_pct"</span><span class="p">])</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="k">assert</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
 </code></pre></div>
 <p><code>pivot</code> очікує одну ціну на пару «ринок і місяць». Якщо знайде дві, зупиниться. Перевір джерело перед тим, як вибрати правило усереднення. <code>reindex</code> залишає місце для пропущеного місяця. Округлюємо числа для показу вже після порівняння.</p>
 <h3 id="спробуй-зламати-свій-дашборд">Спробуй зламати свій дашборд<a class="headerlink" href="#спробуй-зламати-свій-дашборд" title="Permanent link">&para;</a></h3>
@@ -2562,7 +2633,7 @@
 </tbody>
 </table>
 <p>Кожен крок — окремий робочий файл: запусти його, подивись, що змінилось, потім читай пояснення. В обох інструкціях є тести (pytest) і деплой: Streamlit Community Cloud або Docker для Streamlit, gunicorn, Render або Docker для Dash.</p>
-<p>Дашборди на Streamlit живуть в окремих репозиторіях: кожен можна клонувати, запустити або розмістити в хмарі без решти книги. Дашборди на Dash лежать у теці <code>projects/</code> репозиторію книги. Усі мають тести й <code>requirements.txt</code>.</p>
+<p>Повні дашборди цін і кафе на Streamlit живуть в окремих репозиторіях: кожен можна клонувати, запустити або розмістити в хмарі без решти книги. Дашборди на Dash лежать у теці <code>projects/</code> репозиторію книги. Усі мають тести й <code>requirements.txt</code>.</p>
 <p>У кожному розділі видно весь шлях: чиє питання, перша спроба й де вона зламалась, код, як він працює, чому зроблено саме так і яким інструментом.</p>
 <table>
 <thead>

@@ -1761,10 +1761,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#socratic-dialogue-when-can-both-files-agree-on-a-mistake" class="md-nav__link">
+  <a href="#can-we-hand-over-the-keys" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socratic dialogue. When can both files agree on a mistake?
+        Can we hand over the keys?
       </span>
     </span>
   </a>
@@ -2221,10 +2221,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#socratic-dialogue-when-can-both-files-agree-on-a-mistake" class="md-nav__link">
+  <a href="#can-we-hand-over-the-keys" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socratic dialogue. When can both files agree on a mistake?
+        Can we hand over the keys?
       </span>
     </span>
   </a>
@@ -3079,11 +3079,88 @@ True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="socratic-dialogue-when-can-both-files-agree-on-a-mistake">Socratic dialogue. When can both files agree on a mistake?<a class="anchor-link headerlink" href="#socratic-dialogue-when-can-both-files-agree-on-a-mistake">¶</a></h2>
+<h2 id="can-we-hand-over-the-keys">Can we hand over the keys?<a class="anchor-link headerlink" href="#can-we-hand-over-the-keys">¶</a></h2>
 <p>“If you print the plan twice and call the second copy a scan, what will the program say?” Anna asked.</p>
 <p>“Everything’s fine. Even if the van is empty.”</p>
 <p>“So what are you willing to sign?”</p>
 <p>“That at 08:35 the second scan matched the plan for all four requests. I can say the goods arrived once the mill and the school call us.”</p>
+<p>“Then we can go,” Solomiia said, holding the keys out to Taras.</p>
+<p>Solomiia opened the school coordinator’s last message. “We’ll be here from eight. Unload by the gym.”</p>
+<p>“What time is on that message?” Anna asked.</p>
+<p>“Seven fifty. It’s eight thirty-five now. We agreed we’d need a reply within half an hour of leaving.”</p>
+<p>Solomiia stood there with the keys still in her hand.</p>
+<p>“I can show you exactly where every box is. I can’t tell you if anyone’s there to unlock the gym. Why are all my checks green?”</p>
+<p>Anna put the slip beside the phone.</p>
+<p>“Who gave you this timestamp?”</p>
+<p>“On the slip? The scanner. I need the time the person receiving the load answered. Scanning the box again won’t make the school’s reply any newer.”</p>
+<p>“That’s a separate check called <strong>data freshness</strong>. Which vans have to wait?”</p>
+<p>“Both. Taras has R2 for the school and the other van has R4. I’ll call them myself.”</p>
+<p>For this fictional trip the fund agreed to accept replies up to and including 30 minutes old. We have the time each stop last confirmed it was ready. A missing or future time also requires a check. Predict the decision at 08:35 for replies at 08:04 and 08:05.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-freshness">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[6]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">kyiv</span><span class="p">(</span><span class="n">clock</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2026-11-03 </span><span class="si">{</span><span class="n">clock</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"Europe/Kyiv"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">needs_call</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">,</span> <span class="n">replies</span><span class="p">,</span> <span class="n">now</span><span class="p">):</span>
+    <span class="n">load</span> <span class="o">=</span> <span class="n">dispatch</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">load</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">replies</span><span class="p">),</span> <span class="n">utc</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">times</span>
+    <span class="n">ready</span> <span class="o">=</span> <span class="n">age</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">load</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">ready</span><span class="p">,</span> <span class="p">[</span><span class="s2">"request"</span><span class="p">,</span> <span class="s2">"van"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"request"</span><span class="p">)</span>
+
+<span class="n">replies</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Mill"</span><span class="p">:</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:24"</span><span class="p">),</span> <span class="s2">"School"</span><span class="p">:</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"07:50"</span><span class="p">)}</span>
+<span class="n">held</span> <span class="o">=</span> <span class="n">needs_call</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">rescan</span><span class="p">,</span> <span class="n">replies</span><span class="p">,</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:35"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">held</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">held</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">held</span><span class="p">[</span><span class="s2">"van"</span><span class="p">])</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">clock</span><span class="p">,</span> <span class="n">blocked</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"08:04"</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="s2">"08:05"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="s2">"08:36"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)]:</span>
+    <span class="n">test</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">replies</span><span class="p">,</span> <span class="n">School</span><span class="o">=</span><span class="n">kyiv</span><span class="p">(</span><span class="n">clock</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">needs_call</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">rescan</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:35"</span><span class="p">))</span><span class="o">.</span><span class="n">empty</span> <span class="o">==</span> <span class="p">(</span><span class="ow">not</span> <span class="n">blocked</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">needs_call</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">rescan</span><span class="p">,</span> <span class="p">{},</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:35"</span><span class="p">)))</span> <span class="o">==</span> <span class="mi">4</span>
+
+<span class="n">updated</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">replies</span><span class="p">,</span> <span class="n">School</span><span class="o">=</span><span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:38"</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">needs_call</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">rescan</span><span class="p">,</span> <span class="n">updated</span><span class="p">,</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:38"</span><span class="p">))</span><span class="o">.</span><span class="n">empty</span>
+<span class="k">assert</span> <span class="n">needs_call</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">rescan</span><span class="p">,</span> <span class="n">updated</span><span class="p">,</span> <span class="n">kyiv</span><span class="p">(</span><span class="s2">"08:55"</span><span class="p">))[</span><span class="s2">"request"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>request van   stop
+     R2   A School
+     R4   B School
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=keys-at-0838">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>At 08:38 the school coordinator answered. She’d unlocked the gym. Solomiia checked the mill as well. Fourteen minutes had passed since their call.</p>
+<p>“Now you can go,” she said, handing over the keys.</p>
+<p><strong>Your turn.</strong> If the vans had waited until 08:55, who would need another call? Run <code>needs_call(plan, rescan, updated, kyiv("08:55"))</code> separately and list the request IDs. Readiness to receive a shipment and confirmation of delivery are separate events.</p>
 <p>Taras leaned out of the van window.</p>
 <p>“Are you going to call me today?”</p>
 <p>“You’ll call me when you get there.”</p>

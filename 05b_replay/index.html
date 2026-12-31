@@ -1779,7 +1779,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Маєвтика Сократа. Вісім і ще раз вісім
+        Вісім наборів. Кому передзвонити?
       </span>
     </span>
   </a>
@@ -2202,7 +2202,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Маєвтика Сократа. Вісім і ще раз вісім
+        Вісім наборів. Кому передзвонити?
       </span>
     </span>
   </a>
@@ -2794,9 +2794,14 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>— До десятої години доїхало вісім, чотири й чотири. Шістнадцять! — Соломія посунула аркуш до Анни. — Тепер у нас три відповіді.</p>
+<p>— Я була певна, що досить повернути годинник на десяту. Повернула. Тепер у мене вдвічі більше, ніж Марта сказала правлінню. Я вже не знаю, яку з цих двох цифр виправляти.</p>
 <p>Анна затулила останній стовпець.</p>
 <p>— Стань на хвилину на місце Марти Петрівни. О десятій ти вже знаєш, що R2 доїхала о 09:45?</p>
 <p>— Ні, я ще три хвилини про це не знатиму.</p>
+<p>Соломія взяла дві наліпки. Одну приклеїла на коробку, другу — на телефон Анни.</p>
+<p>— На коробці напишу «09:45». На телефоні «10:03». Якби я тоді сиділа тут замість Марти, о десятій я б іще дзвонила в школу. А коробка вже там. Обидві цифри залишу.</p>
+<p>— Перша позначка — <strong>час події</strong>, друга — <strong>час реєстрації</strong>. Яку візьмеш, якщо завтра Тарас запитає, чи встиг він до десятої?</p>
+<p>— Подивлюся, коли прийняли вантаж. А якщо Марта запитає, чому ми їй тоді не доповіли про школу, покажу час реєстрації.</p>
 <p><strong>Зупинись і підпиши три числа.</strong> Що має бути в заголовку кожного звіту, щоб усі вони були правильні?</p>
 </div>
 </div>
@@ -2870,6 +2875,7 @@
 <p>Анна мовчки дописала «зберегти сам файл».</p>
 <h2 id="_3">Віддай звіт іншій людині<a class="anchor-link headerlink" href="#_3">¶</a></h2>
 <p>Для вправи відновимо ранковий знімок із журналу, в якому записи тільки додаються. У роботі збережи справжній знімок саме під час розрахунку. За пізніших виправлень на місці відновити попередній стан таким фільтром уже не вдасться.</p>
+<p>Для цього вівторка, 3 листопада 2026 року, Соломія підписала три папки. У назві <code>1000_as_of_1100</code> зберегла обидві години. Спочатку <code>known_at="11:00"</code> визначає, які записи вже доступні. Потім <code>field="delivered"</code> і <code>cutoff="10:00"</code> відбирають із них доставки до десятої включно. Якби ми віддали програмі тільки ранковий знімок, вона не знайшла б у ньому ні R2, ні R3.</p>
 <p>Анна створює маленьку програму для окремого запуску. Вона читає файл і параметри із заданої папки. Змінних нашого ноутбука там немає.</p>
 </div>
 </div>
@@ -2915,9 +2921,15 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-I"</span><span class="p">,</span> <span class="s2">"report.py"</span><span class="p">],</span> <span class="n">cwd</span><span class="o">=</span><span class="n">folder</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">records</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"recorded"</span><span class="p">,</span> <span class="n">known_at</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">known_at</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">known_at</span> <span class="o">=</span> <span class="n">cutoff</span>
+    <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"recorded"</span><span class="p">}</span> <span class="ow">or</span> <span class="n">known_at</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check field and snapshot time"</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">known_at</span><span class="p">)</span>
     <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
-    <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="s2">"recorded"</span><span class="p">,</span> <span class="s2">"cutoff"</span><span class="p">:</span> <span class="n">cutoff</span><span class="p">}</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"cutoff"</span><span class="p">:</span> <span class="n">cutoff</span><span class="p">,</span> <span class="s2">"known_at"</span><span class="p">:</span> <span class="n">known_at</span><span class="p">,</span>
+                <span class="s2">"date"</span><span class="p">:</span> <span class="s2">"2026-11-03"</span><span class="p">,</span> <span class="s2">"timezone"</span><span class="p">:</span> <span class="s2">"Europe/Kyiv"</span><span class="p">}</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"input.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"settings.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
     <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"report.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">program</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
@@ -2941,7 +2953,7 @@
 <p>— Усю папку. Подивись, чого бракуватиме, якщо лишити тільки останній файл.</p>
 <ul>
 <li><code>input.csv</code> — зафіксовані вхідні дані.</li>
-<li><code>settings.json</code> — яке поле часу порівнювати й де провести межу.</li>
+<li><code>settings.json</code> — поле часу, межа звіту, час знімка, дата й часовий пояс.</li>
 <li><code>report.py</code> — точна версія розрахунку.</li>
 <li><code>result.json</code> — відповідь із номерами врахованих заявок для звірки.</li>
 <li><code>manifest.json</code> — опис запуску з версією Python і контрольними сумами файлів.</li>
@@ -2974,13 +2986,22 @@
 <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
     <span class="n">morning</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1000"</span>
     <span class="n">later</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1100"</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">),</span> <span class="s2">"10:00"</span><span class="p">)</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">),</span> <span class="s2">"11:00"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">later</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">]}</span>
-    <span class="k">assert</span> <span class="n">replay</span><span class="p">(</span><span class="n">later</span><span class="p">)[</span><span class="s2">"boxes"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">24</span>
+    <span class="n">revised</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"1000_as_of_1100"</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">revised</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="n">known_at</span><span class="o">=</span><span class="s2">"11:00"</span><span class="p">)</span>
 
+    <span class="k">for</span> <span class="n">folder</span><span class="p">,</span> <span class="n">boxes</span><span class="p">,</span> <span class="n">ids</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">revised</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">later</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]),</span>
+    <span class="p">]:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">replay</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="n">boxes</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="n">ids</span><span class="p">}</span>
+
+    <span class="n">all_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_ids</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)[</span><span class="s2">"requests"</span><span class="p">]))</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]</span>
     <span class="p">(</span><span class="n">morning</span> <span class="o">/</span> <span class="s2">"input.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">snapshot</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"11:00"</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">replay</span><span class="p">(</span><span class="n">morning</span><span class="p">)</span>
@@ -3001,8 +3022,9 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'boxes': 24, 'requests': ['R1', 'R2', 'R3', 'R4']}
-{'boxes': 8, 'requests': ['R1']}
+<pre>1000 {'boxes': 8, 'requests': ['R1']}
+1000_as_of_1100 {'boxes': 16, 'requests': ['R1', 'R2', 'R3']}
+1100 {'boxes': 24, 'requests': ['R1', 'R2', 'R3', 'R4']}
 input.csv
 </pre>
 </div>
@@ -3015,8 +3037,8 @@ input.csv
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>У цій вправі тимчасові папки видаляються після блоку <code>with</code>. Щоб залишити власний навчальний архів, виклич <code>save_run(Path("morning_01"), snapshot(rows, "10:00"), "10:00")</code> після клітинки. Папка має бути новою. Перевірити її можна через <code>replay(Path("morning_01"))</code>. Запускай лише власний або перевірений код. Окремий процес відділяє розрахунок від пам’яті ноутбука, але не ізолює його від системи.</p>
-<h2 id="_4">Маєвтика Сократа. Вісім і ще раз вісім<a class="anchor-link headerlink" href="#_4">¶</a></h2>
+<p>У цій вправі тимчасові папки видаляються після блоку <code>with</code>. Щоб залишити власний навчальний архів, виклич <code>save_run(Path("morning_01"), rows, "10:00")</code> після клітинки. Папка має бути новою. Перевірити її можна через <code>replay(Path("morning_01"))</code>. Запускай лише власний або перевірений код. Окремий процес відділяє розрахунок від пам’яті ноутбука, але не ізолює його від системи.</p>
+<h2 id="_4">Вісім наборів. Кому передзвонити?<a class="anchor-link headerlink" href="#_4">¶</a></h2>
 <p>— Підміна файлу зупинила перевірку, — сказала Соломія. — Але в новому файлі до десятої все одно було б вісім!</p>
 <p>— А якби вісім вийшло з двох четвірок? Що б ти звірила?</p>
 <p><strong>Спробуй.</strong> У копії журналу зміни час запису R1 на 10:05, а R2 і R3 — на 10:00. Перед запуском запиши і суму, і номери заявок.</p>
@@ -3036,10 +3058,12 @@ input.csv
 <span class="n">trial</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">recorded</span><span class="o">=</span><span class="n">times</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"request"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"recorded"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
 <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
     <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"trial"</span>
-    <span class="n">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">),</span> <span class="s2">"10:00"</span><span class="p">)</span>
+    <span class="n">save_run</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">replay</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"boxes"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"requests"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">]}</span>
+    <span class="n">all_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_ids</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"requests"</span><span class="p">]))</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R4"</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -3066,7 +3090,7 @@ input.csv
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>— Звірю заявки. Бо якщо я о десятій мала передзвонити тим, від кого немає підтвердження, у цих двох звітах я набрала б різні номери.</p>
 <p>Анна забрала зі столу аркуш зі слідом від горнятка.</p>
-<p>— Марто Петрівно, о десятій ми мали підтвердження на вісім наборів. До одинадцятої підтвердили всі двадцять чотири. Обидва звіти я вам залишу.</p>
+<p>— Марто Петрівно, о десятій ми мали підтвердження на вісім наборів. Тепер знаємо, що на той час доїхало шістнадцять. До одинадцятої підтвердили всі двадцять чотири. Залишу вам усі три звіти.</p>
 <p>— А можна мені тепер на екрані самій вибирати час? І так само місяць для цін?</p>
 <hr/>
 <p>О пів на сьому Соломія все ще сиділа за столом.</p>
@@ -3075,10 +3099,22 @@ input.csv
 <p>— А ти?</p>
 <p>— Я ж сказала, щоб він сам…</p>
 <p>Соломія взяла телефон і вийшла в коридор.</p>
-<p>Анна знайшла вчорашнє повідомлення Максима про перший звіт, якого він не відкрив. Цілий день думала, що відповісти. Тепер затиснула кнопку запису.</p>
+<p>— Тарасе, це я.</p>
+<p>— Щось зі школою?</p>
+<p>— Ні. Пам’ятаєш, ти питав про потім?</p>
+<p>— Так.</p>
+<p>— У мене вже потім. А в тебе?</p>
+<p>Він засміявся. Вона почула, як десь зовсім близько, за дверима внизу, луною відгукнувся той самий сміх.</p>
+<p>Анна знайшла вчорашнє повідомлення Максима з фронту про перший звіт, якого він не відкрив. Учора вона так і не сказала йому, що сама робила перед дев’ятою. Тепер затиснула кнопку запису.</p>
 <p>— Я тоді думала, що ти забув. А вчора сама разів п’ять наводила мишку на її файл.</p>
 <p>Голосове тривало дев’ять секунд. Наступне було коротше.</p>
 <p>— Максиме, я скучила.</p>
+<p>Відповідь прийшла, коли Анна вже йшла додому.</p>
+<blockquote>
+<p><strong>Максим</strong></p>
+<p>Можна я ще раз почую, як ти кажеш моє ім’я?</p>
+</blockquote>
+<p>Вона спинилася під ліхтарем і натиснула кнопку запису. Цього разу не квапилась.</p>
 <p><a href="https://nikoriak.dev/data-science-visualization/reference/dispatch/">Пам’ятка перед виїздом</a> · <a href="https://nikoriak.dev/data-science-visualization/dashboards/">Далі — дашборди</a></p>
 </div>
 </div>

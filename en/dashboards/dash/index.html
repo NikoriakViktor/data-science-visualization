@@ -2097,6 +2097,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#can-you-subtract-two-dots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Can you subtract two dots?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#build-the-map-one-layer-at-a-time" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2848,6 +2859,17 @@
   
     <nav class="md-nav" aria-label="Page three. A map of Ukraine with Dash Leaflet">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#can-you-subtract-two-dots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Can you subtract two dots?
+      </span>
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#build-the-map-one-layer-at-a-time" class="md-nav__link">
@@ -3924,6 +3946,14 @@
 <p>Without <code>debug=True</code> the chart just silently does not update, so during development always run with <code>debug=True</code>.</p>
 </div>
 <h3 id="callback-trace">Following one selection from mouse to chart<a class="headerlink" href="#callback-trace" title="Permanent link">&para;</a></h3>
+<p>“I know how to test this,” Solomiia said. “One <code>print</code> before the layout and another inside <code>render</code>.”</p>
+<p>She ran <code>projects/dispatch/dash_app.py</code> from the <a href="../#dispatch">dispatch exercise</a>, waited for the first report and selected School. Only the second message appeared in the terminal.</p>
+<p>“That’s odd. In Streamlit I saw the start of the file every time. Here the page changed without rebuilding the layout. Who passed School to my function?”</p>
+<p>Anna covered the function body with her hand, leaving just the decorator.</p>
+<p>“Find where it says which selection to read and where to send the answer.”</p>
+<p>“<code>Input("place", "value")</code> reads the selection. <code>Output("result", "children")</code> puts the result in that section. So I can update the heading, numbers and call list together and leave the other menus alone.”</p>
+<p>“We call that function a <strong>callback</strong>.”</p>
+<p>Solomiia selected 10:03 and then changed the date to November 4. She checked that both the four parcels and the reminder about R4 disappeared. Trace the value of <code>metrics</code> in <code>render</code> when the log is missing. Then find the corresponding input and output for the price chart.</p>
 <p>“Find the line where we call <code>update_trend("Sugar")</code>.”</p>
 <p>“I see a <code>def</code>, but no call. I was about to add one at the bottom.”</p>
 <p>Look at the component and property pairs in <a href="https://dash.plotly.com/basic-callbacks">Basic Callbacks</a>. Follow step 5 in two places, Python on the server and the browser tab.</p>
@@ -4051,6 +4081,14 @@
 <p>An <code>Input</code> supplies a value and can trigger a call. A <code>State</code> supplies its current value when the function runs. It doesn’t persist anything across pages by itself. Here the arguments follow the decorator order after the outputs. <code>return figure, message</code> fills both outputs in declaration order.</p>
 <p><strong>Change the behaviour.</strong> In a copy of step 6 add <code>from dash import no_update</code>. Replace <code>raise PreventUpdate</code> with <code>return no_update, "Select a product"</code>. The chart stays and the message changes. <code>None</code> is itself a value, so don’t use it to mean “leave untouched”. Compare the two approaches in <a href="https://dash.plotly.com/advanced-callbacks">Advanced Callbacks</a>.</p>
 <h2 id="step-7">Step 7. A chain of callbacks<a class="headerlink" href="#step-7" title="Permanent link">&para;</a></h2>
+<p>“I’ll draw the chart first, then update the units,” Solomiia said.</p>
+<p>“Marta has milk in litres on her screen. She picks bread. If you ask for a chart right now, what goes to the server?”</p>
+<p>“Bread and… litres. Both values really were on the screen. I can’t tell whether they ever made sense <strong>together</strong>.”</p>
+<p>Anna covered the chart with her hand.</p>
+<p>“Just fill in the second menu for now. Which choice can you keep?”</p>
+<p>“If the old unit is on the new list, I’ll keep it. Otherwise I’ll take the first available unit. Then I can send the pair to the chart.”</p>
+<p>“Those are <strong>dependent filters</strong>. In Dash, connecting the output of one function to the input of the next gives us a <strong>chain of callbacks</strong>.”</p>
+<p>Solomiia tried it in reverse. She switched from bread to milk. Kilograms stayed selected. As soon as she switched back to litres, the most recent years disappeared from the chart.</p>
 <p>Marta Petrivna picks milk and wonders: "Why does the chart start in 2018? Milk was sold before too." Anna looks into the data and asks herself: "In what was milk measured before 2018?"</p>
 <p>Milk and sour cream have prices in two units: until 2017 per litre (<code>L</code>), from 2018 per kilogram (<code>KG</code>). Mixing them in one chart is the same mistake as with bread in the <a href="../../intro_pandas/#national-average-after-2017">section about National Average</a>. So we add a unit menu whose options depend on the chosen product:</p>
 <div class="highlight"><span class="filename">data.py: the units of a product</span><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">units_for</span><span class="p">(</span><span class="n">commodity</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -4622,6 +4660,20 @@
 <p>“That’s what I thought too. Then I clicked Kyiv.”</p>
 <p><img alt="Market map of Ukraine. In August 2026, 22 markets have 21 coordinate pairs." src="../img/dash_markets.png" /></p>
 <p>Run <code>python app.py</code> from <code>projects/dash_bread</code>. Open the <a href="http://127.0.0.1:8050/map">local map</a> in a fresh session. For first-grade flour bread in August 2026, the median is <strong>55.82 UAH/kg</strong>. The purple point holds two WFP entries at <code>[50.45, 30.52]</code>. These are <code>Kyiv</code> at 67.53 and <code>Kyiv city</code> at 66.83 UAH/kg. Both observations contribute separately to the median.</p>
+<h4 id="can-you-subtract-two-dots">Can you subtract two dots?<a class="headerlink" href="#can-you-subtract-two-dots" title="Permanent link">&para;</a></h4>
+<p>“Easy. I’ll take the July price at the same coordinates and subtract it from the August price.”</p>
+<p>Anna wrote the July prices in the margin. <code>Kyiv</code>, 67.53. <code>Kyiv city</code>, 65.39.</p>
+<p>“Which one goes with August’s 66.83?”</p>
+<p>Solomiia had already written “−0.70”. Beside it she wrote “+1.44”.</p>
+<p>“I was about to tell Marta bread got cheaper. Now it’s gone up. I used the right coordinates both times. <strong>I don’t know whose price I subtracted.</strong>”</p>
+<p>“Fold up the map. Read me one row from the very beginning.”</p>
+<p>“<code>Kyiv city</code>. July 65.39, August 66.83. Up 1.44 UAH/kg. And <code>Kyiv</code> was 67.53 both times. Zero change there. I’ll pair each market with its own July price before I put them on the map.”</p>
+<p>“The market name is our <strong>matching key</strong> here. We’ve already picked one product and unit. In this file that leaves at most one quote per market per month.”</p>
+<p>Taras drew three boxes in the margin. June, 50. July, blank. August, 50.</p>
+<p><strong>What goes in the August Δ column?</strong></p>
+<p>“A dash.” Solomiia covered June with her finger. “We have no July price. If the August price were missing, the market would be missing from the August table altogether.”</p>
+<p>Check <code>with_changes</code>. It goes back <strong>one calendar month</strong> within the selected years. If the selection starts in January, the previous December is out of range. A dash alone can’t tell you whether the market missed a report.</p>
+<p>On the overview page pick 2026 alone and first-grade flour bread. Open the map and switch to January. Now include 2025, click Show and select January 2026 again. Which dashes disappeared? The browser passes the selected years through <code>selection.data</code>. The month menu is rebuilt. When you change just the month, <code>show_markets</code> gets a new date and the same selection from <code>dcc.Store</code>. Clicking a dot opens the prices the server already sent.</p>
 <h4 id="build-the-map-one-layer-at-a-time">Build the map one layer at a time<a class="headerlink" href="#build-the-map-one-layer-at-a-time" title="Permanent link">&para;</a></h4>
 <p>Open <a href="https://github.com/NikoriakViktor/data-science-visualization/blob/main/projects/dash_bread/pages/markets.py">pages/markets.py</a> alongside the <a href="https://github.com/emilhe/dash-leaflet">Dash Leaflet authors’ example</a>. First run this smaller version as a separate file in <code>projects/dash_bread</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -5106,6 +5158,10 @@
 <p>“Good. In the morning I’ll start with the people we need to call back.”</p>
 <p>Solomiia underlined Taras’s question about the cities.</p>
 <p>They left that question on the board for the next lesson.</p>
+<p>“Remember our eleven o’clock coffee?” Taras asked. “How about another one on Saturday? No laptop this time.”</p>
+<p>“How will you know when I’m there?”</p>
+<p>“I’ll be there at half past ten.”</p>
+<p>Solomiia hid a smile behind her cup.</p>
 <p>That evening a voice message came from the front. Four seconds. A spoon clinked against a metal mug.</p>
 <blockquote>
 <p><strong>Maksym</strong><br />
