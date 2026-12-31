@@ -1,3 +1,5 @@
+import pandas as pd
+
 import app
 import data
 from pages import markets
@@ -14,7 +16,7 @@ def test_dates_and_coincident_markets():
     kyiv = next(p for p in points if p.center == [50.45, 30.52])
     assert kyiv.fillColor == markets.SHARED
     assert {d.children for d in kyiv.children[1].children.children} == {
-        "Kyiv — 67,53 грн/кг", "Kyiv city — 66,83 грн/кг"}
+        "Kyiv — 67,53 грн/кг (Δ 0,00 грн/кг)", "Kyiv city — 66,83 грн/кг (Δ +1,44 грн/кг)"}
     assert all(44 <= p.center[0] <= 53 and 22 <= p.center[1] <= 41 for p in points)
 
 
@@ -45,3 +47,37 @@ def test_map_page_and_dependencies():
 def test_border_includes_crimea():
     polygons = markets.BORDER["geometry"]["coordinates"]
     assert any(33 < lon < 35 and lat < 44.6 for lon, lat in polygons[0][0])
+
+
+def test_previous_calendar_month_only():
+    rows = pd.DataFrame({
+        "market": ["A", "B", "A", "B", "C"],
+        "date": pd.to_datetime(["2025-12-15", "2025-11-15"] + ["2026-01-15"] * 3),
+        "price": [51, 50, 50, 50, 50],
+    })
+    jan = markets.with_changes(rows, "2026-01-15")
+    assert list(map(markets.delta, jan.change)) == ["-1,00", "—", "—"]
+    assert "change" not in rows.columns
+    assert markets.with_changes(rows.iloc[2:], "2026-01-15").change.isna().all()
+
+
+def test_table_changes_follow_month():
+    def changes(day):
+        table = markets.show_markets(day, BREAD)[3]
+        return {r.children[0].children: r.children[2].children
+                for r in table.children[1].children}
+
+    august = changes("2026-08-15")
+    assert august["Kyiv"] == "0,00"
+    assert august["Kyiv city"] == "+1,44"
+    assert changes("2026-07-15")["Kyiv city"] != "+1,44"
+
+
+def test_market_key_and_january_exercise():
+    prices = data.load_prices()
+    monthly = prices.assign(month=prices.date.dt.to_period("M"))
+    assert not monthly.duplicated(["commodity", "unit", "market", "month"]).any()
+    for start, expected in [(2026, 0), (2025, 21)]:
+        rows = markets.selected_rows(dict(BREAD, years=[start, 2026]))
+        january = markets.with_changes(rows, "2026-01-15")
+        assert len(january) == 21 and january.change.count() == expected

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import dash
 import dash_leaflet as dl
+import pandas as pd
 from dash import Input, Output, callback, dcc, html
 
 import data
@@ -36,6 +37,8 @@ layout = html.Main([
             style={"height": "clamp(340px, 56vh, 600px)", "width": "100%"}),
         html.Div(id="market-table", className="market-list"),
     ], className="market-grid"),
+    html.P("Δ — зміна ціни проти попереднього календарного місяця в межах вибраних років, у тих самих одиницях. "
+           "0,00 — ціна та сама. Прочерк — немає пари для порівняння."),
     html.P("Натисніть точку, щоб прочитати ціну. Назви ринків наведено за WFP. "
            "Якщо точки немає, це не означає нульову ціну. "
            "Контур України з Кримом · Natural Earth, 1:50 млн."),
@@ -58,6 +61,24 @@ def money(value):
     return f"{value:.2f}".replace(".", ",")
 
 
+def with_changes(rows, day):
+    """One product and unit, one quote per WFP market per calendar month."""
+    current = rows.loc[rows.date.dt.strftime("%Y-%m-%d") == day].copy()
+    if current.empty:
+        return current
+    month = current.date.iloc[0].to_period("M")
+    previous = rows.loc[rows.date.dt.to_period("M") == month - 1]
+    baseline = current.market.map(previous.set_index("market").price)
+    current["change"] = (current.price - baseline).round(2)
+    return current
+
+
+def delta(value):
+    if pd.isna(value):
+        return "—"
+    return ("+" if value > 0 else "") + money(value)
+
+
 @callback(Output("market-points", "children"), Output("map-title", "children"),
           Output("map-summary", "children"), Output("market-table", "children"),
           Input("map-date", "value"), Input("selection", "data"))
@@ -66,7 +87,7 @@ def show_markets(day, selection):
     label = data.UNITS_UA.get(unit, unit)
     title = f"{data.NAMES_UA.get(product, product)} · грн/{label}"
     rows = selected_rows(selection)
-    rows = rows.loc[rows.date.dt.strftime("%Y-%m-%d") == day].sort_values("price", ascending=False)
+    rows = with_changes(rows, day).sort_values("price", ascending=False)
     if rows.empty:
         return [], title, "Немає цін за цей період. Змініть фільтри на сторінці «Огляд».", []
     median = rows.price.median()
@@ -82,7 +103,10 @@ def show_markets(day, selection):
         else:
             color = HIGH if price > median else LOW
         names = " · ".join(group.market)
-        details = [html.Div(f"{r.market} — {money(r.price)} грн/{label}") for r in group.itertuples()]
+        details = []
+        for r in group.itertuples():
+            change = "немає пари" if pd.isna(r.change) else f"Δ {delta(r.change)} грн/{label}"
+            details.append(html.Div(f"{r.market} — {money(r.price)} грн/{label} ({change})"))
         points.append(dl.CircleMarker(
             id={"type": "site", "day": day, "lat": lat, "lon": lon},
             center=[lat, lon], radius=9, color="white", weight=2,
@@ -92,8 +116,8 @@ def show_markets(day, selection):
     summary = (f"Ринків: {rows.market.nunique()} · Точок: {len(points)} · "
                f"Медіана: {money(median)} грн/{label}")
     table = html.Table([
-        html.Thead(html.Tr([html.Th("Ринок WFP"), html.Th(f"грн/{label}")])),
-        html.Tbody([html.Tr([html.Td(r.market), html.Td(money(r.price))])
+        html.Thead(html.Tr([html.Th("Ринок WFP"), html.Th(f"грн/{label}"), html.Th(f"Δ грн/{label}")])),
+        html.Tbody([html.Tr([html.Td(r.market), html.Td(money(r.price)), html.Td(delta(r.change))])
                     for r in rows.itertuples()]),
     ])
     return points, title + rows.date.iloc[0].strftime(" · %m.%Y"), summary, table
