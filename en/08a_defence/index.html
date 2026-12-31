@@ -3319,6 +3319,14 @@ Chernivtsi    5000
 <p>“Suppose you check the Lviv price and it matches the table. What will you tell Marta?” Anna asked.</p>
 <p>“That we have enough …”</p>
 <p>Solomiia erased “Lviv” too. For a minute the board was completely blank.</p>
+<p>“I found the biggest number twice. Both calculations were right. If Marta handed me the phone now, I still couldn’t tell her whether we have enough money.”</p>
+<p>Anna drew two boxes under “Dnipro”. She wrote 50 in one and 51 in the other.</p>
+<p>“Two made-up prices per kilo. Leave everything else alone. Try answering Marta twice.”</p>
+<p><strong>Pause at the board.</strong> July’s budget allowed 49.38 UAH/kg for 300 kg in Dnipro. Add the four known changes with their signs and subtract the sum from 2,500 UAH. Which of the two extra costs can you cover?</p>
+<p>“We have 439 hryvnias left. At fifty we need an extra 186. At fifty-one we need 486. We have enough in one case and fall short in the other. And Lviv is exactly the same in both!”</p>
+<p>Solomiia circled the market ID for Dnipro.</p>
+<p>“I know what to ask. Now I want to find the exact kopiyka where my answer changes.”</p>
+<p>“That gives you the <strong>price ceiling</strong> for our budget,” Anna said.</p>
 <h2 id="how-much-can-the-price-per-kilo-rise-in-dnipro">How much can the price per kilo rise in Dnipro?<a class="anchor-link headerlink" href="#how-much-can-the-price-per-kilo-rise-in-dnipro">¶</a></h2>
 <p>“Turn it around,” Anna suggested. “I’ll give you the remaining reserve. What will you buy with it?”</p>
 <p>“I was going to divide it by three hundred and call that the price. But July’s price is already budgeted. I’m dividing only the extra money!”</p>
@@ -3336,20 +3344,24 @@ Chernivtsi    5000
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">reserve</span> <span class="o">=</span> <span class="mi">2500</span> <span class="o">*</span> <span class="mi">100</span>
 <span class="n">change</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">known</span><span class="o">.</span><span class="n">change</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-<span class="n">remaining</span> <span class="o">=</span> <span class="n">reserve</span> <span class="o">-</span> <span class="n">change</span>
 <span class="n">kg</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">unknown</span><span class="o">.</span><span class="n">kg</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
 <span class="n">base</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">unknown</span><span class="o">.</span><span class="n">july</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
-<span class="n">limit</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="n">remaining</span> <span class="o">//</span> <span class="n">kg</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="n">price_kop</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">remaining</span> <span class="o">-</span> <span class="p">(</span><span class="n">price_kop</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">*</span> <span class="n">kg</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ceiling</span><span class="p">(</span><span class="n">reserve_kop</span><span class="p">,</span> <span class="n">known_change</span><span class="p">,</span> <span class="n">july_kop</span><span class="p">,</span> <span class="n">weight_kg</span><span class="p">):</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="n">reserve_kop</span> <span class="o">-</span> <span class="n">known_change</span>
+    <span class="n">limit</span> <span class="o">=</span> <span class="n">july_kop</span> <span class="o">+</span> <span class="n">available</span> <span class="o">//</span> <span class="n">weight_kg</span>
+    <span class="k">if</span> <span class="n">limit</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No positive price fits the budget"</span><span class="p">)</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">available</span> <span class="o">-</span> <span class="p">(</span><span class="n">limit</span> <span class="o">-</span> <span class="n">july_kop</span><span class="p">)</span> <span class="o">*</span> <span class="n">weight_kg</span>
+    <span class="k">assert</span> <span class="n">balance</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">weight_kg</span> <span class="o">&lt;</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">limit</span><span class="p">,</span> <span class="n">balance</span><span class="p">,</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">weight_kg</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">change</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="n">remaining</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="p">[</span><span class="n">limit</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">price</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">balance</span><span class="p">(</span><span class="n">price</span><span class="p">)</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">balance</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span> <span class="ow">and</span> <span class="n">balance</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">200</span>
+<span class="n">limit</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">next_left</span> <span class="o">=</span> <span class="n">ceiling</span><span class="p">(</span><span class="n">reserve</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">kg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">change</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="p">(</span><span class="n">reserve</span> <span class="o">-</span> <span class="n">change</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">price</span><span class="p">,</span> <span class="n">rest</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">limit</span><span class="p">,</span> <span class="n">left</span><span class="p">),</span> <span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">next_left</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">price</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">rest</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">positive_only</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">known</span><span class="o">.</span><span class="n">change</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">reserve</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">positive_only</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">kg</span><span class="p">)</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ceiling</span><span class="p">(</span><span class="n">reserve</span><span class="p">,</span><span class="w"> </span><span class="n">positive_only</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">kg</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -3441,6 +3453,12 @@ Chernivtsi    5000
 <p>“Dnipro. Ask for the August price of a kilo of rye bread at the same market. Holding the other prices fixed, the reserve covers up to and including 50 hryvnias and 84 kopiykas. Above that we’ll need to revise the budget. We still need suppliers’ quotes for the contract.”</p>
 <p>“And if they quote a price per loaf?”</p>
 <p>“I’ll ask how much it weighs and check it’s the same bread. Until I know, I’ll leave the space blank.”</p>
+<p>Marta Petrivna already had the phone in her hand.</p>
+<p>“Accounts wants to know where you got 50.84. Their sheet says 50.19. Who made the mistake?”</p>
+<p>Anna looked up. Solomiia had already turned the chart towards Marta.</p>
+<p>“See the short bar to the left of zero? That’s the 196 hryvnias we saved in Kharkiv. Are we allowed to spend those savings in Dnipro?”</p>
+<p>“In this exercise, yes. What if we weren’t?”</p>
+<p>“Then we’d have 243 hryvnias left. That’s 81 kopiykas per kilo on top of July’s price. I’d agree with accounts. Let’s write the rule next to the figure. We’re both using the same files.”</p>
 <p>Marta Petrivna dialled. Solomiia looked at Anna.</p>
 <p>“Did you remember what word you wrote?”</p>
 <p>“No. Which would you write now?”</p>
@@ -3448,7 +3466,50 @@ Chernivtsi    5000
 <p>Anna handed her Maksym’s pen.</p>
 <h2 id="check-your-defence">Check your defence<a class="anchor-link headerlink" href="#check-your-defence">¶</a></h2>
 <p>Score the five stages from the assignment. If a lot disappeared, a missing price became zero or a market estimate became a signed contract, revisit that step and recalculate your recommendation.</p>
-<p><strong>Extra check.</strong> Set the reserve to 2,061 UAH. Before running, change the balance check to <code>assert balance(limit) == 0 and balance(limit + 1) == -300</code>. Explain why the limit now equals the July price.</p>
+<p><strong>Change one assumption.</strong> Suppose the shared reserve drops to 2,061 UAH. Predict the ceiling before running the check. The three numbers are the price in kopiykas, the balance at that price and the balance one kopiyka higher. Why does one extra kopiyka on the price tag cost the fund three hryvnias?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=second-defence">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[7]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">assert</span> <span class="n">ceiling</span><span class="p">(</span><span class="mi">2500</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">kg</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">5084</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">ceiling</span><span class="p">(</span><span class="mi">2500</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">positive_only</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">kg</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">5019</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">300</span><span class="p">)</span>
+<span class="n">trial</span> <span class="o">=</span> <span class="n">ceiling</span><span class="p">(</span><span class="mi">2061</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">kg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">trial</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">trial</span> <span class="o">==</span> <span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">kg</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(4938, 0, -300)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=defence-close">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The known changes used the entire reserve. At July’s price there’s nothing extra to pay. One more kopiyka on each of 300 kg leaves a shortfall of 300 kopiykas.</p>
+<p>Someone finally picked up. Marta Petrivna reached for a pencil.</p>
 <p><a href="https://nikoriak.dev/data-science-visualization/en/reference/capstone/">Score your project</a> · <a href="https://nikoriak.dev/data-science-visualization/en/epilogue/">Epilogue. A long one, please</a></p>
 </div>
 </div>
