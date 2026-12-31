@@ -52,5 +52,45 @@ Solomiia put both slides aside. To explain transport costs, she asked the accoun
 > The backup trip cost 0 UAH. After the requests were updated, the first van had enough space.
 
 That amount covers only the backup van. These figures don’t tell us the total delivery cost.
+## How to build a five-slide research talk { #research-talk }
+
+Start with a sentence a listener could repeat to a colleague in the hallway. Fill in the blanks without specialist abbreviations.
+
+> We asked ___. We compared ___ with ___. The difference was ___ measured in ___. We still don’t know ___. So we propose ___.
+
+Now picture the audience. Tell dispatch how many people to keep on shift. Tell a researcher how you assigned families and what counted as a reply. Show the board the cost of a mistake. Keep the numbers and the limits of the claim consistent across all three conversations.
+
+### A five-minute storyboard
+
+Use the [fictional A/B test](../01k_ab_test.ipynb). Write five headlines on separate sheets and read them in sequence. Could a listener follow your reasoning if the projector went dark?
+
+| Time | Slide headline | What to show and say |
+|---|---|---|
+| 0:00–0:30 | We need a call list by nine | Show the first line of the message on a locked phone. Ask if the request for a reply is visible. |
+| 0:30–1:15 | A hundred families received one of two messages | Put the texts side by side and highlight the sentence that moved. Explain random assignment, 50 families per group. Count a family once if it accepted a time or suggested another by 09:00. |
+| 1:15–2:30 | 70% of families replied in B and 60% in A | Give counts and denominators. Point out zero and the estimated difference on the chart. Give people time to look. |
+| 2:30–3:30 | We still don’t know whether B will reduce calls | Revisit both ends of the interval. Explain how your conclusion would change if the true difference were near each end. |
+| 3:30–5:00 | Keep the full shift and plan the next test | Explain the risk to families who might miss a call. Agree on a minimum useful effect and [sample size](../01l_power.ipynb) before the next test. Leave time for questions. |
+
+### Build a slide around one piece of evidence
+
+![The pilot difference was +10 percentage points. The approximate 95% confidence interval from −8.6 to +28.6 includes zero.](img/pilot.en.png)
+
+1. **Headline.** Replace “Experiment results” with a sentence the audience can check against the chart. A word like “always” would require evidence beyond this pilot.
+2. **Chart.** Use a line for change over time, dots or bars to compare groups, a map for spatial patterns. Here we care about the precision of a difference, so we use a dot and an interval. Label the direction of subtraction, units and zero. Check the chart in greyscale.
+3. **Voice.** Guide the eye from zero to the dot and then to the ends of the line. Say “To the left, B gets fewer replies. To the right, it gets more.” Pause. Explain why the line crosses zero and what that means for tomorrow’s shift.
+4. **Source.** Identify the sample, period and origin of the data. In your own work, link to the methods or give a DOI if available. Put formulas, assumption checks and supporting charts on backup slides after your conclusion. [Chapter 7 calculates the interval](../07_briefing.ipynb).
+
+### Taking a difficult question
+
+“You’re up ten per cent. Why hesitate?”
+
+“Ten **percentage points**, from 60% to 70%. We saw that difference in a hundred families. The interval includes zero, so I can’t promise fewer calls yet.”
+
+When you don’t know, say what’s missing and how you’ll check. If someone asks “Does it work the same way in rural areas?”, try “I don’t have a separate estimate for rural families. I’ll first check how many were in each group.”
+
+**Apply it to your own research.** Suppose you’re comparing two forecasts of flood peak timing. Replace “Model B is better” with “Across ___ independent floods, median absolute peak timing error was ___ hours for A and ___ hours for B.” Show errors for both models on the same events. Highlight an event where B did worse. If someone asks about peak height, explain why timing accuracy can’t tell you how well the model predicts water level.
+
+**Final rehearsal.** Record the talk on your phone. Listen without slides, then view the slides on mute. Cut passages where you read the same thing twice. Open the exported PDF on another screen and check the smallest label from the back row.
 
 [Review the data to share](../06_ethics.ipynb) · [Present the decision at the meeting](../07_briefing.ipynb)
