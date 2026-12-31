@@ -243,7 +243,7 @@ Bread (wheat) at country level: 0
 
 Since 2018 WFP publishes prices **for regional markets only**. A chart built on the National Average rows would stop in 2017 — and you would simply not see “the break of 2022”.
 
-So in notebooks 1–3 the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately:
+So in notebooks 1–3 the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately. In notebook 2 these steps repeat, so they become the function `national_average`:
 
 ```python
 # 1. The country average from WFP: only up to the end of 2017
