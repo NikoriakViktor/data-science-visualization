@@ -249,7 +249,7 @@
   },
   "01a_statistics/": {
     "title": "Descriptive Statistics in Python — Mean, Median and Mode",
-    "description": "Compare five incomes and bread prices across 21 markets. See how outliers affect the mean and when the median better represents a group."
+    "description": "Compare five payments in Python. Check how a bonus affects the mean, median and mode and why an outlier deserves investigation before removal."
   },
   "01b_sampling/": {
     "title": "Sampling Bias in Python — Who Is Missing from the List?",
@@ -614,5 +614,13 @@
   "dashboards/dash_12_deploy/": {
     "title": "Deploy Dash on Render and run it in Docker",
     "description": "Prepare Dash for Gunicorn. Check that the map and charts load from a direct link after a fresh start."
+  },
+  "01a_markets/": {
+    "title": "Median prices in pandas. Comparing the same 21 markets",
+    "description": "Did bread get cheaper in December 2023? Match WFP prices by market and see how one missing observation changes the conclusion about the median."
+  },
+  "statistics_guide/": {
+    "title": "Statistics in Python in 15 lessons. From medians to A/B tests",
+    "description": "Match samples, calculate a p-value and interpret an A/B test. Explore three worked problems and 15 Python notebooks in English."
   }
 }

@@ -136,6 +136,27 @@ class SEOMetadataTests(unittest.TestCase):
                     values = {entries["dashboards/" + p.stem + "/"][field] for p in pages}
                     self.assertEqual(len(values), count)
 
+    def test_statistics_lesson_order_and_metadata(self):
+        root = MANIFEST.parent.parent
+        menu = (root / "mkdocs.yml").read_text(encoding="utf-8")
+        lessons = [line.split(": ")[-1] for line in menu.splitlines()
+                   if line.endswith(".ipynb") and ": 01" in line
+                   and ": 01_" not in line]
+        self.assertEqual(len(set(lessons)), 15)
+        self.assertEqual(lessons[:2], ["01a_statistics.ipynb", "01a_markets.ipynb"])
+        for suffix, manifest in (("", MANIFEST), (".en", MANIFEST_EN)):
+            entries = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertIn("statistics_guide/", entries)
+            guide = (root / "docs" / f"statistics_guide{suffix}.md").read_text(encoding="utf-8")
+            for n, filename in enumerate(lessons, 1):
+                stem = Path(filename).stem
+                self.assertIn(stem + "/", entries)
+                self.assertIn(f"]({filename})", guide)
+                page = root / "docs" / f"{stem}{suffix}.ipynb"
+                header = "".join(json.loads(page.read_text(encoding="utf-8"))["cells"][0]["source"])
+                self.assertIn(f" · {n} · ", header)
+                self.assertIn("statistics_guide/", header)
+
     def test_matplotlib_lesson_routes(self):
         root = MANIFEST.parent.parent
         menu = (root / "mkdocs.yml").read_text(encoding="utf-8")

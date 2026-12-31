@@ -1,5 +1,7 @@
 # Choosing a statistical test
 
+[From medians to A/B tests — three self-checks](../statistics_guide.md)
+
 “I’ve got two columns,” Taras said. “Which test?”
 
 “If I swap two people in the second column, will I ruin your data?” Solomiia asked.
