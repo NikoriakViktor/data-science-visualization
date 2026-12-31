@@ -61,7 +61,7 @@ flowchart LR
 - запустити й прочитати Dash-застосунок: layout, callbacks, шар даних.
 
 !!! info "Звідки дані"
-    Файли в [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) завантажено у вересні 2026 року: **HDX** (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; **data.gov.ua** — зарплати Держстату. Ліцензії й описи — у [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). У Colab перша клітинка кожного ноутбука завантажує папку `data/` з репозиторію книги.
+    Файли в [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) завантажено у вересні 2026 року: **HDX** (Humanitarian Data Exchange) — ціни й ринки WFP, курси FAO, показники Світового банку, активність портів; **data.gov.ua** — зарплати Держстату. Виняток — `donations_synthetic.csv`: пожертви в ньому вигадані, для навчання. Ліцензії й описи — у [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). У Colab перша клітинка кожного ноутбука завантажує папку `data/` з репозиторію книги.
 
 **Практичний маршрут:** [вправи Pandas](practice/01_pandas/index.md) → [Matplotlib](practice/02_matplotlib/index.md) → [Seaborn і Plotly](practice/03_seaborn_plotly/index.md) → [реальні датасети](practice/04_real_datasets/index.md). Далі — порівняй [Streamlit і Dash](dashboards/index.md).
 
