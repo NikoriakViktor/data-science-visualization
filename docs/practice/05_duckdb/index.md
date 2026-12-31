@@ -89,6 +89,50 @@ with duckdb.connect() as db:
 
 Прибери `AND delivered_at IS NULL` і запусти всю клітинку знову. Яка перевірка спрацює першою? Подивись, чи змінилася кількість доставок і чи зберігся час першого натискання. Поверни умову й перенеси той самий принцип на повторну видачу продуктового набору за однією заявкою.
 
+## Де загубилися 610 гривень?
+
+Для цієї вправи Ігор підтвердив, що кома в журналі каси розділяє гривні й копійки. У першій версії правила Соломія спробувала перетворити текст на число без заміни коми.
+
+— Я вже виправила правило. Чому сума досі 412,50?
+
+— А з якого файлу ти почала другий запуск?
+
+Перш ніж виконувати код, знайди рядок, після якого в очищеній таблиці вже немає замовлення № 2. Спрогнозуй, чи допоможе зміна формату файлу повернути це замовлення.
+
+```python
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import duckdb
+
+with TemporaryDirectory() as folder, duckdb.connect() as db:
+    raw = Path(folder) / "orders.csv"
+    raw.write_text('id,total\n1,412.50\n2,"610,00"\n3,n/a\n', encoding="utf-8")
+    original = raw.read_bytes()
+    db.execute("CREATE TABLE source_rows AS SELECT * FROM read_csv(?, all_varchar=true)", [str(raw)])
+
+    def clean(expression):
+        return db.sql(f'''
+            WITH typed AS (
+                SELECT id, try_cast({expression} AS DECIMAL(10,2)) AS amount
+                FROM source_rows
+            )
+            SELECT id, amount FROM typed WHERE amount IS NOT NULL ORDER BY id
+        ''').fetchall()
+
+    first = clean("total")
+    fixed = clean("replace(total, ',', '.')")
+    assert first == [('1', Decimal('412.50'))]
+    assert fixed == first + [('2', Decimal('610.00'))]
+    assert clean("replace(total, ',', '.')") == fixed
+    assert raw.read_bytes() == original
+    print(sum(amount for _, amount in fixed))
+```
+
+— Я почала з таблиці, де другого чека вже не було. Коли повернулася до джерела, отримала 1 022,50 грн. А суму третього чека досі не знаю.
+
+Обидва SQL-вирази задано в коді вправи. Не підставляй у них довільний текст користувача. Тепер зміни умову на `amount IS NULL` в окремому запиті й перевір, який номер треба повернути Ігореві для уточнення.
+
 ## Далі
 
 Зошити йдуть від простого до складного, тож почни з першого — [Перші запити в DuckDB](01_first_queries.ipynb). Після останнього — [Довідник](../../reference/dash_architecture.md).

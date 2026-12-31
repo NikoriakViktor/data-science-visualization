@@ -283,7 +283,9 @@ flowchart TD
 
 **Column Pruning (Projection Pushdown):** we read only the needed columns (`year`, `sales`) and ignore the rest.
 
-**Predicate Pushdown (Filter Pushdown):** we check the min/max statistics in the Footer metadata and skip whole Row Groups without reading them.
+**Predicate pushdown** moves a query condition closer to the scan. If minimum and maximum values are available, the engine can prune groups that cannot match. For the 2023 query, imagine the second group contained only 2022 and 2024. The bounds span 2023. Is there a single sale from that year?
+
+“None,” Solomiia said. “But I couldn’t prove it from the bounds alone. I’d have to check the rows.”
 
 ### Encoding and compression
 
@@ -673,19 +675,33 @@ graph TB
 
 ## 15. Data Lake in detail
 
-A **Data Lake** is a centralized storage that accepts and keeps huge volumes of data in their **original, unchanged ("raw") format**.
-
-Unlike a Data Warehouse (where data must first be cleaned and structured), a Data Lake accepts everything:
+A **data lake** brings together files from different sources and the results of processing them. The fund keeps incoming logs separate from cleaned tables. Reproducing a run requires the source version, processing rules and event cutoff. A file extension alone can’t tell you whether the data has been cleaned. Ihor could send the original records as Parquet too.
 
 | Data type | Examples |
 |---|---|
-| **Structured** | Relational tables, CSV |
-| **Semi-structured** | JSON, XML, Parquet |
+| **Structured** | Relational tables, CSV, Parquet |
+| **Semi-structured** | JSON, XML |
 | **Unstructured** | Images, audio, video, logs |
 
-The key principle is **schema-on-read**: the structure is applied not when writing, but only when reading and analyzing.
+For incoming CSV files the fund uses **schema-on-read**. At read time we decide which fields to interpret as dates or amounts. Parquet already records field types in the file. We still check that those types match what the report expects.
 
 ---
+
+Anna was about to close her laptop when a message came in from the front.
+
+> **Maksym**
+>
+> Remember the film we were late for?
+
+> **Anna**
+>
+> We weren’t late. You asked if I wanted to walk a little longer.
+
+> **Maksym**
+>
+> I still have no idea what was playing.
+
+Neither did Anna. But she could still point to the crossing where he’d first taken her hand.
 
 ## 16. Medallion Architecture
 

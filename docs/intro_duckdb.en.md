@@ -1239,7 +1239,7 @@ orders_zstd.parquet       3.7 MB
 Parquet is 3.3 times smaller than CSV
 ```
 
-Parquet is three times smaller: `status` with three values is stored as a **dictionary** (a number instead of a word), the sorted `order_id` and `ts` as differences of neighbouring values, and all of it is compressed on top. ZSTD compresses harder than the default Snappy, but is a bit slower. Now the same report from both files:
+ZSTD produced the smallest file in this run. Repeated values like `status` can use dictionary encoding and successive numbers can use delta encoding. File size alone can’t tell us which encoding the writer chose for each column.
 
 ```python
 FILE_REPORT = """
@@ -1269,7 +1269,7 @@ returned      9980    3419616.11 UAH
 CSV: 0.087 s | Parquet: 0.0029 s | Parquet is 30 times faster
 ```
 
-A CSV has to be **parsed**: every character of every row, although only two columns are needed, and then the types still have to be guessed. Parquet hands over two columns with types ready. It is the same in pandas: `pd.read_parquet(path, columns=["status", "total"])` reads only these columns from disk, while `pd.read_csv(path, usecols=...)` still goes through the whole file.
+Solomiia checked counts and totals by status before comparing timings. This report needs `status` and `total`. The files on disk stayed the same size. A CSV reader locates field boundaries in text and, in our example, infers types. Parquet stores the types and lets us read selected columns separately. In pandas that’s `pd.read_parquet(path, columns=["status", "total"])`. CSV’s `usecols` also shrinks the result, but the reader still scans the text. The timer here covers the entire query, including grouping.
 
 ### What is inside Parquet
 
@@ -1386,7 +1386,38 @@ print(f"15 October: {day_orders} orders, {day_revenue} UAH | row groups that may
 15 October: 4898 orders, 1653786.18 UAH | row groups that may contain this day: 1 of 17
 ```
 
-The plan says `Projections: total`: of 9 columns, one goes into the query (`order_date` is needed only by the filter, and the filter runs inside the scan). According to the metadata, 15 October can be in only one row group of 17, and DuckDB does not even read the others from disk. That is why data that is often filtered by date is **sorted by date** before writing.
+“If Parquet labels each group with its dates, 15 October will always be in one group,” Solomiia decided.
+
+Anna borrowed two envelopes of receipts from Taras. One said “1–14 October”, the other “15–31”. She moved the receipt for the first of the month into the second envelope and the one for the last day into the first.
+
+“Now both labels have to say ‘1–31’,” Solomiia said. “I know the receipt for the fifteenth is still in the second one. But how do I prove that from the labels?”
+
+“What if you’d arrived a minute later and seen only the envelopes?”
+
+“I’d have to open both. The bounds let me rule out groups that can’t match. I still have to check whether the date is actually there.”
+
+This is **row group pruning** using statistics. Test Solomiia’s idea. We’ll write another copy ordered by `hash(order_id)` to mix the dates. Predict what will happen to the number of candidate groups and to the day’s total.
+
+```python
+mixed_path = PARQUET_PATH.with_name("mixed.parquet")
+con.sql(f"""
+    COPY (SELECT * FROM read_parquet('{PARQUET_PATH}')
+          ORDER BY hash(order_id), order_id)
+    TO '{mixed_path}' (FORMAT PARQUET, ROW_GROUP_SIZE 20000)
+""")
+mixed_stats = ROW_GROUPS_SQL.replace(str(PARQUET_PATH), str(mixed_path))
+mixed_day = ONE_DAY_SQL.replace(str(PARQUET_PATH), str(mixed_path))
+bounds = con.sql(mixed_stats).fetchall()
+candidates = sum(lo <= '2026-10-15' <= hi for _, _, lo, hi in bounds)
+assert con.sql(mixed_day).fetchall() == [(day_orders, day_revenue)]
+print(f"{groups}/{all_groups} -> {candidates}/{len(bounds)}")
+```
+
+This run gave us `1/17 → 17/17`. Both files returned 4,898 orders totalling 1,653,786.18 UAH on 15 October. The query includes every status, even cancellations. Revenue from delivered orders needs another filter.
+
+`Projections: total` identifies the column for the sum, while the filter needs `order_date`. We counted groups that **could** contain the date. This experiment doesn’t measure bytes actually read from disk.
+
+“I’ll sort the taxi trips by date for weekly reports too,” Solomiia said. “And before I recommend it to Ihor, I’ll check the group bounds in his files.”
 
 ### CSV: types are guessed
 
@@ -1450,7 +1481,7 @@ print(con.sql(f"DESCRIBE SELECT * FROM read_json_auto('{JSON_PATH}')").select("c
 └───────────────┴─────────────┘
 ```
 
-JSON keeps the key names in every line, so on the same data it is the largest of the three formats. DuckDB guessed the types even for dates, but `fare`, as in CSV, became `DOUBLE`.
+Each record in this JSON repeats the field names. DuckDB inferred dates from text and assigned `DOUBLE` to `fare`. Comparing this file’s size with the earlier CSV would be misleading. This one contains trips and the CSV contains orders.
 
 The pattern `*` in the path reads **all** matching files as one table, and `filename = true` adds a column with the file name:
 
@@ -1486,11 +1517,21 @@ This is already a step towards a data lake: **a table is a folder with files**, 
 
 ## Data lake { #data-lake }
 
-“If we have the finished report, why keep September’s file?” Solomiia asked.
+Taras handed the envelopes back to Solomiia. On one of them he’d written “Friday, 7 pm” in place of the dates.
 
-“Remember those 180 rows on September first? How many were copies?”
+“Where?”
 
-“A hundred. We set another eighty aside. And if I worked out how to fix one of those errors today… I’d need the old file.”
+“That little cinema. You said the walk home from there was exactly one conversation long.”
+
+“Then get tickets for six,” she said. “I’d like to take the long way home.”
+
+After Taras left, Solomiia opened the September report again.
+
+“Remember those 180 rows on September first? A hundred duplicates and eighty set aside. I was going to keep just the clean table. How would we test our new decimal comma rule on the very rows it was meant to rescue?”
+
+“Where will you look?”
+
+“In quarantine for the reason we rejected them, then in the original file for the entries themselves. I’ll keep the previous report too, so I can show Marta what changed.”
 
 A **data lake** holds original files and processed datasets. In a **data warehouse**, the team agrees on what rows mean and how tables relate. In our project a SQL view exposes the fact data directly over lake files. The same delivery can appear in both places without a second physical copy.
 

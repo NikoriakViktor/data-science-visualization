@@ -89,6 +89,50 @@ with duckdb.connect() as db:
 
 Remove `AND delivered_at IS NULL` and rerun the entire cell. Which check fails first? Did the delivery count change? Did the first timestamp survive? Restore the condition and apply the same principle to a second attempt to issue a food parcel against one request.
 
+## Where did 610 hryvnias go?
+
+For this exercise Ihor confirmed that a comma in the till log separates hryvnias from kopiikas. Solomiia’s first rule tried to convert text to numbers without replacing the comma.
+
+“I fixed the rule. Why is the total still 412.50?”
+
+“Which file did you start the second run from?”
+
+Before running the code, find the line after which order 2 is missing from the clean table. Predict whether changing the file format will bring the order back.
+
+```python
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import duckdb
+
+with TemporaryDirectory() as folder, duckdb.connect() as db:
+    raw = Path(folder) / "orders.csv"
+    raw.write_text('id,total\n1,412.50\n2,"610,00"\n3,n/a\n', encoding="utf-8")
+    original = raw.read_bytes()
+    db.execute("CREATE TABLE source_rows AS SELECT * FROM read_csv(?, all_varchar=true)", [str(raw)])
+
+    def clean(expression):
+        return db.sql(f'''
+            WITH typed AS (
+                SELECT id, try_cast({expression} AS DECIMAL(10,2)) AS amount
+                FROM source_rows
+            )
+            SELECT id, amount FROM typed WHERE amount IS NOT NULL ORDER BY id
+        ''').fetchall()
+
+    first = clean("total")
+    fixed = clean("replace(total, ',', '.')")
+    assert first == [('1', Decimal('412.50'))]
+    assert fixed == first + [('2', Decimal('610.00'))]
+    assert clean("replace(total, ',', '.')") == fixed
+    assert raw.read_bytes() == original
+    print(sum(amount for _, amount in fixed))
+```
+
+“I started with a table that had already lost the second receipt. Going back to the source gave me 1,022.50 hryvnias. I still don’t know the amount on the third receipt.”
+
+Both SQL expressions are fixed in the exercise. Keep user input out of those expressions. In a separate query, change the filter to `amount IS NULL` and check which ID to send back to Ihor for clarification.
+
 ## Next
 
 The notebooks go from simple to harder, so start with the first one, [First queries in DuckDB](01_first_queries.ipynb). After the last one comes the [Reference](../../reference/dash_architecture.md).
