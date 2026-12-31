@@ -6,7 +6,7 @@
 
 **Коротко.** Це 41 задача з Pandas у семи ноутбуках: від створення DataFrame до з'єднання таблиць. Кожна перевіряє себе сама й має розв'язок. Проходь їх по порядку: фільтри потрібні для `groupby`, а `groupby` для дат.
 
-Короткі зошити до [розділу 1](../../01_pandas_foundation.ipynb): у кожному — нагадування, приклад на даних WFP і 5–6 завдань з автоматичною перевіркою та прихованим розв'язком. Відкривай у Colab або локально.
+Короткі зошити до [розділу 1](../../01_pandas_foundation.ipynb): у кожному — нагадування, приклад на даних WFP, графік з одним питанням і 5–6 завдань з автоматичною перевіркою та прихованим розв'язком. Відкривай у Colab або локально.
 
 - [Series і DataFrame](01_series_dataframe.ipynb) — створення Series і DataFrame, `[]` vs `.loc`, вирівнювання за мітками. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/01_series_dataframe.ipynb)
 - [read_csv і перший погляд](02_read_csv_first_look.ipynb) — `usecols`, `parse_dates`, `nrows`, `info`, `describe`, `value_counts`, `isna`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/01_pandas/02_read_csv_first_look.ipynb)
