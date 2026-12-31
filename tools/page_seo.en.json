@@ -172,8 +172,8 @@
     "description": "How to clean data in pandas: cp1251 encoding, separators, missing values, melt, groupby, merge traps, pivot, time zones and a big CSV on real files."
   },
   "05_duckdb_data_lake/": {
-    "title": "DuckDB Tutorial in Python: SQL, Parquet and a Data Lake",
-    "description": "What DuckDB is and how to start: SQL over files and DataFrames, window functions, CSV or Parquet, a bronze, silver, gold data lake and a star schema."
+    "title": "One order and a whole month — DuckDB 1/10",
+    "description": "Why can one database find a receipt faster while another totals a month faster? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
   },
   "dashboards/streamlit/": {
     "title": "Streamlit Dashboard Tutorial: a Python App in 13 Steps",
@@ -390,5 +390,41 @@
   "01_pandas_11_memory/": {
     "title": "Time and memory for large tables — pandas 11/11",
     "description": "What should we measure before loading a million rows? Lesson 11 of 11. Run the notebook in Colab and test your answer with Solomiia."
+  },
+  "05_duckdb_02_sql/": {
+    "title": "DuckDB in memory and on disk — DuckDB 2/10",
+    "description": "Which tables survive when Ihor reopens the database? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_03_windows/": {
+    "title": "Window functions and thank-you cards — DuckDB 3/10",
+    "description": "How do you calculate running revenue and keep every date? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_04_pandas/": {
+    "title": "One report in pandas and DuckDB — DuckDB 4/10",
+    "description": "How do you compare reports when their districts appear in a different order? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_05_formats/": {
+    "title": "What CSV, Parquet and JSON preserve — DuckDB 5/10",
+    "description": "Can you reconstruct the original till entry from a cleaned amount? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_06_partitions/": {
+    "title": "Data lakes and partitioning — DuckDB 6/10",
+    "description": "How can you read October deliveries and skip irrelevant files? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_07_cleaning/": {
+    "title": "From bronze to silver and quarantine — DuckDB 7/10",
+    "description": "Why did 180 rows disappear during cleaning and which ones should Ihor review? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_08_reload/": {
+    "title": "Loading the same day twice — DuckDB 8/10",
+    "description": "How did the donation double without a single new order ID? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_09_star/": {
+    "title": "Star schema and gold data marts — DuckDB 9/10",
+    "description": "How do you trace district revenue back to a single receipt? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "05_duckdb_10_report/": {
+    "title": "Monday at 8:47 — DuckDB 10/10",
+    "description": "Do 42 rows prove the report includes all seven days for six districts? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
   }
 }

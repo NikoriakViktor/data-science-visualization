@@ -1,5 +1,7 @@
 # SQL вправи на DuckDB: 37 задач із розв'язками
 
+До вправ можна повернутися з уроків · [2. DuckDB у пам’яті й на диску](https://nikoriak.dev/data-science-visualization/05_duckdb_02_sql/) · [3. Віконні функції й листівки](https://nikoriak.dev/data-science-visualization/05_duckdb_03_windows/) · [4. Один звіт у pandas і DuckDB](https://nikoriak.dev/data-science-visualization/05_duckdb_04_pandas/) · [5. Що зберігають CSV, Parquet і JSON](https://nikoriak.dev/data-science-visualization/05_duckdb_05_formats/) · [7. Від bronze до silver і карантину](https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/) · [9. Зіркова схема та вітрини gold](https://nikoriak.dev/data-science-visualization/05_duckdb_09_star/)
+
 **[Почни із сюжетної розминки](https://nikoriak.dev/data-science-visualization/practice/05_duckdb/03_window_functions/)** Марта Петрівна просить показати виторг після кожного рейсу. Анна повернула один підсумок. «Куди зник перший рейс?»
 
 **Коротко.** Це 37 задач з аналітичного SQL. Сервер бази не потрібен: DuckDB працює прямо в ноутбуці. Перші чотири ноутбуки – про запити, останні три – про зберігання даних: Parquet, шари bronze, silver, gold і зіркову схему.

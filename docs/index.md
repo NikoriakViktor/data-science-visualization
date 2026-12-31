@@ -57,7 +57,7 @@
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
 | **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
 | **Аналіз даних** | [Огляд розділів 1–4 та Dash-застосунок](intro_pandas.md) | [Патерни Data Analytics](reference/data_analytics.md) |
-| **DuckDB і Data Lake** | [SQL, Parquet, bronze → silver → gold](05_duckdb_data_lake.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
+| **DuckDB і Data Lake** | [10 уроків SQL і Data Lake](05_duckdb_data_lake.ipynb) · [Звіт для Марти](05_duckdb_10_report.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
 | **Перед виїздом** | [Якість даних](05a_quality.ipynb) · [Як відтворити звіт](05b_replay.ipynb) | [Пам’ятка диспетчера](reference/dispatch.md) |
 | **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |

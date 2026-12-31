@@ -21,6 +21,7 @@ Usage (from anywhere):  python tools/build_site.py
 from __future__ import annotations
 
 import posixpath
+import json
 import re
 import shutil
 import subprocess
@@ -99,6 +100,15 @@ def build_language(config: dict, locale: str, work: Path) -> None:
         for suffix in EN_SOURCES:
             for page in sorted(docs.rglob("*" + suffix)):
                 page.replace(page.with_name(page.name.removesuffix(suffix) + suffix.removeprefix(".en")))
+
+    # Keep the regeneration cells in Colab. Only omit them from the reading copy.
+    for page in docs.glob("05_duckdb_*.ipynb"):
+        book = json.loads(page.read_text(encoding="utf-8"))
+        book["cells"] = [
+            cell for cell in book["cells"]
+            if "lesson-setup" not in cell.get("metadata", {}).get("tags", [])
+        ]
+        page.write_text(json.dumps(book, ensure_ascii=False), encoding="utf-8")
 
     override = {
         "INHERIT": str(CONFIG),

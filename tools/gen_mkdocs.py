@@ -56,6 +56,19 @@ PANDAS = [
     "01_pandas_11_memory.ipynb",
 ]
 LABELS["Розділ 1. Pandas"] = "Chapter 1. pandas"
+DUCKDB = [
+    "05_duckdb_data_lake.ipynb",
+    "05_duckdb_02_sql.ipynb",
+    "05_duckdb_03_windows.ipynb",
+    "05_duckdb_04_pandas.ipynb",
+    "05_duckdb_05_formats.ipynb",
+    "05_duckdb_06_partitions.ipynb",
+    "05_duckdb_07_cleaning.ipynb",
+    "05_duckdb_08_reload.ipynb",
+    "05_duckdb_09_star.ipynb",
+    "05_duckdb_10_report.ipynb",
+]
+LABELS["Розділ 5. DuckDB і data lake"] = "Chapter 5. DuckDB and the Data Lake"
 MENU = {
  "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
  "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
@@ -72,7 +85,16 @@ MENU = {
  "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
  "04_real_datasets": ("Розділ 4. Очищення реальних даних", "Chapter 4. Cleaning Real Data"),
  "intro_pandas": ("Аналіз даних з pandas: огляд розділів 1–4", "Data Analysis with pandas: Chapters 1–4 in One Page"),
- "05_duckdb_data_lake": ("Розділ 5. DuckDB і data lake", "Chapter 5. DuckDB and the Data Lake"),
+ "05_duckdb_data_lake": ("1. Одне замовлення й цілий місяць", "1. One order and a whole month"),
+ "05_duckdb_02_sql": ("2. DuckDB у пам’яті й на диску", "2. DuckDB in memory and on disk"),
+ "05_duckdb_03_windows": ("3. Віконні функції й листівки", "3. Window functions and thank-you cards"),
+ "05_duckdb_04_pandas": ("4. Один звіт у pandas і DuckDB", "4. One report in pandas and DuckDB"),
+ "05_duckdb_05_formats": ("5. Що зберігають CSV, Parquet і JSON", "5. What CSV, Parquet and JSON preserve"),
+ "05_duckdb_06_partitions": ("6. Озеро даних і розбиття на папки", "6. Data lakes and partitioning"),
+ "05_duckdb_07_cleaning": ("7. Від bronze до silver і карантину", "7. From bronze to silver and quarantine"),
+ "05_duckdb_08_reload": ("8. Повторне завантаження дня", "8. Loading the same day twice"),
+ "05_duckdb_09_star": ("9. Зіркова схема та вітрини gold", "9. Star schema and gold data marts"),
+ "05_duckdb_10_report": ("10. Понеділок о 8:47", "10. Monday at 8:47"),
  "intro_duckdb": ("OLTP, OLAP і data lake: огляд розділу 5", "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"),
  "duckdb_parquet_datalake": ("Довідник Parquet і Data Lake", "Parquet and Data Lake Reference"),
  "dashboards/streamlit": ("Streamlit: дашборд за 13 кроків", "Streamlit: a Dashboard in 13 Steps"),
@@ -131,7 +153,7 @@ def entries(folder: Path, indent: int):
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
              "docs": [*PANDAS, "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
-                      "intro_pandas.md", "05_duckdb_data_lake.ipynb", "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
+                      "intro_pandas.md", *DUCKDB, "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
     for p in sorted(folder.iterdir(), key=key):
@@ -141,6 +163,10 @@ def entries(folder: Path, indent: int):
             if folder == docs and p.name in PANDAS:
                 if p.name == PANDAS[0]:
                     out.append(f'{pad}- "Розділ 1. Pandas":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            elif folder == docs and p.name in DUCKDB:
+                if p.name == DUCKDB[0]:
+                    out.append(f'{pad}- "Розділ 5. DuckDB і data lake":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')
             else:
                 out.append(f'{pad}- "{label(p)}": {p.relative_to(docs).as_posix()}')

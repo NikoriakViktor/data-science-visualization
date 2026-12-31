@@ -1,5 +1,7 @@
 # Parquet File Format, DuckDB and Data Lake Architecture
 
+[5. What CSV, Parquet and JSON preserve](https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/) · [6. Data lakes and partitioning](https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/) · [7. From bronze to silver and quarantine](https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/) · [8. Loading the same day twice](https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/) · [9. Star schema and gold data marts](https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/) · [10. Monday at 8:47](https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/)
+
 **In short.** Parquet is a file format that keeps data by columns, not by rows, and remembers their types. The file is divided into row groups with a minimum and a maximum for each, so DuckDB skips the groups it does not need and reads only the necessary columns. Data lakes are built on such files.
 
 What we already have: in [Chapter 5](05_duckdb_data_lake.ipynb) Anna built a data lake for the logs of "Smachno" and "Taxi", and the [chapter overview](intro_duckdb.md) collected that road on one page. This page is a reference: there is no story, but it goes deeper into how DuckDB runs a query inside, how a Parquet file is built, how to build lake directories and where the limits of DuckDB are. Read it from start to finish, or come back to a section when you need it.

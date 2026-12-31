@@ -160,6 +160,16 @@ plugins:
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
             "Аналіз даних з pandas: огляд розділів 1–4": "Data Analysis with pandas: Chapters 1–4 in One Page"
             "Розділ 5. DuckDB і data lake": "Chapter 5. DuckDB and the Data Lake"
+            "1. Одне замовлення й цілий місяць": "1. One order and a whole month"
+            "2. DuckDB у пам’яті й на диску": "2. DuckDB in memory and on disk"
+            "3. Віконні функції й листівки": "3. Window functions and thank-you cards"
+            "4. Один звіт у pandas і DuckDB": "4. One report in pandas and DuckDB"
+            "5. Що зберігають CSV, Parquet і JSON": "5. What CSV, Parquet and JSON preserve"
+            "6. Озеро даних і розбиття на папки": "6. Data lakes and partitioning"
+            "7. Від bronze до silver і карантину": "7. From bronze to silver and quarantine"
+            "8. Повторне завантаження дня": "8. Loading the same day twice"
+            "9. Зіркова схема та вітрини gold": "9. Star schema and gold data marts"
+            "10. Понеділок о 8:47": "10. Monday at 8:47"
             "OLTP, OLAP і data lake: огляд розділу 5": "OLTP, OLAP and the Data Lake: Chapter 5 in One Page"
             "Довідник Parquet і Data Lake": "Parquet and Data Lake Reference"
             "Якість даних перед виїздом": "Data Quality Before Dispatch"
@@ -263,7 +273,17 @@ nav:
   - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
   - "Розділ 4. Очищення реальних даних": 04_real_datasets.ipynb
   - "Аналіз даних з pandas: огляд розділів 1–4": intro_pandas.md
-  - "Розділ 5. DuckDB і data lake": 05_duckdb_data_lake.ipynb
+  - "Розділ 5. DuckDB і data lake":
+    - "1. Одне замовлення й цілий місяць": 05_duckdb_data_lake.ipynb
+    - "2. DuckDB у пам’яті й на диску": 05_duckdb_02_sql.ipynb
+    - "3. Віконні функції й листівки": 05_duckdb_03_windows.ipynb
+    - "4. Один звіт у pandas і DuckDB": 05_duckdb_04_pandas.ipynb
+    - "5. Що зберігають CSV, Parquet і JSON": 05_duckdb_05_formats.ipynb
+    - "6. Озеро даних і розбиття на папки": 05_duckdb_06_partitions.ipynb
+    - "7. Від bronze до silver і карантину": 05_duckdb_07_cleaning.ipynb
+    - "8. Повторне завантаження дня": 05_duckdb_08_reload.ipynb
+    - "9. Зіркова схема та вітрини gold": 05_duckdb_09_star.ipynb
+    - "10. Понеділок о 8:47": 05_duckdb_10_report.ipynb
   - "OLTP, OLAP і data lake: огляд розділу 5": intro_duckdb.md
   - "Довідник Parquet і Data Lake": duckdb_parquet_datalake.md
   - "Якість даних перед виїздом": 05a_quality.ipynb

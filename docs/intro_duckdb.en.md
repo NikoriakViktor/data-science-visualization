@@ -1,5 +1,18 @@
 # OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB
 
+**Ten lessons in chapter 5**
+
+- [1. One order and a whole month](https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/) — Why can one database find a receipt faster while another totals a month faster?
+- [2. DuckDB in memory and on disk](https://nikoriak.dev/data-science-visualization/en/05_duckdb_02_sql/) — What will Ihor see when he opens the database in another process after the notebook closes?
+- [3. Window functions and thank-you cards](https://nikoriak.dev/data-science-visualization/en/05_duckdb_03_windows/) — How do you calculate running revenue and keep every date?
+- [4. One report in pandas and DuckDB](https://nikoriak.dev/data-science-visualization/en/05_duckdb_04_pandas/) — How do you compare reports when their districts appear in a different order?
+- [5. What CSV, Parquet and JSON preserve](https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/) — Can you reconstruct the original till entry from a cleaned amount?
+- [6. Data lakes and partitioning](https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/) — How can you read October deliveries and skip irrelevant files?
+- [7. From bronze to silver and quarantine](https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/) — Why did 180 rows disappear during cleaning and which ones should Ihor review?
+- [8. Loading the same day twice](https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/) — How did the donation double without a single new order ID?
+- [9. Star schema and gold data marts](https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/) — How do you trace district revenue back to a single receipt?
+- [10. Monday at 8:47](https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/) — Do 42 rows prove the report includes all seven days for six districts?
+
 Start with [SQL basics](#sql-basics), [joins, CTEs and windows](#sql-joins) or jump to [OLTP and OLAP](#oltp-olap), [the lake and warehouse](#data-lake) or [practice](#practice).
 
 “I handed in the report yesterday,” Solomiia said. “This morning Marta Petrivna asked to see one order. I opened the data mart and spent five minutes looking for the order number.”
@@ -399,7 +412,11 @@ Solomiia slid the second cup across the table to her.
 
 ## From five receipts to two months { #data }
 
-The remaining snippets come from the chapter notebook. Run it from the start to define the functions and tables. We have no real orders, so the notebook **generates** them: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets `np.random.default_rng(42)`: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.
+[1. One order and a whole month](https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/)
+
+**Try it yourself.** Taras needs the car’s current location and yesterday’s trip count. Which answer can a complete log for yesterday give him? State the cutoff time.
+
+The snippets below come from separate lessons. Open the matching lesson and run it from the start. Each lesson generates its own practice data: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets `np.random.default_rng(42)`: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.
 
 ```python
 rng = np.random.default_rng(42)
@@ -588,6 +605,10 @@ Taras sent her a photo of that same car park. Two cups stood on the bonnet.
 She recognised her cup. For the first time, he’d written her nickname on it. “Solia.”
 
 ## DuckDB: an analytical database inside your program { #duckdb }
+
+[2. DuckDB in memory and on disk](https://nikoriak.dev/data-science-visualization/en/05_duckdb_02_sql/)
+
+**Try it yourself.** Create a temporary table called `scratch` alongside the regular `orders` table. Close the connection and reopen the file. Test your prediction with `SHOW TABLES`.
 
 DuckDB is an **embedded** (in-process) analytical DBMS. Like SQLite, it works inside your Python process: no server, port, login or password. The database is either in memory or in a single `.duckdb` file. But inside there is a column-oriented vectorized engine for analytics and an SQL dialect close to PostgreSQL.
 
@@ -982,6 +1003,10 @@ In fact there are 296 735 delivered rows, and the join and grouping took thousan
 
 ## Window functions { #windows }
 
+[3. Window functions and thank-you cards](https://nikoriak.dev/data-science-visualization/en/05_duckdb_03_windows/)
+
+**Try it yourself.** A driver makes trips worth 40, 60 and 20 UAH. Write the running total after each. What should row four show if it’s another driver’s first trip worth 15 UAH?
+
 `GROUP BY` **collapses** rows. A **window function** calculates over a group but **does not collapse**: every row stays in place and gets a new column, such as a running total, a place in a ranking or the value of the previous day.
 
 ```text
@@ -1114,6 +1139,10 @@ The first day has no previous one, so `lag` gives `NULL`. The weekends are easy 
 
 ## pandas and DuckDB { #pandas }
 
+[4. One report in pandas and DuckDB](https://nikoriak.dev/data-science-visualization/en/05_duckdb_04_pandas/)
+
+**Try it yourself.** Reconcile fares by driver. Swap two different amounts while keeping the drivers in place. Which check should fail? What changes if a driver has several trips?
+
 DuckDB does not replace pandas, it complements it. The same report in two ways, over the same DataFrames:
 
 ```python
@@ -1199,6 +1228,10 @@ back in pandas: (166186, 5)
 The types survived: `ride_date` is `date32`, `fare` is `decimal128(10, 2)`. DuckDB reads an Arrow table by the variable name, just like a DataFrame.
 
 ## File formats: CSV, JSON, Parquet { #formats }
+
+[5. What CSV, Parquet and JSON preserve](https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/)
+
+**Try it yourself.** Trip code `007` became the number `7`. Where can you prove the original spelling? Read the code as text and check its length.
 
 Analytical data often lives not in a database but in **files**: they are cheap to store, easy to hand over to another team and to read with any tool. DuckDB reads and writes them directly with SQL: `COPY … TO 'file' (FORMAT …)`, `read_csv`, `read_json`, `read_parquet`.
 
@@ -1517,6 +1550,10 @@ This is already a step towards a data lake: **a table is a folder with files**, 
 
 ## Data lake { #data-lake }
 
+[6. Data lakes and partitioning](https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/)
+
+**Try it yourself.** Dispatch reads a month of trips. Compare folders by month and by trip ID. For a hundred trips in one month, how many files must you open with one file per partition?
+
 Taras handed the envelopes back to Solomiia. On one of them he’d written “Friday, 7 pm” in place of the dates.
 
 “Where?”
@@ -1755,6 +1792,10 @@ There are slightly more files than partitions: DuckDB writes in several threads,
     - If small files have piled up (a new file every 5 minutes), **compact** them from time to time: rewrite the partition into one file.
 
 ## Medallion architecture: bronze → silver → gold { #medallion }
+
+[7. From bronze to silver and quarantine](https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/)
+
+**Try it yourself.** Two of 12 rows are exact copies of others. One unique order lacks a status. Predict the silver and quarantine counts and account for all 12 rows.
 
 The most common way to bring order to a lake is **three layers**, like medals:
 
@@ -2032,7 +2073,11 @@ Anna asked her to write one ID twice with the receipt amount beside each entry. 
 
 “Now I see it. I checked distinct IDs but added money from every row.”
 
-In the notebook `load_day_append` adds a new file, while `pipeline.load_day` replaces the day’s partition. Run this snippet after defining both functions in Chapter 5.
+[8. Loading the same day twice](https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/)
+
+**Try it yourself.** Load one day of rides twice. Compare rows, distinct IDs and total fares. Then correct one fare and explain which check should change.
+
+In the notebook `load_day_append` adds a new file, while `pipeline.load_day` replaces the day’s partition. Run this snippet after defining both functions in lesson 8.
 
 Read the four numbers after each run number. They show rows, distinct orders, revenue from deliveries and an illustrative daily contribution. Smachno contributes 1% of delivered revenue. For this experiment we round it to two decimal places once for the day. The weekly report will calculate the contribution afresh from the entire week’s revenue.
 
@@ -2255,6 +2300,10 @@ silver sum = original sum: 110 215 587.22 UAH
 ```
 
 ## Gold and the star schema { #star }
+
+[9. Star schema and gold data marts](https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/)
+
+**Try it yourself.** Taras wants to hand out cards each week. Which fields distinguish couriers, districts and weeks? Test with two couriers who share a name.
 
 Silver holds clean **events**. For the owner's questions ("revenue by cuisine at weekends", "best courier of the month") the data is organized into a **star schema** (Ralph Kimball's methodology):
 
@@ -2629,7 +2678,11 @@ GROUP BY ALL;
 
 ## Practice { #practice }
 
-The notebook has three tasks with automatic checks: **the top 3 couriers of every district** with `QUALIFY` and a `?` parameter (after the section on window functions); **silver for taxi rides**, a function `clean_rides` with deduplication, types and quarantine, checked against the generator's "truth" and quality checks; **idempotent loading of one day of rides** into the Hive partition `ride_date=<day>/`. Below are four more exercises on the star schema and the pipeline.
+[10. Monday at 8:47](https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/)
+
+**Try it yourself.** Two drivers each have three shifts. Replace one pair with a copy of another. Find the missing and repeated pairs even though there are still six records.
+
+Lessons 3, 8 and 9 have three tasks with automatic checks: **the top 3 couriers of every district** with `QUALIFY` and a `?` parameter (after the section on window functions); **silver for taxi rides**, a function `clean_rides` with deduplication, types and quarantine, checked against the generator's "truth" and quality checks; **idempotent loading of one day of rides** into the Hive partition `ride_date=<day>/`. Below are four more exercises on the star schema and the pipeline.
 
 ### A worked example: the best weekend courier for each vehicle
 
@@ -2792,7 +2845,7 @@ The query ran without a single error. What is wrong with it?
 
 Next comes [Parquet File Format, DuckDB and Data Lake Architecture](duckdb_parquet_datalake.md), a reference chapter about DuckDB, Parquet and the data lake: how DuckDB runs a query inside, how a Parquet file is built, the lakehouse and scale from gigabytes to petabytes. After it comes [Streamlit vs Dash: Which Is Better for a Python Dashboard](dashboards/index.md).
 
-- Notebook: [`05_duckdb_data_lake.ipynb`](05_duckdb_data_lake.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb): 50 examples, three tasks with checks, a pipeline package with tests.
+- [10. Monday at 8:47](https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/)
 - [Data analysis with pandas](intro_pandas.md): charts and a Dash app that you can build straight from the gold data marts (`pd.read_parquet` or `duckdb.sql(...).df()`).
 - If a FastAPI backend writes orders into PostgreSQL, a nightly export into the lake is a natural continuation of the pipeline on this page.
 

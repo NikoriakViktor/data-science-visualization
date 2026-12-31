@@ -1,5 +1,7 @@
 # Що таке Parquet: формат файлу, DuckDB і Data Lake
 
+[5. Що зберігають CSV, Parquet і JSON](https://nikoriak.dev/data-science-visualization/05_duckdb_05_formats/) · [6. Озеро даних і розбиття на папки](https://nikoriak.dev/data-science-visualization/05_duckdb_06_partitions/) · [7. Від bronze до silver і карантину](https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/) · [8. Повторне завантаження дня](https://nikoriak.dev/data-science-visualization/05_duckdb_08_reload/) · [9. Зіркова схема та вітрини gold](https://nikoriak.dev/data-science-visualization/05_duckdb_09_star/) · [10. Понеділок о 8:47](https://nikoriak.dev/data-science-visualization/05_duckdb_10_report/)
+
 **Коротко.** Parquet – це формат файлу, у якому дані лежать стовпцями, а не рядками, і зберігають свої типи. Файл поділено на групи рядків, і для кожної записано мінімум та максимум, тому DuckDB пропускає зайві групи й читає лише потрібні стовпці. На таких файлах будують data lake.
 
 Що вже є: у [розділі 5](05_duckdb_data_lake.ipynb) Анна побудувала озеро даних для журналів «Смачно» і «Таксі», а [огляд розділу](intro_duckdb.md) зібрав цей шлях на одній сторінці. Ця сторінка — довідник: без історії, зате глибше про те, як DuckDB виконує запит усередині, як улаштований файл Parquet, як будувати каталоги озера і де межі DuckDB. Читай її підряд або повертайся до потрібного розділу, коли знадобиться.
