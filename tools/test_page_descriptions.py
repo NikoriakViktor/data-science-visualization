@@ -67,6 +67,22 @@ class SEOMetadataTests(unittest.TestCase):
             with self.subTest(manifest=manifest.name):
                 self.assertSetEqual(set(json.loads(manifest.read_text(encoding="utf-8"))), expected)
 
+    def test_real_data_lessons_have_bilingual_routes_and_navigation(self):
+        root = MANIFEST.parent.parent
+        routes = {
+            page.stem + "/" for page in (root / "docs").glob("04_real_*.ipynb")
+            if not page.name.endswith(".en.ipynb")
+        }
+        self.assertEqual(len(routes), 10)
+        self.assertIn("04_real_datasets/", routes)
+        menu = (root / "mkdocs.yml").read_text(encoding="utf-8").split("nav:", 1)[1]
+        for manifest in (MANIFEST, MANIFEST_EN):
+            metadata = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertEqual({r for r in metadata if r.startswith("04_real_")}, routes)
+        for route in routes:
+            filename = route.rstrip("/") + ".ipynb"
+            self.assertEqual(sum(line.endswith(": " + filename) for line in menu.splitlines()), 1, route)
+
     def test_manifest_unique_and_applies_to_all_declared_routes(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
