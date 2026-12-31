@@ -133,6 +133,57 @@ with TemporaryDirectory() as folder, duckdb.connect() as db:
 
 Обидва SQL-вирази задано в коді вправи. Не підставляй у них довільний текст користувача. Тепер зміни умову на `amount IS NULL` в окремому запиті й перевір, який номер треба повернути Ігореві для уточнення.
 
+## Два однакові чеки чи одне замовлення двічі?
+
+Тарас поклав перед Соломією два чеки по 200 грн. Номери різні. У файлі перший чек повторено, а в третього замість суми стоїть `n/a`.
+
+— Запишу `sum(DISTINCT amount)`. Тоді двічі не додасться, — запропонувала Соломія.
+
+— Котру з двох вечерь ти зараз викреслила? — Тарас присунув їй обидва чеки.
+
+— Не знаю навіть котру. Суму я впізнала, а замовлення загубила. Звірю номери.
+
+Перед запуском порахуй внесок вручну. Потім уяви, що партнер повернув перше замовлення. Обидві версії містять **повний день**. Всередині версії повтори точні. Різні записи з одним номером потребували б окремого правила.
+
+```python
+from decimal import Decimal
+import duckdb
+
+def rebuild(db, version):
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE checked AS
+        SELECT DISTINCT id, status, try_cast(raw AS DECIMAL(10,2)) AS amount
+        FROM bronze WHERE version = ?
+    ''', [version])
+    db.execute("CREATE OR REPLACE TEMP TABLE silver AS SELECT * FROM checked WHERE amount > 0")
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE quarantine AS
+        SELECT id, 'bad_total' AS reason FROM checked WHERE amount IS NULL OR amount <= 0
+    ''')
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE gold AS
+        SELECT round(sum(amount) * 0.01, 2) AS contribution
+        FROM silver WHERE status = 'delivered'
+    ''')
+    assert db.sql("SELECT id FROM silver ORDER BY id").fetchall() == [(1,), (2,)]
+    assert db.sql("SELECT * FROM quarantine").fetchall() == [(3, 'bad_total')]
+    return db.execute("SELECT contribution FROM gold").fetchone()[0]
+
+with duckdb.connect() as db:
+    db.execute("CREATE TABLE bronze(version INTEGER, id INTEGER, status VARCHAR, raw VARCHAR)")
+    for version, status in [(1, "delivered"), (2, "returned")]:
+        db.executemany("INSERT INTO bronze VALUES (?, ?, ?, ?)", [
+            (version, 1, status, "200"), (version, 1, status, "200"),
+            (version, 2, "delivered", "200"), (version, 3, "delivered", "n/a")
+        ])
+    actual = [rebuild(db, v) for v in (1, 1, 2, 2)]
+    assert actual == [Decimal("4.00")] * 2 + [Decimal("2.00")] * 2
+    assert db.execute("SELECT count(*) FROM bronze").fetchone() == (8,)
+    print(actual)
+```
+
+У цьому прикладі кожен запуск перебудовує таблиці одного дня. Що станеться, якщо надійде тільки рядок про повернення? Перш ніж замінити день, віднови повну версію з попереднього журналу та погоджених виправлень.
+
 ## Далі
 
 Зошити йдуть від простого до складного, тож почни з першого — [Перші запити в DuckDB](01_first_queries.ipynb). Після останнього — [Довідник](../../reference/dash_architecture.md).
