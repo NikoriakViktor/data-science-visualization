@@ -1912,6 +1912,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#a-one-minute-research-talk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A one-minute research talk
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2225,6 +2236,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Socratic dialogue. What did the program decide?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-one-minute-research-talk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A one-minute research talk
       </span>
     </span>
   </a>
@@ -2761,7 +2783,7 @@
 
 <p>“Ten parcels,” Marta Petrivna replied. “We have the smaller van today. Twelve minutes till the meeting. Who’s speaking?”</p>
 <p>Anna was about to answer. Solomiia got there first.</p>
-<p>“I will. Could you listen first?”</p>
+<p>“I will. Could you listen first? I’ve checked everything. I’ll take them through my calculations in order and it’ll all make sense.”</p>
 <p>Anna took the chair at the head of the table.</p>
 <p>“Go ahead.”</p>
 <p>“We received twelve requests. After checking the identifiers for uniqueness, I grouped them by status. The percentage confirmed is sixty-six point …”</p>
@@ -2769,6 +2791,11 @@
 <p>“Sign what?”</p>
 <p>Anna put a blank sheet in front of her.</p>
 <p>“That’s what I’m wondering too.”</p>
+<p>Solomiia wrote “Sign what?” on the board. She went through the printouts twice.</p>
+<p>“I can explain every number here. But if I were sitting in your chair, I wouldn’t even know what we were voting on.”</p>
+<p>Anna reached for the marker. Solomiia waited. Anna put it back.</p>
+<p>“Say I read one line before I get called away to the phone. What should I tell the others when I come back?”</p>
+<p>“Whether we need a second van, and under what conditions. And here I am telling you how I checked for duplicates.”</p>
 <h2 id="whats-missing-from-the-table">What’s missing from the table<a class="anchor-link headerlink" href="#whats-missing-from-the-table">¶</a></h2>
 <p>Solomiia wrote down two figures from the <a href="https://nikoriak.dev/data-science-visualization/en/06_ethics/">previous chapter</a>. Eight confirmed. Four still arranging a time. The records and contract terms in this exercise are fictional.</p>
 <p>“The first van works for eight. It’s too small for twelve. How many of the four should I put down?”</p>
@@ -2855,8 +2882,17 @@
 <p>“I can,” Marta Petrivna said. “The board approves the expense.”</p>
 <p>At 08:54 the carrier confirmed the hold.</p>
 <h2 id="one-slide-for-a-decision">One slide for a decision<a class="anchor-link headerlink" href="#one-slide-for-a-decision">¶</a></h2>
-<p>Anna showed Solomiia how to rewrite the first line.</p>
-<p>“‘At 08:45 we had eight confirmations.’ Now add what the person holding the pen needs to do.”</p>
+<p>Solomiia crossed out “Request analysis”. Under it she wrote “Please authorise up to 900 UAH for a backup trip.”</p>
+<p>“I’ll put the figures underneath. If they ask why we need a decision now, I’ll show them when the hold expires.”</p>
+<p>“You’ve just built a <strong>decision slide</strong>,” Anna said. “Let’s read it from the back row.”</p>
+<p><strong>On screen</strong></p>
+<blockquote>
+<p><strong>Please authorise up to 900 UAH for a backup trip</strong><br/>
+<strong>8</strong> confirmed · <strong>4</strong> pending · <strong>10</strong> spaces in the first van<br/>
+Update at <strong>10:10</strong> · Hold expires at <strong>10:15</strong><br/>
+Source — 08:45 request log and carrier terms.</p>
+</blockquote>
+<p><strong>Out loud</strong>, explain what happens to parcel eleven. Give people a few quiet seconds to read the three numbers. Keep the details of the agreement on a speaker card in front of you.</p>
 <p><strong>Draft your version.</strong> Who gets authority to spend money? How much? By what time? What happens if some households still haven’t replied?</p>
 <p>Solomiia made a briefing card. In this example each pending request might still need a place today. A definite cancellation or move to another day is recorded separately.</p>
 <blockquote>
@@ -2945,6 +2981,67 @@ She didn’t look at me once during the meeting today.</p>
 Neither did you. I still picked a seat where you could see me.</p>
 </blockquote>
 <p>Anna looked at the chair opposite the board. That was exactly where she’d sat today.</p>
+<h2 id="a-one-minute-research-talk">A one-minute research talk<a class="anchor-link headerlink" href="#a-one-minute-research-talk">¶</a></h2>
+<p>Preparing for her defence, Solomiia dug out an old slide from <a href="https://nikoriak.dev/data-science-visualization/en/01k_ab_test/">the two-message experiment</a>. The title read “Version B will save five calls.”</p>
+<p>“Would you stand by that if I took someone off tomorrow’s shift?” Taras asked.</p>
+<p>“No. I’m showing you what happened that morning.”</p>
+<p>Taras quietly underlined “will save”.</p>
+<p>“Oh. My table is about yesterday. My title is already about tomorrow.”</p>
+<p>Solomiia opened the results. Each group had 50 families. By nine, 30 had replied to A and 35 to B. Families were assigned at random. Only the order of the sentences changed.</p>
+<p><strong>Draft a title before calculating.</strong> How does “replied more often in this trial” differ from “will reply more often”? Check which differences are compatible with the data.</p>
+<p>For this exercise we’ll use an approximate 95% confidence interval for the difference between two independent proportions. Each family counts once. We estimate variability using each group’s own rate. The earlier z-test pooled the rates because it tested the assumption that they were equal. This normal approximation can be unreliable with small groups or rates close to 0 or 1.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=pilot-interval">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">/</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">35</span> <span class="o">/</span> <span class="mi">50</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
+<span class="n">se</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="n">gap</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"B - A = </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> pp, 95% CI [</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="o">-</span><span class="mf">8.6</span><span class="p">,</span> <span class="mf">28.6</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>B - A = +10.0 pp, 95% CI [-8.6, +28.6]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pilot-talk">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="B minus A is +10 percentage points, 95% confidence interval from −8.6 to +28.6 points." src="https://nikoriak.dev/data-science-visualization/en/reference/img/pilot.en.png"/></p>
+<p>“I’d start like this.” Solomiia put the laptop aside and turned to Taras.</p>
+<blockquote>
+<p>Can we get more replies by nine by changing the order of two sentences? We randomly split a hundred families into two equal groups. When the request came first, 35 out of 50 replied. In the other group, 30 out of 50 did. That’s a difference of ten percentage points. Now look at the line through the dot. It extends to the left of zero. The new wording could even reduce replies. I’d keep tomorrow’s full shift and test the wording with a larger sample.</p>
+</blockquote>
+<p>“So you’ve proved the two messages work equally well?”</p>
+<p>“No. Our data are compatible with a small loss and a substantial gain. Before we can talk about equivalent results, we need to agree on how small a difference we’d be willing to ignore.”</p>
+<p><strong>Your rehearsal.</strong> Open <a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/#research-talk">the slide and five-minute talk plan</a>. Show the chart to one person. Hide it and ask them to tell you what you measured, what you found and what remains uncertain. If they say “B is definitely better”, revisit the title and your explanation of zero.</p>
 <p><a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/">Meeting checklist</a> · <a href="https://nikoriak.dev/data-science-visualization/en/08_capstone/">Next, the capstone</a></p>
 </div>
 </div>
