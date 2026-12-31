@@ -61,7 +61,7 @@ The theory is in two reference guides: [**data analysis: patterns and thinking**
 - run and read a Dash app: layout, callbacks, the data layer.
 
 !!! info "Where the data comes from"
-    The files in [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) were downloaded in September 2026: **HDX** (Humanitarian Data Exchange) — WFP prices and markets, FAO exchange rates, World Bank indicators, port activity; **data.gov.ua** — State Statistics salaries. Licences and descriptions are in [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). In Colab, the first cell of each notebook downloads the `data/` folder from the book's repository.
+    The files in [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data) were downloaded in September 2026: **HDX** (Humanitarian Data Exchange) — WFP prices and markets, FAO exchange rates, World Bank indicators, port activity; **data.gov.ua** — State Statistics salaries. The exception is `donations_synthetic.csv`: the donations in it are made up, for study. Licences and descriptions are in [`data/README.md`](https://github.com/NikoriakViktor/data-science-visualization/blob/main/data/README.md). In Colab, the first cell of each notebook downloads the `data/` folder from the book's repository.
 
 **Practical route:** [Pandas exercises](practice/01_pandas/index.md) → [Matplotlib](practice/02_matplotlib/index.md) → [Seaborn and Plotly](practice/03_seaborn_plotly/index.md) → [real datasets](practice/04_real_datasets/index.md). Then compare [Streamlit and Dash](dashboards/index.md).
 
