@@ -1,5 +1,7 @@
 # DuckDB SQL Exercises: 37 Practice Problems, Solutions
 
+Revisit the lessons alongside the exercises · [2. DuckDB in memory and on disk](https://nikoriak.dev/data-science-visualization/en/05_duckdb_02_sql/) · [3. Window functions and thank-you cards](https://nikoriak.dev/data-science-visualization/en/05_duckdb_03_windows/) · [4. One report in pandas and DuckDB](https://nikoriak.dev/data-science-visualization/en/05_duckdb_04_pandas/) · [5. What CSV, Parquet and JSON preserve](https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/) · [7. From bronze to silver and quarantine](https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/) · [9. Star schema and gold data marts](https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/)
+
 **[Try a story warm-up](https://nikoriak.dev/data-science-visualization/en/practice/05_duckdb/03_window_functions/)** Marta Petrivna wants revenue after each trip. Anna returns a single total. “Where did the first trip go?”
 
 **In short.** These are 37 problems on analytical SQL. No database server is needed: DuckDB works right in the notebook. The first four notebooks are about queries, the last three about storing data: Parquet, the bronze, silver, gold layers and a star schema.
