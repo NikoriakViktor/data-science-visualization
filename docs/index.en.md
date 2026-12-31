@@ -19,6 +19,8 @@ Read the book online. To run code, use **Open in Colab** at the top of each note
 
 In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym taught Anna to program at the Smachno café. **Anna** now works as a data analyst at the Bread Basket charity. **Maksym** is serving on the front line. They used to spend an entire evening arguing over one line of code. Some days all they have together is a handful of words on a screen.
 
+[At the end of Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/07_concurrency/06_asyncio/#two-seats), Maksym asks Anna to tell him about her day. She takes off her coat and sits back down. [Chapter 1](01_pandas_foundation.ipynb) opens with the very same words. Listen for the last minute of her message. Maksym listens to it twice.
+
 **Solomiia**, a young volunteer who takes calls from local communities, wants to understand how those conversations turn into delivery decisions. Anna helps her work out what one row represents, which prices they can compare and what a chart leaves out.
 
 **Marta Petrivna** runs the charity and decides where to send food parcels. **Taras** drives the charity’s van and collects market prices. Sometimes the only way to answer Marta Petrivna’s question is to call the people who collected the figures.
