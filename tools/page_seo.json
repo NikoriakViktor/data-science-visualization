@@ -8,8 +8,8 @@
     "description": "Як повернути місто числу 32? Урок 1 із 11. Відкрий ноутбук у Colab і перевір відповідь разом із Соломією."
   },
   "02_matplotlib/": {
-    "title": "Matplotlib Python: графіки, гістограми і subplots",
-    "description": "Як будувати графіки в Python з Matplotlib: лінійний, стовпчастий, гістограма, Figure і Axes, subplots, GridSpec, кольори й підписи на реальних цінах."
+    "title": "Matplotlib — Ціни WFP і середнє по Україні",
+    "description": "Підготуй дані для графіків у Python. Перевір, де закінчується ряд WFP і як обчислити середню ціну за ринками в pandas."
   },
   "03_seaborn_plotly/": {
     "title": "Seaborn і Plotly у Python: heatmap, pairplot і кореляція",
@@ -426,5 +426,41 @@
   "05_duckdb_10_report/": {
     "title": "Понеділок о 8:47 — DuckDB 10/10",
     "description": "Чи доводять 42 рядки, що у звіті є всі сім днів для шести районів? Соломія перевіряє відповідь у DuckDB на журналах «Смачно» та «Таксі»."
+  },
+  "02_matplotlib_02_line/": {
+    "title": "Matplotlib — Лінійний графік ціни хліба",
+    "description": "Побудуй лінійний графік у Matplotlib за допомогою ax.plot. Перевір повноту останнього року й поясни, чому нахил лінії може ввести в оману."
+  },
+  "02_matplotlib_03_index/": {
+    "title": "Matplotlib — Індекс цін зі спільною базою",
+    "description": "Порівняй хліб, картоплю й олію на графіку Matplotlib. Зведи ціни до бази 100 і поясни різницю між індексом та відсотком зростання."
+  },
+  "02_matplotlib_04_markets/": {
+    "title": "Matplotlib — Горизонтальні стовпці й пропущені місяці",
+    "description": "Відсортуй ринки за ціною хліба в Matplotlib з barh. Перевір календар спостережень перед тим, як назвати найдорожчий ринок."
+  },
+  "02_matplotlib_05_basket/": {
+    "title": "Matplotlib — Згруповані й накопичені стовпці",
+    "description": "Порівняй два періоди з ax.bar і розклади вартість продуктового набору на складові. Дізнайся, як працюють width та bottom у Matplotlib."
+  },
+  "02_matplotlib_06_hist/": {
+    "title": "Matplotlib — Гістограма й перевірка цін",
+    "description": "Побудуй гістограму ax.hist, перевір нулі та код 9999. Порівняй середнє й медіану до та після перевірки записів Тараса."
+  },
+  "02_matplotlib_07_bins/": {
+    "title": "Matplotlib — Ширина інтервалів і густина",
+    "description": "Порівняй гістограми на 5, 20 і 150 інтервалах у Matplotlib. Перевір, що змінюють bins і density та як дослідити два піки розподілу."
+  },
+  "02_matplotlib_08_subplots/": {
+    "title": "Matplotlib — Figure, Axes і чотири графіки",
+    "description": "Розберися з Figure та Axes у Matplotlib. Знайди причину порожнього графіка й побудуй звіт для правління з plt.subplots(2, 2)."
+  },
+  "02_matplotlib_09_gridspec/": {
+    "title": "Matplotlib — Спільна вісь часу й GridSpec",
+    "description": "Зістав ціни хліба й курс гривні за місяцями з sharex. Розмісти графіки різних розмірів у GridSpec та перевір висновок про кореляцію."
+  },
+  "02_matplotlib_10_styles/": {
+    "title": "Matplotlib — Стилі, маркери й анотації",
+    "description": "Застосуй style.context, маркери й annotate у Matplotlib. Підготуй слайд про курс гривні та перевір, як читач зрозуміє підпис до події."
   }
 }

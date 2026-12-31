@@ -52,7 +52,7 @@
 | **Звіт для правління** | [Кореляція і причинність](01i_causality.ipynb) · [Парадокс Сімпсона](01j_simpson.ipynb) | Чи допомогли набори? · Чому обидва диспетчери мають рацію? |
 | **Два повідомлення** | [A/B-тестування](01k_ab_test.ipynb) · [Розмір вибірки й потужність](01l_power.ipynb) | П’ять дзвінків · Скільки родин запросити? |
 | **Обіди для водіїв** | [Бутстреп](01m_bootstrap.ipynb) · [Вибір статистичного тесту](01n_tests.ipynb) | Дванадцять чеків · [Пам’ятка](reference/statistical_tests.md) |
-| **Matplotlib** | [Figure, Axes, графіки та гістограми](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
+| **Matplotlib** | [10 уроків від цін WFP до звіту з анотаціями](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
 | **Перевірка графіка** | [Шкала, невизначеність і колір](02a_visual_checks.ipynb) | Обрізані стовпчики · Довірчий інтервал · Одноколірний друк |
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
 | **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |

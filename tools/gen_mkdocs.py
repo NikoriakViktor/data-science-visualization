@@ -56,6 +56,8 @@ PANDAS = [
     "01_pandas_11_memory.ipynb",
 ]
 LABELS["Розділ 1. Pandas"] = "Chapter 1. pandas"
+MATPLOTLIB = ["02_matplotlib.ipynb","02_matplotlib_02_line.ipynb","02_matplotlib_03_index.ipynb","02_matplotlib_04_markets.ipynb","02_matplotlib_05_basket.ipynb","02_matplotlib_06_hist.ipynb","02_matplotlib_07_bins.ipynb","02_matplotlib_08_subplots.ipynb","02_matplotlib_09_gridspec.ipynb","02_matplotlib_10_styles.ipynb"]
+LABELS["Розділ 2. Matplotlib"] = "Chapter 2. Matplotlib"
 DUCKDB = [
     "05_duckdb_data_lake.ipynb",
     "05_duckdb_02_sql.ipynb",
@@ -81,7 +83,16 @@ MENU = {
  "01_pandas_09_merge": ("9. Ціни та курс із merge і concat", "9. Prices and exchange rates with merge and concat"),
  "01_pandas_10_decision": ("10. Висновок для Марти Петрівни", "10. A recommendation for Marta Petrivna"),
  "01_pandas_11_memory": ("11. Час і пам’ять великих таблиць", "11. Time and memory for large tables"),
- "02_matplotlib": ("Розділ 2. Matplotlib", "Chapter 2. Matplotlib"),
+ "02_matplotlib": ("1. Ціни WFP і середнє по Україні", "1. WFP prices and the national average"),
+ "02_matplotlib_02_line": ("2. Лінійний графік ціни хліба", "2. A line chart of bread prices"),
+ "02_matplotlib_03_index": ("3. Індекс цін зі спільною базою", "3. Price indices with a common baseline"),
+ "02_matplotlib_04_markets": ("4. Горизонтальні стовпці й пропущені місяці", "4. Horizontal bars and missing months"),
+ "02_matplotlib_05_basket": ("5. Згруповані й накопичені стовпці", "5. Grouped and stacked bars"),
+ "02_matplotlib_06_hist": ("6. Гістограма й перевірка цін", "6. A histogram to check prices"),
+ "02_matplotlib_07_bins": ("7. Ширина інтервалів і густина", "7. Bin width and density"),
+ "02_matplotlib_08_subplots": ("8. Figure, Axes і чотири графіки", "8. Figure, Axes and four charts"),
+ "02_matplotlib_09_gridspec": ("9. Спільна вісь часу й GridSpec", "9. A shared timeline and GridSpec"),
+ "02_matplotlib_10_styles": ("10. Стилі, маркери й анотації", "10. Styles, markers and annotations"),
  "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
  "04_real_datasets": ("Розділ 4. Очищення реальних даних", "Chapter 4. Cleaning Real Data"),
  "intro_pandas": ("Аналіз даних з pandas: огляд розділів 1–4", "Data Analysis with pandas: Chapters 1–4 in One Page"),
@@ -152,7 +163,7 @@ def entries(folder: Path, indent: int):
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
-             "docs": [*PANDAS, "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
+             "docs": [*PANDAS, *MATPLOTLIB, "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
                       "intro_pandas.md", *DUCKDB, "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
@@ -163,6 +174,10 @@ def entries(folder: Path, indent: int):
             if folder == docs and p.name in PANDAS:
                 if p.name == PANDAS[0]:
                     out.append(f'{pad}- "Розділ 1. Pandas":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            elif folder == docs and p.name in MATPLOTLIB:
+                if p.name == MATPLOTLIB[0]:
+                    out.append(f'{pad}- "Розділ 2. Matplotlib":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')
             elif folder == docs and p.name in DUCKDB:
                 if p.name == DUCKDB[0]:

@@ -52,7 +52,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **The board report** | [Correlation and causation](01i_causality.ipynb) · [Simpson’s paradox](01j_simpson.ipynb) | Did the parcels help? · Why are both dispatchers right? |
 | **Two messages** | [A/B testing](01k_ab_test.ipynb) · [Sample size and power](01l_power.ipynb) | Five calls · How many households should we invite? |
 | **Drivers’ lunches** | [Bootstrap](01m_bootstrap.ipynb) · [Choosing a statistical test](01n_tests.ipynb) | Twelve receipts · [Quick guide](reference/statistical_tests.md) |
-| **Matplotlib** | [Figure, Axes, charts and histograms](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
+| **Matplotlib** | [10 lessons from WFP prices to an annotated report](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
 | **Checking a chart** | [Scale, uncertainty and colour](02a_visual_checks.ipynb) | Cropped bars · Confidence interval · Monochrome print |
 | **Seaborn and Plotly** | [Distributions, correlations, interactive charts](03_seaborn_plotly.ipynb) | [5 practice notebooks](practice/03_seaborn_plotly/index.md) |
 | **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |

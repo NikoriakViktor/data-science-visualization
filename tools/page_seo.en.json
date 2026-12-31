@@ -160,8 +160,8 @@
     "description": "Which city does the number 32 belong to? Lesson 1 of 11. Run the notebook in Colab and test your answer with Solomiia."
   },
   "02_matplotlib/": {
-    "title": "Matplotlib Tutorial: Plots, Histograms and Subplots",
-    "description": "How to draw charts in Python with Matplotlib: line plots, bar charts, histograms, Figure and Axes, subplots, GridSpec, colors and labels on real prices."
+    "title": "Matplotlib — WFP prices and the national average",
+    "description": "Prepare Ukrainian food prices for plotting in Python. Find the last national WFP observation and calculate a market average in pandas."
   },
   "03_seaborn_plotly/": {
     "title": "Seaborn vs Plotly: Correlation Heatmap, Pairplot, Hover",
@@ -426,5 +426,41 @@
   "05_duckdb_10_report/": {
     "title": "Monday at 8:47 — DuckDB 10/10",
     "description": "Do 42 rows prove the report includes all seven days for six districts? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "02_matplotlib_02_line/": {
+    "title": "Matplotlib — A line chart of bread prices",
+    "description": "Plot bread prices with ax.plot in Matplotlib. Check how many months each year covers before interpreting a steep final segment."
+  },
+  "02_matplotlib_03_index/": {
+    "title": "Matplotlib — Price indices with a common baseline",
+    "description": "Compare bread, potatoes and oil in Matplotlib. Set a common base of 100 and explain the difference between an index level and a percentage increase."
+  },
+  "02_matplotlib_04_markets/": {
+    "title": "Matplotlib — Horizontal bars and missing months",
+    "description": "Rank markets with Matplotlib barh and check missing months in a pivot table before naming the most expensive market for bread."
+  },
+  "02_matplotlib_05_basket/": {
+    "title": "Matplotlib — Grouped and stacked bars",
+    "description": "Compare periods with grouped bars and break down a food basket with stacked bars. Learn how width and bottom position bars in Matplotlib."
+  },
+  "02_matplotlib_06_hist/": {
+    "title": "Matplotlib — A histogram to check prices",
+    "description": "Use ax.hist to investigate zeros and 9999 in a price file. Compare the mean and median before and after checking the records with Taras."
+  },
+  "02_matplotlib_07_bins/": {
+    "title": "Matplotlib — Bin width and density",
+    "description": "Compare Matplotlib histograms with 5, 20 and 150 bins. Explore density normalization and decide what evidence would explain two peaks."
+  },
+  "02_matplotlib_08_subplots/": {
+    "title": "Matplotlib — Figure, Axes and four charts",
+    "description": "Learn how Figure and Axes work in Matplotlib. Diagnose an empty panel and build a four-chart board report with plt.subplots(2, 2)."
+  },
+  "02_matplotlib_09_gridspec/": {
+    "title": "Matplotlib — A shared timeline and GridSpec",
+    "description": "Align monthly bread prices and exchange rates with sharex. Use Matplotlib GridSpec for panels of different sizes and examine a correlation claim."
+  },
+  "02_matplotlib_10_styles/": {
+    "title": "Matplotlib — Styles, markers and annotations",
+    "description": "Use style.context, markers and annotate in Matplotlib. Prepare an exchange rate slide and test what a reader might infer from an event label."
   }
 }
