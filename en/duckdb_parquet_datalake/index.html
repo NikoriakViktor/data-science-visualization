@@ -685,14 +685,42 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
   
   Chapter 5. DuckDB and the Data Lake
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1671,9 +1699,52 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1686,7 +1757,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -3861,6 +3938,7 @@
 <h1 id="parquet-file-format-duckdb-and-data-lake-architecture">Parquet File Format, DuckDB and Data Lake Architecture<a class="headerlink" href="#parquet-file-format-duckdb-and-data-lake-architecture" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/">5. What CSV, Parquet and JSON preserve</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/">6. Data lakes and partitioning</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">7. From bronze to silver and quarantine</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/">8. Loading the same day twice</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/">9. Star schema and gold data marts</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/">10. Monday at 8:47</a></p>
 <p><strong>In short.</strong> Parquet is a file format that keeps data by columns, not by rows, and remembers their types. The file is divided into row groups with a minimum and a maximum for each, so DuckDB skips the groups it does not need and reads only the necessary columns. Data lakes are built on such files.</p>
 <p>What we already have: in <a href="../05_duckdb_data_lake/">Chapter 5</a> Anna built a data lake for the logs of "Smachno" and "Taxi", and the <a href="../intro_duckdb/">chapter overview</a> collected that road on one page. This page is a reference: there is no story, but it goes deeper into how DuckDB runs a query inside, how a Parquet file is built, how to build lake directories and where the limits of DuckDB are. Read it from start to finish, or come back to a section when you need it.</p>
 <hr />

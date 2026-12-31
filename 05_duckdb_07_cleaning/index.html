@@ -1,0 +1,4406 @@
+
+
+
+<!doctype html>
+<html lang="uk" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю? Соломія перевіряє відповідь у DuckDB на журналах «Смачно» та «Таксі».">
+      
+      
+        <meta name="author" content="Viktor Nikoriak">
+      
+      
+        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/">
+      
+      
+      
+      
+        <link rel="prev" href="../05_duckdb_06_partitions/">
+      
+      
+        <link rel="next" href="../05_duckdb_08_reload/">
+      
+      
+        
+          
+        
+          
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Від bronze до silver і карантину — DuckDB 7/10</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/notebooks.css">
+    
+      <link rel="stylesheet" href="../stylesheets/share.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+<link rel="stylesheet" href="/stylesheets/reading.css">
+<script defer src="/javascripts/reading.js"></script>
+<link rel="stylesheet" href="/stylesheets/python-lab.css">
+<script defer src="/javascripts/python-lab.js"></script><meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Від bronze до silver і карантину — DuckDB 7/10">
+<meta property="og:description" content="Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю? Соломія перевіряє відповідь у DuckDB на журналах «Смачно» та «Таксі».">
+<meta property="article:author" content="https://nikoriak.dev/about/">
+<meta property="og:url" content="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/">
+<meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Від bronze до silver і карантину — DuckDB 7/10">
+<meta name="twitter:description" content="Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю? Соломія перевіряє відповідь у DuckDB на журналах «Смачно» та «Таксі».">
+<meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/#chapter", "headline": "DuckDB · 7/10 · Від bronze до silver і карантину", "name": "DuckDB · 7/10 · Від bronze до silver і карантину", "description": "Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю? Соломія перевіряє відповідь у DuckDB на журналах «Смачно» та «Таксі».", "url": "https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "DuckDB · 7/10 · Від bronze до silver і карантину", "item": "https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/"}]}]}</script>
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти до змісту
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            <nav class="nk-sitebar" aria-label="Сайт nikoriak.dev">
+  <a class="nk-sitebar__home" href="https://nikoriak.dev/">← nikoriak.dev</a>
+  <a href="https://nikoriak.dev/projects/">Проєкти</a>
+  <a href="https://nikoriak.dev/books/">Книги</a>
+  <a href="https://nikoriak.dev/about/">Про мене</a>
+  <a href="https://nikoriak.dev/contact/">Контакти</a>
+</nav>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Хедер">
+    <a href="https://nikoriak.dev/" title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навігація</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Від bronze до silver і карантину
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темна тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темна тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Світла тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Світла тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Обрати мову">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/05_duckdb_07_cleaning/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Шукати</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Шукати">
+  <button type="button" class="md-search__button">
+    Шукати
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Про книгу
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../01_pandas_foundation/" class="md-tabs__link">
+          
+  
+  Розділ 1. Pandas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../patterns/" class="md-tabs__link">
+          
+  
+  Патерни аналізу
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01a_statistics/" class="md-tabs__link">
+        
+  
+  Описова статистика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01b_sampling/" class="md-tabs__link">
+        
+  
+  Вибірка і невизначеність
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01c_probability/" class="md-tabs__link">
+        
+  
+  Імовірність і розподіли
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01d_confidence/" class="md-tabs__link">
+        
+  
+  Довірчі інтервали
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01e_clt/" class="md-tabs__link">
+        
+  
+  Центральна гранична теорема
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01f_p_value/" class="md-tabs__link">
+        
+  
+  p-value
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01g_errors/" class="md-tabs__link">
+        
+  
+  Помилки першого і другого роду
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01h_significance/" class="md-tabs__link">
+        
+  
+  Статистична і практична значущість
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01i_causality/" class="md-tabs__link">
+        
+  
+  Кореляція і причинність
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01j_simpson/" class="md-tabs__link">
+        
+  
+  Парадокс Сімпсона
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01k_ab_test/" class="md-tabs__link">
+        
+  
+  A/B-тестування
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01l_power/" class="md-tabs__link">
+        
+  
+  Розмір вибірки й потужність
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01m_bootstrap/" class="md-tabs__link">
+        
+  
+  Бутстреп
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01n_tests/" class="md-tabs__link">
+        
+  
+  Вибір статистичного тесту
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_matplotlib/" class="md-tabs__link">
+        
+  
+  Розділ 2. Matplotlib
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02a_visual_checks/" class="md-tabs__link">
+        
+  
+  Шкала, невизначеність і колір
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_seaborn_plotly/" class="md-tabs__link">
+        
+  
+  Розділ 3. Seaborn і Plotly
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../04_real_datasets/" class="md-tabs__link">
+        
+  
+  Розділ 4. Очищення реальних даних
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_pandas/" class="md-tabs__link">
+        
+  
+  Аналіз даних з pandas: огляд розділів 1–4
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
+  
+  Розділ 5. DuckDB і data lake
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_duckdb/" class="md-tabs__link">
+        
+  
+  OLTP, OLAP і data lake: огляд розділу 5
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+        
+  
+  Довідник Parquet і Data Lake
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05a_quality/" class="md-tabs__link">
+        
+  
+  Якість даних перед виїздом
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05b_replay/" class="md-tabs__link">
+        
+  
+  Як відтворити звіт
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../dashboards/" class="md-tabs__link">
+          
+  
+  Дашборди: Streamlit і Dash
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_ethics/" class="md-tabs__link">
+        
+  
+  Розділ 6. Етика даних
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_briefing/" class="md-tabs__link">
+        
+  
+  Розділ 7. Презентація результатів
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../08_capstone/" class="md-tabs__link">
+          
+  
+  Дипломний проєкт
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../epilogue/" class="md-tabs__link">
+        
+  
+  Епілог. Тільки довге, добре?
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../practice/" class="md-tabs__link">
+          
+  
+  Практика
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/dash_architecture/" class="md-tabs__link">
+          
+  
+  Довідник
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://nikoriak.dev/" title="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Про книгу
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../01_pandas_foundation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 1. Pandas
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../patterns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Патерни аналізу
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01a_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Описова статистика
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b_sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вибірка і невизначеність
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01c_probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Імовірність і розподіли
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01d_confidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Довірчі інтервали
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01e_clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Центральна гранична теорема
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01f_p_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  p-value
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01g_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Помилки першого і другого роду
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01h_significance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Статистична і практична значущість
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01i_causality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Кореляція і причинність
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01j_simpson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Парадокс Сімпсона
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01k_ab_test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A/B-тестування
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01l_power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розмір вибірки й потужність
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01m_bootstrap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Бутстреп
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01n_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вибір статистичного тесту
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 2. Matplotlib
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02a_visual_checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Шкала, невизначеність і колір
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_seaborn_plotly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 3. Seaborn і Plotly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 4. Очищення реальних даних
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Аналіз даних з pandas: огляд розділів 1–4
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 5. DuckDB і data lake
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_23">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Розділ 5. DuckDB і data lake
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Одне замовлення й цілий місяць
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_02_sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. DuckDB у пам’яті й на диску
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_03_windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Віконні функції й листівки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_04_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Один звіт у pandas і DuckDB
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_05_formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Що зберігають CSV, Parquet і JSON
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_06_partitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Озеро даних і розбиття на папки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Від bronze до silver і карантину
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Від bronze до silver і карантину
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bronze-silver-gold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze → silver → gold: конвеєр для щоденних журналів
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bronze → silver → gold: конвеєр для щоденних журналів">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bronze" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze: сирі журнали
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що саме зламано: профіль сирих даних
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пакет конвеєра: чисте перетворення
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#180" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Куди поділися 180 рядків
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Тест для перетворення
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_08_reload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. Повторне завантаження дня
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_09_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. Зіркова схема та вітрини gold
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_10_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Понеділок о 8:47
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_duckdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OLTP, OLAP і data lake: огляд розділу 5
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Довідник Parquet і Data Lake
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05a_quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Якість даних перед виїздом
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05b_replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як відтворити звіт
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../dashboards/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Дашборди: Streamlit і Dash
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 6. Етика даних
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_briefing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Розділ 7. Презентація результатів
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../08_capstone/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Дипломний проєкт
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../epilogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Епілог. Тільки довге, добре?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../practice/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Практика
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../reference/dash_architecture/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Довідник
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bronze-silver-gold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze → silver → gold: конвеєр для щоденних журналів
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bronze → silver → gold: конвеєр для щоденних журналів">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bronze" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze: сирі журнали
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що саме зламано: профіль сирих даних
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пакет конвеєра: чисте перетворення
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#180" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Куди поділися 180 рядків
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Тест для перетворення
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Навігація" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Про книгу
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../05_duckdb_data_lake/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Розділ 5. DuckDB і data lake
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/05_duckdb_07_cleaning.ipynb" title="Редагувати сторінку" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Редагувати сторінку</span>
+    </a>
+  
+  
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<script type="module">
+  document.addEventListener("DOMContentLoaded", async () => {
+    const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
+    // do not load mermaidjs if not needed
+    if (!diagrams.length) {
+      return;
+    }
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
+    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
+    if(elkUrl) {
+      const elkLayouts = (await import(elkUrl)).default;
+      mermaid.registerLayoutLoaders(elkLayouts);
+    }
+    const parser = new DOMParser();
+
+    mermaid.initialize({
+      maxTextSize: 100000,
+      maxEdges: 100000,
+      startOnLoad: false,
+      fontFamily: window
+        .getComputedStyle(document.body)
+        .getPropertyValue("--jp-ui-font-family"),
+      theme: document.querySelector("body[data-jp-theme-light='true']")
+        ? "default"
+        : "dark",
+    });
+
+    let _nextMermaidId = 0;
+
+    function makeMermaidImage(svg) {
+      const img = document.createElement("img");
+      const doc = parser.parseFromString(svg, "image/svg+xml");
+      const svgEl = doc.querySelector("svg");
+      const { maxWidth } = svgEl?.style || {};
+      const firstTitle = doc.querySelector("title");
+      const firstDesc = doc.querySelector("desc");
+
+      img.setAttribute("src", `data:image/svg+xml,${encodeURIComponent(svg)}`);
+      if (maxWidth) {
+        img.width = parseInt(maxWidth);
+      }
+      if (firstTitle) {
+        img.setAttribute("alt", firstTitle.textContent);
+      }
+      if (firstDesc) {
+        const caption = document.createElement("figcaption");
+        caption.className = "sr-only";
+        caption.textContent = firstDesc.textContent;
+        return [img, caption];
+      }
+      return [img];
+    }
+
+    async function makeMermaidError(text) {
+      let errorMessage = "";
+      try {
+        await mermaid.parse(text);
+      } catch (err) {
+        errorMessage = `${err}`;
+      }
+
+      const result = document.createElement("details");
+      result.className = 'jp-RenderedMermaid-Details';
+      const summary = document.createElement("summary");
+      summary.className = 'jp-RenderedMermaid-Summary';
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.innerText = text;
+      pre.appendChild(code);
+      summary.appendChild(pre);
+      result.appendChild(summary);
+
+      const warning = document.createElement("pre");
+      warning.innerText = errorMessage;
+      result.appendChild(warning);
+      return [result];
+    }
+
+    async function renderOneMarmaid(src) {
+      const id = `jp-mermaid-${_nextMermaidId++}`;
+      const parent = src.parentNode;
+      let raw = src.textContent.trim();
+      const el = document.createElement("div");
+      el.style.visibility = "hidden";
+      document.body.appendChild(el);
+      let results = null;
+      let output = null;
+      try {
+        let { svg } = await mermaid.render(id, raw, el);
+        svg = cleanMermaidSvg(svg);
+        results = makeMermaidImage(svg);
+        output = document.createElement("figure");
+        results.map(output.appendChild, output);
+      } catch (err) {
+        parent.classList.add("jp-mod-warning");
+        results = await makeMermaidError(raw);
+        output = results[0];
+      } finally {
+        el.remove();
+      }
+      parent.classList.add("jp-RenderedMermaid");
+      parent.appendChild(output);
+    }
+
+
+    /**
+     * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
+     */
+    function cleanMermaidSvg(svg) {
+      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
+      return `${SVG_XML_HEADER}${svg}`;
+    }
+
+
+    /**
+     * A regular expression for all void elements, which may include attributes and
+     * a slash.
+     *
+     * @see https://developer.mozilla.org/en-US/docs/Glossary/Void_element
+     *
+     * Of these, only `<br>` is generated by Mermaid in place of `\n`,
+     * but _any_ "malformed" tag will break the SVG rendering entirely.
+     */
+    const RE_VOID_ELEMENT =
+      /<\s*(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\s*([^>]*?)\s*>/gi;
+
+    /**
+     * Ensure a void element is closed with a slash, preserving any attributes.
+     */
+    function replaceVoidElement(match, tag, rest) {
+      rest = rest.trim();
+      if (!rest.endsWith('/')) {
+        rest = `${rest} /`;
+      }
+      return `<${tag} ${rest}>`;
+    }
+
+
+  /**
+   * Named HTML entities with their decimal equivalent codes.
+   *
+   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
+   * */
+  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
+<!ENTITY aacute "&#225;">
+<!ENTITY Acirc "&#194;">
+<!ENTITY acirc "&#226;">
+<!ENTITY acute "&#180;">
+<!ENTITY AElig "&#198;">
+<!ENTITY aelig "&#230;">
+<!ENTITY Agrave "&#192;">
+<!ENTITY agrave "&#224;">
+<!ENTITY alefsym "&#8501;">
+<!ENTITY Alpha "&#913;">
+<!ENTITY alpha "&#945;">
+<!ENTITY amp "&#38;">
+<!ENTITY and "&#8869;">
+<!ENTITY ang "&#8736;">
+<!ENTITY Aring "&#197;">
+<!ENTITY aring "&#229;">
+<!ENTITY asymp "&#8776;">
+<!ENTITY Atilde "&#195;">
+<!ENTITY atilde "&#227;">
+<!ENTITY Auml "&#196;">
+<!ENTITY auml "&#228;">
+<!ENTITY bdquo "&#8222;">
+<!ENTITY Beta "&#914;">
+<!ENTITY beta "&#946;">
+<!ENTITY brvbar "&#166;">
+<!ENTITY bull "&#8226;">
+<!ENTITY cap "&#8745;">
+<!ENTITY Ccedil "&#199;">
+<!ENTITY ccedil "&#231;">
+<!ENTITY cedil "&#184;">
+<!ENTITY cent "&#162;">
+<!ENTITY Chi "&#935;">
+<!ENTITY chi "&#967;">
+<!ENTITY circ "&#710;">
+<!ENTITY clubs "&#9827;">
+<!ENTITY cong "&#8773;">
+<!ENTITY copy "&#169;">
+<!ENTITY crarr "&#8629;">
+<!ENTITY cup "&#8746;">
+<!ENTITY curren "&#164;">
+<!ENTITY dagger "&#8224;">
+<!ENTITY Dagger "&#8225;">
+<!ENTITY darr "&#8595;">
+<!ENTITY dArr "&#8659;">
+<!ENTITY deg "&#176;">
+<!ENTITY Delta "&#916;">
+<!ENTITY delta "&#948;">
+<!ENTITY diams "&#9830;">
+<!ENTITY divide "&#247;">
+<!ENTITY Eacute "&#201;">
+<!ENTITY eacute "&#233;">
+<!ENTITY Ecirc "&#202;">
+<!ENTITY ecirc "&#234;">
+<!ENTITY Egrave "&#200;">
+<!ENTITY egrave "&#232;">
+<!ENTITY empty "&#8709;">
+<!ENTITY emsp "&#8195;">
+<!ENTITY ensp "&#8194;">
+<!ENTITY epsilon "&#949;">
+<!ENTITY Epsilon "&#917;">
+<!ENTITY equiv "&#8801;">
+<!ENTITY Eta "&#919;">
+<!ENTITY eta "&#951;">
+<!ENTITY ETH "&#208;">
+<!ENTITY eth "&#240;">
+<!ENTITY Euml "&#203;">
+<!ENTITY euml "&#235;">
+<!ENTITY exist "&#8707;">
+<!ENTITY fnof "&#402;">
+<!ENTITY forall "&#8704;">
+<!ENTITY frac12 "&#189;">
+<!ENTITY frac14 "&#188;">
+<!ENTITY frac34 "&#190;">
+<!ENTITY frasl "&#8260;">
+<!ENTITY Gamma "&#915;">
+<!ENTITY gamma "&#947;">
+<!ENTITY ge "&#8805;">
+<!ENTITY gt "&#62;">
+<!ENTITY harr "&#8596;">
+<!ENTITY hArr "&#8660;">
+<!ENTITY hearts "&#9829;">
+<!ENTITY hellip "&#8230;">
+<!ENTITY Iacute "&#205;">
+<!ENTITY iacute "&#237;">
+<!ENTITY Icirc "&#206;">
+<!ENTITY icirc "&#238;">
+<!ENTITY iexcl "&#161;">
+<!ENTITY Igrave "&#204;">
+<!ENTITY igrave "&#236;">
+<!ENTITY image "&#8465;">
+<!ENTITY infin "&#8734;">
+<!ENTITY int "&#8747;">
+<!ENTITY Iota "&#921;">
+<!ENTITY iota "&#953;">
+<!ENTITY iquest "&#191;">
+<!ENTITY isin "&#8712;">
+<!ENTITY Iuml "&#207;">
+<!ENTITY iuml "&#239;">
+<!ENTITY Kappa "&#922;">
+<!ENTITY kappa "&#954;">
+<!ENTITY Lambda "&#923;">
+<!ENTITY lambda "&#955;">
+<!ENTITY lang "&#9001;">
+<!ENTITY laquo "&#171;">
+<!ENTITY larr "&#8592;">
+<!ENTITY lArr "&#8656;">
+<!ENTITY lceil "&#8968;">
+<!ENTITY ldquo "&#8220;">
+<!ENTITY le "&#8804;">
+<!ENTITY lfloor "&#8970;">
+<!ENTITY lowast "&#8727;">
+<!ENTITY loz "&#9674;">
+<!ENTITY lrm "&#8206;">
+<!ENTITY lsaquo "&#8249;">
+<!ENTITY lsquo "&#8216;">
+<!ENTITY lt "&#60;">
+<!ENTITY macr "&#175;">
+<!ENTITY mdash "&#8212;">
+<!ENTITY micro "&#181;">
+<!ENTITY middot "&#183;">
+<!ENTITY minus "&#8722;">
+<!ENTITY Mu "&#924;">
+<!ENTITY mu "&#956;">
+<!ENTITY nabla "&#8711;">
+<!ENTITY nbsp "&#160;">
+<!ENTITY ndash "&#8211;">
+<!ENTITY ne "&#8800;">
+<!ENTITY ni "&#8715;">
+<!ENTITY not "&#172;">
+<!ENTITY notin "&#8713;">
+<!ENTITY nsub "&#8836;">
+<!ENTITY Ntilde "&#209;">
+<!ENTITY ntilde "&#241;">
+<!ENTITY Nu "&#925;">
+<!ENTITY nu "&#957;">
+<!ENTITY Oacute "&#211;">
+<!ENTITY oacute "&#243;">
+<!ENTITY Ocirc "&#212;">
+<!ENTITY ocirc "&#244;">
+<!ENTITY OElig "&#338;">
+<!ENTITY oelig "&#339;">
+<!ENTITY Ograve "&#210;">
+<!ENTITY ograve "&#242;">
+<!ENTITY oline "&#8254;">
+<!ENTITY Omega "&#937;">
+<!ENTITY omega "&#969;">
+<!ENTITY Omicron "&#927;">
+<!ENTITY omicron "&#959;">
+<!ENTITY oplus "&#8853;">
+<!ENTITY or "&#8870;">
+<!ENTITY ordf "&#170;">
+<!ENTITY ordm "&#186;">
+<!ENTITY Oslash "&#216;">
+<!ENTITY oslash "&#248;">
+<!ENTITY Otilde "&#213;">
+<!ENTITY otilde "&#245;">
+<!ENTITY otimes "&#8855;">
+<!ENTITY Ouml "&#214;">
+<!ENTITY ouml "&#246;">
+<!ENTITY para "&#182;">
+<!ENTITY part "&#8706;">
+<!ENTITY permil "&#8240;">
+<!ENTITY perp "&#8869;">
+<!ENTITY Phi "&#934;">
+<!ENTITY phi "&#966;">
+<!ENTITY Pi "&#928;">
+<!ENTITY pi "&#960;">
+<!ENTITY piv "&#982;">
+<!ENTITY plusmn "&#177;">
+<!ENTITY pound "&#163;">
+<!ENTITY prime "&#8242;">
+<!ENTITY Prime "&#8243;">
+<!ENTITY prod "&#8719;">
+<!ENTITY prop "&#8733;">
+<!ENTITY Psi "&#936;">
+<!ENTITY psi "&#968;">
+<!ENTITY quot "&#34;">
+<!ENTITY radic "&#8730;">
+<!ENTITY rang "&#9002;">
+<!ENTITY raquo "&#187;">
+<!ENTITY rarr "&#8594;">
+<!ENTITY rArr "&#8658;">
+<!ENTITY rceil "&#8969;">
+<!ENTITY rdquo "&#8221;">
+<!ENTITY real "&#8476;">
+<!ENTITY reg "&#174;">
+<!ENTITY rfloor "&#8971;">
+<!ENTITY Rho "&#929;">
+<!ENTITY rho "&#961;">
+<!ENTITY rlm "&#8207;">
+<!ENTITY rsaquo "&#8250;">
+<!ENTITY rsquo "&#8217;">
+<!ENTITY sbquo "&#8218;">
+<!ENTITY Scaron "&#352;">
+<!ENTITY scaron "&#353;">
+<!ENTITY sdot "&#8901;">
+<!ENTITY sect "&#167;">
+<!ENTITY shy "&#173;">
+<!ENTITY Sigma "&#931;">
+<!ENTITY sigma "&#963;">
+<!ENTITY sigmaf "&#962;">
+<!ENTITY sim "&#8764;">
+<!ENTITY spades "&#9824;">
+<!ENTITY sub "&#8834;">
+<!ENTITY sube "&#8838;">
+<!ENTITY sum "&#8721;">
+<!ENTITY sup "&#8835;">
+<!ENTITY sup1 "&#185;">
+<!ENTITY sup2 "&#178;">
+<!ENTITY sup3 "&#179;">
+<!ENTITY supe "&#8839;">
+<!ENTITY szlig "&#223;">
+<!ENTITY Tau "&#932;">
+<!ENTITY tau "&#964;">
+<!ENTITY there4 "&#8756;">
+<!ENTITY Theta "&#920;">
+<!ENTITY theta "&#952;">
+<!ENTITY thetasym "&#977;">
+<!ENTITY thinsp "&#8201;">
+<!ENTITY THORN "&#222;">
+<!ENTITY thorn "&#254;">
+<!ENTITY tilde "&#732;">
+<!ENTITY times "&#215;">
+<!ENTITY trade "&#8482;">
+<!ENTITY Uacute "&#218;">
+<!ENTITY uacute "&#250;">
+<!ENTITY uarr "&#8593;">
+<!ENTITY uArr "&#8657;">
+<!ENTITY Ucirc "&#219;">
+<!ENTITY ucirc "&#251;">
+<!ENTITY Ugrave "&#217;">
+<!ENTITY ugrave "&#249;">
+<!ENTITY uml "&#168;">
+<!ENTITY upsih "&#978;">
+<!ENTITY Upsilon "&#933;">
+<!ENTITY upsilon "&#965;">
+<!ENTITY Uuml "&#220;">
+<!ENTITY uuml "&#252;">
+<!ENTITY weierp "&#8472;">
+<!ENTITY Xi "&#926;">
+<!ENTITY xi "&#958;">
+<!ENTITY Yacute "&#221;">
+<!ENTITY yacute "&#253;">
+<!ENTITY yen "&#165;">
+<!ENTITY Yuml "&#376;">
+<!ENTITY yuml "&#255;">
+<!ENTITY Zeta "&#918;">
+<!ENTITY zeta "&#950;">
+<!ENTITY zwj "&#8205;">
+<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
+
+  /**
+   * A reasonably strict xml declaration.
+   */
+  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
+
+  /**
+   * The beginning of the XML doctype declaration.
+   */
+  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
+
+  /**
+   * The end of the XML docype declaration.
+   */
+  const DOCTYPE_END = ']>';
+
+  /**
+   * A full header for an SVG XML document.
+   */
+  const SVG_XML_HEADER = `${XML_DECL}
+    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
+
+    void Promise.all([...diagrams].map(renderOneMarmaid));
+  });
+</script>
+<style>
+  .jp-Mermaid:not(.jp-RenderedMermaid) {
+    display: none;
+  }
+
+  .jp-RenderedMermaid {
+    overflow: auto;
+    display: flex;
+  }
+
+  .jp-RenderedMermaid.jp-mod-warning {
+    width: auto;
+    padding: 0.5em;
+    margin-top: 0.5em;
+    border: var(--jp-border-width) solid var(--jp-warn-color2);
+    border-radius: var(--jp-border-radius);
+    color: var(--jp-ui-font-color1);
+    font-size: var(--jp-ui-font-size1);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .jp-RenderedMermaid figure {
+    margin: 0;
+    overflow: auto;
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid img {
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid-Details > pre {
+    margin-top: 1em;
+  }
+
+  .jp-RenderedMermaid-Summary {
+    color: var(--jp-warn-color2);
+  }
+
+  .jp-RenderedMermaid:not(.jp-mod-warning) pre {
+    display: none;
+  }
+
+  .jp-RenderedMermaid-Summary > pre {
+    display: inline-block;
+    white-space: normal;
+  }
+</style>
+<!-- End of mermaid configuration -->
+<div class="jupyter-wrapper" data-jp-theme-light="true" data-jupyter-dark-scheme="slate" data-jupyter-theme="">
+<div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=view-in-github">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_07_cleaning.ipynb" target="_parent"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
+<p>📖 Розділ 5 · <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/">Відкрити цей розділ у книзі</a> · <a href="https://nikoriak.dev/data-science-visualization/">Зміст книги</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=title-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="duckdb-710-bronze-silver">DuckDB · 7/10 · Від bronze до silver і карантину<a class="anchor-link headerlink" href="#duckdb-710-bronze-silver">¶</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=question-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю?</strong></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=start-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>У Colab почни з чистого середовища й виконай клітинки згори вниз. Підготовка відтворить навчальні дані цього уроку. Попередня папка <code>duckdb_lab</code> залишиться на диску під назвою <code>duckdb_lab_previous_…</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d726db2d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="bronze-silver-gold">Bronze → silver → gold: конвеєр для щоденних журналів<a class="anchor-link headerlink" href="#bronze-silver-gold">¶</a></h2>
+<p>— Знайшла помилку вчорашнього дня, — сказала Соломія. — Де її виправити?</p>
+<p>— А якщо за тиждень Ігор запитає, що він надіслав?</p>
+<p>— Тоді його файл залишу в спокої. Виправлю правило. Перерахую день. І ще звіт, бо Марта Петрівна вже бачила стару суму.</p>
+<p>— Я б просто дописала виправлені замовлення до вчорашнього файлу, — сказала Анна, розгортаючи ноутбук.</p>
+<p>— А можна спершу на одному? Нехай учора за вечерю записали двісті гривень, а сьогодні з’ясувалося, що сто вісімдесят. Ви дописали. Скільки покаже сума?</p>
+<p>Анна повільно закрила ноутбук.</p>
+<p>— Триста вісімдесят. Добре, що ти мене спинила. Як перевіриш, що виправлення можна безпечно запустити ще раз?</p>
+<p>— Перерахую той самий день двічі з тих самих даних. В обох звітах має залишитися одна вечеря за сто вісімдесят. І звірю номер замовлення, бо за таку суму могли повечеряти й інші.</p>
+<p>Соломія підписала три папки. Те, що надіслав Ігор, піде в <strong>bronze</strong>. Замовлення після перевірок — у <strong>silver</strong>. Підсумки для звітів — у <strong>gold</strong>. Для записів, які поки не можна зарахувати, потрібна ще одна папка з поясненням причини.</p>
+<div class="highlight"><pre><span></span> джерела        BRONZE          SILVER            GOLD
+ «Смачно» ─CSV─► сирі файли ─► очищені,     ─► вітрини
+ «Таксі» ─JSON─► як є          типізовані,     для звітів:
+                (повтори,      без повторів,   агрегати,
+                 сміття)       Parquet,        зіркова
+                               по днях         схема
+                   │
+                   └─ відкинуті рядки ─► QUARANTINE
+                                         (з причиною)
+</pre></div>
+<table>
+<thead>
+<tr>
+<th>шар</th>
+<th>що там</th>
+<th>хто читає</th>
+<th>правило</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bronze</strong></td>
+<td>копія джерела байт у байт</td>
+<td>конвеєр, розслідування помилок</td>
+<td>лише дописувати, ніколи не правити</td>
+</tr>
+<tr>
+<td><strong>silver</strong></td>
+<td>ті самі події, але чисті: типи, без повторів, перевірені</td>
+<td>аналітики, data science</td>
+<td>одна подія — один рядок</td>
+</tr>
+<tr>
+<td><strong>gold</strong></td>
+<td>агрегати й вітрини під конкретні питання</td>
+<td>дашборди, Марта Петрівна</td>
+<td>маленькі, швидкі, зрозумілі</td>
+</tr>
+</tbody>
+</table>
+<p>Bronze зберігає <strong>все</strong>, тому будь-яку помилку очищення можна виправити й
+перерахувати silver і gold заново. Саме цього хотіла Марта: «збережіть усю
+історію, навіть брудну».</p>
+<p><strong>ETL чи ELT?</strong> Класичний ETL (extract → transform → load) очищує дані <strong>до</strong>
+завантаження у сховище. В озері частіше <strong>ELT</strong>: спершу завантажити сире
+(bronze), а перетворювати потім, усередині аналітичного рушія (SQL у DuckDB).
+Конвеєр Анни — саме такий.</p>
+<h3 id="bronze">Bronze: сирі журнали<a class="anchor-link headerlink" href="#bronze">¶</a></h3>
+<p>Застосунок «Смачно» щодня вивантажує журнал замовлень у CSV, а «Таксі» —
+поїздки в JSON. І ці файли не ідеальні. Генератор нижче бере справжні
+замовлення дня і «псує» їх так, як це бачила Анна в листах Ігоря: повтори
+(застосунок відправив запис двічі), <code>"412,50"</code> з комою, <code>n/a</code> замість суми,
+від'ємні суми, порожній або неіснуючий ресторан, <code> Delivered</code> з пробілом і
+великою літерою. Множина <code>BROKEN</code> запам'ятовує, які <code>id</code> зіпсовано безповоротно,
+— з нею Анна звірить результат очищення.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26ecf735">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[64]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">BRONZE</span> <span class="o">=</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"bronze"</span>
+<span class="c1"># «правда» генератора: безповоротно зіпсовані id</span>
+<span class="n">BROKEN</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span> <span class="s2">"rides"</span><span class="p">:</span> <span class="nb">set</span><span class="p">()}</span>
+<span class="n">ORDER_FIELDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"order_id"</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">,</span>
+                <span class="s2">"customer_id"</span><span class="p">,</span> <span class="s2">"items"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span>
+<span class="n">RIDE_FIELDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ride_id"</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">,</span> <span class="s2">"from_district"</span><span class="p">,</span>
+               <span class="s2">"to_district"</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">share</span><span class="o">=</span><span class="mf">0.02</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Той самий запис двічі: додаємо копії й перемішуємо."""</span>
+    <span class="n">picked</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">*</span> <span class="n">share</span><span class="p">),</span>
+                        <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">raw</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">picked</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">both</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">))]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirty_orders_day</span><span class="p">(</span><span class="n">day_orders</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">day_orders</span><span class="p">[</span><span class="n">ORDER_FIELDS</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="n">total</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"total"</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>
+    <span class="n">comma</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span>          <span class="c1"># "412,50" — виправне</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">total</span><span class="p">[</span><span class="n">comma</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="n">odd</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.03</span>            <span class="c1"># " Delivered"</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">odd</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">status</span><span class="p">[</span><span class="n">odd</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span>
+    <span class="n">bad_total</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>     <span class="c1"># "n/a" — ні</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bad_total</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"n/a"</span>
+    <span class="n">negative</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">bad_total</span>   <span class="c1"># "-412.5"</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">negative</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"-"</span> <span class="o">+</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">negative</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">])</span>
+    <span class="n">no_rest</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>       <span class="c1"># порожньо — ні</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">no_rest</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.002</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">no_rest</span>  <span class="c1"># ресторан 999</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"999"</span>
+    <span class="n">broken</span> <span class="o">=</span> <span class="n">bad_total</span> <span class="o">|</span> <span class="n">negative</span> <span class="o">|</span> <span class="n">no_rest</span> <span class="o">|</span> <span class="n">unknown</span>
+    <span class="n">BROKEN</span><span class="p">[</span><span class="s2">"orders"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="n">day_orders</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">broken</span><span class="p">,</span> <span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirty_rides_day</span><span class="p">(</span><span class="n">day_rides</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">(</span><span class="n">day_rides</span><span class="p">[</span><span class="n">RIDE_FIELDS</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s2">"ts"</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
+           <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">))</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="n">comma</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span>          <span class="c1"># "3,4" — виправне</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]]</span>
+    <span class="n">no_fare</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>       <span class="c1"># null — ні</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">no_fare</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">bad_km</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">comma</span>     <span class="c1"># 0 км — ні</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bad_km</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span>       <span class="c1"># водія 999 немає</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">999</span>
+    <span class="n">broken</span> <span class="o">=</span> <span class="n">no_fare</span> <span class="o">|</span> <span class="n">bad_km</span> <span class="o">|</span> <span class="n">unknown</span>
+    <span class="n">BROKEN</span><span class="p">[</span><span class="s2">"rides"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="n">day_rides</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">broken</span><span class="p">,</span> <span class="s2">"ride_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_bronze_day</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="n">BRONZE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Сирі файли дня: orders_&lt;день&gt;.csv і rides_&lt;день&gt;.json."""</span>
+    <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"orders"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"rides"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">day_orders</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">"order_date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">day</span><span class="p">]</span>
+    <span class="n">dirty_orders_day</span><span class="p">(</span><span class="n">day_orders</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">root</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"orders_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">day_rides</span> <span class="o">=</span> <span class="n">rides</span><span class="p">[</span><span class="n">rides</span><span class="p">[</span><span class="s2">"ride_date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">day</span><span class="p">]</span>
+    <span class="n">dirty_rides_day</span><span class="p">(</span><span class="n">day_rides</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+        <span class="n">root</span> <span class="o">/</span> <span class="s2">"rides"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"rides_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.json"</span><span class="p">,</span>
+        <span class="n">orient</span><span class="o">=</span><span class="s2">"records"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">force_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="n">ALL_DAYS</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"order_date"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="c1"># останній тиждень «прийде» пізніше</span>
+<span class="n">FIRST_WEEKS</span><span class="p">,</span> <span class="n">LAST_WEEK</span> <span class="o">=</span> <span class="n">ALL_DAYS</span><span class="p">[:</span><span class="o">-</span><span class="mi">7</span><span class="p">],</span> <span class="n">ALL_DAYS</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:]</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1845e9f0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[65]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bronze_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2026</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">FIRST_WEEKS</span><span class="p">:</span>
+    <span class="n">write_bronze_day</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">bronze_rng</span><span class="p">)</span>
+<span class="n">tree</span><span class="p">(</span><span class="n">BRONZE</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">first_file</span> <span class="o">=</span> <span class="n">BRONZE</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="s2">"orders_2026-09-01.csv"</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">first_file</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>  orders/orders_2026-09-01.csv               282.8 КБ
+  orders/orders_2026-09-02.csv               282.7 КБ
+  orders/orders_2026-09-03.csv               288.5 КБ
+  orders/orders_2026-09-04.csv               287.8 КБ
+  ... ще 104
+  файлів: 108, разом 40.5 МБ
+
+order_id,ts,restaurant_id,driver_id,customer_id,items,total,status
+4105,2026-09-01 20:28:30,36,6,37525,2,294.71,cancelled
+3706,2026-09-01 19:22:29,34,46,39479,1,286.5,delivered
+3818,2026-09-01 19:39:36,31,17,5550,6,392.55,delivered
+2028,2026-09-01 14:36:39,16,20,32058,3,299.27,delivered
+4559,2026-09-01 21:46:34,17,4,21353,2,222.41,delivered
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcd7b865">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>У bronze — 54 дні: по CSV і JSON на день. Рядки перемішані, серед них — повтори
+й сміття. Анна <strong>нічого тут не змінює</strong>: bronze — як касова стрічка, її не
+переписують.</p>
+<h3 id="_1">Що саме зламано: профіль сирих даних<a class="anchor-link headerlink" href="#_1">¶</a></h3>
+<p>Тарас, який щотижня розбирає брудні таблиці цін, дивиться Анні через плече:
+<strong>«А ти знаєш, що саме там зламано? Чи чиститимеш наосліп?»</strong> Тож перш ніж
+чистити, Анна з'ясовує, <strong>що</strong> зламано. Вона читає всі CSV як текст
+(<code>all_varchar = true</code>), щоб жоден рядок не загубився через помилку типу, і
+рахує проблеми через <code>count(*) FILTER (WHERE …)</code> — підрахунок лише рядків, що
+задовольняють умову.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=000c5f3e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[66]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">PROFILE_SQL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">SELECT</span>
+<span class="s2">  count(*)                 AS rows,</span>
+<span class="s2">  count(DISTINCT order_id) AS ids,</span>
+<span class="s2">  count(*) FILTER (WHERE total LIKE '%,%') AS comma,</span>
+<span class="s2">  count(*) FILTER (</span>
+<span class="s2">    WHERE TRY_CAST(replace(total, ',', '.')</span>
+<span class="s2">                   AS DECIMAL(10, 2)) IS NULL) AS bad_total,</span>
+<span class="s2">  count(*) FILTER (WHERE total LIKE '-%') AS negative,</span>
+<span class="s2">  count(*) FILTER (WHERE restaurant_id IS NULL) AS no_rest,</span>
+<span class="s2">  count(*) FILTER (WHERE status NOT IN</span>
+<span class="s2">    ('delivered', 'cancelled', 'returned')) AS odd_status</span>
+<span class="s2">FROM read_csv('</span><span class="si">{</span><span class="n">BRONZE</span><span class="si">}</span><span class="s2">/orders/*.csv', all_varchar = true)</span>
+<span class="s2">"""</span>
+<span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">PROFILE_SQL</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[66]</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<table class="dataframe"><thead><tr><th>rows<br/><small>BIGINT</small></th><th>ids<br/><small>BIGINT</small></th><th>comma<br/><small>BIGINT</small></th><th>bad_total<br/><small>BIGINT</small></th><th>negative<br/><small>BIGINT</small></th><th>no_rest<br/><small>BIGINT</small></th><th>odd_status<br/><small>BIGINT</small></th></tr></thead><tbody><tr><td>297568</td><td>291758</td><td>5942</td><td>1493</td><td>956</td><td>1455</td><td>8920</td></tr></tbody></table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fba5e97">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Тепер відомо, які правила потрібні silver-шару: прибрати повтори (<code>rows</code> &gt;
+<code>ids</code>), виправити кому й регістр статусу, а рядки з неможливою сумою чи без
+ресторану — <strong>відкласти в карантин</strong> з причиною, а не мовчки викинути.</p>
+<h3 id="_2">Пакет конвеєра: чисте перетворення<a class="anchor-link headerlink" href="#_2">¶</a></h3>
+<p>Анна питає себе: <strong>як перевірити правила очищення, не ганяючи щоразу весь
+конвеєр по файлах?</strong> Відповідь — відокремити логіку від файлів. Конвеєр
+запускатиметься щодня, тож його код Анна тримає не в ноутбуці, а в
+<strong>пакеті</strong> Python, розкладеному за ролями:</p>
+<div class="highlight"><pre><span></span>duckdb_lab/
+├── smachno_lake/
+│   ├── __init__.py
+│   ├── transform.py  ← чисті функції: DataFrame → DataFrame
+│   │                    (без файлів) — легко тестувати
+│   ├── pipeline.py   ← extract і load: читає bronze,
+│   │                    пише silver і quarantine
+│   └── quality.py    ← перевірки якості даних
+└── tests/
+    └── test_transform.py
+</pre></div>
+<p><code>transform.py</code> нічого не знає про файли: на вході сирий DataFrame, на виході —
+пара «чисті, відкинуті». Усередині — SQL у <strong>власній</strong> DuckDB-базі в пам'яті,
+щоб функція не залежала від зовнішнього стану.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=931d05da">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[67]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">PACKAGE</span> <span class="o">=</span> <span class="n">LAB</span> <span class="o">/</span> <span class="s2">"smachno_lake"</span>
+<span class="n">PACKAGE</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">(</span><span class="n">LAB</span> <span class="o">/</span> <span class="s2">"tests"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">(</span><span class="n">PACKAGE</span> <span class="o">/</span> <span class="s2">"__init__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="s1">'"""Конвеєр озера даних «Смачно + Таксі»."""</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span>
+    <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">LAB</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">LAB</span><span class="p">))</span>  <span class="c1"># щоб знайти smachno_lake</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"папки:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LAB</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span>
+                       <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>папки: ['files', 'lake', 'smachno_lake', 'tests']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8dee04d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[68]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">smachno_lake</span><span class="o">/</span><span class="n">transform</span><span class="o">.</span><span class="n">py</span>
+<span class="sd">"""Silver-шар: «сирий DataFrame → (чисті, відкинуті)».</span>
+
+<span class="sd">Без файлів, мережі й глобального стану — тому функції</span>
+<span class="sd">легко тестувати.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">VALID_STATUSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">)</span>
+
+<span class="n">TYPED_ORDERS_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT</span>
+<span class="s2">    TRY_CAST(order_id AS BIGINT)       AS order_id,</span>
+<span class="s2">    TRY_CAST(ts AS TIMESTAMP)          AS ts,</span>
+<span class="s2">    TRY_CAST(restaurant_id AS INTEGER) AS restaurant_id,</span>
+<span class="s2">    TRY_CAST(driver_id AS INTEGER)     AS driver_id,</span>
+<span class="s2">    TRY_CAST(customer_id AS INTEGER)   AS customer_id,</span>
+<span class="s2">    TRY_CAST(items AS INTEGER)         AS items,</span>
+<span class="s2">    TRY_CAST(replace(replace(trim(total), ' ', ''),</span>
+<span class="s2">                     ',', '.') AS DECIMAL(10, 2)) AS total,</span>
+<span class="s2">    lower(trim(status))                AS status,</span>
+<span class="s2">    total                              AS total_raw</span>
+<span class="s2">FROM raw</span>
+<span class="s2">-- повтори: лишаємо один запис</span>
+<span class="s2">QUALIFY row_number() OVER (PARTITION BY order_id</span>
+<span class="s2">                           ORDER BY ts) = 1</span>
+<span class="s2">"""</span>
+
+<span class="n">CHECKED_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT *,</span>
+<span class="s2">  CASE</span>
+<span class="s2">    WHEN order_id IS NULL OR ts IS NULL</span>
+<span class="s2">      THEN 'bad_id_or_time'</span>
+<span class="s2">    WHEN restaurant_id IS NULL</span>
+<span class="s2">      THEN 'no_restaurant'</span>
+<span class="s2">    WHEN restaurant_id NOT IN (SELECT restaurant_id</span>
+<span class="s2">                               FROM known)</span>
+<span class="s2">      THEN 'unknown_restaurant'</span>
+<span class="s2">    WHEN total IS NULL THEN 'bad_total'</span>
+<span class="s2">    WHEN total &lt;= 0 THEN 'non_positive_total'</span>
+<span class="s2">    WHEN status IS NULL OR NOT list_contains(?, status) THEN 'bad_status'</span>
+<span class="s2">  END AS reject_reason</span>
+<span class="s2">FROM typed</span>
+<span class="s2">"""</span>
+
+<span class="n">GOOD_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT * EXCLUDE (total_raw, reject_reason) FROM checked</span>
+<span class="s2">WHERE reject_reason IS NULL ORDER BY order_id</span>
+<span class="s2">"""</span>
+<span class="n">REJECTED_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT order_id, restaurant_id, total_raw, status,</span>
+<span class="s2">       reject_reason</span>
+<span class="s2">FROM checked</span>
+<span class="s2">WHERE reject_reason IS NOT NULL ORDER BY order_id</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_orders</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">known_restaurants</span>
+                 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Сирі замовлення (усе текстом) →</span>
+<span class="sd">    (чисті рядки, відкинуті рядки з причиною)."""</span>
+    <span class="n">con</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>      <span class="c1"># своя порожня база в пам'яті</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="n">known</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"restaurant_id"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">known_restaurants</span><span class="p">)})</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"known"</span><span class="p">,</span> <span class="n">known</span><span class="p">)</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TEMP TABLE typed AS "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TYPED_ORDERS_SQL</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TEMP TABLE checked AS </span><span class="si">{</span><span class="n">CHECKED_SQL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">VALID_STATUSES</span><span class="p">)])</span>
+    <span class="n">good</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">GOOD_SQL</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+    <span class="n">rejected</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">REJECTED_SQL</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">good</span><span class="p">,</span> <span class="n">rejected</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Writing duckdb_lab/smachno_lake/transform.py
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=935c2ea2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Два кроки SQL. <code>TYPED_ORDERS_SQL</code> перетворює текст на типи (<code>TRY_CAST</code> — без
+падінь) і прибирає повтори через <code>QUALIFY row_number() … = 1</code>, знайомий з
+віконних функцій. <code>CHECKED_SQL</code> для кожного рядка пише <strong>першу</strong> причину відмови
+або <code>NULL</code>. Список дозволених статусів передано параметром <code>?</code>.</p>
+<p>Анна перевіряє перетворення на першому дні, 1 вересня.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a9e0b949">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[69]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_orders</span>
+
+<span class="n">KNOWN_RESTAURANTS</span> <span class="o">=</span> <span class="n">restaurants</span><span class="p">[</span><span class="s2">"restaurant_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">raw_day</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
+    <span class="s2">"SELECT * FROM read_csv("</span>
+    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">BRONZE</span><span class="si">}</span><span class="s2">/orders/orders_2026-09-01.csv', "</span>
+    <span class="s2">"all_varchar = true)"</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e4e7da4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[70]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">good_day</span><span class="p">,</span> <span class="n">rejected_day</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">raw_day</span><span class="p">,</span>
+                                      <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"сирих рядків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"чистих: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"відкинуто: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+      <span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">good_day</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>сирих рядків: 5135, чистих: 4955, відкинуто: 80
+reject_reason
+bad_total             29
+no_restaurant         24
+non_positive_total    18
+unknown_restaurant     9
+order_id                  int64
+ts               datetime64[us]
+restaurant_id             int32
+driver_id                 int32
+customer_id               int32
+items                     int32
+total                   float64
+status                      str
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=order-balance">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="180">Куди поділися 180 рядків<a class="anchor-link headerlink" href="#180">¶</a></h3>
+<p>— П’ять тисяч сто тридцять п’ять мінус чотири тисячі дев’ятсот п’ятдесят п’ять. Сто вісімдесят. А в карантині вісімдесят.</p>
+<p>Анна мовчала. Соломія вже відкрила журнал.</p>
+<p>— Сто разів Ігор надіслав те саме замовлення вдруге. А я думала, у нас сто людей без вечері.</p>
+<p><strong>Звірка за 1 вересня.</strong> У цьому генераторі повтори — точні копії з тим самим ідентифікатором. Звір усі вхідні рядки, а потім подивися, чому частину унікальних замовлень відхилили. Яку причину ти першою обговориш з Ігорем?</p>
+<p>— Поки ми не знаємо суму, що сказати Марті?</p>
+<p>— Що замовлення є, але ми ще не можемо включити його у внесок. Збережу номер, початковий запис і причину окремо. Коли Ігор відповість, знатиму, що перевірити знову.</p>
+<p>— Оце й є <strong>карантин даних</strong>. Відкриймо його.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-178">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">unique_day</span> <span class="o">=</span> <span class="n">raw_day</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="n">copies</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">-</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">+</span> <span class="n">copies</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="n">copies</span><span class="p">)</span>
+
+<span class="n">reasons</span> <span class="o">=</span> <span class="n">rejected_day</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">reasons</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#176961"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.25</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Чому замовлення потрапили в карантин · 1 вересня"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Унікальні замовлення · навчальні дані"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[:]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>5135 = 4955 + 80 + 100
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxYAAAFACAYAAAAh9upkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjgsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvwVt1zgAAAAlwSFlzAAAPYQAAD2EBqD+naQAAVs9JREFUeJzt3XdUFNfbB/DvAoJIR1GKCqKCIIixd2wRsXejRECNxgixYjQaFdTYe29RrEGxEGPHggUr5ocVEVHEGNCgYqRInfcPD/MyLgg4hIX4/ZyzJ+ydO3eeuTNu5tl7Z1YhCIIAIiIiIiIiGdRUHQAREREREZV9TCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFqQSnp6e0NXVzXOZlZUVunXrVsIRERHRp0hKSsLMmTPRuXNnGBsbQ6FQwN/fX9VhEZEKMLEgIiKiT5aQkIBZs2YhIiICTk5Oqg6HiFRIQ9UBEBERUdllZmaGuLg4mJqaIiwsDI0bN1Z1SESkIhyxIJXQ0tJCeno6BEEoVP3k5GRMnDgR1apVg5aWFmxtbbF48WKl9RUKBRQKBZYvX67URp06daBQKODt7Q0AePToERQKBZYtW6ZU99KlS1AoFPj111/zjenixYto1aoVKlWqhPLly8Pa2hqTJ0/Gu3fvxDqvXr2Cj48PHB0doaurC319fbi6uuLmzZuStkJCQsTYw8PDJcuePXsGdXV1KBQK7Nu3T7LszJkzaN26NXR0dGBoaIiePXsiIiJCUsfX11dsW6FQQE9PD02aNEFQUJDSPsXExEjq5n7llp2djeXLl6Nu3booX748qlSpgm+//RavX7+W1MtvWpu3t7dSm7mPTW7dunWDlZWVpOzFixcYPnw4qlevLvaNQqHId3rdhzHlt48fxpSZmYnZs2ejZs2a0NLSgpWVFaZOnYq0tLRCt5cTe07fLl68GMuWLYOlpSW0tbXh7OyMO3fuSLZ769YteHp6wtraGuXLl4epqSmGDRuGly9fSup9eGw/fOWejuLp6anUj0+fPoW2tjYUCgViYmIky3Kfk3ntT+46ISEhknW7du0KhUIBX1/fjx6LD7ehpaUFGxsbzJs3r8DPhry2/ddff8HKygqNGjVCUlISACA9PR0zZsxAw4YNYWBgAB0dHbRu3Rpnz56VtPdvHp+EhARJeVhYmOT4eHp6fvQ45j4+VlZW8PT0lLQXGBiodGxy78+HHBwc0LZt24/2b1FoaWnB1NT0k9f/cP+NjIzQtm1bXLhwQanusWPHxM88PT09dO3aFXfv3lVqT1dXF48ePYKLiwt0dHRgbm6OWbNmKZ1Xhf0sy9m2s7Mz9PT0oK+vj8aNG2P37t3i8rZt28LBwUFpvcWLFyv9G8vMzMScOXNgY2MDLS0tyf6HhYUVtQuJSg2OWJBKWFpaIiMjA9HR0ahVq9ZH6wqCgB49euDs2bMYPnw46tevjxMnTmDSpEl49uyZUmJQvnx5bN26FePGjRPLLl26hCdPnkjqWVtbo2XLlti1axfGjx8vWbZr1y7o6emhZ8+e+cb19u1b2NnZYcCAAahQoQIuX76MhQsXIiUlBatWrQLwPnkJCgpC//79UaNGDTx//hwbNmyAs7Mz7t27B3Nz8zxjX7FihVi2bds2aGpqShIWADh16hRcXV1hbW0NX19fpKamYtWqVWjZsiX++OMPpYvIHTt2AHg/bWHt2rXo378/7ty5A1tbW6V9GzlyJFq3bg0AOHDgAA4ePChZ/u2338Lf3x9Dhw7FmDFj8PjxY6xevRr/+9//EBoainLlyuXbb8XBw8MDp06dwvfffw8nJyeoq6tj48aN+OOPPwq1fv369TFx4kRJ2fbt2xEcHCwp++abb7Bt2zb069cPEydOxNWrVzFv3jxERESIfbJ8+XLxIjYiIgJz587F1KlTYWdnBwBKyc727dvx9u1beHl54d27d1ixYgXat2+P27dvo0qVKgCA4OBgPHr0CEOHDoWpqSnu3r2LjRs34u7du7hy5YpSArRu3TrJdh4/fowZM2YU2A8zZsxQOq8+lHtfNm7ciNjY2I/WP3/+PI4ePVrgtvPaRmpqKvbs2YOpU6eicuXKGD58eKHbePPmDVxdXVGuXDkcPXpU7I9//vkHmzdvxqBBgzBixAi8ffsWv/zyC1xcXHDt2jXUr19f0s6/cXwK8u2336Jjx47i+yFDhqB3797o06ePWGZiYpLnupmZmZg2bVqRtlcaVapUSfws//PPP7FixQp06dIFT58+haGhIYD3n2EeHh5wcXHBggULkJKSgnXr1qFVq1b43//+J/nMy8rKQufOndGsWTMsXLgQx48fx8yZM5GZmYlZs2aJ9Qr7Webv749hw4ahbt26+PHHH2FoaIj//e9/OH78OAYPHlzk/V2yZAmmT5+O3r17Y/LkydDS0sKFCxewcePGT+9EotJAIFKBmzdvCmpqakKHDh2E27dvC3///bf4qlatmtC1a1exblBQkABAmDNnjqSNfv36CQqFQnj48KFYBkDo16+foKGhIYSFhYnlw4cPFwYPHiwAELy8vMTyDRs2CACEiIgIsSw9PV2oVKmS4OHhUeT96tKli+Dg4CC+f/funZCVlSWp8/jxY0FLS0uYNWuWWHb27FkBgDBo0CChYsWKQlpamrisdu3aYuyBgYFief369YXKlSsLL1++FMty+tXd3V0smzlzpvDhP/WTJ08KAIS9e/dKyqOiogQAwrZt2/Jd/8KFCwIAYdeuXZJ1jx8/rlRuaWkpOZY5vLy8lGL68Njk6Nq1q2BpaSm+T01NFdTU1IRvv/1WUs/Dw0PQ0dFRWv9DhY0pPDxcACB88803kno+Pj4CAOHMmTNKbeQcx7Nnzyote/z4sQBA0NbWFv7880+x/OrVqwIAYfz48WJZSkqK0vq//vqrAEA4f/68WJZzbP7++29J3evXrwsAhK1bt4plHh4ekn68c+eOoKamJri6ugoAhMePH0vaCA4OFgAI586dy7eNvPa3adOmYpszZ85U2o/c8lr/3bt3gpqamjB69OhCr/vu3Tuhbdu2QuXKlSWfB4IgCJmZmZJ/T4IgCK9fvxaqVKkiDBs2TCxT9fHJ7WN9Z2lpKflsWrt2raClpSW0a9dOcmxy9mfRokVKbdStW1dwdnbOs/3cnjx5IvlsLIyC9i0vH55XgiAIGzduFAAI165dEwRBEN6+fSsYGhoKI0aMkNSLj48XDAwMJOUeHh4CAOH7778Xy7Kzs4WuXbsKmpqa4vEo7GdZYmKioKenJzRt2lRITU2V1M3Ozhb/dnZ2FurWrau0f4sWLVL6N9a8eXPBzs5Osv7WrVsFAML169fz7Sui0o5ToUgl6tWrh+XLl+PixYtwdHSEiYmJ+Hr69Kmk7tGjR6Guro4xY8ZIyidOnAhBEHDs2DFJeZUqVdC1a1ds3boVAJCSkoK9e/di6NChSnEMGDAA5cuXx65du8SyEydOICEhAV9//XWh9uXVq1eIi4tDUFAQLl++jDZt2ojLtLS0oKb2/p9ZVlYWXr58CV1dXdja2ub57Xr37t2hUChw6NAhAMCFCxfw559/YuDAgZJ6cXFxCA8Ph6enJ4yNjcXyevXq4csvv8zzG+OEhAQkJCQgIiIC69evh46ODpo1ayapk56eLsadn8DAQBgYGODLL78U20xISEDDhg2hq6urNMUkIyNDUi8hISHfb8nfvXunVDcjI0NSJzk5GdnZ2ahYsWK+MRaHnD6cMGGCpDxnpOPIkSOf1G6vXr1gYWEhvm/SpAmaNm0qOWba2tri3zl9knOsCjsqU5Aff/wRDRo0QP/+/fNcXphz4UMHDhzA9evXMX/+/CLF8ubNGyQkJCA2NhYLFy5EdnY22rdvX6h1s7Oz4e7ujitXruDo0aOoWbOmZLm6ujo0NTXFuq9evUJmZiYaNWqUZ1/+G8fn1atXknP6zZs3hdq3gqSkpGDWrFnw9vZG9erV863z4b+prKysQrXv7u4ujlb927Kzs8X4wsPDsX37dpiZmYnbDw4ORmJiIgYNGiTZF3V1dTRt2lTpcweAZGplzlTL9PR0nDp1CkDhP8uCg4Px9u1bTJkyBeXLl5ds48PRqaysLKX+TklJUYrt7du3MDIyKvLoFlFpx6lQpDLff/89PDw8cO/ePXEqCQClC/onT57A3Nwcenp6kvKc/+F8OMUJAIYOHYqhQ4diyZIlCAwMhJGRUZ4XKoaGhujevTt2796N2bNnA3g/DcrCwqLQFzb29vZ4/vw5gPdze3NPY8rOzsaKFSuwdu1aPH78WPI/9LwujMuVK4evv/4aW7ZsQb9+/bBlyxb07dsX+vr6Sn0CIM9pTHZ2djhx4gSSk5Oho6MjlueeSqGvr49du3ahWrVqknUTExMBKE/fyS0qKgpv3rxB5cqV81z+4sULyfuTJ0/mO43jQ7/88gt++eUXpXJLS0vx74oVK6J27drYvHkznJ2dUb9+faipqUnueygOT548gZqamtJUPVNTUxgaGuZ53hVG7dq1lcpsbGywd+9e8f2rV6/g5+eHgIAApf4sjovSixcv4vfff8fp06fzndpUmHMht6ysLEydOhVubm6oV69ekeLp1auX+Leamhp++ukn9O3bt1DrTps2TZx+lNcFHPB+OuGSJUtw//59SaJao0YNpbr/xvHJ699pcVi6dCnevXuHqVOnKiXAOWbOnImZM2cqledM6yotnj59KvmcMDMzw/79+8XzLyoqCgDy/Vz+8DNSTU0N1tbWkjIbGxsAEO91KOxnWXR0NADkef/Eh+7fv1+oz7vmzZtj8+bN2LBhA7p16wYtLS3J/weJyiomFqRS+vr6St+af/iN0Kfo2rUrNDU1ERQUhK1bt8LDw0McOfiQu7s7AgMDcenSJTg6OuLQoUMYPXp0vvU/FBgYiH/++Qc3btzA/PnzYWFhgTlz5gAA5s6di+nTp2PYsGGYPXs2jI2NoaamhnHjxiE7OzvP9oYNG4YvvvgCkZGRCAwMFEcv5Mq5fyA5ORn79+/HgAEDcPjwYXz55Zdinfj4eAD46I2Y2dnZqFy5smSUJ7cP/6fatGlTsT9yrF69Gr/99pvSuj179lS6gfunn34S48qxZ88euLm5wcXFRVKeO5EqLqr4RnHAgAG4dOkSJk2ahPr160NXVxfZ2dno3LlzvudNUUyePBkuLi5o3759vr83UJhzIbdffvkFMTExOHHiRJHjWbx4MZycnJCRkYHr169jzpw50NDQyPOC+ENXr16Fv78/Vq9ejZEjRyI8PFwyyrJz5054enqiV69emDRpEipXrgx1dXXMmzdPvGAsqqIen/3790sufB88eAAvL69P2naOhIQELFq0CD/++KNk1PJDI0eOVBqVGjFiRKG28eFN+f+mKlWqYOfOnQDeJ2dbtmxB586dxVHtnH7dsWNHnuekhkbRL2eK+llWGFZWVti0aZOkLDAwUOneiXnz5uHZs2cYNWpUkbdBVJoxsaBSz9LSEqdOncLbt28loxb3798Xl39IQ0MDQ4YMwc8//4y7d+9iy5Yt+bbfuXNnmJiYYNeuXWjatClSUlIwZMiQQseXc5Nz7ifhTJkyBbq6uti3bx/atWun9C18YmIiKlWqlGd7jo6O+OKLLzBgwACYmJigXbt2OHfunKROzj5HRkYqrX///n1UqlRJ6SI7982hPXv2xNWrV7F48WJJYnHv3j0oFIqPfsNas2ZNnDp1Ci1btpRMCclPpUqVJNsGkOcTqQCgatWqSnWXL1+ulFh88cUX2LRpE1q3bo1Zs2ahWbNmWLRoEUJDQwuMp7AsLS2RnZ2NqKgoyXSQ58+fIzExMc/zrjByvnnN7cGDB+KNp69fv8bp06fh5+cnuQE7r/U+Rc6UvYKmVN27dw8mJiaFmnKWkpICPz8/jB49+pP6pWHDhuJTilxdXfHs2TMsWLAA06dPLzDB9/Pzg4eHB+rXr49GjRphzpw54ugjAOzbtw/W1tY4cOCAJEnML2n5N45PmzZtJP/ec25GlmPOnDnQ09PD2LFjP1qvdu3aSv+m/o0EXK7y5ctL4uzRoweMjY2xevVqbNiwQZziVrlyZaX9yUt2djYePXokjlIA748jAPFYFvazLGfbd+7cKfBhIzo6OkrxffikP+D9yOuOHTtQt25dtGrVCt9++y1OnjyJRYsWFbhvRKUZ77GgUq9Lly7IysrC6tWrJeXLli2DQqGAq6trnusNGzYMt2/fRps2bZSGxHPT0NDAoEGDsHfvXvj7+8PR0bHIUzlyJCQkIDs7W5xuoa6urvR4w8DAQDx79uyj7QwbNkx8pGVe35ibmZmhfv362LZtmzhlBXj/P76TJ0+iS5cuH20/KysL6enpkulDmZmZ2L9/P5o0afLR6S8DBgxAVlaW5OItdxu54/m3/PPPPxgyZAh69OiBn376CR07doSZmVmxbiOnDz98dPHSpUsBvE8kP0VQUJDk+F+7dg1Xr14Vz2N1dXUAUDpv8nqEclHlTFcaPHiw0tOQcnv79i2OHj1a6OmAK1asQHJycrE9nSg1NRWZmZnIzMwssG5OYu/k5AQfHx8sWLBA8njYvPrz6tWruHz5cp7tqfL4FFZMTAzWrVsHX1/fQiX3ZVF6ejoyMzPFzygXFxfo6+tj7ty5SvddAcDff/+tVJb7/xmCIGD16tUoV64cOnToAKDwn2WdOnWCnp4e5s2bp3R/2IfnQVGMHDkSmpqa2Lx5Mzp27Ah7e/tPbouotOCIBZV63bt3R7t27TBt2jTExMTAyckJJ0+exG+//YZx48Yp3ayZw87ODgkJCYX6H6+7uztWrlyJs2fPYsGCBYWKa/To0ShXrhxsbW2hpqaGixcvYvfu3ejWrRuMjIwAvP8NhlmzZmHo0KFo0aIFbt++jV27dn000QHeT1Xo378/DAwM8q2zaNEiuLq6onnz5hg+fLj4uFkDA4M8fz8gZ5pBcnIygoKCEBMTIz6S99SpU5g+fTpu3bqF33///aOxOTs749tvv8W8efMQHh6OTp06oVy5coiKikJgYCBWrFiBfv36fbQNuby8vJCamorNmzf/a9twcnKCh4cHNm7ciMTERDg7O+PatWvYtm0bevXqhXbt2n1Su7Vq1UKrVq3w3XffIS0tDcuXL0fFihXxww8/AHg/PbBNmzZYuHAhMjIyYGFhgZMnT+Lx48ey9+nPP/+EpqbmRx8Hu3fvXvj5+eH169eYMmVKodo9efIkfv7550++oT44OBh//vmnOBVq165d6NGjh3jTdWHNnDkT+/fvx4gRIxAaGgo1NTV069YNBw4cQO/evdG1a1c8fvwY69evh729fZ5z2lV5fArr3LlzsLOzy/OBFKqyevVqJCYm4q+//gIA/P777/jzzz8BvL+f7mOfZcD7z6XcU6F27NiBd+/eoXfv3gDe9/u6deswZMgQNGjQAF999RVMTEwQGxuLI0eOoGXLlpJEonz58jh+/Dg8PDzQtGlTHDt2DEeOHMHUqVPFKU6F/SzT19fHsmXL8M0336Bx48YYPHgwjIyMcPPmTaSkpGDbtm1F7q9ffvkFBw8exNmzZwvsG6KyhIkFlXpqamo4dOgQZsyYgT179mDr1q2wsrLCokWLlH6L4EOFvdBp2LAh6tati4iICLi5uRVqnXr16mHt2rX45ZdfoFAoUL16dfj6+kpimjp1KpKTk7F7927s2bMHDRo0wJEjRwq8YNPQ0Mh3qlSOjh07is9mnzFjBsqVKwdnZ2csWLAgz5tSc6Z3aWtro0aNGli2bJn4pK1Dhw6JF5wf3reQl/Xr16Nhw4bYsGEDpk6dCg0NDVhZWeHrr79Gy5YtC1xfjoCAAOzatQvHjh0rsI/k2rx5M6ytreHv74+DBw/C1NQUP/74Y6Hm/ufH3d0dampqWL58OV68eIEmTZpg9erVkhGX3bt34/vvv8eaNWsgCAI6deqEY8eOKf3uyaf47rvvlH7jJLeAgABYWlpi69atHx3VyM3MzEzyuzFFNXfuXADvz3sLCwt4e3vDz8+vyO2UL18emzZtQrt27bB69WqMGTMGnp6eiI+Px4YNG3DixAnY29tj586dCAwMzPMeAlUfn8KaO3euOHpSGixevFjyQIMDBw7gwIEDAN4/kKOgi+eEhATxM0pXVxc2NjbYsWOH5LeEBg8eDHNzc8yfPx+LFi1CWloaLCws0Lp1a6UkS11dHcePH8d3332HSZMmQU9PT/yszK2wn2XDhw9H5cqVMX/+fMyePRvlypVDnTp1lH4DqTAePnyIsWPHYvLkyZKnCBL9FygEOeN4RP8hX3zxBYyNjXH69GlVh0L/QTExMahRowYWLVoEHx8fVYdDH+Dx+e/w9PTEvn37+JQlIhXgPRZEAMLCwhAeHg53d3dVh0JERERUJnEqFH3W7ty5gxs3bmDJkiUwMzNT+iE6IiIiIiocjljQZ23fvn0YOnQoMjIy8OuvvxbLb2gQERERfY54jwUREREREcnGEQsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbBqqDoA+P6ajh6k6BCIiIvpE8Wu3qDoEKqU4YkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkGxMLIiIiIiKSjYkFERERERHJxsSCiIiIiIhkY2JBRERERMVi3rx5aNy4MfT09FC5cmX06tULkZGRkjrR0dHo3bs3TExMoK+vjwEDBuD58+cqipiKExOLf1nbtm0xbty4Ym0zJCQECoUCiYmJxdpucSjNsREREdG/69y5c/Dy8sKVK1cQHByMjIwMdOrUCcnJyQCA5ORkdOrUCQqFAmfOnEFoaCjS09PRvXt3ZGdnqzh6kouJxX+cv78/DA0NS2w9IiIi+nwdP34cnp6eqFu3LpycnODv74/Y2FjcuHEDABAaGoqYmBj4+/vD0dERjo6O2LZtG8LCwnDmzBkVR09yMbEgIiIion/FmzdvAADGxsYAgLS0NCgUCmhpaYl1ypcvDzU1NVy8eFElMVLxYWJRAjIzM+Ht7Q0DAwNUqlQJ06dPhyAIAIAdO3agUaNG0NPTg6mpKQYPHowXL15I1j969ChsbGygra2Ndu3aISYmplDbDQkJwdChQ/HmzRsoFAooFAr4+voCAF6/fg13d3cYGRmhQoUKcHV1RVRUVIHrFSZeIiIiouzsbIwbNw4tW7aEg4MDAKBZs2bQ0dHB5MmTkZKSguTkZPj4+CArKwtxcXEqjpjkYmJRArZt2wYNDQ1cu3YNK1aswNKlS7F582YAQEZGBmbPno2bN28iKCgIMTEx8PT0FNd9+vQp+vTpg+7duyM8PBzffPMNpkyZUqjttmjRAsuXL4e+vj7i4uIQFxcHHx8fAICnpyfCwsJw6NAhXL58GYIgoEuXLsjIyPjoegXFS0RERAQAXl5euHPnDgICAsQyExMTBAYG4vfff4euri4MDAyQmJiIBg0aQE2Nl6VlnYaqA/gcVKtWDcuWLYNCoYCtrS1u376NZcuWYcSIERg2bJhYz9raGitXrkTjxo2RlJQEXV1drFu3DjVr1sSSJUsAQFx/wYIFBW5XU1MTBgYGUCgUMDU1FcujoqJw6NAhhIaGokWLFgCAXbt2oVq1aggKCkL//v3zXA9AgfESEREReXt74/Dhwzh//jyqVq0qWdapUydER0cjISEBGhoaMDQ0hKmpKaytrVUULRUXpoYloFmzZlAoFOL75s2bIyoqCllZWbhx4wa6d++O6tWrQ09PD87OzgCA2NhYAEBERASaNm0qaa958+ay4omIiICGhoak3YoVK8LW1hYREREfXbegeImIiOjzJQgCvL29cfDgQZw5cwY1atTIt26lSpVgaGiIM2fO4MWLF+jRo0cJRkr/BiYWKvTu3Tu4uLhAX18fu3btwvXr13Hw4EEAQHp6uoqjU5acnFym4iUiIqKS5eXlhZ07d2L37t3Q09NDfHw84uPjkZqaKtbZunUrrly5gujoaOzcuRP9+/fH+PHjYWtrq8LIqThwKlQJuHr1quT9lStXULt2bdy/fx8vX77E/PnzUa1aNQBAWFiYpK6dnR0OHTqktH5haWpqIisrS6nNzMxMXL16VZwK9fLlS0RGRsLe3j7f9QoTLxEREX2+1q1bB+D973jltnXrVvGezMjISPz444949eoVrKysMG3aNIwfP76EI6V/A0csSkBsbCwmTJiAyMhI/Prrr1i1ahXGjh2L6tWrQ1NTE6tWrcKjR49w6NAhzJ49W7LuqFGjEBUVhUmTJiEyMhK7d++Gv79/obdtZWWFpKQknD59GgkJCUhJSUHt2rXRs2dPjBgxAhcvXsTNmzfx9ddfw8LCAj179sx3vcLES0RERJ8vQRDyfOV+0Mv8+fMRHx+P9PR0PHjwABMmTJBMGaeyi4lFCXB3d0dqaiqaNGkCLy8vjB07FiNHjoSJiQn8/f0RGBgIe3t7zJ8/H4sXL5asW716dezfvx9BQUFwcnLC+vXrMXfu3EJvu0WLFhg1ahQGDhwIExMTLFy4EMD7bw4aNmyIbt26oXnz5hAEAUePHkW5cuXyXa8w8RIRERHR50kh5PygAlEJMR09rOBKREREVCrFr92i6hColOKIBRERERERycbEooxzdXWFrq5unq+iTJkiIiIiIpKDT4Uq4zZv3ix5hFtuxsbGJRwNEREREX2umFiUcRYWFqoOgYiIiIiIU6GIiIiIiEg+JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERyaYQBEFQdRBERERERFS2ccSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLJpqDoA+vyYjh6m6hCIiOgzEb92i6pDIPpscMSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiD478+bNQ+PGjaGnp4fKlSujV69eiIyMzLOuIAhwdXWFQqFAUFBQyQZKVIYwsSAiIqLPzrlz5+Dl5YUrV64gODgYGRkZ6NSpE5KTk5XqLl++HAqFQgVREpUtTCxKIX9/fxgaGqo6jCIrq3ETEdHn5/jx4/D09ETdunXh5OQEf39/xMbG4saNG5J64eHhWLJkCbZs2aKiSInKDiYWxSw9PV3VIRRJWYuXiIjo3/DmzRsAgLGxsViWkpKCwYMHY82aNTA1NVVVaERlxmeRWLRt2xZjxozBDz/8AGNjY5iamsLX11dcHhsbi549e0JXVxf6+voYMGAAnj9/Xqi2fX19Ub9+fWzevBk1atRA+fLlAQCJiYn45ptvYGJiAn19fbRv3x43b94U17t58ybatWsHPT096Ovro2HDhggLC0NISAiGDh2KN2/eQKFQQKFQiLHu2LEDjRo1gp6eHkxNTTF48GC8ePFCbDOvEYOgoCDJ8G1+8R4/fhytWrWCoaEhKlasiG7duiE6OlpcLyYmBgqFAgcOHEC7du1QoUIFODk54fLlywDw0biJiIhKs+zsbIwbNw4tW7aEg4ODWD5+/Hi0aNECPXv2VGF0RGXHZ5FYAMC2bdugo6ODq1evYuHChZg1axaCg4ORnZ2Nnj174tWrVzh37hyCg4Px6NEjDBw4sNBtP3z4EPv378eBAwcQHh4OAOjfvz9evHiBY8eO4caNG2jQoAE6dOiAV69eAQDc3NxQtWpVXL9+HTdu3MCUKVNQrlw5tGjRAsuXL4e+vj7i4uIQFxcHHx8fAEBGRgZmz56NmzdvIigoCDExMfD09CxyX+QVb3JyMiZMmICwsDCcPn0aampq6N27N7KzsyXrTps2DT4+PggPD4eNjQ0GDRqEzMzMj8ZNRERUmnl5eeHOnTsICAgQyw4dOoQzZ85g+fLlqguMqIzRUHUAJaVevXqYOXMmAKB27dpYvXo1Tp8+DQC4ffs2Hj9+jGrVqgEAtm/fjrp16+L69eto3LhxgW2np6dj+/btMDExAQBcvHgR165dw4sXL6ClpQUAWLx4MYKCgrBv3z6MHDkSsbGxmDRpEurUqSPGlMPAwAAKhUJp2HXYsGHi39bW1li5ciUaN26MpKQk6OrqFrovPowXAPr27Sups2XLFpiYmODevXuSb298fHzQtWtXAICfnx/q1q2Lhw8fok6dOvnGTUREVFp5e3vj8OHDOH/+PKpWrSqWnzlzBtHR0UozAfr27YvWrVsjJCSkZAMlKgM+mxGLevXqSd6bmZnhxYsXiIiIQLVq1cSkAgDs7e1haGiIiIiIQrVtaWkpuUi/efMmkpKSULFiRejq6oqvx48fi9OLJkyYgG+++QYdO3bE/PnzJdOO8nPjxg10794d1atXh56eHpydnQG8n8pVFB/GCwBRUVEYNGgQrK2toa+vDysrqzzbzt2PZmZmACCZjkVERFQWCIIAb29vHDx4EGfOnEGNGjUky6dMmYJbt24hPDxcfAHAsmXLsHXrVhVETFT6fTYjFuXKlZO8VygUStN8PpWOjo7kfVJSEszMzPL8NiPnmw9fX18MHjwYR44cwbFjxzBz5kwEBASgd+/eeW4jOTkZLi4ucHFxwa5du2BiYoLY2Fi4uLiIN2CrqalBEATJehkZGQXGCwDdu3eHpaUlNm3aBHNzc2RnZ8PBwUHp5u7c/Zhz70Zx9SMREVFJ8fLywu7du/Hbb79BT08P8fHxAN7PGtDW1oapqWmeI/DVq1dXSkKI6L3PJrHIj52dHZ4+fYqnT5+Koxb37t1DYmIi7O3tP6nNBg0aID4+HhoaGuI3/3mxsbGBjY0Nxo8fj0GDBmHr1q3o3bs3NDU1kZWVJal7//59vHz5EvPnzxfjDAsLk9QxMTHB27dvkZycLCYPOd+wfMzLly8RGRmJTZs2oXXr1gDeT+cqqrziJiIiKo3WrVsH4P0DXnLbunXrJ92/SESf0VSo/HTs2BGOjo5wc3PDH3/8gWvXrsHd3R3Ozs5o1KjRJ7fZvHlz9OrVCydPnkRMTAwuXbqEadOmISwsDKmpqfD29kZISAiePHmC0NBQXL9+HXZ2dgAAKysrJCUl4fTp00hISEBKSgqqV68OTU1NrFq1Co8ePcKhQ4cwe/ZsyXabNm2KChUqYOrUqYiOjsbu3bvh7+9fYLxGRkaoWLEiNm7ciIcPH+LMmTOYMGFCkfc7r7iJiIhKI0EQ8nx9LKkQBAG9evUqsRiJyprPPrFQKBT47bffYGRkhDZt2qBjx46wtrbGnj17ZLV59OhRtGnTBkOHDoWNjQ2++uorPHnyBFWqVIG6ujpevnwJd3d32NjYYMCAAXB1dYWfnx8AoEWLFhg1ahQGDhwIExMTLFy4ECYmJvD390dgYCDs7e0xf/58LF68WLJdY2Nj7Ny5E0ePHoWjoyN+/fXXQj3yVU1NDQEBAbhx4wYcHBwwfvx4LFq0qMj7nVfcRERERPR5UAgfTson+peZjh5WcCUiIqJiEL+Wv5hNVFI++xELIiIiIiKSj4lFAerWrSt5ZGzu165du1QdHhERERFRqfDZPxWqIEePHs3zka0AUKVKlRKOhoiIiIiodGJiUQBLS0tVh0BEREREVOpxKhQREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2RSCIAiqDoKIiIiIiMo2jlgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJJuGqgOgz4/p6GGqDoGIqFjFr92i6hCIiFSOIxZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWxSgkJAQKhQKJiYkfrWdlZYXly5eXSEwlLSYmBgqFAuHh4aoOhYioVDh//jy6d+8Oc3NzKBQKBAUFSZYnJSXB29sbVatWhba2Nuzt7bF+/XrVBEtEJAMTi2LUokULxMXFwcDAAADg7+8PQ0NDpXrXr1/HyJEjSySmwiY7xbUeERFJJScnw8nJCWvWrMlz+YQJE3D8+HHs3LkTERERGDduHLy9vXHo0KESjpSISB4NVQfwX6KpqQlTU9MC65mYmJRANEREVBq4urrC1dU13+WXLl2Ch4cH2rZtCwAYOXIkNmzYgGvXrqFHjx4lFCURkXwlOmLRtm1bjBkzBj/88AOMjY1hamoKX19fcXlsbCx69uwJXV1d6OvrY8CAAXj+/Lm43NfXF/Xr18eOHTtgZWUFAwMDfPXVV3j79m2ht+/t7Q1vb28YGBigUqVKmD59OgRBEOu8fv0a7u7uMDIyQoUKFeDq6oqoqChx+ZMnT9C9e3cYGRlBR0cHdevWxdGjRwFIv+UPCQnB0KFD8ebNGygUCigUCnFfc0+FGjx4MAYOHCiJMyMjA5UqVcL27dsBANnZ2Zg3bx5q1KgBbW1tODk5Yd++fQXub0xMDNq1awcAMDIygkKhgKenJwAgLS0NY8aMQeXKlVG+fHm0atUK169fL3C948ePo1WrVjA0NETFihXRrVs3REdHF6r/iYhIWYsWLXDo0CE8e/YMgiDg7NmzePDgATp16qTq0IiIiqTEp0Jt27YNOjo6uHr1KhYuXIhZs2YhODgY2dnZ6NmzJ169eoVz584hODgYjx49Urrojo6ORlBQEA4fPozDhw/j3LlzmD9/fpG2r6GhgWvXrmHFihVYunQpNm/eLC739PREWFgYDh06hMuXL0MQBHTp0gUZGRkAAC8vL6SlpeH8+fO4ffs2FixYAF1dXaXttGjRAsuXL4e+vj7i4uIQFxcHHx8fpXpubm74/fffkZSUJJadOHECKSkp6N27NwBg3rx52L59O9avX4+7d+9i/Pjx+Prrr3Hu3LmP7mu1atWwf/9+AEBkZCTi4uKwYsUKAMAPP/yA/fv3Y9u2bfjjjz9Qq1YtuLi44NWrVx9dLzk5GRMmTEBYWBhOnz4NNTU19O7dG9nZ2YU+BkRE9P9WrVoFe3t7VK1aFZqamujcuTPWrFmDNm3aqDo0IqIiKfGpUPXq1cPMmTMBALVr18bq1atx+vRpAMDt27fx+PFjVKtWDQCwfft21K1bF9evX0fjxo0BvP/23t/fH3p6egCAIUOG4PTp0/j5558Ltf1q1aph2bJlUCgUsLW1xe3bt7Fs2TKMGDECUVFROHToEEJDQ9GiRQsAwK5du1CtWjUEBQWhf//+iI2NRd++feHo6AgAsLa2znM7mpqaMDAwgEKh+Oj0KBcXF+jo6ODgwYMYMmQIAGD37t3o0aMH9PT0kJaWhrlz5+LUqVNo3ry5uM2LFy9iw4YNcHZ2zrdtdXV1GBsbAwAqV64s3u+RnJyMdevWwd/fXxye37RpE4KDg/HLL79g0qRJea4HAH379pVsY8uWLTAxMcG9e/fg4OCQbyxERJS3VatW4cqVKzh06BAsLS1x/vx5eHl5wdzcHB07dlR1eEREhVbiIxb16tWTvDczM8OLFy8QERGBatWqiUkFANjb28PQ0BARERFimZWVlZhU5F6/sJo1awaFQiG+b968OaKiopCVlYWIiAhoaGigadOm4vKKFSvC1tZWjGHMmDGYM2cOWrZsiZkzZ+LWrVuF3/k8aGhoYMCAAdi1axeA9xf9v/32G9zc3AAADx8+REpKCr788kvo6uqKr+3bt3/yFKTo6GhkZGSgZcuWYlm5cuXQpEkTSV/nJSoqCoMGDYK1tTX09fVhZWUF4P00NiIiKprU1FRMnToVS5cuRffu3VGvXj14e3tj4MCBWLx4sarDIyIqkhIfsShXrpzkvUKhKNI0Grnry/XNN9/AxcUFR44cwcmTJzFv3jwsWbIE33///Se36ebmBmdnZ7x48QLBwcHQ1tZG586dAUCcInXkyBFYWFhI1tPS0vr0HflE3bt3h6WlJTZt2gRzc3NkZ2fDwcEB6enpJR4LEVFZl5GRgYyMDKipSb/nU1dX5xRTIipzSs3jZu3s7PD06VM8ffpULLt37x4SExNhb29fbNu5evWq5P2VK1dQu3ZtqKurw87ODpmZmZI6L1++RGRkpCSGatWqYdSoUThw4AAmTpyITZs25bktTU1NZGVlFRhTixYtUK1aNezZswe7du1C//79xQTK3t4eWlpaiI2NRa1atSSv3KM7+dHU1AQASRw1a9aEpqYmQkNDxbKMjAxcv35d3M+81svpi59++gkdOnSAnZ0dXr9+XWAMRESfs6SkJISHh4u/7/P48WOEh4cjNjYW+vr6cHZ2xqRJkxASEoLHjx/D398f27dvF++zIyIqK0rN42Y7duwIR0dHuLm5Yfny5cjMzMTo0aPh7OyMRo0aFdt2YmNjMWHCBHz77bf4448/sGrVKixZsgTA+3s+evbsiREjRmDDhg3Q09PDlClTYGFhgZ49ewIAxo0bB1dXV9jY2OD169c4e/Ys7Ozs8tyWlZUVkpKScPr0aTg5OaFChQqoUKFCnnUHDx6M9evX48GDBzh79qxYrqenBx8fH4wfPx7Z2dlo1aoV3rx5g9DQUOjr68PDw+Oj+2tpaQmFQoHDhw+jS5cu0NbWhq6uLr777jvxXorq1atj4cKFSElJwfDhw/Ndz8jICBUrVsTGjRthZmaG2NhYTJkypcjHgIjocxIWFiY+aQ94/7sVAODh4QF/f38EBATgxx9/hJubG169egVLS0v8/PPPGDVqlKpCJiL6JKVmxEKhUOC3336DkZER2rRpg44dO8La2hp79uwp1u24u7sjNTUVTZo0gZeXF8aOHSv5sbqtW7eiYcOG6NatG5o3bw5BEHD06FFxBCErKwteXl6ws7ND586dYWNjg7Vr1+a5rRYtWmDUqFEYOHAgTExMsHDhwnzjcnNzw71792BhYSG59wEAZs+ejenTp2PevHnido8cOYIaNWoUuL8WFhbw8/PDlClTUKVKFXh7ewMA5s+fj759+2LIkCFo0KABHj58iBMnTsDIyCjf9dTU1BAQEIAbN27AwcEB48ePx6JFiwqMgYjoc9a2bVsIgqD08vf3BwCYmppi69atePbsGVJTU3H//n1MmDBBcj8gEVFZoBBy/4jDf1zbtm1Rv3598TckSDVMRw9TdQhERMUqfu0WVYdARKRypWbEgoiIiIiIyq7/TGIRGxsreRzrh6//6uNQR40ale8+c34uEREREZWU/8xUqMzMTMTExOS73MrKChoapeZe9WLz4sUL/PPPP3ku09fXR+XKlUs4ooJxKhQR/ddwKhQRUSl6KpRcGhoaqFWrlqrDKHGVK1culckDEREREX1e/jNToYiIiIiISHWYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkm0IQBEHVQRARERERUdnGEQsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZNNQdQD0+TEdPUzVIdBnIn7tFlWHQERE9NngiAUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDYmFkREREREJBsTCyIiIiIiko2JBRERERERycbEgoiIiIiIZGNiQUREREREsjGxICIiIiIi2ZhYEBERERGRbEwsiIiIiIhINiYWREREREQkGxMLIiIiIiKSrUQTi5CQECgUCiQmJpbkZomIlLx9+xbjxo2DpaUltLW10aJFC1y/fl3VYREREZVZHLEohTw9PdGrVy9Vh1FkZTVu+jx98803CA4Oxo4dO3D79m106tQJHTt2xLNnz1QdGhERUZnExKKYpaenqzqEIilr8RIVh9TUVOzfvx8LFy5EmzZtUKtWLfj6+qJWrVpYt26dqsMjIiIqk4qUWFhZWWH58uWSsvr168PX1xcAoFAosHnzZvTu3RsVKlRA7dq1cejQoXzbS0lJgaurK1q2bInExETExMRAoVDgwIEDaNeuHSpUqAAnJydcvnxZst7+/ftRt25daGlpwcrKCkuWLBGXrV69Gg4ODuL7oKAgKBQKrF+/Xizr2LEjfvrpJwCAr68v6tevjx07dsDKygoGBgb46quv8Pbt20L1Sdu2beHt7Y1x48ahUqVKcHFxAQDcuXMHrq6u0NXVRZUqVTBkyBAkJCSI6+3btw+Ojo7Q1tZGxYoV0bFjRyQnJ8PX1xfbtm3Db7/9BoVCAYVCgZCQEADA5MmTYWNjgwoVKsDa2hrTp09HRkaG2GZeIwbjxo1D27ZtC4x36dKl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6SnWUSgUaN26NRQKBVq1agXgfbKhr6+PRo0aKU0FKm7m5uYIDQ1FVlYWOnXqBEdHR4wbNw6GhoZQU1ODvr4+zp8/jy5dusDGxgY//fQTlixZAldXVwDAiBEjYGtri0aNGsHExAShoaHo0aMHxo8fD29vb9SvXx+XLl0Sb2DP4eLigunTp+OHH35A48aN8fbtW7i7uxcYr5OTE5YuXYoFCxbAwcEBu3btwrx584q833nFTVRaDRgwANHR0UhLS0NcXBxWr14NAwMDVYdFRERUZikETpKnEmY6epiqQ6DPRPzaLaoOgYiI6LPBX94mIiIiIiLZmFh8RGxsrOSRsR++PuVRr0RERERE/0XF/gN5/yXm5uYIDw//6HIiIiIiImJi8VEaGhqoVauWqsMgIiIiIir1OBWKiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLIiIiIiISDaFIAiCqoMgIiIiIqKyjSMWREREREQkGxMLIiIiIiKSjYkFERERERHJxsSCiIiIiIhkY2JBRERERESyMbEgIiIiIiLZmFgQEREREZFsTCyIiIiIiEg2JhZERERERCQbEwsiIiIiIpKNiQUREREREcnGxIKIiIiIiGRjYkFERERERLIxsSAiIiIiItmYWBARERERkWxMLKhErVmzBlZWVihfvjyaNm2Ka9euqTqkMs3X1xcKhULyqlOnjqrDKnPOnz+P7t27w9zcHAqFAkFBQZLlgiBgxowZMDMzg7a2Njp27IioqCjVBFuGFNSvnp6eSudv586dVRNsGTFv3jw0btwYenp6qFy5Mnr16oXIyEhJnXfv3sHLywsVK1aErq4u+vbti+fPn6so4rKhMP3atm1bpfN11KhRKoq4bFi3bh3q1asHfX196Ovro3nz5jh27Ji4nOfqpymoX1V5rjKxoBKzZ88eTJgwATNnzsQff/wBJycnuLi44MWLF6oOrUyrW7cu4uLixNfFixdVHVKZk5ycDCcnJ6xZsybP5QsXLsTKlSuxfv16XL16FTo6OnBxccG7d+9KONKypaB+BYDOnTtLzt9ff/21BCMse86dOwcvLy9cuXIFwcHByMjIQKdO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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a53f6c3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>— Двадцять дев’ять сум прочитати не вдалося. У двадцяти чотирьох записах немає ресторану. З чого почнеш? — запитала Анна.</p>
+<p>— З Ігоря. Може, він вивантажив не той стовпець. Якщо я зараз заміню всі ці суми середнім чеком, він отримає рахунок за мою здогадку.</p>
+<p>Числа поруч зі стовпцями дають змогу прочитати причини без легенди. Для кожного замовлення <code>CASE</code> показує першу причину, яка спрацювала. У запису може бути й друга проблема.</p>
+<p>У навчальному файлі повтори однакові. У справжньому журналі повторний <code>order_id</code> може означати зміну статусу. Якщо суми чи статуси різні, спершу з’ясуй, як джерело позначає нову версію. Вибір першого рядка може залишити скасоване замовлення серед доставлених.</p>
+<p>У pandas сума з DuckDB тут стає <code>float64</code>. Під час запису в silver повернемо <code>DECIMAL(10, 2)</code>, щоб далі складати гривні з копійками.</p>
+<h3 id="_3">Тест для перетворення<a class="anchor-link headerlink" href="#_3">¶</a></h3>
+<p>Чисту функцію перевіряють <strong>маленьким</strong> DataFrame, де відомий кожен рядок, —
+звичайними тестами pytest. Тест живе у файлі, і запускає його команда
+<code>python -m pytest</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f25980c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">tests</span><span class="o">/</span><span class="n">test_transform</span><span class="o">.</span><span class="n">py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_orders</span>
+
+<span class="n">RAW</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"order_id"</span><span class="p">:</span>      <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">],</span>
+    <span class="s2">"ts"</span><span class="p">:</span>            <span class="p">[</span><span class="s2">"2026-09-01 10:00:00"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"restaurant_id"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"7"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"999"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">],</span>
+    <span class="s2">"driver_id"</span><span class="p">:</span>     <span class="p">[</span><span class="s2">"3"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"customer_id"</span><span class="p">:</span>   <span class="p">[</span><span class="s2">"100"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"items"</span><span class="p">:</span>         <span class="p">[</span><span class="s2">"2"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"total"</span><span class="p">:</span>         <span class="p">[</span><span class="s2">"412,50"</span><span class="p">,</span> <span class="s2">"412,50"</span><span class="p">,</span> <span class="s2">"n/a"</span><span class="p">,</span> <span class="s2">"300"</span><span class="p">,</span>
+                      <span class="s2">"250"</span><span class="p">,</span> <span class="s2">"-10"</span><span class="p">],</span>
+    <span class="s2">"status"</span><span class="p">:</span>        <span class="p">[</span><span class="s2">" Delivered"</span><span class="p">,</span> <span class="s2">" Delivered"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">,</span>
+                      <span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">],</span>
+<span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_duplicates_removed_and_values_fixed</span><span class="p">():</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">412.50</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"delivered"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_every_bad_row_has_reason</span><span class="p">():</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">rejected</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">reasons</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">rejected</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span>
+                       <span class="n">rejected</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]))</span>
+    <span class="k">assert</span> <span class="n">reasons</span> <span class="o">==</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="s2">"bad_total"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"no_restaurant"</span><span class="p">,</span>
+                       <span class="mi">4</span><span class="p">:</span> <span class="s2">"unknown_restaurant"</span><span class="p">,</span>
+                       <span class="mi">5</span><span class="p">:</span> <span class="s2">"non_positive_total"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_nothing_lost</span><span class="p">():</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">rejected</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">unique</span> <span class="o">=</span> <span class="n">RAW</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_missing_status_is_rejected</span><span class="p">():</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">RAW</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">bad</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">empty</span>
+    <span class="k">assert</span> <span class="n">bad</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"bad_status"</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Writing duckdb_lab/tests/test_transform.py
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f69574ef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pytest"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="s2">"--color=no"</span><span class="p">,</span>
+     <span class="s2">"-p"</span><span class="p">,</span> <span class="s2">"no:cacheprovider"</span><span class="p">,</span> <span class="s2">"tests"</span><span class="p">],</span>
+    <span class="n">cwd</span><span class="o">=</span><span class="n">LAB</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>4 passed, 1 warning in 1.50s
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=missing-status">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>— Я ще один рядок зіпсувала, — сказала Соломія. — Стерла статус. Він пройшов.</p>
+<p>— А що повертає порівняння з <code>NULL</code>?</p>
+<p>Соломія перевірила свій <code>CASE</code>. Коли результат умови невідомий, SQL переходить до наступної гілки. Тому тепер вона перевіряє <code>status IS NULL</code> окремо.</p>
+<p>Чотири тести охоплюють очищення й повтори, причини відхилення, кількість унікальних замовлень і пропущений статус. Останній тест залишиться поруч із правилом, щоб помилка не повернулася.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=transfer-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Спробуй самостійно.</strong> Із 12 рядків два є точними копіями інших, а в одного унікального замовлення бракує статусу. Скільки рядків очікуєш у silver і карантині? Віднови баланс усіх 12.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=route-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<hr/>
+<p>← <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_06_partitions/">6. Озеро даних і розбиття на папки</a> · <a href="https://nikoriak.dev/data-science-visualization/05_duckdb_08_reload/">8. Повторне завантаження дня</a> →</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3088a65f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- jupyter-wrapper -->
+<script data-mathjax-url="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js" data-zensical-mathjax="">
+(() => {
+  const url = new URL(document.currentScript.dataset.mathjaxUrl, document.baseURI).href;
+  const start = () => {
+    if (window.__zensicalNotebookMathJax) {
+      window.__zensicalNotebookMathJax.refresh();
+      return;
+    }
+
+    let loading;
+    let timer;
+    let previous = [];
+
+    const ready = () => {
+      const mathjax = window.MathJax;
+      if (mathjax?.typesetPromise || mathjax?.startup?.promise)
+        return Promise.resolve(mathjax.startup?.promise).then(() => window.MathJax);
+      if (loading)
+        return loading;
+
+      // An existing legacy runtime must not be replaced by a modern one.
+      if (mathjax?.Hub)
+        return Promise.reject(new Error("A MathJax 2 runtime is already loaded"));
+
+      let script = Array.from(document.scripts).find(script =>
+        script.src && (
+          script.src === url ||
+          /\/(?:tex|tex-mml)-(?:chtml|svg)(?:-full)?\.js(?:[?#]|$)/i.test(script.src)
+        )
+      );
+      const existing = Boolean(script);
+
+      // Site configuration is preserved, including custom TeX packages,
+      // delimiters, and startup hooks. Defaults are provided only when absent.
+      if (!mathjax)
+        window.MathJax = {
+          tex: { tags: "ams" },
+          options: { ignoreHtmlClass: ".*", processHtmlClass: "arithmatex" },
+          startup: { typeset: false }
+        };
+
+      if (!script) {
+        script = document.createElement("script");
+        script.src = url;
+        script.async = true;
+      }
+      const component = script;
+      loading = new Promise((resolve, reject) => {
+        component.addEventListener("load", resolve, { once: true });
+        component.addEventListener("error", () => {
+          if (!existing)
+            component.remove();
+          reject(new Error(`MathJax could not be loaded from ${component.src}`));
+        }, { once: true });
+        if (!existing)
+          document.head.appendChild(component);
+      }).then(() => {
+        const runtime = window.MathJax;
+        if (!runtime?.startup?.promise || !runtime?.typesetPromise)
+          throw new Error("The MathJax component must provide a version 3 or 4 runtime");
+        return runtime.startup.promise.then(() => runtime);
+      }).catch(error => {
+        loading = undefined;
+        throw error;
+      });
+      return loading;
+    };
+
+    const render = () => {
+      const roots = Array.from(document.querySelectorAll(".jupyter-wrapper"));
+      if (!roots.length && !previous.length)
+        return;
+
+      ready().then(mathjax => {
+        const typeset = () => {
+          // MathItems for detached pages are removed before another notebook
+          // is processed. Already rendered regions are left to site callbacks.
+          const detached = previous.filter(root => !root.isConnected);
+          if (detached.length)
+            mathjax.typesetClear(detached);
+          previous = roots.filter(root => root.isConnected);
+          const regions = previous.flatMap(root =>
+            Array.from(root.querySelectorAll(".arithmatex"))
+          );
+          const pending = regions.filter(region => !region.querySelector("mjx-container"));
+          if (!pending.length)
+            return;
+          if (pending.length === regions.length)
+            mathjax.texReset();
+          return mathjax.typesetPromise(pending);
+        };
+
+        // Version 4 serializes its own operations. Chaining its startup promise
+        // would deadlock. Version 3 must be synchronized through that promise.
+        if (parseInt(mathjax.version, 10) >= 4)
+          return mathjax.whenReady(() => {}).then(typeset);
+        const result = Promise.resolve(mathjax.startup.promise).then(typeset);
+        mathjax.startup.promise = result.catch(() => {});
+        return result;
+      }).catch(error => console.error("Notebook math could not be rendered:", error));
+    };
+
+    // Script re-evaluation and document$ emissions are combined so that site
+    // callbacks can finish scheduling their own typesetting first.
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 0);
+    };
+    window.__zensicalNotebookMathJax = { refresh };
+    window.document$?.subscribe(refresh);
+    refresh();
+  };
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  else
+    start();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+<aside class="nk-help" aria-label="Відгук про сторінку">
+  <span class="nk-help__label">Чи допомогла ця сторінка?</span>
+  <a class="nk-help__btn" href="https://github.com/NikoriakViktor/data-science-visualization/issues/new?template=pomylka.yml&amp;title=%D0%9F%D0%BE%D0%BC%D0%B8%D0%BB%D0%BA%D0%B0%3A%207.%20%D0%92%D1%96%D0%B4%20bronze%20%D0%B4%D0%BE%20silver%20%D1%96%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D1%83&amp;page=https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" target="_blank" rel="noopener nofollow">🐞 Повідомити про помилку</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">💬 Обговорити розділ</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev?direct" target="_blank" rel="noopener">✉️ Написати автору</a>
+  <span class="nk-help__label">nikoriak.dev у Telegram</span>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev" target="_blank" rel="noopener">📣 Підписатися на канал</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">👥 Спільнота читачів</a>
+</aside>
+<aside class="nk-share" aria-label="Поділитися сторінкою" data-nk-share-url="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" data-nk-share-title="7. Від bronze до silver і карантину — Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
+  <span class="nk-share__label">Поділитися</span>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/&text=7.%20%D0%92%D1%96%D0%B4%20bronze%20%D0%B4%D0%BE%20silver%20%D1%96%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D1%83%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=7.%20%D0%92%D1%96%D0%B4%20bronze%20%D0%B4%D0%BE%20silver%20%D1%96%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D1%83%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=7.%20%D0%92%D1%96%D0%B4%20bronze%20%D0%B4%D0%BE%20silver%20%D1%96%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D1%83%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
+  <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/&text=7.%20%D0%92%D1%96%D0%B4%20bronze%20%D0%B4%D0%BE%20silver%20%D1%96%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D1%83%20%E2%80%94%20Data%20Science%20%D1%96%20%D0%B2%D1%96%D0%B7%D1%83%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F%3A%20%D0%B2%D1%96%D0%B4%20pandas%20%D0%B4%D0%BE%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <button class="nk-share__btn nk-share__copy" type="button" title="Копіювати посилання" aria-label="Копіювати посилання" data-nk-done="Посилання скопійовано"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
+  <button class="nk-share__btn nk-share__native" type="button" hidden title="Поділитися…" aria-label="Поділитися…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
+  <span class="nk-share__status" role="status" aria-live="polite"></span>
+</aside>
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Повернутись нагору
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Футер" >
+        
+          
+          <a href="../05_duckdb_06_partitions/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 6. Озеро даних і розбиття на папки">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                6. Озеро даних і розбиття на папки
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05_duckdb_08_reload/" class="md-footer__link md-footer__link--next" aria-label="Вперед: 8. Повторне завантаження дня">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                8. Повторне завантаження дня
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.prune","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопійовано в буфер","clipboard.copy":"Скопіювати в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ще 1 збіг на цій сторінці","search.result.more.other":"Ще # збігів на цій сторінці","search.result.none":"Збігів не знайдено","search.result.one":"Знайдено 1 збіг","search.result.other":"Знайдено # збігів","search.result.placeholder":"Розпочніть писати для пошуку","search.result.term.missing":"Не знайдено запиту","select.version":"Обрати версію"},"version":null}</script>
+    
+    
+
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../javascripts/sidebars.js"></script>
+      
+        <script src="../javascripts/share.js"></script>
+      
+    
+<script>
+(function () {
+  function addSiteLinks() {
+    var bar = document.querySelector(".nk-sitebar");
+    var title = document.querySelector(".md-nav--primary > .md-nav__title");
+    if (!bar || !title || document.querySelector(".nk-drawer-links")) return;
+    var box = bar.cloneNode(true);
+    box.className = "nk-drawer-links";
+    title.insertAdjacentElement("afterend", box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSiteLinks);
+  else addSiteLinks();
+})();
+</script>
+
+  </body>
+</html><!-- postbuild_links -->

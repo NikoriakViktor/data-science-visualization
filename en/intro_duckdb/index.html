@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../05_duckdb_data_lake/">
+        <link rel="prev" href="../05_duckdb_10_report/">
       
       
         <link rel="next" href="../duckdb_parquet_datalake/">
@@ -685,14 +685,42 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
   
   Chapter 5. DuckDB and the Data Lake
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1671,9 +1699,52 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1686,7 +1757,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -3693,6 +3770,19 @@
 <h1 id="oltp-vs-olap-data-lake-vs-warehouse-examples-in-duckdb">OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB<a class="headerlink" href="#oltp-vs-olap-data-lake-vs-warehouse-examples-in-duckdb" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>Ten lessons in chapter 5</strong></p>
+<ul>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">1. One order and a whole month</a> — Why can one database find a receipt faster while another totals a month faster?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_02_sql/">2. DuckDB in memory and on disk</a> — What will Ihor see when he opens the database in another process after the notebook closes?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_03_windows/">3. Window functions and thank-you cards</a> — How do you calculate running revenue and keep every date?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_04_pandas/">4. One report in pandas and DuckDB</a> — How do you compare reports when their districts appear in a different order?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/">5. What CSV, Parquet and JSON preserve</a> — Can you reconstruct the original till entry from a cleaned amount?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/">6. Data lakes and partitioning</a> — How can you read October deliveries and skip irrelevant files?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">7. From bronze to silver and quarantine</a> — Why did 180 rows disappear during cleaning and which ones should Ihor review?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/">8. Loading the same day twice</a> — How did the donation double without a single new order ID?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/">9. Star schema and gold data marts</a> — How do you trace district revenue back to a single receipt?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/">10. Monday at 8:47</a> — Do 42 rows prove the report includes all seven days for six districts?</li>
+</ul>
 <p>Start with <a href="#sql-basics">SQL basics</a>, <a href="#sql-joins">joins, CTEs and windows</a> or jump to <a href="#oltp-olap">OLTP and OLAP</a>, <a href="#data-lake">the lake and warehouse</a> or <a href="#practice">practice</a>.</p>
 <p>“I handed in the report yesterday,” Solomiia said. “This morning Marta Petrivna asked to see one order. I opened the data mart and spent five minutes looking for the order number.”</p>
 <p>“What did one row stand for?”</p>
@@ -4009,7 +4099,9 @@
 <p><strong>Notebook:</strong> <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
 <p><strong>Practise SQL:</strong> <a href="../practice/05_duckdb/">seven DuckDB notebooks</a>. When the data is prepared, compare the <a href="../dashboards/streamlit/">Streamlit dashboard</a> and the <a href="../dashboards/dash/">Dash dashboard</a>: both can show the results of analytical queries.</p>
 <h2 id="data">From five receipts to two months<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
-<p>The remaining snippets come from the chapter notebook. Run it from the start to define the functions and tables. We have no real orders, so the notebook <strong>generates</strong> them: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets <code>np.random.default_rng(42)</code>: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_data_lake/">1. One order and a whole month</a></p>
+<p><strong>Try it yourself.</strong> Taras needs the car’s current location and yesterday’s trip count. Which answer can a complete log for yesterday give him? State the cutoff time.</p>
+<p>The snippets below come from separate lessons. Open the matching lesson and run it from the start. Each lesson generates its own practice data: 36 restaurants (6 cuisines × 6 districts of Kyiv), 60 couriers and drivers, food orders and taxi rides. The generator gets <code>np.random.default_rng(42)</code>: the same seed gives the same data, so the numbers in the notebook will match this page. These patterns are built in: there are 30% more orders at weekends, restaurants differ in popularity, the average check depends on the cuisine, and 90% of orders are delivered.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">restaurants</span> <span class="o">=</span> <span class="n">make_restaurants</span><span class="p">()</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">drivers</span> <span class="o">=</span> <span class="n">make_drivers</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span>
@@ -4215,6 +4307,8 @@
 </blockquote>
 <p>She recognised her cup. For the first time, he’d written her nickname on it. “Solia.”</p>
 <h2 id="duckdb">DuckDB: an analytical database inside your program<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_02_sql/">2. DuckDB in memory and on disk</a></p>
+<p><strong>Try it yourself.</strong> Create a temporary table called <code>scratch</code> alongside the regular <code>orders</code> table. Close the connection and reopen the file. Test your prediction with <code>SHOW TABLES</code>.</p>
 <p>DuckDB is an <strong>embedded</strong> (in-process) analytical DBMS. Like SQLite, it works inside your Python process: no server, port, login or password. The database is either in memory or in a single <code>.duckdb</code> file. But inside there is a column-oriented vectorized engine for analytics and an SQL dialect close to PostgreSQL.</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -4594,6 +4688,8 @@
 </code></pre></div>
 <p>In fact there are 296 735 delivered rows, and the join and grouping took thousandths of a second. Note the <strong>Dynamic Filters</strong>: when DuckDB saw that <code>restaurant_id</code> in <code>restaurants</code> goes from 1 to 36, it added this filter to the scan of <code>orders</code> during execution.</p>
 <h2 id="windows">Window functions<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_03_windows/">3. Window functions and thank-you cards</a></p>
+<p><strong>Try it yourself.</strong> A driver makes trips worth 40, 60 and 20 UAH. Write the running total after each. What should row four show if it’s another driver’s first trip worth 15 UAH?</p>
 <p><code>GROUP BY</code> <strong>collapses</strong> rows. A <strong>window function</strong> calculates over a group but <strong>does not collapse</strong>: every row stays in place and gets a new column, such as a running total, a place in a ranking or the value of the previous day.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>function(...) OVER (PARTITION BY district   -- a separate "window" for every district
 <a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>                   ORDER BY order_date)    -- the order inside the window
@@ -4724,6 +4820,8 @@
 </code></pre></div>
 <p>The first day has no previous one, so <code>lag</code> gives <code>NULL</code>. The weekends are easy to see: on Saturday the revenue jumps by 67 thousand, on Monday it drops by 112.</p>
 <h2 id="pandas">pandas and DuckDB<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_04_pandas/">4. One report in pandas and DuckDB</a></p>
+<p><strong>Try it yourself.</strong> Reconcile fares by driver. Swap two different amounts while keeping the drivers in place. Which check should fail? What changes if a driver has several trips?</p>
 <p>DuckDB does not replace pandas, it complements it. The same report in two ways, over the same DataFrames:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">):</span>
 <a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>    <span class="n">delivered</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"delivered"</span><span class="p">]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">restaurants</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"restaurant_id"</span><span class="p">)</span>
@@ -4813,6 +4911,8 @@
 </code></pre></div>
 <p>The types survived: <code>ride_date</code> is <code>date32</code>, <code>fare</code> is <code>decimal128(10, 2)</code>. DuckDB reads an Arrow table by the variable name, just like a DataFrame.</p>
 <h2 id="formats">File formats: CSV, JSON, Parquet<a class="headerlink" href="#formats" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_05_formats/">5. What CSV, Parquet and JSON preserve</a></p>
+<p><strong>Try it yourself.</strong> Trip code <code>007</code> became the number <code>7</code>. Where can you prove the original spelling? Read the code as text and check its length.</p>
 <p>Analytical data often lives not in a database but in <strong>files</strong>: they are cheap to store, easy to hand over to another team and to read with any tool. DuckDB reads and writes them directly with SQL: <code>COPY … TO 'file' (FORMAT …)</code>, <code>read_csv</code>, <code>read_json</code>, <code>read_parquet</code>.</p>
 <table>
 <thead>
@@ -5105,6 +5205,8 @@
 </code></pre></div>
 <p>This is already a step towards a data lake: <strong>a table is a folder with files</strong>, not an object inside a database.</p>
 <h2 id="data-lake">Data lake<a class="headerlink" href="#data-lake" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/">6. Data lakes and partitioning</a></p>
+<p><strong>Try it yourself.</strong> Dispatch reads a month of trips. Compare folders by month and by trip ID. For a hundred trips in one month, how many files must you open with one file per partition?</p>
 <p>Taras handed the envelopes back to Solomiia. On one of them he’d written “Friday, 7 pm” in place of the dates.</p>
 <p>“Where?”</p>
 <p>“That little cinema. You said the walk home from there was exactly one conversation long.”</p>
@@ -5345,6 +5447,8 @@
 </ul>
 </div>
 <h2 id="medallion">Medallion architecture: bronze → silver → gold<a class="headerlink" href="#medallion" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">7. From bronze to silver and quarantine</a></p>
+<p><strong>Try it yourself.</strong> Two of 12 rows are exact copies of others. One unique order lacks a status. Predict the silver and quarantine counts and account for all 12 rows.</p>
 <p>The most common way to bring order to a lake is <strong>three layers</strong>, like medals:</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -5628,7 +5732,9 @@
 <p>“The distinct ID count is unchanged,” Solomiia said. “I nearly hit Send. But the amount doubled.”</p>
 <p>Anna asked her to write one ID twice with the receipt amount beside each entry. Solomiia crossed out the second ID. Out of habit she still added the second amount to the first.</p>
 <p>“Now I see it. I checked distinct IDs but added money from every row.”</p>
-<p>In the notebook <code>load_day_append</code> adds a new file, while <code>pipeline.load_day</code> replaces the day’s partition. Run this snippet after defining both functions in Chapter 5.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/">8. Loading the same day twice</a></p>
+<p><strong>Try it yourself.</strong> Load one day of rides twice. Compare rows, distinct IDs and total fares. Then correct one fare and explain which check should change.</p>
+<p>In the notebook <code>load_day_append</code> adds a new file, while <code>pipeline.load_day</code> replaces the day’s partition. Run this snippet after defining both functions in lesson 8.</p>
 <p>Read the four numbers after each run number. They show rows, distinct orders, revenue from deliveries and an illustrative daily contribution. Smachno contributes 1% of delivered revenue. For this experiment we round it to two decimal places once for the day. The weekly report will calculate the contribution afresh from the entire week’s revenue.</p>
 <p>The naive loader adds a file in a temporary directory. The regular pipeline replaces the September first partition. Predict which numbers will change in each pair of lines.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
@@ -5807,6 +5913,8 @@
 <a id="__codelineno-98-2" name="__codelineno-98-2" href="#__codelineno-98-2"></a>silver sum = original sum: 110 215 587.22 UAH
 </code></pre></div>
 <h2 id="star">Gold and the star schema<a class="headerlink" href="#star" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_09_star/">9. Star schema and gold data marts</a></p>
+<p><strong>Try it yourself.</strong> Taras wants to hand out cards each week. Which fields distinguish couriers, districts and weeks? Test with two couriers who share a name.</p>
 <p>Silver holds clean <strong>events</strong>. For the owner's questions ("revenue by cuisine at weekends", "best courier of the month") the data is organized into a <strong>star schema</strong> (Ralph Kimball's methodology):</p>
 <pre class="mermaid"><code>erDiagram
     DIM_DATE ||--o{ FACT_ORDERS : "when"
@@ -6207,7 +6315,9 @@ I’d forgotten how you yawn right in my ear. Good morning, love.</p>
 <a id="__codelineno-111-8" name="__codelineno-111-8" href="#__codelineno-111-8"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ALL</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<p>The notebook has three tasks with automatic checks: <strong>the top 3 couriers of every district</strong> with <code>QUALIFY</code> and a <code>?</code> parameter (after the section on window functions); <strong>silver for taxi rides</strong>, a function <code>clean_rides</code> with deduplication, types and quarantine, checked against the generator's "truth" and quality checks; <strong>idempotent loading of one day of rides</strong> into the Hive partition <code>ride_date=&lt;day&gt;/</code>. Below are four more exercises on the star schema and the pipeline.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/">10. Monday at 8:47</a></p>
+<p><strong>Try it yourself.</strong> Two drivers each have three shifts. Replace one pair with a copy of another. Find the missing and repeated pairs even though there are still six records.</p>
+<p>Lessons 3, 8 and 9 have three tasks with automatic checks: <strong>the top 3 couriers of every district</strong> with <code>QUALIFY</code> and a <code>?</code> parameter (after the section on window functions); <strong>silver for taxi rides</strong>, a function <code>clean_rides</code> with deduplication, types and quarantine, checked against the generator's "truth" and quality checks; <strong>idempotent loading of one day of rides</strong> into the Hive partition <code>ride_date=&lt;day&gt;/</code>. Below are four more exercises on the star schema and the pipeline.</p>
 <h3 id="a-worked-example-the-best-weekend-courier-for-each-vehicle">A worked example: the best weekend courier for each vehicle<a class="headerlink" href="#a-worked-example-the-best-weekend-courier-for-each-vehicle" title="Permanent link">&para;</a></h3>
 <p>"Which courier earned the most for us <strong>at weekends</strong>, separately among cars, scooters and bicycles?" A query to the warehouse <code>warehouse.duckdb</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-112-1" name="__codelineno-112-1" href="#__codelineno-112-1"></a><span class="n">WEEKEND_TOP_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
@@ -6409,7 +6519,7 @@ I’d forgotten how you yawn right in my ear. Good morning, love.</p>
 <h3 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h3>
 <p>Next comes <a href="../duckdb_parquet_datalake/">Parquet File Format, DuckDB and Data Lake Architecture</a>, a reference chapter about DuckDB, Parquet and the data lake: how DuckDB runs a query inside, how a Parquet file is built, the lakehouse and scale from gigabytes to petabytes. After it comes <a href="../dashboards/">Streamlit vs Dash: Which Is Better for a Python Dashboard</a>.</p>
 <ul>
-<li>Notebook: <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>: 50 examples, three tasks with checks, a pipeline package with tests.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_10_report/">10. Monday at 8:47</a></li>
 <li><a href="../intro_pandas/">Data analysis with pandas</a>: charts and a Dash app that you can build straight from the gold data marts (<code>pd.read_parquet</code> or <code>duckdb.sql(...).df()</code>).</li>
 <li>If a FastAPI backend writes orders into PostgreSQL, a nightly export into the lake is a natural continuation of the pipeline on this page.</li>
 </ul>
@@ -6481,7 +6591,7 @@ I’d forgotten how you yawn right in my ear. Good morning, love.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Chapter 5. DuckDB and the Data Lake">
+          <a href="../05_duckdb_10_report/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 10. Monday at 8:47">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -6491,7 +6601,7 @@ I’d forgotten how you yawn right in my ear. Good morning, love.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Chapter 5. DuckDB and the Data Lake
+                10. Monday at 8:47
               </div>
             </div>
           </a>

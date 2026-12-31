@@ -1,0 +1,4407 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Why did 180 rows disappear during cleaning and which ones should Ihor review? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs.">
+      
+      
+        <meta name="author" content="Viktor Nikoriak">
+      
+      
+        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">
+      
+      
+      
+      
+        <link rel="prev" href="../05_duckdb_06_partitions/">
+      
+      
+        <link rel="next" href="../05_duckdb_08_reload/">
+      
+      
+        
+          
+        
+          
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>From bronze to silver and quarantine — DuckDB 7/10</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/notebooks.css">
+    
+      <link rel="stylesheet" href="../stylesheets/share.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+<link rel="stylesheet" href="/stylesheets/reading.css">
+<script defer src="/javascripts/reading.js"></script>
+<link rel="stylesheet" href="/stylesheets/python-lab.css">
+<script defer src="/javascripts/python-lab.js"></script><meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="From bronze to silver and quarantine — DuckDB 7/10">
+<meta property="og:description" content="Why did 180 rows disappear during cleaning and which ones should Ihor review? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
+<meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">
+<meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From bronze to silver and quarantine — DuckDB 7/10">
+<meta name="twitter:description" content="Why did 180 rows disappear during cleaning and which ones should Ihor review? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs.">
+<meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/#chapter", "headline": "DuckDB · 7/10 · From bronze to silver and quarantine", "name": "DuckDB · 7/10 · From bronze to silver and quarantine", "description": "Why did 180 rows disappear during cleaning and which ones should Ihor review? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs.", "url": "https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "DuckDB · 7/10 · From bronze to silver and quarantine", "item": "https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/"}]}]}</script>
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            <nav class="nk-sitebar" aria-label="nikoriak.dev">
+  <a class="nk-sitebar__home" href="https://nikoriak.dev/en/">← nikoriak.dev</a>
+  <a href="https://nikoriak.dev/en/projects/">Projects</a>
+  <a href="https://nikoriak.dev/en/books/">Books</a>
+  <a href="https://nikoriak.dev/en/about/">About</a>
+  <a href="https://nikoriak.dev/en/contact/">Contact</a>
+</nav>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://nikoriak.dev/" title="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Data Science and Visualization: from pandas to Dash — Viktor Nikoriak
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. From bronze to silver and quarantine
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темна тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темна тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Світла тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Світла тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../05_duckdb_07_cleaning/" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  About the book
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../01_pandas_foundation/" class="md-tabs__link">
+          
+  
+  Chapter 1. pandas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../patterns/" class="md-tabs__link">
+          
+  
+  Analysis Patterns
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01a_statistics/" class="md-tabs__link">
+        
+  
+  Descriptive Statistics
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01b_sampling/" class="md-tabs__link">
+        
+  
+  Sampling and Uncertainty
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01c_probability/" class="md-tabs__link">
+        
+  
+  Probability and Distributions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01d_confidence/" class="md-tabs__link">
+        
+  
+  Confidence Intervals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01e_clt/" class="md-tabs__link">
+        
+  
+  Central Limit Theorem
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01f_p_value/" class="md-tabs__link">
+        
+  
+  p-value
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01g_errors/" class="md-tabs__link">
+        
+  
+  Type I and Type II Errors
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01h_significance/" class="md-tabs__link">
+        
+  
+  Statistical and Practical Significance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01i_causality/" class="md-tabs__link">
+        
+  
+  Correlation and Causation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01j_simpson/" class="md-tabs__link">
+        
+  
+  Simpson’s Paradox
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01k_ab_test/" class="md-tabs__link">
+        
+  
+  A/B Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01l_power/" class="md-tabs__link">
+        
+  
+  Sample Size and Power
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01m_bootstrap/" class="md-tabs__link">
+        
+  
+  Bootstrap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01n_tests/" class="md-tabs__link">
+        
+  
+  Choosing a Statistical Test
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_matplotlib/" class="md-tabs__link">
+        
+  
+  Chapter 2. Matplotlib
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02a_visual_checks/" class="md-tabs__link">
+        
+  
+  Scale, Uncertainty and Colour
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_seaborn_plotly/" class="md-tabs__link">
+        
+  
+  Chapter 3. Seaborn and Plotly
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../04_real_datasets/" class="md-tabs__link">
+        
+  
+  Chapter 4. Cleaning Real Data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_pandas/" class="md-tabs__link">
+        
+  
+  Data Analysis with pandas: Chapters 1–4 in One Page
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
+  
+  Chapter 5. DuckDB and the Data Lake
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_duckdb/" class="md-tabs__link">
+        
+  
+  OLTP, OLAP and the Data Lake: Chapter 5 in One Page
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+        
+  
+  Parquet and Data Lake Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05a_quality/" class="md-tabs__link">
+        
+  
+  Data Quality Before Dispatch
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05b_replay/" class="md-tabs__link">
+        
+  
+  Reproducing a Report
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../dashboards/" class="md-tabs__link">
+          
+  
+  Dashboards: Streamlit and Dash
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_ethics/" class="md-tabs__link">
+        
+  
+  Chapter 6. Data Ethics
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_briefing/" class="md-tabs__link">
+        
+  
+  Chapter 7. Presenting Findings
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../08_capstone/" class="md-tabs__link">
+          
+  
+  Capstone
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../epilogue/" class="md-tabs__link">
+        
+  
+  Epilogue. A Long One, Please
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../practice/" class="md-tabs__link">
+          
+  
+  Practice
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/dash_architecture/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://nikoriak.dev/" title="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Data Science and Visualization: from pandas to Dash — Viktor Nikoriak
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About the book
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../01_pandas_foundation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 1. pandas
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../patterns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis Patterns
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01a_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Descriptive Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b_sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sampling and Uncertainty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01c_probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Probability and Distributions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01d_confidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Confidence Intervals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01e_clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central Limit Theorem
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01f_p_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  p-value
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01g_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Type I and Type II Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01h_significance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistical and Practical Significance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01i_causality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Correlation and Causation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01j_simpson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simpson’s Paradox
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01k_ab_test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A/B Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01l_power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample Size and Power
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01m_bootstrap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bootstrap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01n_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choosing a Statistical Test
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 2. Matplotlib
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02a_visual_checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scale, Uncertainty and Colour
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_seaborn_plotly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 3. Seaborn and Plotly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 4. Cleaning Real Data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Analysis with pandas: Chapters 1–4 in One Page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 5. DuckDB and the Data Lake
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_23">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Chapter 5. DuckDB and the Data Lake
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. One order and a whole month
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_02_sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. DuckDB in memory and on disk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_03_windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Window functions and thank-you cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_04_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. One report in pandas and DuckDB
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_05_formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. What CSV, Parquet and JSON preserve
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_06_partitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Data lakes and partitioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. From bronze to silver and quarantine
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. From bronze to silver and quarantine
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bronze-silver-gold-a-pipeline-for-the-daily-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze → silver → gold: a pipeline for the daily logs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bronze → silver → gold: a pipeline for the daily logs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bronze-the-raw-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze: the raw logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-exactly-is-broken-profiling-the-raw-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What exactly is broken: profiling the raw data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pipeline-package-a-pure-transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The pipeline package: a pure transformation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-did-180-rows-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where did 180 rows go?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-test-for-the-transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A test for the transformation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_08_reload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. Loading the same day twice
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_09_star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. Star schema and gold data marts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_duckdb_10_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Monday at 8:47
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_duckdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OLTP, OLAP and the Data Lake: Chapter 5 in One Page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parquet and Data Lake Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05a_quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Quality Before Dispatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05b_replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reproducing a Report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../dashboards/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dashboards: Streamlit and Dash
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 6. Data Ethics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_briefing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 7. Presenting Findings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../08_capstone/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Capstone
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../epilogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Epilogue. A Long One, Please
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../practice/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../reference/dash_architecture/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bronze-silver-gold-a-pipeline-for-the-daily-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze → silver → gold: a pipeline for the daily logs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bronze → silver → gold: a pipeline for the daily logs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bronze-the-raw-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bronze: the raw logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-exactly-is-broken-profiling-the-raw-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What exactly is broken: profiling the raw data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pipeline-package-a-pure-transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The pipeline package: a pure transformation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-did-180-rows-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where did 180 rows go?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-test-for-the-transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A test for the transformation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    About the book
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../05_duckdb_data_lake/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Chapter 5. DuckDB and the Data Lake
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/05_duckdb_07_cleaning.ipynb" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<script type="module">
+  document.addEventListener("DOMContentLoaded", async () => {
+    const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
+    // do not load mermaidjs if not needed
+    if (!diagrams.length) {
+      return;
+    }
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
+    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
+    if(elkUrl) {
+      const elkLayouts = (await import(elkUrl)).default;
+      mermaid.registerLayoutLoaders(elkLayouts);
+    }
+    const parser = new DOMParser();
+
+    mermaid.initialize({
+      maxTextSize: 100000,
+      maxEdges: 100000,
+      startOnLoad: false,
+      fontFamily: window
+        .getComputedStyle(document.body)
+        .getPropertyValue("--jp-ui-font-family"),
+      theme: document.querySelector("body[data-jp-theme-light='true']")
+        ? "default"
+        : "dark",
+    });
+
+    let _nextMermaidId = 0;
+
+    function makeMermaidImage(svg) {
+      const img = document.createElement("img");
+      const doc = parser.parseFromString(svg, "image/svg+xml");
+      const svgEl = doc.querySelector("svg");
+      const { maxWidth } = svgEl?.style || {};
+      const firstTitle = doc.querySelector("title");
+      const firstDesc = doc.querySelector("desc");
+
+      img.setAttribute("src", `data:image/svg+xml,${encodeURIComponent(svg)}`);
+      if (maxWidth) {
+        img.width = parseInt(maxWidth);
+      }
+      if (firstTitle) {
+        img.setAttribute("alt", firstTitle.textContent);
+      }
+      if (firstDesc) {
+        const caption = document.createElement("figcaption");
+        caption.className = "sr-only";
+        caption.textContent = firstDesc.textContent;
+        return [img, caption];
+      }
+      return [img];
+    }
+
+    async function makeMermaidError(text) {
+      let errorMessage = "";
+      try {
+        await mermaid.parse(text);
+      } catch (err) {
+        errorMessage = `${err}`;
+      }
+
+      const result = document.createElement("details");
+      result.className = 'jp-RenderedMermaid-Details';
+      const summary = document.createElement("summary");
+      summary.className = 'jp-RenderedMermaid-Summary';
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.innerText = text;
+      pre.appendChild(code);
+      summary.appendChild(pre);
+      result.appendChild(summary);
+
+      const warning = document.createElement("pre");
+      warning.innerText = errorMessage;
+      result.appendChild(warning);
+      return [result];
+    }
+
+    async function renderOneMarmaid(src) {
+      const id = `jp-mermaid-${_nextMermaidId++}`;
+      const parent = src.parentNode;
+      let raw = src.textContent.trim();
+      const el = document.createElement("div");
+      el.style.visibility = "hidden";
+      document.body.appendChild(el);
+      let results = null;
+      let output = null;
+      try {
+        let { svg } = await mermaid.render(id, raw, el);
+        svg = cleanMermaidSvg(svg);
+        results = makeMermaidImage(svg);
+        output = document.createElement("figure");
+        results.map(output.appendChild, output);
+      } catch (err) {
+        parent.classList.add("jp-mod-warning");
+        results = await makeMermaidError(raw);
+        output = results[0];
+      } finally {
+        el.remove();
+      }
+      parent.classList.add("jp-RenderedMermaid");
+      parent.appendChild(output);
+    }
+
+
+    /**
+     * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
+     */
+    function cleanMermaidSvg(svg) {
+      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
+      return `${SVG_XML_HEADER}${svg}`;
+    }
+
+
+    /**
+     * A regular expression for all void elements, which may include attributes and
+     * a slash.
+     *
+     * @see https://developer.mozilla.org/en-US/docs/Glossary/Void_element
+     *
+     * Of these, only `<br>` is generated by Mermaid in place of `\n`,
+     * but _any_ "malformed" tag will break the SVG rendering entirely.
+     */
+    const RE_VOID_ELEMENT =
+      /<\s*(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\s*([^>]*?)\s*>/gi;
+
+    /**
+     * Ensure a void element is closed with a slash, preserving any attributes.
+     */
+    function replaceVoidElement(match, tag, rest) {
+      rest = rest.trim();
+      if (!rest.endsWith('/')) {
+        rest = `${rest} /`;
+      }
+      return `<${tag} ${rest}>`;
+    }
+
+
+  /**
+   * Named HTML entities with their decimal equivalent codes.
+   *
+   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
+   * */
+  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
+<!ENTITY aacute "&#225;">
+<!ENTITY Acirc "&#194;">
+<!ENTITY acirc "&#226;">
+<!ENTITY acute "&#180;">
+<!ENTITY AElig "&#198;">
+<!ENTITY aelig "&#230;">
+<!ENTITY Agrave "&#192;">
+<!ENTITY agrave "&#224;">
+<!ENTITY alefsym "&#8501;">
+<!ENTITY Alpha "&#913;">
+<!ENTITY alpha "&#945;">
+<!ENTITY amp "&#38;">
+<!ENTITY and "&#8869;">
+<!ENTITY ang "&#8736;">
+<!ENTITY Aring "&#197;">
+<!ENTITY aring "&#229;">
+<!ENTITY asymp "&#8776;">
+<!ENTITY Atilde "&#195;">
+<!ENTITY atilde "&#227;">
+<!ENTITY Auml "&#196;">
+<!ENTITY auml "&#228;">
+<!ENTITY bdquo "&#8222;">
+<!ENTITY Beta "&#914;">
+<!ENTITY beta "&#946;">
+<!ENTITY brvbar "&#166;">
+<!ENTITY bull "&#8226;">
+<!ENTITY cap "&#8745;">
+<!ENTITY Ccedil "&#199;">
+<!ENTITY ccedil "&#231;">
+<!ENTITY cedil "&#184;">
+<!ENTITY cent "&#162;">
+<!ENTITY Chi "&#935;">
+<!ENTITY chi "&#967;">
+<!ENTITY circ "&#710;">
+<!ENTITY clubs "&#9827;">
+<!ENTITY cong "&#8773;">
+<!ENTITY copy "&#169;">
+<!ENTITY crarr "&#8629;">
+<!ENTITY cup "&#8746;">
+<!ENTITY curren "&#164;">
+<!ENTITY dagger "&#8224;">
+<!ENTITY Dagger "&#8225;">
+<!ENTITY darr "&#8595;">
+<!ENTITY dArr "&#8659;">
+<!ENTITY deg "&#176;">
+<!ENTITY Delta "&#916;">
+<!ENTITY delta "&#948;">
+<!ENTITY diams "&#9830;">
+<!ENTITY divide "&#247;">
+<!ENTITY Eacute "&#201;">
+<!ENTITY eacute "&#233;">
+<!ENTITY Ecirc "&#202;">
+<!ENTITY ecirc "&#234;">
+<!ENTITY Egrave "&#200;">
+<!ENTITY egrave "&#232;">
+<!ENTITY empty "&#8709;">
+<!ENTITY emsp "&#8195;">
+<!ENTITY ensp "&#8194;">
+<!ENTITY epsilon "&#949;">
+<!ENTITY Epsilon "&#917;">
+<!ENTITY equiv "&#8801;">
+<!ENTITY Eta "&#919;">
+<!ENTITY eta "&#951;">
+<!ENTITY ETH "&#208;">
+<!ENTITY eth "&#240;">
+<!ENTITY Euml "&#203;">
+<!ENTITY euml "&#235;">
+<!ENTITY exist "&#8707;">
+<!ENTITY fnof "&#402;">
+<!ENTITY forall "&#8704;">
+<!ENTITY frac12 "&#189;">
+<!ENTITY frac14 "&#188;">
+<!ENTITY frac34 "&#190;">
+<!ENTITY frasl "&#8260;">
+<!ENTITY Gamma "&#915;">
+<!ENTITY gamma "&#947;">
+<!ENTITY ge "&#8805;">
+<!ENTITY gt "&#62;">
+<!ENTITY harr "&#8596;">
+<!ENTITY hArr "&#8660;">
+<!ENTITY hearts "&#9829;">
+<!ENTITY hellip "&#8230;">
+<!ENTITY Iacute "&#205;">
+<!ENTITY iacute "&#237;">
+<!ENTITY Icirc "&#206;">
+<!ENTITY icirc "&#238;">
+<!ENTITY iexcl "&#161;">
+<!ENTITY Igrave "&#204;">
+<!ENTITY igrave "&#236;">
+<!ENTITY image "&#8465;">
+<!ENTITY infin "&#8734;">
+<!ENTITY int "&#8747;">
+<!ENTITY Iota "&#921;">
+<!ENTITY iota "&#953;">
+<!ENTITY iquest "&#191;">
+<!ENTITY isin "&#8712;">
+<!ENTITY Iuml "&#207;">
+<!ENTITY iuml "&#239;">
+<!ENTITY Kappa "&#922;">
+<!ENTITY kappa "&#954;">
+<!ENTITY Lambda "&#923;">
+<!ENTITY lambda "&#955;">
+<!ENTITY lang "&#9001;">
+<!ENTITY laquo "&#171;">
+<!ENTITY larr "&#8592;">
+<!ENTITY lArr "&#8656;">
+<!ENTITY lceil "&#8968;">
+<!ENTITY ldquo "&#8220;">
+<!ENTITY le "&#8804;">
+<!ENTITY lfloor "&#8970;">
+<!ENTITY lowast "&#8727;">
+<!ENTITY loz "&#9674;">
+<!ENTITY lrm "&#8206;">
+<!ENTITY lsaquo "&#8249;">
+<!ENTITY lsquo "&#8216;">
+<!ENTITY lt "&#60;">
+<!ENTITY macr "&#175;">
+<!ENTITY mdash "&#8212;">
+<!ENTITY micro "&#181;">
+<!ENTITY middot "&#183;">
+<!ENTITY minus "&#8722;">
+<!ENTITY Mu "&#924;">
+<!ENTITY mu "&#956;">
+<!ENTITY nabla "&#8711;">
+<!ENTITY nbsp "&#160;">
+<!ENTITY ndash "&#8211;">
+<!ENTITY ne "&#8800;">
+<!ENTITY ni "&#8715;">
+<!ENTITY not "&#172;">
+<!ENTITY notin "&#8713;">
+<!ENTITY nsub "&#8836;">
+<!ENTITY Ntilde "&#209;">
+<!ENTITY ntilde "&#241;">
+<!ENTITY Nu "&#925;">
+<!ENTITY nu "&#957;">
+<!ENTITY Oacute "&#211;">
+<!ENTITY oacute "&#243;">
+<!ENTITY Ocirc "&#212;">
+<!ENTITY ocirc "&#244;">
+<!ENTITY OElig "&#338;">
+<!ENTITY oelig "&#339;">
+<!ENTITY Ograve "&#210;">
+<!ENTITY ograve "&#242;">
+<!ENTITY oline "&#8254;">
+<!ENTITY Omega "&#937;">
+<!ENTITY omega "&#969;">
+<!ENTITY Omicron "&#927;">
+<!ENTITY omicron "&#959;">
+<!ENTITY oplus "&#8853;">
+<!ENTITY or "&#8870;">
+<!ENTITY ordf "&#170;">
+<!ENTITY ordm "&#186;">
+<!ENTITY Oslash "&#216;">
+<!ENTITY oslash "&#248;">
+<!ENTITY Otilde "&#213;">
+<!ENTITY otilde "&#245;">
+<!ENTITY otimes "&#8855;">
+<!ENTITY Ouml "&#214;">
+<!ENTITY ouml "&#246;">
+<!ENTITY para "&#182;">
+<!ENTITY part "&#8706;">
+<!ENTITY permil "&#8240;">
+<!ENTITY perp "&#8869;">
+<!ENTITY Phi "&#934;">
+<!ENTITY phi "&#966;">
+<!ENTITY Pi "&#928;">
+<!ENTITY pi "&#960;">
+<!ENTITY piv "&#982;">
+<!ENTITY plusmn "&#177;">
+<!ENTITY pound "&#163;">
+<!ENTITY prime "&#8242;">
+<!ENTITY Prime "&#8243;">
+<!ENTITY prod "&#8719;">
+<!ENTITY prop "&#8733;">
+<!ENTITY Psi "&#936;">
+<!ENTITY psi "&#968;">
+<!ENTITY quot "&#34;">
+<!ENTITY radic "&#8730;">
+<!ENTITY rang "&#9002;">
+<!ENTITY raquo "&#187;">
+<!ENTITY rarr "&#8594;">
+<!ENTITY rArr "&#8658;">
+<!ENTITY rceil "&#8969;">
+<!ENTITY rdquo "&#8221;">
+<!ENTITY real "&#8476;">
+<!ENTITY reg "&#174;">
+<!ENTITY rfloor "&#8971;">
+<!ENTITY Rho "&#929;">
+<!ENTITY rho "&#961;">
+<!ENTITY rlm "&#8207;">
+<!ENTITY rsaquo "&#8250;">
+<!ENTITY rsquo "&#8217;">
+<!ENTITY sbquo "&#8218;">
+<!ENTITY Scaron "&#352;">
+<!ENTITY scaron "&#353;">
+<!ENTITY sdot "&#8901;">
+<!ENTITY sect "&#167;">
+<!ENTITY shy "&#173;">
+<!ENTITY Sigma "&#931;">
+<!ENTITY sigma "&#963;">
+<!ENTITY sigmaf "&#962;">
+<!ENTITY sim "&#8764;">
+<!ENTITY spades "&#9824;">
+<!ENTITY sub "&#8834;">
+<!ENTITY sube "&#8838;">
+<!ENTITY sum "&#8721;">
+<!ENTITY sup "&#8835;">
+<!ENTITY sup1 "&#185;">
+<!ENTITY sup2 "&#178;">
+<!ENTITY sup3 "&#179;">
+<!ENTITY supe "&#8839;">
+<!ENTITY szlig "&#223;">
+<!ENTITY Tau "&#932;">
+<!ENTITY tau "&#964;">
+<!ENTITY there4 "&#8756;">
+<!ENTITY Theta "&#920;">
+<!ENTITY theta "&#952;">
+<!ENTITY thetasym "&#977;">
+<!ENTITY thinsp "&#8201;">
+<!ENTITY THORN "&#222;">
+<!ENTITY thorn "&#254;">
+<!ENTITY tilde "&#732;">
+<!ENTITY times "&#215;">
+<!ENTITY trade "&#8482;">
+<!ENTITY Uacute "&#218;">
+<!ENTITY uacute "&#250;">
+<!ENTITY uarr "&#8593;">
+<!ENTITY uArr "&#8657;">
+<!ENTITY Ucirc "&#219;">
+<!ENTITY ucirc "&#251;">
+<!ENTITY Ugrave "&#217;">
+<!ENTITY ugrave "&#249;">
+<!ENTITY uml "&#168;">
+<!ENTITY upsih "&#978;">
+<!ENTITY Upsilon "&#933;">
+<!ENTITY upsilon "&#965;">
+<!ENTITY Uuml "&#220;">
+<!ENTITY uuml "&#252;">
+<!ENTITY weierp "&#8472;">
+<!ENTITY Xi "&#926;">
+<!ENTITY xi "&#958;">
+<!ENTITY Yacute "&#221;">
+<!ENTITY yacute "&#253;">
+<!ENTITY yen "&#165;">
+<!ENTITY Yuml "&#376;">
+<!ENTITY yuml "&#255;">
+<!ENTITY Zeta "&#918;">
+<!ENTITY zeta "&#950;">
+<!ENTITY zwj "&#8205;">
+<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
+
+  /**
+   * A reasonably strict xml declaration.
+   */
+  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
+
+  /**
+   * The beginning of the XML doctype declaration.
+   */
+  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
+
+  /**
+   * The end of the XML docype declaration.
+   */
+  const DOCTYPE_END = ']>';
+
+  /**
+   * A full header for an SVG XML document.
+   */
+  const SVG_XML_HEADER = `${XML_DECL}
+    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
+
+    void Promise.all([...diagrams].map(renderOneMarmaid));
+  });
+</script>
+<style>
+  .jp-Mermaid:not(.jp-RenderedMermaid) {
+    display: none;
+  }
+
+  .jp-RenderedMermaid {
+    overflow: auto;
+    display: flex;
+  }
+
+  .jp-RenderedMermaid.jp-mod-warning {
+    width: auto;
+    padding: 0.5em;
+    margin-top: 0.5em;
+    border: var(--jp-border-width) solid var(--jp-warn-color2);
+    border-radius: var(--jp-border-radius);
+    color: var(--jp-ui-font-color1);
+    font-size: var(--jp-ui-font-size1);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .jp-RenderedMermaid figure {
+    margin: 0;
+    overflow: auto;
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid img {
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid-Details > pre {
+    margin-top: 1em;
+  }
+
+  .jp-RenderedMermaid-Summary {
+    color: var(--jp-warn-color2);
+  }
+
+  .jp-RenderedMermaid:not(.jp-mod-warning) pre {
+    display: none;
+  }
+
+  .jp-RenderedMermaid-Summary > pre {
+    display: inline-block;
+    white-space: normal;
+  }
+</style>
+<!-- End of mermaid configuration -->
+<div class="jupyter-wrapper" data-jp-theme-light="true" data-jupyter-dark-scheme="slate" data-jupyter-theme="">
+<div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=view-in-github">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_07_cleaning.en.ipynb" target="_parent"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
+<p>📖 Chapter 5 · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/">Open this chapter in the book</a> · <a href="https://nikoriak.dev/data-science-visualization/en/">Table of contents</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=title-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="duckdb-710-from-bronze-to-silver-and-quarantine">DuckDB · 7/10 · From bronze to silver and quarantine<a class="anchor-link headerlink" href="#duckdb-710-from-bronze-to-silver-and-quarantine">¶</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=question-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Why did 180 rows disappear during cleaning and which ones should Ihor review?</strong></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=start-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Colab start with a fresh runtime and run the cells in order. Setup recreates the practice data for this lesson. Any existing <code>duckdb_lab</code> folder stays on disk as <code>duckdb_lab_previous_…</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d726db2d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="bronze-silver-gold-a-pipeline-for-the-daily-logs">Bronze → silver → gold: a pipeline for the daily logs<a class="anchor-link headerlink" href="#bronze-silver-gold-a-pipeline-for-the-daily-logs">¶</a></h2>
+<p>“I found a mistake in yesterday’s figures,” Solomiia said. “Where do I fix it?”</p>
+<p>“What if Ihor asks next week what he sent?”</p>
+<p>“Then I’ll leave his file alone. Fix the rule. Recalculate that day. And the report too, because Marta Petrivna has already seen the old total.”</p>
+<p>“I’d just append the corrected orders to yesterday’s file,” Anna said, opening her laptop.</p>
+<p>“Could we try it on one order first? Yesterday dinner was recorded as two hundred hryvnias. Today we learn it was a hundred and eighty. You’ve appended it. What does the sum say?”</p>
+<p>Anna slowly closed the laptop.</p>
+<p>“Three hundred and eighty. I’m glad you stopped me. How would you check that it’s safe to run the correction again?”</p>
+<p>“I’ll rebuild the same day twice from the same inputs. Both reports should show one dinner at a hundred and eighty. And I’ll check the order ID. Someone else might have spent that much too.”</p>
+<p>Solomiia labelled three folders. What Ihor sent goes into <strong>bronze</strong>. Checked orders go into <strong>silver</strong>. Report summaries go into <strong>gold</strong>. Records that can’t be counted yet need a separate place with the reason attached.</p>
+<div class="highlight"><pre><span></span> sources        BRONZE          SILVER            GOLD
+ "Smachno" ─CSV─► raw files ──► cleaned,     ─► data marts
+ "Taxi" ──JSON─► as is          typed,          for reports:
+                (duplicates,   no duplicates,   aggregates,
+                 junk)         Parquet,         star
+                               by days          schema
+                   │
+                   └─ rejected rows ───► QUARANTINE
+                                         (with a reason)
+</pre></div>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>what is there</th>
+<th>who reads it</th>
+<th>rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bronze</strong></td>
+<td>a byte-for-byte copy of the source</td>
+<td>the pipeline, error investigations</td>
+<td>only append, never edit</td>
+</tr>
+<tr>
+<td><strong>silver</strong></td>
+<td>the same events, but clean: types, no duplicates, checked</td>
+<td>analysts, data science</td>
+<td>one event, one row</td>
+</tr>
+<tr>
+<td><strong>gold</strong></td>
+<td>aggregates and data marts for specific questions</td>
+<td>dashboards, Marta Petrivna</td>
+<td>small, fast, clear</td>
+</tr>
+</tbody>
+</table>
+<p>Bronze keeps <strong>everything</strong>, so any cleaning mistake can be fixed, and silver and gold
+recalculated from the start. This is exactly what Marta wanted: "keep the whole
+history, even the dirty one".</p>
+<p><strong>ETL or ELT?</strong> Classic ETL (extract → transform → load) cleans the data <strong>before</strong>
+loading it into a warehouse. A lake more often uses <strong>ELT</strong>: first load the raw data
+(bronze), and transform it later, inside the analytical engine (SQL in DuckDB). Anna's
+pipeline is exactly like this.</p>
+<h3 id="bronze-the-raw-logs">Bronze: the raw logs<a class="anchor-link headerlink" href="#bronze-the-raw-logs">¶</a></h3>
+<p>The "Smachno" application exports the order log to CSV every day, and "Taxi" exports
+the rides to JSON. And these files are not perfect. The generator below takes the real
+orders of a day and "spoils" them the way Anna saw it in Ihor's letters: duplicates
+(the application sent a record twice), <code>"412,50"</code> with a comma, <code>n/a</code> instead of an
+amount, negative amounts, an empty or non-existent restaurant, <code> Delivered</code> with a
+space and a capital letter. The set <code>BROKEN</code> remembers which <code>id</code>s are spoiled beyond
+repair, and Anna will check the cleaning result against it.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26ecf735">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[64]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">BRONZE</span> <span class="o">=</span> <span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"bronze"</span>
+<span class="c1"># the generator's "truth": ids that are spoiled beyond repair</span>
+<span class="n">BROKEN</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span> <span class="s2">"rides"</span><span class="p">:</span> <span class="nb">set</span><span class="p">()}</span>
+<span class="n">ORDER_FIELDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"order_id"</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">,</span>
+                <span class="s2">"customer_id"</span><span class="p">,</span> <span class="s2">"items"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span>
+<span class="n">RIDE_FIELDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ride_id"</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">,</span> <span class="s2">"from_district"</span><span class="p">,</span>
+               <span class="s2">"to_district"</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">share</span><span class="o">=</span><span class="mf">0.02</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The same record twice: add copies and shuffle."""</span>
+    <span class="n">picked</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">*</span> <span class="n">share</span><span class="p">),</span>
+                        <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">raw</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">picked</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">both</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">))]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirty_orders_day</span><span class="p">(</span><span class="n">day_orders</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">day_orders</span><span class="p">[</span><span class="n">ORDER_FIELDS</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="n">total</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"total"</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>
+    <span class="n">comma</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span>          <span class="c1"># "412,50" — fixable</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">total</span><span class="p">[</span><span class="n">comma</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="n">odd</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.03</span>            <span class="c1"># " Delivered"</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">odd</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">status</span><span class="p">[</span><span class="n">odd</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span>
+    <span class="n">bad_total</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>     <span class="c1"># "n/a" — not fixable</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bad_total</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"n/a"</span>
+    <span class="n">negative</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">bad_total</span>   <span class="c1"># "-412.5"</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">negative</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"-"</span> <span class="o">+</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">negative</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">])</span>
+    <span class="n">no_rest</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>       <span class="c1"># empty — not fixable</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">no_rest</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.002</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">no_rest</span>  <span class="c1"># restaurant 999</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="s2">"restaurant_id"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"999"</span>
+    <span class="n">broken</span> <span class="o">=</span> <span class="n">bad_total</span> <span class="o">|</span> <span class="n">negative</span> <span class="o">|</span> <span class="n">no_rest</span> <span class="o">|</span> <span class="n">unknown</span>
+    <span class="n">BROKEN</span><span class="p">[</span><span class="s2">"orders"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="n">day_orders</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">broken</span><span class="p">,</span> <span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirty_rides_day</span><span class="p">(</span><span class="n">day_rides</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">(</span><span class="n">day_rides</span><span class="p">[</span><span class="n">RIDE_FIELDS</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s2">"ts"</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
+           <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">))</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="n">comma</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span>          <span class="c1"># "3,4" — fixable</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comma</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]]</span>
+    <span class="n">no_fare</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.005</span>       <span class="c1"># null — not fixable</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">no_fare</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">bad_km</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">comma</span>     <span class="c1"># 0 km — no</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bad_km</span><span class="p">,</span> <span class="s2">"distance_km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.003</span>       <span class="c1"># no driver 999</span>
+    <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="s2">"driver_id"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">999</span>
+    <span class="n">broken</span> <span class="o">=</span> <span class="n">no_fare</span> <span class="o">|</span> <span class="n">bad_km</span> <span class="o">|</span> <span class="n">unknown</span>
+    <span class="n">BROKEN</span><span class="p">[</span><span class="s2">"rides"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="n">day_rides</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">broken</span><span class="p">,</span> <span class="s2">"ride_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">add_duplicates</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_bronze_day</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="n">BRONZE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raw files of a day: orders_&lt;day&gt;.csv and rides_&lt;day&gt;.json."""</span>
+    <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"orders"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"rides"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">day_orders</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">"order_date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">day</span><span class="p">]</span>
+    <span class="n">dirty_orders_day</span><span class="p">(</span><span class="n">day_orders</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">root</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"orders_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">day_rides</span> <span class="o">=</span> <span class="n">rides</span><span class="p">[</span><span class="n">rides</span><span class="p">[</span><span class="s2">"ride_date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">day</span><span class="p">]</span>
+    <span class="n">dirty_rides_day</span><span class="p">(</span><span class="n">day_rides</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+        <span class="n">root</span> <span class="o">/</span> <span class="s2">"rides"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"rides_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.json"</span><span class="p">,</span>
+        <span class="n">orient</span><span class="o">=</span><span class="s2">"records"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">force_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="n">ALL_DAYS</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"order_date"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="c1"># the last week will "arrive" later</span>
+<span class="n">FIRST_WEEKS</span><span class="p">,</span> <span class="n">LAST_WEEK</span> <span class="o">=</span> <span class="n">ALL_DAYS</span><span class="p">[:</span><span class="o">-</span><span class="mi">7</span><span class="p">],</span> <span class="n">ALL_DAYS</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:]</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1845e9f0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[65]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">bronze_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2026</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">FIRST_WEEKS</span><span class="p">:</span>
+    <span class="n">write_bronze_day</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">bronze_rng</span><span class="p">)</span>
+<span class="n">tree</span><span class="p">(</span><span class="n">BRONZE</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">first_file</span> <span class="o">=</span> <span class="n">BRONZE</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="s2">"orders_2026-09-01.csv"</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">first_file</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>  orders/orders_2026-09-01.csv               282.8 KB
+  orders/orders_2026-09-02.csv               282.7 KB
+  orders/orders_2026-09-03.csv               288.5 KB
+  orders/orders_2026-09-04.csv               287.8 KB
+  ... 104 more
+  files: 108, 38.5 MB in total
+
+order_id,ts,restaurant_id,driver_id,customer_id,items,total,status
+4105,2026-09-01 20:28:30,36,6,37525,2,294.71,cancelled
+3706,2026-09-01 19:22:29,34,46,39479,1,286.5,delivered
+3818,2026-09-01 19:39:36,31,17,5550,6,392.55,delivered
+2028,2026-09-01 14:36:39,16,20,32058,3,299.27,delivered
+4559,2026-09-01 21:46:34,17,4,21353,2,222.41,delivered
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcd7b865">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Bronze holds 54 days: one CSV and one JSON per day. The rows are shuffled, and among
+them there are duplicates and junk. Anna <strong>changes nothing here</strong>: bronze is like a
+till receipt roll, nobody rewrites it.</p>
+<h3 id="what-exactly-is-broken-profiling-the-raw-data">What exactly is broken: profiling the raw data<a class="anchor-link headerlink" href="#what-exactly-is-broken-profiling-the-raw-data">¶</a></h3>
+<p>Taras, who sorts out dirty price tables every week, looks over Anna's shoulder:
+<strong>"And do you know what exactly is broken there? Or are you going to clean
+blindfolded?"</strong> So before cleaning, Anna finds out <strong>what</strong> is broken. She reads all
+the CSV files as text (<code>all_varchar = true</code>), so that no row is lost because of a type
+error, and counts the problems with <code>count(*) FILTER (WHERE …)</code>, which counts only the
+rows that meet a condition.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=000c5f3e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[66]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">PROFILE_SQL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">SELECT</span>
+<span class="s2">  count(*)                 AS rows,</span>
+<span class="s2">  count(DISTINCT order_id) AS ids,</span>
+<span class="s2">  count(*) FILTER (WHERE total LIKE '%,%') AS comma,</span>
+<span class="s2">  count(*) FILTER (</span>
+<span class="s2">    WHERE TRY_CAST(replace(total, ',', '.')</span>
+<span class="s2">                   AS DECIMAL(10, 2)) IS NULL) AS bad_total,</span>
+<span class="s2">  count(*) FILTER (WHERE total LIKE '-%') AS negative,</span>
+<span class="s2">  count(*) FILTER (WHERE restaurant_id IS NULL) AS no_rest,</span>
+<span class="s2">  count(*) FILTER (WHERE status NOT IN</span>
+<span class="s2">    ('delivered', 'cancelled', 'returned')) AS odd_status</span>
+<span class="s2">FROM read_csv('</span><span class="si">{</span><span class="n">BRONZE</span><span class="si">}</span><span class="s2">/orders/*.csv', all_varchar = true)</span>
+<span class="s2">"""</span>
+<span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">PROFILE_SQL</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"><span class="md-visually-hidden">Out </span>[66]</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<table class="dataframe"><thead><tr><th>rows<br/><small>BIGINT</small></th><th>ids<br/><small>BIGINT</small></th><th>comma<br/><small>BIGINT</small></th><th>bad_total<br/><small>BIGINT</small></th><th>negative<br/><small>BIGINT</small></th><th>no_rest<br/><small>BIGINT</small></th><th>odd_status<br/><small>BIGINT</small></th></tr></thead><tbody><tr><td>297568</td><td>291758</td><td>5942</td><td>1493</td><td>956</td><td>1455</td><td>8920</td></tr></tbody></table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fba5e97">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Now it is clear which rules the silver layer needs: remove the duplicates (<code>rows</code> &gt;
+<code>ids</code>), fix the comma and the case of the status, and put rows with an impossible
+amount or without a restaurant <strong>into quarantine</strong> with a reason, instead of silently
+throwing them away.</p>
+<h3 id="the-pipeline-package-a-pure-transformation">The pipeline package: a pure transformation<a class="anchor-link headerlink" href="#the-pipeline-package-a-pure-transformation">¶</a></h3>
+<p>Anna asks herself: <strong>how can I test the cleaning rules without running the whole
+pipeline over the files every time?</strong> The answer is to separate the logic from the
+files. The pipeline will run every day, so Anna keeps its code not in the notebook but
+in a Python <strong>package</strong>, split by roles:</p>
+<div class="highlight"><pre><span></span>duckdb_lab/
+├── smachno_lake/
+│   ├── __init__.py
+│   ├── transform.py  ← pure functions: DataFrame → DataFrame
+│   │                    (no files), easy to test
+│   ├── pipeline.py   ← extract and load: reads bronze,
+│   │                    writes silver and quarantine
+│   └── quality.py    ← data quality checks
+└── tests/
+    └── test_transform.py
+</pre></div>
+<p><code>transform.py</code> knows nothing about files: a raw DataFrame goes in, and a pair "clean,
+rejected" comes out. Inside there is SQL in its <strong>own</strong> DuckDB database in memory, so
+that the function does not depend on outside state.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=931d05da">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[67]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">PACKAGE</span> <span class="o">=</span> <span class="n">LAB</span> <span class="o">/</span> <span class="s2">"smachno_lake"</span>
+<span class="n">PACKAGE</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">(</span><span class="n">LAB</span> <span class="o">/</span> <span class="s2">"tests"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">(</span><span class="n">PACKAGE</span> <span class="o">/</span> <span class="s2">"__init__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="s1">'"""The "Smachno + Taxi" data lake pipeline."""</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span>
+    <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">LAB</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">LAB</span><span class="p">))</span>  <span class="c1"># so that smachno_lake is found</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"folders:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LAB</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span>
+                         <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>folders: ['files', 'lake', 'smachno_lake', 'tests']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8dee04d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[68]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">smachno_lake</span><span class="o">/</span><span class="n">transform</span><span class="o">.</span><span class="n">py</span>
+<span class="sd">"""Silver layer: "raw DataFrame → (clean, rejected)".</span>
+
+<span class="sd">No files, network or global state, so the functions</span>
+<span class="sd">are easy to test.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">VALID_STATUSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">)</span>
+
+<span class="n">TYPED_ORDERS_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT</span>
+<span class="s2">    TRY_CAST(order_id AS BIGINT)       AS order_id,</span>
+<span class="s2">    TRY_CAST(ts AS TIMESTAMP)          AS ts,</span>
+<span class="s2">    TRY_CAST(restaurant_id AS INTEGER) AS restaurant_id,</span>
+<span class="s2">    TRY_CAST(driver_id AS INTEGER)     AS driver_id,</span>
+<span class="s2">    TRY_CAST(customer_id AS INTEGER)   AS customer_id,</span>
+<span class="s2">    TRY_CAST(items AS INTEGER)         AS items,</span>
+<span class="s2">    TRY_CAST(replace(replace(trim(total), ' ', ''),</span>
+<span class="s2">                     ',', '.') AS DECIMAL(10, 2)) AS total,</span>
+<span class="s2">    lower(trim(status))                AS status,</span>
+<span class="s2">    total                              AS total_raw</span>
+<span class="s2">FROM raw</span>
+<span class="s2">-- duplicates: keep one record</span>
+<span class="s2">QUALIFY row_number() OVER (PARTITION BY order_id</span>
+<span class="s2">                           ORDER BY ts) = 1</span>
+<span class="s2">"""</span>
+
+<span class="n">CHECKED_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT *,</span>
+<span class="s2">  CASE</span>
+<span class="s2">    WHEN order_id IS NULL OR ts IS NULL</span>
+<span class="s2">      THEN 'bad_id_or_time'</span>
+<span class="s2">    WHEN restaurant_id IS NULL</span>
+<span class="s2">      THEN 'no_restaurant'</span>
+<span class="s2">    WHEN restaurant_id NOT IN (SELECT restaurant_id</span>
+<span class="s2">                               FROM known)</span>
+<span class="s2">      THEN 'unknown_restaurant'</span>
+<span class="s2">    WHEN total IS NULL THEN 'bad_total'</span>
+<span class="s2">    WHEN total &lt;= 0 THEN 'non_positive_total'</span>
+<span class="s2">    WHEN status IS NULL OR NOT list_contains(?, status) THEN 'bad_status'</span>
+<span class="s2">  END AS reject_reason</span>
+<span class="s2">FROM typed</span>
+<span class="s2">"""</span>
+
+<span class="n">GOOD_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT * EXCLUDE (total_raw, reject_reason) FROM checked</span>
+<span class="s2">WHERE reject_reason IS NULL ORDER BY order_id</span>
+<span class="s2">"""</span>
+<span class="n">REJECTED_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT order_id, restaurant_id, total_raw, status,</span>
+<span class="s2">       reject_reason</span>
+<span class="s2">FROM checked</span>
+<span class="s2">WHERE reject_reason IS NOT NULL ORDER BY order_id</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_orders</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">known_restaurants</span>
+                 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Raw orders (everything as text) →</span>
+<span class="sd">    (clean rows, rejected rows with a reason)."""</span>
+    <span class="n">con</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>      <span class="c1"># our own empty database in memory</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="n">known</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"restaurant_id"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">known_restaurants</span><span class="p">)})</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"known"</span><span class="p">,</span> <span class="n">known</span><span class="p">)</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TEMP TABLE typed AS "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TYPED_ORDERS_SQL</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TEMP TABLE checked AS </span><span class="si">{</span><span class="n">CHECKED_SQL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">VALID_STATUSES</span><span class="p">)])</span>
+    <span class="n">good</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">GOOD_SQL</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+    <span class="n">rejected</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="n">REJECTED_SQL</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+    <span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">good</span><span class="p">,</span> <span class="n">rejected</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Writing duckdb_lab/smachno_lake/transform.py
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=935c2ea2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Two SQL steps. <code>TYPED_ORDERS_SQL</code> turns text into types (<code>TRY_CAST</code> never fails) and
+removes duplicates with <code>QUALIFY row_number() … = 1</code>, familiar from window functions.
+<code>CHECKED_SQL</code> writes for every row the <strong>first</strong> reason for rejection, or <code>NULL</code>. The
+list of allowed statuses is passed as a <code>?</code> parameter.</p>
+<p>Anna checks the transformation on the first day, 1 September.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a9e0b949">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[69]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_orders</span>
+
+<span class="n">KNOWN_RESTAURANTS</span> <span class="o">=</span> <span class="n">restaurants</span><span class="p">[</span><span class="s2">"restaurant_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">raw_day</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
+    <span class="s2">"SELECT * FROM read_csv("</span>
+    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">BRONZE</span><span class="si">}</span><span class="s2">/orders/orders_2026-09-01.csv', "</span>
+    <span class="s2">"all_varchar = true)"</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e4e7da4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[70]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">good_day</span><span class="p">,</span> <span class="n">rejected_day</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">raw_day</span><span class="p">,</span>
+                                      <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"raw rows: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"clean: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"rejected: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+      <span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">good_day</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>raw rows: 5135, clean: 4955, rejected: 80
+reject_reason
+bad_total             29
+no_restaurant         24
+non_positive_total    18
+unknown_restaurant     9
+order_id                  int64
+ts               datetime64[us]
+restaurant_id             int32
+driver_id                 int32
+customer_id               int32
+items                     int32
+total                   float64
+status                      str
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=order-balance">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="where-did-180-rows-go">Where did 180 rows go?<a class="anchor-link headerlink" href="#where-did-180-rows-go">¶</a></h3>
+<p>“Five thousand one hundred and thirty-five minus four thousand nine hundred and fifty-five. A hundred and eighty. There are only eighty in quarantine.”</p>
+<p>Anna said nothing. Solomiia had already opened the log.</p>
+<p>“A hundred orders came through twice. And I thought we had a hundred people going without dinner.”</p>
+<p><strong>Reconcile 1 September.</strong> In this generator, repeats are exact copies with the same ID. Account for all incoming rows, then examine why some distinct orders were rejected. Which reason would you take up with Ihor first?</p>
+<p>“While we’re waiting for the amount, what do we tell Marta?”</p>
+<p>“The order exists, but we can’t include it in the contribution yet. I’ll keep its ID, original entry and reason separately. When Ihor replies, I’ll know what to check again.”</p>
+<p>“That’s <strong>data quarantine</strong>. Let’s open it.”</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=check-178">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[71]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">unique_day</span> <span class="o">=</span> <span class="n">raw_day</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="n">copies</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">-</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique_day</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span> <span class="o">+</span> <span class="n">copies</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_day</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">,</span> <span class="n">copies</span><span class="p">)</span>
+
+<span class="n">reasons</span> <span class="o">=</span> <span class="n">rejected_day</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">reasons</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#176961"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">reasons</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.25</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Why orders went into quarantine · 1 September"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Distinct orders · simulated data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[:]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>5135 = 4955 + 80 + 100
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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9/cXU6ZMkX8XpqieiIgIsW7dOlGnTh1haGgoGjRooPExuDExMaJGjRpCR0en2HjZunWraNmypTA1NRWmpqaibt26IiIiQqSkpMh9SjrOJf378vS/uUWPmz1//rx45513hLm5ubC2thaRkZEa/41VUhMRVQ6SEK/QnYxEL1FBQQEcHBwQEhKCb7/9Vtvl0BvIxcUFbdq0kX+dmuhpkiQhIiLipTxcgojoZeM9FvTG2LFjB/79918MGDBA26UQERERvXZ4jwW99k6cOIEzZ84gJiYGDRo0KPXGWyIiIiJ6PjxjQa+9r776Ch9++CGqVauGNWvWaLscIiIiotcS77EgIiIiIiLFeMaCiIiIiIgUY7AgIiIiIiLFGCyIiIiIiEgxBgsiIiIiIlKMwYKIiIiIiBRjsCAiIiIiIsUYLIiIiIiISDEGCyIiIiIiUozBgoiIiIiIFGOwICIiIiIixRgsiIiIiIhIMQYLIiIiIiJSjMGCiIiIiIgUY7AgIiIiIiLF9LRdAL157IYN0nYJRERE9JyuL12p7RLoFcUzFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERESkGIMFEREREREpxmBBRERERESKMVgQEREREZFiDBZERERERKQYgwURERERESnGYEFERERERIoxWBARERERkWIMFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERPRCTJ8+HY0bN4a5uTmqVauGHj16ICUlRa1PWloaevbsCVtbW1hYWCA0NBT//POPliqmF4nB4iVr06YNRo4c+ULXGRcXB0mSkJ2d/ULX+yK8yrURERHRyxUfH4+IiAgcP34cBw4cQH5+Pjp27Ijc3FwAQG5uLjp27AhJknDo0CEkJCTg0aNHCAkJgUql0nL1pBSDxWsuNjYWVlZWFbYcERERvbn27t2L8PBweHt7w8/PD7GxscjIyEBSUhIAICEhAenp6YiNjYWvry98fX2xevVqnDp1CocOHdJy9aQUgwURERERvRR37twBANjY2AAAHj58CEmSYGhoKPcxMjKCjo4OfvnlF63USC8Og0UFKCgoQGRkJCwtLVG1alVMmjQJQggAwNq1a9GoUSOYm5vDzs4O/fr1Q1ZWltrye/bsgbu7O4yNjdG2bVukp6eXabtxcXEYOHAg7ty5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3bt3w9PTs9z7qEhsbCwKCwvRtGlTmJiYYN26dTA2Noazs/Nzr/Np7dq1w+zZs7FmzRo0b94c69atw7lz59CgQQON/Z2cnGBgYIBFixZh6NChOHfuHGJiYtT6aDqG5ubmiIqKwqhRo6BSqdCyZUvcuXMHCQkJsLCwQFhYGIYOHYq5c+dizJgx+OCDD5CUlKT2BDNN2rdvD3d3d4SFhWH27Nm4e/euWoAAgDp16iAjIwMbN25E48aN8eOPP8pnWYq4uLjg8uXLSE5ORs2aNWFubg43Nzfk5+dj0aJFCAkJQUJCApYtW1b+nUxEz6btmzyIiEizsLAwAUAAEHp6esLW1la0b99erFy5UhQWFqr1xRM3uX799deifv36wtTUVFhYWIigoCDx22+/yX137dol3NzchJ6ennB2dhZCaL55+1k3A9+/f1+MGjVK2NvbCwMDA+Hm5iZWrlwpz586daqws7MTkiSJsLCwEt/nli1bhJeXl9DX1xdOTk5i9uzZavOfvrm5yLfffitq1qwpjI2NRUhIiJgzZ47azdtCCLF3714REBAgjI2NhYWFhWjSpInaE5mg4ebgmJgY4enpKYyNjYWNjY3o3r27+Ouvv0qs/1m2b98umjZtKiwsLISpqalo1qyZ+Pnnn0t8f0/XdPnyZQFA/P7773KbphurP/vsM1G9enVhaWkpRo0aJSIjI0u9eXvDhg3CxcVFGBoaiubNm4tdu3YV246mY6hSqcSCBQuEh4eH0NfXF7a2tqJTp04iPj5eXu6HH34Qbm5uwtDQULRq1UqsXLnymTfzp6SkiJYtWwoDAwPh7u4u9u7dW2xfjBkzRlSpUkWYmZmJPn36iPnz56sd8wcPHohevXoJKysr+elnQggxb948YW9vL4yNjUWnTp3EmjVryvRwASIqH0mIpy7KJCIiIiIiKifevE1ERERERIoxWBARERERkWIMFkREREREpBiDBRERERERKcZgQUREREREijFYEBERERGRYgwWRERERESkGIMFEREREREpxmBBRERERESKMVgQEREREZFiDBZERERERKQYgwURERERESn2/wA4Ih9dTLILRwAAAABJRU5ErkJggg=="/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a53f6c3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“Twenty-nine amounts we couldn’t read. Twenty-four records without a restaurant. Where would you start?” Anna asked.</p>
+<p>“With Ihor. Maybe he exported the wrong column. If I fill in those amounts with the average bill, he’ll get an invoice for my guess.”</p>
+<p>Labels beside the bars let us read the counts without a legend. For each order, <code>CASE</code> reports the first reason that applies. An order could have another problem too.</p>
+<p>The duplicates in this exercise are identical. In a live log, a repeated <code>order_id</code> could record a change of status. If amounts or statuses differ, find out how the source identifies a newer version. Keeping the first row could leave a cancelled order among the deliveries.</p>
+<p>Here pandas receives the DuckDB amount as <code>float64</code>. When writing silver we restore <code>DECIMAL(10, 2)</code> so subsequent sums keep two decimal places.</p>
+<h3 id="a-test-for-the-transformation">A test for the transformation<a class="anchor-link headerlink" href="#a-test-for-the-transformation">¶</a></h3>
+<p>A pure function is tested with a <strong>small</strong> DataFrame in which every row is known, with
+ordinary pytest tests. The test lives in a file, and it is run with the command
+<code>python -m pytest</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f25980c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[72]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="o">%%</span><span class="n">writefile</span> <span class="n">duckdb_lab</span><span class="o">/</span><span class="n">tests</span><span class="o">/</span><span class="n">test_transform</span><span class="o">.</span><span class="n">py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">smachno_lake.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_orders</span>
+
+<span class="n">RAW</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"order_id"</span><span class="p">:</span>      <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">],</span>
+    <span class="s2">"ts"</span><span class="p">:</span>            <span class="p">[</span><span class="s2">"2026-09-01 10:00:00"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"restaurant_id"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"7"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"999"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">],</span>
+    <span class="s2">"driver_id"</span><span class="p">:</span>     <span class="p">[</span><span class="s2">"3"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"customer_id"</span><span class="p">:</span>   <span class="p">[</span><span class="s2">"100"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"items"</span><span class="p">:</span>         <span class="p">[</span><span class="s2">"2"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"total"</span><span class="p">:</span>         <span class="p">[</span><span class="s2">"412,50"</span><span class="p">,</span> <span class="s2">"412,50"</span><span class="p">,</span> <span class="s2">"n/a"</span><span class="p">,</span> <span class="s2">"300"</span><span class="p">,</span>
+                      <span class="s2">"250"</span><span class="p">,</span> <span class="s2">"-10"</span><span class="p">],</span>
+    <span class="s2">"status"</span><span class="p">:</span>        <span class="p">[</span><span class="s2">" Delivered"</span><span class="p">,</span> <span class="s2">" Delivered"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">,</span>
+                      <span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">],</span>
+<span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_duplicates_removed_and_values_fixed</span><span class="p">():</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">412.50</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"delivered"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_every_bad_row_has_reason</span><span class="p">():</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">rejected</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">reasons</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">rejected</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span>
+                       <span class="n">rejected</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]))</span>
+    <span class="k">assert</span> <span class="n">reasons</span> <span class="o">==</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="s2">"bad_total"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"no_restaurant"</span><span class="p">,</span>
+                       <span class="mi">4</span><span class="p">:</span> <span class="s2">"unknown_restaurant"</span><span class="p">,</span>
+                       <span class="mi">5</span><span class="p">:</span> <span class="s2">"non_positive_total"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_nothing_lost</span><span class="p">():</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">rejected</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="n">known_restaurants</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">unique</span> <span class="o">=</span> <span class="n">RAW</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">good</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected</span><span class="p">)</span> <span class="o">==</span> <span class="n">unique</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_missing_status_is_rejected</span><span class="p">():</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">RAW</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">good</span><span class="p">,</span> <span class="n">bad</span> <span class="o">=</span> <span class="n">clean_orders</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">good</span><span class="o">.</span><span class="n">empty</span>
+    <span class="k">assert</span> <span class="n">bad</span><span class="p">[</span><span class="s2">"reject_reason"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"bad_status"</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Writing duckdb_lab/tests/test_transform.py
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f69574ef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[73]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pytest"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="s2">"--color=no"</span><span class="p">,</span>
+     <span class="s2">"-p"</span><span class="p">,</span> <span class="s2">"no:cacheprovider"</span><span class="p">,</span> <span class="s2">"tests"</span><span class="p">],</span>
+    <span class="n">cwd</span><span class="o">=</span><span class="n">LAB</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>4 passed, 1 warning in 1.59s
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=missing-status">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“I broke one more row,” Solomiia said. “I erased the status. The row got through.”</p>
+<p>“What happens when the comparison involves <code>NULL</code>?”</p>
+<p>Solomiia checked her <code>CASE</code>. If a condition evaluates to unknown, SQL moves to the next branch. She now checks <code>status IS NULL</code> explicitly.</p>
+<p>Four tests cover cleaning and duplicates, rejection reasons, the count of distinct orders and a missing status. The last test stays with the rule to catch a regression.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=transfer-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Try it yourself.</strong> Two of 12 rows are exact copies of others. One unique order lacks a status. Predict the silver and quarantine counts and account for all 12 rows.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=route-lake">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<hr/>
+<p>← <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_06_partitions/">6. Data lakes and partitioning</a> · <a href="https://nikoriak.dev/data-science-visualization/en/05_duckdb_08_reload/">8. Loading the same day twice</a> →</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3088a65f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- jupyter-wrapper -->
+<script data-mathjax-url="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js" data-zensical-mathjax="">
+(() => {
+  const url = new URL(document.currentScript.dataset.mathjaxUrl, document.baseURI).href;
+  const start = () => {
+    if (window.__zensicalNotebookMathJax) {
+      window.__zensicalNotebookMathJax.refresh();
+      return;
+    }
+
+    let loading;
+    let timer;
+    let previous = [];
+
+    const ready = () => {
+      const mathjax = window.MathJax;
+      if (mathjax?.typesetPromise || mathjax?.startup?.promise)
+        return Promise.resolve(mathjax.startup?.promise).then(() => window.MathJax);
+      if (loading)
+        return loading;
+
+      // An existing legacy runtime must not be replaced by a modern one.
+      if (mathjax?.Hub)
+        return Promise.reject(new Error("A MathJax 2 runtime is already loaded"));
+
+      let script = Array.from(document.scripts).find(script =>
+        script.src && (
+          script.src === url ||
+          /\/(?:tex|tex-mml)-(?:chtml|svg)(?:-full)?\.js(?:[?#]|$)/i.test(script.src)
+        )
+      );
+      const existing = Boolean(script);
+
+      // Site configuration is preserved, including custom TeX packages,
+      // delimiters, and startup hooks. Defaults are provided only when absent.
+      if (!mathjax)
+        window.MathJax = {
+          tex: { tags: "ams" },
+          options: { ignoreHtmlClass: ".*", processHtmlClass: "arithmatex" },
+          startup: { typeset: false }
+        };
+
+      if (!script) {
+        script = document.createElement("script");
+        script.src = url;
+        script.async = true;
+      }
+      const component = script;
+      loading = new Promise((resolve, reject) => {
+        component.addEventListener("load", resolve, { once: true });
+        component.addEventListener("error", () => {
+          if (!existing)
+            component.remove();
+          reject(new Error(`MathJax could not be loaded from ${component.src}`));
+        }, { once: true });
+        if (!existing)
+          document.head.appendChild(component);
+      }).then(() => {
+        const runtime = window.MathJax;
+        if (!runtime?.startup?.promise || !runtime?.typesetPromise)
+          throw new Error("The MathJax component must provide a version 3 or 4 runtime");
+        return runtime.startup.promise.then(() => runtime);
+      }).catch(error => {
+        loading = undefined;
+        throw error;
+      });
+      return loading;
+    };
+
+    const render = () => {
+      const roots = Array.from(document.querySelectorAll(".jupyter-wrapper"));
+      if (!roots.length && !previous.length)
+        return;
+
+      ready().then(mathjax => {
+        const typeset = () => {
+          // MathItems for detached pages are removed before another notebook
+          // is processed. Already rendered regions are left to site callbacks.
+          const detached = previous.filter(root => !root.isConnected);
+          if (detached.length)
+            mathjax.typesetClear(detached);
+          previous = roots.filter(root => root.isConnected);
+          const regions = previous.flatMap(root =>
+            Array.from(root.querySelectorAll(".arithmatex"))
+          );
+          const pending = regions.filter(region => !region.querySelector("mjx-container"));
+          if (!pending.length)
+            return;
+          if (pending.length === regions.length)
+            mathjax.texReset();
+          return mathjax.typesetPromise(pending);
+        };
+
+        // Version 4 serializes its own operations. Chaining its startup promise
+        // would deadlock. Version 3 must be synchronized through that promise.
+        if (parseInt(mathjax.version, 10) >= 4)
+          return mathjax.whenReady(() => {}).then(typeset);
+        const result = Promise.resolve(mathjax.startup.promise).then(typeset);
+        mathjax.startup.promise = result.catch(() => {});
+        return result;
+      }).catch(error => console.error("Notebook math could not be rendered:", error));
+    };
+
+    // Script re-evaluation and document$ emissions are combined so that site
+    // callbacks can finish scheduling their own typesetting first.
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 0);
+    };
+    window.__zensicalNotebookMathJax = { refresh };
+    window.document$?.subscribe(refresh);
+    refresh();
+  };
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  else
+    start();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+<aside class="nk-help" aria-label="Feedback">
+  <span class="nk-help__label">Was this page helpful?</span>
+  <a class="nk-help__btn" href="https://github.com/NikoriakViktor/data-science-visualization/issues/new?template=mistake-en.yml&amp;title=Mistake%3A%207.%20From%20bronze%20to%20silver%20and%20quarantine&amp;page=https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" target="_blank" rel="noopener nofollow">🐞 Report a mistake</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">💬 Discuss this chapter</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev?direct" target="_blank" rel="noopener">✉️ Contact the author</a>
+  <span class="nk-help__label">nikoriak.dev on Telegram</span>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev" target="_blank" rel="noopener">📣 Subscribe</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">👥 Join the community</a>
+</aside>
+<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" data-nk-share-title="7. From bronze to silver and quarantine — Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+  <span class="nk-share__label">Share</span>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/&text=7.%20From%20bronze%20to%20silver%20and%20quarantine%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=7.%20From%20bronze%20to%20silver%20and%20quarantine%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=7.%20From%20bronze%20to%20silver%20and%20quarantine%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
+  <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/en/05_duckdb_07_cleaning/&text=7.%20From%20bronze%20to%20silver%20and%20quarantine%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <button class="nk-share__btn nk-share__copy" type="button" title="Copy link" aria-label="Copy link" data-nk-done="Link copied"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
+  <button class="nk-share__btn nk-share__native" type="button" hidden title="Share…" aria-label="Share…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
+  <span class="nk-share__status" role="status" aria-live="polite"></span>
+</aside>
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../05_duckdb_06_partitions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 6. Data lakes and partitioning">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                6. Data lakes and partitioning
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05_duckdb_08_reload/" class="md-footer__link md-footer__link--next" aria-label="Next: 8. Loading the same day twice">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                8. Loading the same day twice
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.prune","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../javascripts/sidebars.js"></script>
+      
+        <script src="../javascripts/share.js"></script>
+      
+    
+<script>
+(function () {
+  function addSiteLinks() {
+    var bar = document.querySelector(".nk-sitebar");
+    var title = document.querySelector(".md-nav--primary > .md-nav__title");
+    if (!bar || !title || document.querySelector(".nk-drawer-links")) return;
+    var box = bar.cloneNode(true);
+    box.className = "nk-drawer-links";
+    title.insertAdjacentElement("afterend", box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSiteLinks);
+  else addSiteLinks();
+})();
+</script>
+
+  </body>
+</html><!-- postbuild_links -->

@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../05_duckdb_data_lake/">
+        <link rel="prev" href="../05_duckdb_10_report/">
       
       
         <link rel="next" href="../duckdb_parquet_datalake/">
@@ -685,14 +685,42 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
   
   Розділ 5. DuckDB і data lake
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1671,9 +1699,52 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../05_duckdb_data_lake/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1686,7 +1757,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -3693,6 +3770,19 @@
 <h1 id="oltp-і-olap-data-lake-і-warehouse-різниця-з-прикладами">OLTP і OLAP, data lake і warehouse: різниця з прикладами<a class="headerlink" href="#oltp-і-olap-data-lake-і-warehouse-різниця-з-прикладами" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Десять уроків розділу 5</strong></p>
+<ul>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">1. Одне замовлення й цілий місяць</a> — Чому одна база швидше знаходить чек, а друга швидше підсумовує місяць?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_02_sql/">2. DuckDB у пам’яті й на диску</a> — Що побачить Ігор, коли відкриє базу в іншому процесі після закриття ноутбука?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_03_windows/">3. Віконні функції й листівки</a> — Як порахувати накопичений виторг і зберегти кожну дату?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_04_pandas/">4. Один звіт у pandas і DuckDB</a> — Як зіставити два звіти, якщо райони в них ідуть у різному порядку?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_05_formats/">5. Що зберігають CSV, Parquet і JSON</a> — Чи можна з очищеної суми відновити запис касира?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_06_partitions/">6. Озеро даних і розбиття на папки</a> — Як прочитати жовтневі доставки, пропустивши зайві файли?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/">7. Від bronze до silver і карантину</a> — Чому після очищення зникли 180 рядків і які з них варто повернути Ігорю?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_08_reload/">8. Повторне завантаження дня</a> — Як внесок подвоївся без жодного нового номера замовлення?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_09_star/">9. Зіркова схема та вітрини gold</a> — Як простежити шлях від виторгу району до окремого чека?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_10_report/">10. Понеділок о 8:47</a> — Чи доводять 42 рядки, що у звіті є всі сім днів для шести районів?</li>
+</ul>
 <p>Почни з <a href="#sql-basics">основ SQL</a>, <a href="#sql-joins">зв’язків, CTE і віконних функцій</a> або перейди до <a href="#oltp-olap">OLTP і OLAP</a>, <a href="#data-lake">озера та сховища</a> чи <a href="#practice">практики</a>.</p>
 <p>— Я вчора здала звіт, — сказала Соломія. — А сьогодні Марта Петрівна попросила показати одне замовлення. Я відкрила вітрину і хвилин п’ять шукала його номер.</p>
 <p>— Що було в одному рядку?</p>
@@ -4009,7 +4099,9 @@
 <p><strong>Ноутбук:</strong> <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
 <p><strong>Закріпи SQL на практиці:</strong> <a href="../practice/05_duckdb/">сім ноутбуків DuckDB</a>. Коли дані підготовлено, порівняй <a href="../dashboards/streamlit/">дашборд Streamlit</a> та <a href="../dashboards/dash/">дашборд Dash</a>: обидва можуть показувати результати аналітичних запитів.</p>
 <h2 id="data">Від п’яти чеків до двох місяців<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
-<p>Далі йдуть фрагменти великого ноутбука. Відкрий його й запускай від початку, щоб створити функції та таблиці. Справжніх замовлень у нас немає, тому ноутбук їх <strong>генерує</strong>: 36 ресторанів (6 кухонь × 6 районів Києва), 60 кур'єрів і водіїв, замовлення їжі й поїздки таксі. Генератор отримує <code>np.random.default_rng(42)</code> — однакове зерно дає однакові дані, тож числа в ноутбуці збігатимуться з цією сторінкою. Закладені закономірності: у вихідні замовлень на 30 % більше, ресторани різні за популярністю, середній чек залежить від кухні, 90 % замовлень доставлені.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_data_lake/">1. Одне замовлення й цілий місяць</a></p>
+<p><strong>Спробуй самостійно.</strong> Тарас питає, де зараз машина і скільки рейсів вона зробила вчора. Для якої відповіді вистачить повного вчорашнього журналу? Вкажи час, до якого він повний.</p>
+<p>Далі йдуть фрагменти окремих уроків. Відкрий потрібний урок і запусти його від початку. У кожному з них генератор створює навчальні дані: 36 ресторанів (6 кухонь × 6 районів Києва), 60 кур'єрів і водіїв, замовлення їжі й поїздки таксі. Генератор отримує <code>np.random.default_rng(42)</code> — однакове зерно дає однакові дані, тож числа в ноутбуці збігатимуться з цією сторінкою. Закладені закономірності: у вихідні замовлень на 30 % більше, ресторани різні за популярністю, середній чек залежить від кухні, 90 % замовлень доставлені.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">restaurants</span> <span class="o">=</span> <span class="n">make_restaurants</span><span class="p">()</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">drivers</span> <span class="o">=</span> <span class="n">make_drivers</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span>
@@ -4215,6 +4307,8 @@
 </blockquote>
 <p>Вона впізнала своє горнятко. На ньому він уперше написав «Солю».</p>
 <h2 id="duckdb">DuckDB: аналітична база всередині програми<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_02_sql/">2. DuckDB у пам’яті й на диску</a></p>
+<p><strong>Спробуй самостійно.</strong> Створи тимчасову таблицю <code>scratch</code> поряд зі звичайною <code>orders</code>. Закрий з’єднання й відкрий файл знову. Перевір прогноз через <code>SHOW TABLES</code>.</p>
 <p>DuckDB — <strong>вбудована</strong> (in-process) аналітична СКБД. Як SQLite, вона працює всередині твого процесу Python: без сервера, порту, логіна й пароля. База — або в пам'яті, або в одному файлі <code>.duckdb</code>. Але всередині — стовпцевий векторний рушій для аналітики й діалект SQL, близький до PostgreSQL.</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -4594,6 +4688,8 @@
 </code></pre></div>
 <p>Насправді доставлених рядків 296 735, а з'єднання й групування зайняли тисячні частки секунди. Зверни увагу на <strong>Dynamic Filters</strong>: побачивши, що <code>restaurant_id</code> у <code>restaurants</code> — від 1 до 36, DuckDB додав цей фільтр до сканування <code>orders</code> вже під час виконання.</p>
 <h2 id="windows">Віконні функції<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_03_windows/">3. Віконні функції й листівки</a></p>
+<p><strong>Спробуй самостійно.</strong> У водія три рейси на 40, 60 і 20 грн. Запиши суму після кожного. Що має статися з четвертим рядком, якщо це перший рейс іншого водія на 15 грн?</p>
 <p><code>GROUP BY</code> <strong>згортає</strong> рядки. <strong>Віконна функція</strong> рахує по групі, але <strong>не згортає</strong>: кожен рядок лишається на місці й отримує новий стовпець — накопичену суму, місце в рейтингу, значення попереднього дня.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>функція(...) OVER (PARTITION BY district   -- окреме «вікно» для кожного району
 <a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>                   ORDER BY order_date)    -- порядок усередині вікна
@@ -4724,6 +4820,8 @@
 </code></pre></div>
 <p>Для першого дня попереднього немає — <code>lag</code> дає <code>NULL</code>. Добре видно вихідні: у суботу виторг стрибає на 67 тисяч, у понеділок падає на 112.</p>
 <h2 id="pandas">pandas і DuckDB<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_04_pandas/">4. Один звіт у pandas і DuckDB</a></p>
+<p><strong>Спробуй самостійно.</strong> Звір поїздки за водіями. Підміни дві різні суми, залишивши водіїв на місці. Яка перевірка має спрацювати? Що зміниш, якщо один водій має кілька рейсів?</p>
 <p>DuckDB не заміняє pandas, а доповнює. Той самий звіт двома способами — над тими самими DataFrame:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">):</span>
 <a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>    <span class="n">delivered</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"delivered"</span><span class="p">]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">restaurants</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"restaurant_id"</span><span class="p">)</span>
@@ -4813,6 +4911,8 @@
 </code></pre></div>
 <p>Типи збереглися: <code>ride_date</code> — <code>date32</code>, <code>fare</code> — <code>decimal128(10, 2)</code>. DuckDB читає Arrow-таблицю за іменем змінної, як і DataFrame.</p>
 <h2 id="formats">Формати файлів: CSV, JSON, Parquet<a class="headerlink" href="#formats" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_05_formats/">5. Що зберігають CSV, Parquet і JSON</a></p>
+<p><strong>Спробуй самостійно.</strong> Код поїздки <code>007</code> став числом <code>7</code>. Де знайдеш доказ початкового написання? Прочитай код як текст і перевір довжину.</p>
 <p>Аналітичні дані часто живуть не в базі, а у <strong>файлах</strong>: їх дешево зберігати, легко передати іншій команді й прочитати будь-яким інструментом. DuckDB читає й пише їх напряму SQL: <code>COPY … TO 'файл' (FORMAT …)</code>, <code>read_csv</code>, <code>read_json</code>, <code>read_parquet</code>.</p>
 <table>
 <thead>
@@ -5105,6 +5205,8 @@
 </code></pre></div>
 <p>Це вже крок до озера даних: <strong>таблиця — це папка з файлами</strong>, а не об'єкт усередині бази.</p>
 <h2 id="data-lake">Data lake: озеро даних<a class="headerlink" href="#data-lake" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_06_partitions/">6. Озеро даних і розбиття на папки</a></p>
+<p><strong>Спробуй самостійно.</strong> Диспетчер читає всі поїздки за місяць. Порівняй папки за місяцем і за номером поїздки. Скільки файлів доведеться відкрити для ста поїздок одного місяця, якщо на розділ припадає один файл?</p>
 <p>Тарас повернув Соломії конверти. На одному замість дат написав «П’ятниця, 19:00».</p>
 <p>— А де?</p>
 <p>— У тому маленькому кінотеатрі. Ти ще казала, що звідти пішки додому рівно на одну розмову.</p>
@@ -5345,6 +5447,8 @@
 </ul>
 </div>
 <h2 id="medallion">Медальйонна архітектура: bronze → silver → gold<a class="headerlink" href="#medallion" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_07_cleaning/">7. Від bronze до silver і карантину</a></p>
+<p><strong>Спробуй самостійно.</strong> Із 12 рядків два є точними копіями інших, а в одного унікального замовлення бракує статусу. Скільки рядків очікуєш у silver і карантині? Віднови баланс усіх 12.</p>
 <p>Найпоширеніший спосіб навести лад в озері — <strong>три шари</strong>, як медалі:</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -5628,7 +5732,9 @@
 <p>— Різних номерів стільки ж, — сказала Соломія. — Я вже хотіла натиснути «Надіслати». А сума подвоїлася.</p>
 <p>Анна попросила її виписати один номер двічі й поряд із кожним записати суму чека. Соломія закреслила другий номер. Другу суму рука за звичкою додала до першої.</p>
 <p>— Тепер бачу. Я перевіряла різні номери, а гроші додавала з усіх рядків.</p>
-<p>У ноутбуці <code>load_day_append</code> додає новий файл, а <code>pipeline.load_day</code> замінює розділ дня. Виконай цей фрагмент після визначення обох функцій у розділі 5.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_08_reload/">8. Повторне завантаження дня</a></p>
+<p><strong>Спробуй самостійно.</strong> Завантаж день поїздок двічі. Звір кількість рядків, різних номерів і суму оплати. Потім зміни одну оплату й поясни, яка перевірка має дати інший результат.</p>
+<p>У ноутбуці <code>load_day_append</code> додає новий файл, а <code>pipeline.load_day</code> замінює розділ дня. Виконай цей фрагмент після визначення обох функцій в уроці 8.</p>
 <p>Для кожного запуску прочитай чотири числа після номера спроби. Це кількість рядків, кількість різних замовлень, виторг за доставленими замовленнями та умовний внесок за день. За домовленістю зі «Смачно» беремо 1% від виторгу. Для досліду округлюємо його до копійок один раз за день. У тижневому звіті внесок обчислимо заново з виторгу за весь тиждень.</p>
 <p>Наївний варіант записує додатковий файл у тимчасовій папці. Основний конвеєр замінює розділ за 1 вересня. Спробуй передбачити, які числа в кожній парі рядків зміняться.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
@@ -5807,6 +5913,8 @@
 <a id="__codelineno-98-2" name="__codelineno-98-2" href="#__codelineno-98-2"></a>сума silver = сума оригіналу: 110 215 587.22 грн
 </code></pre></div>
 <h2 id="star">Gold і зіркова схема<a class="headerlink" href="#star" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_09_star/">9. Зіркова схема та вітрини gold</a></p>
+<p><strong>Спробуй самостійно.</strong> Тарас хоче вручити листівки за кожен тиждень окремо. Які поля треба залишити, щоб розрізняти кур’єрів, райони й тижні? Перевір на двох тезках.</p>
 <p>Silver — чисті <strong>події</strong>. Для питань власниці («виторг по кухнях у вихідні», «найкращий кур'єр місяця») дані організовують за <strong>зірковою схемою</strong> (star schema, методологія Ральфа Кімбола):</p>
 <pre class="mermaid"><code>erDiagram
     DIM_DATE ||--o{ FACT_ORDERS : "коли"
@@ -6207,7 +6315,9 @@
 <a id="__codelineno-111-8" name="__codelineno-111-8" href="#__codelineno-111-8"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ALL</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<p>У ноутбуці — три задачі з автоматичною перевіркою: <strong>топ-3 кур'єри кожного району</strong> з <code>QUALIFY</code> і параметром <code>?</code> (після розділу про віконні функції); <strong>silver для поїздок таксі</strong> — функція <code>clean_rides</code> з дедуплікацією, типами й карантином, звірена з «правдою» генератора і перевірками якості; <strong>ідемпотентне завантаження поїздок за день</strong> у Hive-розділ <code>ride_date=&lt;день&gt;/</code>. Нижче — ще чотири вправи на зірковій схемі й конвеєрі.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_10_report/">10. Понеділок о 8:47</a></p>
+<p><strong>Спробуй самостійно.</strong> У табелі два водії й три зміни на кожного. Повтори одну пару замість іншої. Знайди пропуск і повтор, хоча записів досі шість.</p>
+<p>В уроках 3, 8 і 9 є три задачі з автоматичною перевіркою: <strong>топ-3 кур'єри кожного району</strong> з <code>QUALIFY</code> і параметром <code>?</code> (після розділу про віконні функції); <strong>silver для поїздок таксі</strong> — функція <code>clean_rides</code> з дедуплікацією, типами й карантином, звірена з «правдою» генератора і перевірками якості; <strong>ідемпотентне завантаження поїздок за день</strong> у Hive-розділ <code>ride_date=&lt;день&gt;/</code>. Нижче — ще чотири вправи на зірковій схемі й конвеєрі.</p>
 <h3 id="розібраний-приклад-найкращий-курєр-вихідних-для-кожного-транспорту">Розібраний приклад: найкращий кур'єр вихідних для кожного транспорту<a class="headerlink" href="#розібраний-приклад-найкращий-курєр-вихідних-для-кожного-транспорту" title="Permanent link">&para;</a></h3>
 <p>«Хто з кур'єрів найбільше заробив для нас <strong>у вихідні</strong> — окремо серед авто, скутерів і велосипедів?» Запит до сховища <code>warehouse.duckdb</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-112-1" name="__codelineno-112-1" href="#__codelineno-112-1"></a><span class="n">WEEKEND_TOP_SQL</span> <span class="o">=</span> <span class="s2">"""</span>
@@ -6409,7 +6519,7 @@
 <h3 id="що-далі">Що далі<a class="headerlink" href="#що-далі" title="Permanent link">&para;</a></h3>
 <p>Далі — <a href="../duckdb_parquet_datalake/">Що таке Parquet: формат файлу, DuckDB і Data Lake</a>: довідковий розділ про DuckDB, Parquet і озеро даних — як DuckDB виконує запит усередині, як улаштований файл Parquet, lakehouse і масштаб від гігабайтів до петабайтів. Після нього — <a href="../dashboards/">«Streamlit чи Dash: різниця і що обрати для дашборду»</a>.</p>
 <ul>
-<li>Ноутбук: <a href="../05_duckdb_data_lake/"><code>05_duckdb_data_lake.ipynb</code></a> <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/05_duckdb_data_lake.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a> — 50 прикладів, три задачі з перевірками, пакет конвеєра з тестами.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/05_duckdb_10_report/">10. Понеділок о 8:47</a></li>
 <li><a href="../intro_pandas/">Аналіз даних з pandas</a> — графіки й Dash-застосунок, які можна будувати прямо з gold-вітрин (<code>pd.read_parquet</code> або <code>duckdb.sql(...).df()</code>).</li>
 <li>Якщо бекенд на FastAPI пише замовлення в PostgreSQL, нічне вивантаження в озеро — природне продовження конвеєра з цієї сторінки.</li>
 </ul>
@@ -6481,7 +6591,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../05_duckdb_data_lake/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Розділ 5. DuckDB і data lake">
+          <a href="../05_duckdb_10_report/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 10. Понеділок о 8:47">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -6491,7 +6601,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Розділ 5. DuckDB і data lake
+                10. Понеділок о 8:47
               </div>
             </div>
           </a>
