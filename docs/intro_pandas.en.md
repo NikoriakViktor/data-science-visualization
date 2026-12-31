@@ -243,36 +243,20 @@ Bread (wheat) at country level: 0
 
 Since 2018 WFP publishes prices **for regional markets only**. A chart built on the National Average rows would stop in 2017 — and you would simply not see “the break of 2022”.
 
-So in notebooks 1–3, right after loading, the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine:
-
-```python title="the “🆕 National Average” cell in notebooks 1–3"
-def add_national_average(df):
-    official_dates = set(df.loc[df["admin1"].isna(), "date"])       # where WFP itself gave a National Average
-    regional = df[df["admin1"].notna() & ~df["date"].isin(official_dates)]
-    computed = (
-        regional
-        .groupby(["date", "category", "commodity", "unit", "currency"], as_index=False)["price"]
-        .mean()
-        .assign(market="National Average (calculated)")
-    )
-    return pd.concat([df, computed], ignore_index=True)
-```
+So in notebooks 1–3 the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately:
 
 ```python
-def add_national_average(df):
-    official_dates = set(df.loc[df["admin1"].isna(), "date"])
-    regional = df[df["admin1"].notna() & ~df["date"].isin(official_dates)]
-    computed = (
-        regional
-        .groupby(["date", "category", "commodity", "unit", "currency"], as_index=False)["price"]
-        .mean()
-        .assign(market="National Average (calculated)")
-    )
-    return pd.concat([df, computed], ignore_index=True)
+# 1. The country average from WFP: only up to the end of 2017
+official = food[food["admin1"].isna()]
+# 2. Prices at markets after that date
+later = food[food["date"] > official["date"].max()]
+# 3. Our own average: for each date, product and unit
+keys = ["date", "category", "commodity", "unit", "currency"]
+calculated = later.groupby(keys, as_index=False)["price"].mean()
+# 4. Label our rows and put them below the official ones
+calculated["market"] = "National Average (calculated)"
+national = pd.concat([official, calculated], ignore_index=True)
 
-
-food = add_national_average(food)
-national = food[food["admin1"].isna()]
 print("National Average:", national["date"].min().date(), "—", national["date"].max().date())
 print(national.groupby("market").size().to_dict())
 ```
@@ -302,7 +286,7 @@ An example: how the prices of three basic products changed compared with 2014. T
 ```python
 basket = {"Potatoes": "Potatoes", "Oil (sunflower)": "Sunflower oil", "Meat (pork)": "Pork"}
 yearly = (
-    food.query("admin1.isna() and currency == 'UAH' and commodity in @basket")
+    national.query("currency == 'UAH' and commodity in @basket")
     .assign(рік=lambda d: d["date"].dt.year, місяць=lambda d: d["date"].dt.month)
     .groupby(["commodity", "рік"])
     .agg(ціна=("price", "mean"), місяців=("місяць", "nunique"))
@@ -420,7 +404,7 @@ rates = rates.rename(columns={"StartDate": "date", "Value": "uah_per_usd"})
 rates["month"] = rates["date"].dt.to_period("M")
 
 monthly = (
-    food.query("admin1.isna() and currency == 'UAH' and commodity in ['Meat (pork)', 'Oil (sunflower)']")
+    national.query("currency == 'UAH' and commodity in ['Meat (pork)', 'Oil (sunflower)']")
     .assign(month=lambda d: d["date"].dt.to_period("M"))
     .pivot_table(index="month", columns="commodity", values="price")
     .reset_index()
@@ -583,7 +567,7 @@ On the “Prices and exchange rate” tab the dashboard draws the price and the 
 
 ```python
 sugar = (
-    food.query("commodity == 'Sugar' and unit == 'KG' and currency == 'UAH' and admin1.isna()")
+    national.query("commodity == 'Sugar' and unit == 'KG' and currency == 'UAH'")
     .assign(month=lambda d: d["date"].dt.to_period("M"))
     .groupby("month", as_index=False)["price"].mean()
     .merge(rates[["month", "uah_per_usd"]], on="month", how="inner")
