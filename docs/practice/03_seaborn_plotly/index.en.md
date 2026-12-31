@@ -47,3 +47,13 @@ How many months will that leave? Work it out from the lists first, then check wi
 ## What's next
 
 The notebooks go from simple to harder, so start with the first one — [Distributions: boxplot, violinplot, histplot](01_distributions.ipynb). After the last one, go to the [practice for Chapter 4](../04_real_datasets/index.md).
+
+## Seven tasks for chapter 3
+
+- [1. Scales and chart selection](https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/) — A driver averaged 60 km over two days. Write two different pairs of distances with that mean. Can you recover Tuesday’s distance by zooming in on a weekly chart?
+- [2. Boxplot and violinplot](https://nikoriak.dev/data-science-visualization/en/03_seaborn_02_distributions/) — Draw a boxplot of milk prices in one unit. Compare the highest observation with other markets in the same month. What would you check before removing it?
+- [3. Heatmaps and correlations](https://nikoriak.dev/data-science-visualization/en/03_seaborn_03_heatmap/) — Take two price series, 10, 12, 14 and 7, 8, 9. Reverse both. What changes on a line chart and what changes in the correlation matrix?
+- [4. Pairplot and the exchange rate](https://nikoriak.dev/data-science-visualization/en/03_seaborn_04_pairplot/) — Switch from bread to oil. Compare the relationship with the exchange rate in each group and overall. Report the result without turning the coefficient into a percentage price rise.
+- [5. A calendar and two coins](https://nikoriak.dev/data-science-visualization/en/03_seaborn_05_trends/) — Choose one pair of coins before the next run. Change the random seed. Compare your pair with the largest absolute correlation among a thousand. What should Uliana know about how you selected each pair?
+- [6. Interactive Plotly charts](https://nikoriak.dev/data-science-visualization/en/03_plotly_06_hover/) — Prepare a milk price chart for a phone and a printed report. Close the tooltip. Are the month, price and unit visible on paper? Add one label and check again.
+- [7. Global prices and the donor report](https://nikoriak.dev/data-science-visualization/en/03_plotly_07_world/) — Raise the coverage threshold from four years to five. How many countries remain? Check whether Ukraine is included. If so, compare its value and rank. What changed in the sample?

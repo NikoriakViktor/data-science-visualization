@@ -84,6 +84,16 @@ REAL_DATA = [
     "04_real_10_report.ipynb",
 ]
 LABELS["Розділ 4. Очищення реальних даних"] = "Chapter 4. Cleaning Real Data"
+SEABORN_PLOTLY = [
+    "03_seaborn_plotly.ipynb",
+    "03_seaborn_02_distributions.ipynb",
+    "03_seaborn_03_heatmap.ipynb",
+    "03_seaborn_04_pairplot.ipynb",
+    "03_seaborn_05_trends.ipynb",
+    "03_plotly_06_hover.ipynb",
+    "03_plotly_07_world.ipynb",
+]
+LABELS["Розділ 3. Seaborn і Plotly"] = "Chapter 3. Seaborn and Plotly"
 MENU = {
  "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
  "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
@@ -106,7 +116,13 @@ MENU = {
  "02_matplotlib_08_subplots": ("8. Figure, Axes і чотири графіки", "8. Figure, Axes and four charts"),
  "02_matplotlib_09_gridspec": ("9. Спільна вісь часу й GridSpec", "9. A shared timeline and GridSpec"),
  "02_matplotlib_10_styles": ("10. Стилі, маркери й анотації", "10. Styles, markers and annotations"),
- "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
+ "03_seaborn_plotly": ("1. Шкала й вибір графіка", "1. Scales and chart selection"),
+ "03_seaborn_02_distributions": ("2. Boxplot і violinplot", "2. Boxplot and violinplot"),
+ "03_seaborn_03_heatmap": ("3. Heatmap і кореляції", "3. Heatmaps and correlations"),
+ "03_seaborn_04_pairplot": ("4. Pairplot і курс гривні", "4. Pairplot and the exchange rate"),
+ "03_seaborn_05_trends": ("5. Календар і дві монети", "5. A calendar and two coins"),
+ "03_plotly_06_hover": ("6. Інтерактивні графіки Plotly", "6. Interactive Plotly charts"),
+ "03_plotly_07_world": ("7. Світові ціни й звіт для донорів", "7. Global prices and the donor report"),
  "04_real_datasets": ("1. CSV із десятковою комою", "1. CSV with decimal commas"),
  "04_real_02_salary": ("2. Зарплати, кодування й пропуски", "2. Wages, encoding and missing values"),
  "04_real_03_prices": ("3. Перевірка цін WFP", "3. Checking WFP prices"),
@@ -185,7 +201,7 @@ def entries(folder: Path, indent: int):
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
-             "docs": [*PANDAS, *MATPLOTLIB, "03_seaborn_plotly.ipynb", *REAL_DATA,
+             "docs": [*PANDAS, *MATPLOTLIB, *SEABORN_PLOTLY, *REAL_DATA,
                       "intro_pandas.md", *DUCKDB, "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
@@ -200,6 +216,10 @@ def entries(folder: Path, indent: int):
             elif folder == docs and p.name in MATPLOTLIB:
                 if p.name == MATPLOTLIB[0]:
                     out.append(f'{pad}- "Розділ 2. Matplotlib":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            elif folder == docs and p.name in SEABORN_PLOTLY:
+                if p.name == SEABORN_PLOTLY[0]:
+                    out.append(f'{pad}- "Розділ 3. Seaborn і Plotly":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')
             elif folder == docs and p.name in DUCKDB:
                 if p.name == DUCKDB[0]:

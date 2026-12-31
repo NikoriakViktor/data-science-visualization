@@ -167,6 +167,13 @@ plugins:
             "10. Стилі, маркери й анотації": "10. Styles, markers and annotations"
             "Шкала, невизначеність і колір": "Scale, Uncertainty and Colour"
             "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
+            "1. Шкала й вибір графіка": "1. Scales and chart selection"
+            "2. Boxplot і violinplot": "2. Boxplot and violinplot"
+            "3. Heatmap і кореляції": "3. Heatmaps and correlations"
+            "4. Pairplot і курс гривні": "4. Pairplot and the exchange rate"
+            "5. Календар і дві монети": "5. A calendar and two coins"
+            "6. Інтерактивні графіки Plotly": "6. Interactive Plotly charts"
+            "7. Світові ціни й звіт для донорів": "7. Global prices and the donor report"
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
             "1. CSV із десятковою комою": "1. CSV with decimal commas"
             "2. Зарплати, кодування й пропуски": "2. Wages, encoding and missing values"
@@ -300,7 +307,14 @@ nav:
     - "9. Спільна вісь часу й GridSpec": 02_matplotlib_09_gridspec.ipynb
     - "10. Стилі, маркери й анотації": 02_matplotlib_10_styles.ipynb
   - "Шкала, невизначеність і колір": 02a_visual_checks.ipynb
-  - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
+  - "Розділ 3. Seaborn і Plotly":
+    - "1. Шкала й вибір графіка": 03_seaborn_plotly.ipynb
+    - "2. Boxplot і violinplot": 03_seaborn_02_distributions.ipynb
+    - "3. Heatmap і кореляції": 03_seaborn_03_heatmap.ipynb
+    - "4. Pairplot і курс гривні": 03_seaborn_04_pairplot.ipynb
+    - "5. Календар і дві монети": 03_seaborn_05_trends.ipynb
+    - "6. Інтерактивні графіки Plotly": 03_plotly_06_hover.ipynb
+    - "7. Світові ціни й звіт для донорів": 03_plotly_07_world.ipynb
   - "Розділ 4. Очищення реальних даних":
     - "1. CSV із десятковою комою": 04_real_datasets.ipynb
     - "2. Зарплати, кодування й пропуски": 04_real_02_salary.ipynb

@@ -164,8 +164,8 @@
     "description": "Prepare Ukrainian food prices for plotting in Python. Find the last national WFP observation and calculate a market average in pandas."
   },
   "03_seaborn_plotly/": {
-    "title": "Seaborn vs Plotly: Correlation Heatmap, Pairplot, Hover",
-    "description": "Seaborn or Plotly: which to choose. Box plots, a correlation heatmap, pairplot and interactive Plotly charts, and why a high correlation proves nothing."
+    "title": "Seaborn and Plotly in Python in 7 lessons. Choosing a scale",
+    "description": "Why does a 19.4% rise look almost threefold? Plot bread prices in Python and check how the axis limits change what readers see."
   },
   "04_real_datasets/": {
     "title": "Data cleaning in pandas in 10 lessons. CSV from Excel",
@@ -498,5 +498,29 @@
   "02_matplotlib_10_styles/": {
     "title": "Matplotlib — Styles, markers and annotations",
     "description": "Use style.context, markers and annotate in Matplotlib. Prepare an exchange rate slide and test what a reader might infer from an event label."
+  },
+  "03_seaborn_02_distributions/": {
+    "title": "Seaborn boxplot and violinplot for food price distributions",
+    "description": "Find the median, investigate unusual potato prices and learn how to interpret violin width using Ukrainian market data."
+  },
+  "03_seaborn_03_heatmap/": {
+    "title": "Seaborn heatmap. How to read a correlation matrix",
+    "description": "Build heatmaps of prices and correlations in Python. Distinguish price levels from relationships and check which months are missing."
+  },
+  "03_seaborn_04_pairplot/": {
+    "title": "Seaborn pairplot. The hryvnia exchange rate and bread prices",
+    "description": "Compare the correlation between bread prices and the exchange rate before and from 2022. Learn why a pooled coefficient can differ from both groups."
+  },
+  "03_seaborn_05_trends/": {
+    "title": "Spurious correlation in time series. A Python experiment",
+    "description": "Compare price levels with year-over-year changes and simulate independent coin tosses. See why even a strong correlation cannot establish causation."
+  },
+  "03_plotly_06_hover/": {
+    "title": "Plotly Express. Interactive charts and hover labels",
+    "description": "Build px.line and px.scatter charts with WFP data. Add dates to hover_data, distinguish periods by marker shape and identify individual months."
+  },
+  "03_plotly_07_world/": {
+    "title": "Global food prices in Plotly. Presenting WFP data to donors",
+    "description": "Compare annual price changes in Global Market Monitor. Highlight Ukraine on a Plotly chart and explain the limits of a volatility ranking to donors."
   }
 }
