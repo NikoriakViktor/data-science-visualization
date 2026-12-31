@@ -215,6 +215,10 @@
     "title": "Data Analytics Basics: 4 Types with Examples in pandas",
     "description": "Four types of data analytics with examples in pandas: descriptive, diagnostic, predictive and prescriptive, analysis patterns, signal and noise."
   },
+  "patterns/": {
+    "title": "Data analysis patterns in pandas: seven questions",
+    "description": "Seven questions for your data: season or change, what grows faster, what share, who comes first, moving average, running total and levels, each with code."
+  },
   "patterns/01_same_month/": {
     "title": "Year-over-Year Comparison in pandas: Season or Change",
     "description": "A price rise or just the season? Compare potato prices and port cargo with the same month last year, and see when pct_change(12) goes wrong."
@@ -234,6 +238,14 @@
   "patterns/05_moving_average/": {
     "title": "Moving average in pandas: rolling without the trap",
     "description": "Smooth daily donations over a week and the price of carrots over a year, and see on the ports why a moving average notices a stop too late."
+  },
+  "patterns/06_running_total/": {
+    "title": "Running total in pandas: cumsum and the 80% question",
+    "description": "Work out how many donors gave half of the money, which foods made the kit dearer and whether this year is ahead of last year."
+  },
+  "patterns/07_levels/": {
+    "title": "Levels in pandas: pd.cut, qcut and where to draw the line",
+    "description": "Split donors, bread prices and port days into levels. See what a border does to those who stand exactly on it."
   },
   "01a_statistics/": {
     "title": "Descriptive Statistics in Python — Mean, Median and Mode",

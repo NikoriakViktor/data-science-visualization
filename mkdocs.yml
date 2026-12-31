@@ -127,6 +127,8 @@ plugins:
             "Частка від цілого": "Share of the Whole"
             "Найбільші в кожній групі": "The Top in Each Group"
             "Ковзне середнє": "The Moving Average"
+            "Накопичення": "The Running Total"
+            "Рівні": "Levels"
             "Описова статистика": "Descriptive Statistics"
             "Вибірка і невизначеність": "Sampling and Uncertainty"
             "Імовірність і розподіли": "Probability and Distributions"
@@ -212,11 +214,14 @@ nav:
   - Про книгу: index.md
   - "Розділ 1. Pandas": 01_pandas_foundation.ipynb
   - "Патерни аналізу":
+    - patterns/index.md
     - "Той самий місяць торік": patterns/01_same_month.ipynb
     - "Спільний старт": patterns/02_common_start.ipynb
     - "Частка від цілого": patterns/03_share.ipynb
     - "Найбільші в кожній групі": patterns/04_top_in_group.ipynb
     - "Ковзне середнє": patterns/05_moving_average.ipynb
+    - "Накопичення": patterns/06_running_total.ipynb
+    - "Рівні": patterns/07_levels.ipynb
   - "Описова статистика": 01a_statistics.ipynb
   - "Вибірка і невизначеність": 01b_sampling.ipynb
   - "Імовірність і розподіли": 01c_probability.ipynb
