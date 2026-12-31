@@ -3420,6 +3420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#перед-друком-де-поділися-десять-дзвінків" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перед друком. Де поділися десять дзвінків?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3578,6 +3589,29 @@
 <li><a href="04_subplots/">Figure, Axes і subplots</a> — сітки <code>plt.subplots</code>, сторінка 2×2, <code>sharex</code>, кореляція, <code>GridSpec</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/04_subplots.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 <li><a href="05_styles_annotate_save/">Кольори, стилі, анотації й збереження</a> — формат-рядки, акцентний колір, <code>plt.style.context</code>, <code>ax.annotate</code>, <code>fig.savefig</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/05_styles_annotate_save.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 </ol>
+<h2 id="перед-друком-де-поділися-десять-дзвінків">Перед друком. Де поділися десять дзвінків?<a class="headerlink" href="#перед-друком-де-поділися-десять-дзвінків" title="Permanent link">&para;</a></h2>
+<p>Після <a href="../../02a_visual_checks/">перевірки роздруківки</a> Соломія взяла іншу сторінку звіту. На зміні A залишилося 20 дзвінків, на B — 15. Тарас глянув на графік і вирішив, що роботи поменшало вдвічі.</p>
+<p>Запусти приклад в окремій клітинці. Спершу поясни, чому Тарас так вирішив. Потім виправ <strong>тільки один рядок</strong> і повтори запуск. Збережи обидва числа та підписи.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#005d86"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Дзвінки до родин"</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">bottom</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">assert</span> <span class="p">[</span><span class="n">bar</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span> <span class="k">for</span> <span class="n">bar</span> <span class="ow">in</span> <span class="n">bars</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">]</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">assert</span> <span class="n">bottom</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">top</span> <span class="o">&gt;=</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"Від якої позначки ти вимірюєш висоту?"</span>
+</code></pre></div>
+<p>Перший запуск навмисно завершується помилкою перевірки. Що зміниться, якщо посунути край аркуша ще вище, до 14?</p>
+<details><summary>Відповідь Соломії</summary>
+
+Від 10 видно 10 і 5 одиниць висоти, від 14 — 6 і 1. Я замінила рядок на `ax.set_ylim(0, 24)`. Тепер видно 20 і 15. На зміні B залишилося на п’ять дзвінків менше, тобто на 25 % менше відносно A. Як довго тривали розмови, з графіка невідомо.
+
+</details>
+
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_line_plot/">Лінійний графік</a>. Після останнього — <a href="../03_seaborn_plotly/">практика до розділу 3</a>.</p>
 

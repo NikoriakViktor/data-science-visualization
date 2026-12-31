@@ -2793,11 +2793,16 @@
 <h1 id="what-survives-the-printer-scale-uncertainty-and-colour">What survives the printer? Scale, uncertainty and colour<a class="anchor-link headerlink" href="#what-survives-the-printer-scale-uncertainty-and-colour">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p>Anna had already attached the price charts to her email when Marta Petrivna brought in one more sheet.</p>
+<p>The next morning Anna had already attached the price charts to her email when Marta Petrivna brought in one more sheet.</p>
 <p>“Please include our two messages. I want to show the board why we kept both volunteers on the morning shift.”</p>
 <p>Solomiia recognised her chart. She’d made it before she and Anna worked out the p-value.</p>
 <p>“Taras, take a quick look. How many times as tall is the second bar?”</p>
 <p>“Three times. So why did you have me on the phones that morning?”</p>
+<p>“Three times? A got thirty replies, B got thirty-five. Three times as many would mean ninety households answered B. But we only wrote to fifty!”</p>
+<p>Solomiia checked the numbers in her code. Then she took a ruler to the bars herself.</p>
+<p>“Sorry, Taras. I get three times as well. I can show Anna that every number is right. How do I explain why we both see something impossible?”</p>
+<p>Anna put a blank sheet on the desk.</p>
+<p>“Let’s recreate your chart without changing a single number. You draw. All I’ll move is this sheet.”</p>
 <h2 id="1-where-does-the-bar-start">1. Where does the bar start?<a class="anchor-link headerlink" href="#1-where-does-the-bar-start">¶</a></h2>
 <p>Back to the <a href="https://nikoriak.dev/data-science-visualization/en/01k_ab_test/">practice A/B test</a>. By nine, 30 of 50 households in A and 35 of 50 in B had replied. Both panels below use the same array. The left panel deliberately reproduces the mistake.</p>
 <p><strong>Before running the cell</strong>, draw two marks at 60 and 70. Cover everything below 55 with paper. How much remains above the edge?</p>
@@ -2864,6 +2869,10 @@
 <p>“Did you ask him to read the numbers or look at the height?”</p>
 <p>Solomiia took the sheet back from Taras.</p>
 <p>“The height. I’m the one who asked him to compare five with fifteen.”</p>
+<p>Solomiia slid the paper down to zero.</p>
+<p>“Now the lengths are seven to six. Just like thirty-five to thirty. When I cut off the bottom, we were comparing how far each group got past 55%. Who asked us that?”</p>
+<p>“That’s a <strong>truncated axis</strong>,” Anna said. “Where will you put the base of both bars now?”</p>
+<p>“At zero. I’ll redraw the call counts too. Twenty and fifteen. If I started at ten, it would look as though A needed twice as many calls.”</p>
 <p>When <strong>bar length</strong> represents magnitude, start at zero. <code>set_ylim</code> changes how much of the axis is visible. The labels stay the same while the ratio of visible lengths changes. Even an accidental crop can mislead a reader.</p>
 </div>
 </div>
@@ -3006,9 +3015,11 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>“I wanted the title ‘Five extra replies’,” Taras said. “Now I see why you kept both of us on shift. The line goes left of zero.”</p>
+<p>“I was going to call it ‘Five extra replies’,” Solomiia said.</p>
+<p>“Now I see why you kept both of us on shift,” Taras said. “The line goes left of zero.”</p>
 <p>“So have we proved there’s no difference?” Anna asked.</p>
-<p>“Then we’d have to say we proved plus twenty too. It’s in there as well.”</p>
+<p>Solomiia rested her pencil on zero.</p>
+<p>“I almost said yes. But why couldn’t I prove plus twenty the same way? That’s inside too. I keep wanting the chart to give me one answer. It’s showing me how many different answers still fit the data.”</p>
 <p>The dot is the observed difference of <strong>+10 percentage points</strong>. The segment from <strong>−8.6 to +28.6 points</strong> shows uncertainty in the estimate. The data are compatible with a modest advantage for A or a sizeable one for B. Here <code>xerr</code> takes the distance from the dot to either end. Plotting the interval for the difference lets us compare it directly with zero.</p>
 <p><strong>Must every axis start at zero?</strong> On a dot plot, position represents the value. We can zoom in on a useful range with clearly marked ticks. Here zero has a special meaning inside the range, so we mark it with a dashed line.</p>
 </div>
@@ -3131,6 +3142,11 @@
 <p>Solomiia walked over to the printer. When she came back Taras was still at the table.</p>
 <p>“You can go now. I’ve sorted out the lines.”</p>
 <p>“I know. I’m waiting for you.”</p>
+<p>Solomiia picked up her coat, then stopped at the door.</p>
+<p>“Is your phone always in black and white?”</p>
+<p>“After nine. It’s supposed to stop me looking at it so much.”</p>
+<p>“Does it work?”</p>
+<p>“Not since you started texting me.”</p>
 <p>Anna knew that tone. Once, she too had spent a very long time explaining to Maksym that she could shut her laptop all by herself.</p>
 <p>She added one chart to the email and turned to the next sheet. In the margin, in Uliana’s handwriting, was a question. “Isn’t it just the dollar?”</p>
 <p><a href="https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/">Next, Seaborn and Plotly</a></p>

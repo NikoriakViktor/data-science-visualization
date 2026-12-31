@@ -4381,6 +4381,39 @@ Name: price, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="solomiias-calendar-what-can-an-average-hide">Solomiia’s calendar. What can an average hide?<a class="anchor-link headerlink" href="#solomiias-calendar-what-can-an-average-hide">¶</a></h3>
+<p>Solomiia had already written “Average price for the year” above her chart. Taras put down two slips with made-up prices for the same loaf.</p>
+<table>
+<thead>
+<tr>
+<th>Market</th>
+<th style="text-align:right">January</th>
+<th style="text-align:right">February</th>
+<th style="text-align:right">March</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By the school</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">50</td>
+</tr>
+<tr>
+<td>At the station</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">50</td>
+</tr>
+</tbody>
+</table>
+<p>“My bars say the station costs more,” she said. “Forty-five against forty.”</p>
+<p>“Which month should I have walked to the school to save money?” Taras asked.</p>
+<p><strong>Pause at the table.</strong> Find one month when you could look at both prices and choose a cheaper loaf.</p>
+<p>Solomiia covered January with the edge of her notebook. She lifted it, then covered January again.</p>
+<p>“I can tell you how much longer one bar is. I can’t name a single month when the station charged more. What do those five hryvnias actually measure?”</p>
+<p>“What did you just do with your notebook?” Anna asked.</p>
+<p>“I left February and March. Now both average forty-five! I compared three months with two. First I need to see which months actually have prices.”</p>
+<p>“That’s a <strong>data completeness</strong> check. February and March are the <strong>common period</strong> here.”</p>
 <p>“Back to your twelve months,” Anna said. “If you only had a pencil and a calendar, what would you mark?”</p>
 <p>“I’d shade in each month we have a price for. And then… Let me try.”</p>
 <p>Solomiia chose three markets. Each square represents a month. A dot means the file has no price for that month. <strong>Before running the cell</strong>, decide whether recording the same January price twice would give you another month of coverage.</p>
@@ -5310,6 +5343,10 @@ histogram:  X axis is numbers    → bars side by side
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“With five bins I was ready to circle one big group. With a hundred and fifty there are so many gaps I want to circle each spike. Which of those groups existed before I picked a number in the code?”</p>
+<p>Anna put coins on the 39, 40 and 41 marks of a ruler.</p>
+<p>“Put a divider at 40.5. Which side is forty on? Now move the divider to 39.5.”</p>
+<p>“Forty changed groups. I didn’t even touch the coin. Taras, I’ll hold off putting suppliers’ names on those peaks. First I want to see if they stay put when I shift the edges.”</p>
 <ul>
 <li><strong>too few bins</strong> (5): the details are lost, only rough blocks remain;</li>
 <li><strong>too many bins</strong> (150): noise, a "spiky" chart where each bar is just a few records;</li>
@@ -5402,6 +5439,11 @@ histogram:  X axis is numbers    → bars side by side
 <p>Solomiia pulled her first sketch from under the keyboard. Three rectangles. In the fourth corner she’d scribbled a phone number.</p>
 <p>“Now I need room for the parcel too.”</p>
 <p>“We could copy the number somewhere else,” Anna suggested.</p>
+<p>It was Nadiia’s number. She’d called to check what time the bread arrived these days. Anna copied the number into the office log and sent Maksym a few lines.</p>
+<blockquote>
+<p><strong>Anna</strong><br/>
+Solomiia covered a whole month with her notebook today and saved my report. Remember the woman from that long voice message? She called again.</p>
+</blockquote>
 <p>One sheet, four places to draw. Now we can see why we kept <code>fig</code> and <code>ax</code> separate from the start.</p>
 <p>In Matplotlib there is no "just a chart". There is a strict hierarchy of objects:</p>
 <div class="highlight"><pre><span></span>Figure  ← "sheet of paper", the main container
@@ -6481,7 +6523,7 @@ Make your own page of 4 charts in the <code>ggplot</code> or <code>fivethirtyeig
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h2>
-<p>Solomiia had gone home. In the next room Taras was spelling out an address over the phone. Anna felt a brief vibration.</p>
+<p>Solomiia had gone home. In the next room Taras was spelling out an address over the phone. A message from the front lit up Anna’s phone.</p>
 <blockquote>
 <p><strong>Maksym</strong><br/>
 I’m here. What’s her name?</p>
@@ -6494,8 +6536,13 @@ The woman you finally got through to.</p>
 <p>Anna held the phone against her cheek. This was what she missed. They could start a conversation on Monday and pick it up on Wednesday, and he’d remember exactly where she’d left off.</p>
 <blockquote>
 <p><strong>Anna</strong><br/>
-Her name’s Nadiia. She called me today. I’ll tell you about it.</p>
+Her name’s Nadiia. Shall I send you a voice message?</p>
 </blockquote>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+Just leave in that little breath you take before you say my name.</p>
+</blockquote>
+<p>Anna pressed record. This time she had to take two breaths.</p>
 <p>Uliana’s question about the exchange rate will have to wait. Before sending the slides, Anna and Solomiia <a href="https://nikoriak.dev/data-science-visualization/en/02a_visual_checks/">check what the charts say on paper</a>.</p>
 </div>
 </div>
