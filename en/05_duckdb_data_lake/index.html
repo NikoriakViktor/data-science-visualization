@@ -1684,10 +1684,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sql-with-one-table" class="md-nav__link">
+  <a href="#from-pandas-to-a-first-query" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        SQL with one table
+        From pandas to a first query
       </span>
     </span>
   </a>
@@ -2799,10 +2799,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sql-with-one-table" class="md-nav__link">
+  <a href="#from-pandas-to-a-first-query" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        SQL with one table
+        From pandas to a first query
       </span>
     </span>
   </a>
@@ -4580,10 +4580,17 @@ into it with <code>DataFrame.to_sql</code>.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="sql-with-one-table">SQL with one table<a class="anchor-link headerlink" href="#sql-with-one-table">¶</a></h3>
-<p>In chapters 1–4 Anna wrote such reports in pandas. SQL says the same thing in other
-words: with one query, like a sentence, which the database executes as a whole. Here
-is every part of the first report (it is below) next to its pandas twin:</p>
+<h3 id="from-pandas-to-a-first-query">From pandas to a first query<a class="anchor-link headerlink" href="#from-pandas-to-a-first-query">¶</a></h3>
+<p>“I’ll start with <code>groupby("district")</code>,” Solomiia said. “That gives us our six districts.”</p>
+<p>She typed <code>orders.columns</code> and stopped.</p>
+<p>“No district. The restaurants have one. So I’ll join them on <code>restaurant_id</code>… Wait. I could calculate six totals and still have no idea where a single dinner went.”</p>
+<p>Anna put two slips of paper on the desk. On one she wrote “Pizzeria in Podil”, on the other “Deliver to Obolon”. She slipped the second one into her pocket.</p>
+<p>“Which one did Ihor give us in the directory?”</p>
+<p>“The first. I can tell you how much restaurants in Podil took in on delivered orders. To plan a route through Obolon I’d need the delivery district. I’d better ask Marta what she meant.”</p>
+<p>“For the partners’ report I need the restaurant district,” Marta Petrivna said over the phone. “Taras and I already have a route.”</p>
+<p>Solomiia wrote out the rule. Take the orders, match each one to a restaurant by ID, keep the delivered orders and total them by restaurant district.</p>
+<p>“You’ve just dictated a query,” Anna said. “Let’s write it in <strong>SQL</strong>. DuckDB can run it right here in Python.”</p>
+<p>Find the equivalents of familiar pandas operations in the table. Start reading at <code>FROM</code>. When writing the query, put <code>SELECT</code> first and list the results you want there.</p>
 <table>
 <thead>
 <tr>
@@ -4642,9 +4649,9 @@ without it.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>“What will one row of the result mean?” Anna asked.</p>
-<p>“One order. Wait, I want six rows. One district per row.”</p>
-<p>Solomiia wrote <code>GROUP BY r.district</code> in the margin. Then she went back to “delivered” and added <code>WHERE</code>. Before running the query, find where the district comes from. Do we know where the order went?</p>
+<p>“Suppose Marta wants one row per restaurant tomorrow?”</p>
+<p>“Then I’ll replace <code>r.district</code> with <code>r.restaurant_id</code> in both <code>SELECT</code> and <code>GROUP BY</code>. I’ll keep <code>WHERE</code>. Cancelled orders still don’t count.”</p>
+<p>Run the district report first. Check whether you can tell whose district it is from the query.</p>
 <p>The first report for Marta: for every district, the number of delivered orders, the
 revenue and the average order value. The SQL is <strong>the same</strong> for both databases. For
 DuckDB, Anna creates a database in memory with <code>duckdb.connect()</code> and copies the same
@@ -4748,9 +4755,7 @@ DuckDB is 27 times faster
 <p>(c). The result is the same to the kopiika, and in this run DuckDB is
 27 times faster (0.0993 s against 0.0037 s).</p>
 </details>
-<p>Why? There are three reasons: it reads only the 4 columns it needs out of 9, it
-processes values as <strong>vectors</strong> (in batches of 2048, not one by one), and it uses all
-the processor cores.</p>
+<p>These timings come from one run on one machine. DuckDB can read just the required columns, process values in batches and split work across cores. Check the result and timings on your machine.</p>
 <p>Ihor is in no hurry to celebrate: <strong>"Our application writes orders one at a time. Is
 DuckDB faster there too?"</strong></p>
 <p>🤔 <strong>Predict first:</strong> what happens with 2000 separate one-row <code>INSERT</code>s and 2000
@@ -6191,6 +6196,11 @@ inside the district. <code>QUALIFY</code> keeps the first <code>n</code> places,
 <p>“What if two couriers tie for third place on revenue?”</p>
 <p>Solomiia read <code>rank()</code> again. Both would get third place. This run gives 18 rows. Next time there could be more.</p>
 <p>“And let’s say what we’re thanking them for. I can see revenue from delivered orders. The file doesn’t say who carried parcels up nine flights when the lift was out.”</p>
+<p>“Could you save me a blank card?” Taras asked.</p>
+<p>“Who’s it for?”</p>
+<p>“You. I spent half the drive trying to think what to write after ‘Thank you for Saturday’.”</p>
+<p>Solomiia took a card out of the drawer and laid a pen on top.</p>
+<p>“Tell me when you’ve got another Saturday free.”</p>
 </div>
 </div>
 </div>
@@ -6205,8 +6215,7 @@ inside the district. <code>QUALIFY</code> keeps the first <code>n</code> places,
 overview in
 <a href="https://nikoriak.dev/data-science-visualization/en/intro_pandas/">"Data analysis with pandas"</a>).
 DuckDB does not replace pandas, it <strong>complements</strong> it: heavy grouping and joins go to
-SQL in DuckDB, charts and small processing go to pandas. Data moves between them
-without copying.</p>
+SQL in DuckDB, charts and small processing go to pandas. DuckDB can read a DataFrame by its variable name. Calling <code>.df()</code> builds a DataFrame from the result.</p>
 <p>Anna compares her old report by district (pandas: <code>merge</code> → <code>groupby</code> → <code>agg</code>) with
 a DuckDB query right over the same DataFrames.</p>
 <p>🤔 <strong>Predict first:</strong> on 330 thousand rows, will DuckDB again beat pandas tens of
@@ -6259,9 +6268,11 @@ times over, as it beat SQLite?</p>
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">by_pandas</span> <span class="o">=</span> <span class="n">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">)</span>
 <span class="n">by_duckdb</span> <span class="o">=</span> <span class="n">report_duckdb</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">)</span>
-<span class="k">assert</span> <span class="p">(</span><span class="n">by_pandas</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-        <span class="o">==</span> <span class="n">by_duckdb</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">by_pandas</span><span class="p">[</span><span class="s2">"revenue"</span><span class="p">],</span> <span class="n">by_duckdb</span><span class="p">[</span><span class="s2">"revenue"</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span>
+    <span class="n">by_pandas</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"district"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">by_duckdb</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"district"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">check_dtype</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="n">t_pandas</span> <span class="o">=</span> <span class="n">best_time</span><span class="p">(</span>
     <span class="k">lambda</span><span class="p">:</span> <span class="n">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">))</span>
@@ -6306,14 +6317,10 @@ pandas: 0.0290 s | DuckDB over DataFrames: 0.0068 s
 <p>(b). pandas takes 0.0290 s and DuckDB 0.0068 s: there is a difference, but both
 answer instantly.</p>
 </details>
-<p>The numbers are the same, and both ways finish within hundredths of a second: on 330 thousand
-rows pandas also calculates in vectors (through NumPy). The difference appears when
-there is more data: pandas builds an intermediate DataFrame at every step (the result
-of <code>merge</code> is another 300 thousand rows in memory) and calculates on one core, while
-DuckDB runs the whole query in one pass on several cores and can read data that is
-larger than memory. So today it does not matter to Anna what she calculates with;
-when the logs grow to millions of rows, it will. At sizes like today's, choose what
-is easier to read.</p>
+<p>“Both show 240 hryvnias,” Anna said. “Enough?”</p>
+<p>“Two receipts for 120 and three for 80 both add up to 240. The averages differ. I’ll check each district, order count, revenue and average bill.”</p>
+<p>That’s what <code>assert_frame_equal</code> checks. Sorting both results by district first prevents a tie in revenue from making row order decide the test. Here the amounts and averages have already been rounded to two decimal places.</p>
+<p>Both tools handled the log. Timings depend on the data and the machine. Solomiia will save the SQL query to run against new files and use <code>.df()</code> to get a small table for plotting.</p>
 <table>
 <thead>
 <tr>
@@ -10420,12 +10427,21 @@ Monday. How did it go?</p>
 <p><strong>Anna</strong><br/>
 Solomiia handed in the report before nine. First time I didn’t open her file.</p>
 </blockquote>
-<p>The reply came that evening.</p>
+<p>His reply from the front came that evening.</p>
 <blockquote>
 <p><strong>Maksym</strong><br/>
 Remember the first time I didn’t open yours?</p>
 </blockquote>
 <p>Anna remembered. She’d spent that whole day thinking he’d forgotten.</p>
+<blockquote>
+<p><strong>Anna</strong><br/>
+I checked three times to see if you’d read my message.</p>
+</blockquote>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+I opened our chat three times. I wanted to ask you out to dinner.</p>
+</blockquote>
+<p>Anna smiled. Now she knew why the word “typing” had lingered on her screen that evening.</p>
 <h2 id="next">Next<a class="anchor-link headerlink" href="#next">¶</a></h2>
 <p>The lake works, and the report for Marta is calculated in seconds. The next page is
 <a href="https://nikoriak.dev/data-science-visualization/en/intro_duckdb/">OLTP vs OLAP, Data Lake vs Warehouse: Examples in DuckDB</a>:

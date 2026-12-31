@@ -3420,6 +3420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#чотири-заявки-з-підсумку-pandas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чотири заявки з підсумку pandas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3584,6 +3595,34 @@
 <li><a href="06_lake_layers/">Озеро даних: bronze → silver</a> — профіль сирих журналів, <code>TRY_CAST</code>, повтори, чисті й відкинуті рядки, ідемпотентний запис, маленька gold-вітрина. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/05_duckdb/06_lake_layers.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 <li><a href="07_star_schema/">Зіркова схема і gold-вітрини</a> — вимір дат, факти × виміри, вітрина у Parquet, звіт для Марти, <code>DELETE + INSERT</code> у транзакції. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/05_duckdb/07_star_schema.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 </ul>
+<h2 id="чотири-заявки-з-підсумку-pandas">Чотири заявки з підсумку pandas<a class="headerlink" href="#чотири-заявки-з-підсумку-pandas" title="Permanent link">&para;</a></h2>
+<p>Соломія назвала Тарасові два номери. Анна попросила довести, що за цим самим правилом завтра він отримає інший список. Спробуй записати на папері номери на понеділок і вівторок. Яка заявка залишиться без підтвердження?</p>
+<p>Запусти приклад у чистому ноутбуці з pandas і DuckDB. <code>FROM requests</code> бере таблицю з Python, <code>WHERE</code> відбирає заявки, <code>SELECT id</code> повертає їхні номери. Значення дня підставляємо замість <code>?</code> під час виконання.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">requests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">44</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"day"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">],</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"confirmed"</span><span class="p">:</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">})</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">sql</span> <span class="o">=</span> <span class="s2">"""</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="s2">    SELECT id FROM requests</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="s2">    WHERE day = ? AND confirmed</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s2">    ORDER BY id</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">"""</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">db</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"requests"</span><span class="p">,</span> <span class="n">requests</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="k">for</span> <span class="n">day</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">44</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"Tue"</span><span class="p">,</span> <span class="p">[</span><span class="mi">42</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"Wed"</span><span class="p">,</span> <span class="p">[])]:</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="n">mask</span> <span class="o">=</span> <span class="n">requests</span><span class="p">[</span><span class="s2">"day"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">day</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">requests</span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="n">route</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">[</span><span class="n">day</span><span class="p">])</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()]</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="k">assert</span> <span class="n">ids</span> <span class="o">==</span> <span class="n">route</span> <span class="o">==</span> <span class="n">expected</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">ids</span><span class="p">)</span>
+</code></pre></div>
+<p>— У середу ніхто не чекає? — запитав Тарас.</p>
+<p>— У цих чотирьох рядках немає жодної заявки на середу. Я ще перевірю, чи надійшов журнал за цей день.</p>
+<p>Зміни обидва фільтри для списку дзвінків. У SQL використай <code>NOT confirmed</code>, у pandas — <code>~requests["confirmed"]</code>. Заміни очікувані списки на <code>[43]</code>, <code>[]</code>, <code>[]</code>. Чому перевірка лише довжини списку могла б пропустити помилку?</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_first_queries/">Перші запити в DuckDB</a>. Після останнього — <a href="../../reference/dash_architecture/">Довідник</a>.</p>
 

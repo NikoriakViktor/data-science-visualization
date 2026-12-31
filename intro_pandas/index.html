@@ -3340,7 +3340,34 @@
 </ol>
 </details>
 <h3 id="що-далі">Що далі<a class="headerlink" href="#що-далі" title="Permanent link">&para;</a></h3>
-<p>Далі — <a href="../05_duckdb_data_lake/">Розділ 5. DuckDB і data lake</a>. Фонд отримує партнерів, і їхні щоденні журнали за два місяці виростають до сотень тисяч рядків: pandas, що тримає все в пам'яті й перераховує звіт із сирих CSV, тут уже не впорається сам.</p>
+<p>Тарас застав Соломію біля принтера. Вона розклала на столі три списки.</p>
+<p>— На якому підписати, що я забрав пакунки?</p>
+<p>— На тому, де дванадцять адрес.</p>
+<p>— Тут на всіх дванадцять. А в цьому є будинок, звідки мені щойно телефонували. У двох інших його немає.</p>
+<p>Соломія забрала ручку.</p>
+<p>— Я перевірила кількість. І тепер не можу сказати, кому з цих людей я пообіцяла доставку. Анно, ти пам’ятаєш, який файл ми друкували останнім?</p>
+<p>— Ні. Давай згадаємо, що ми робили після останнього дзвінка. Ось дві заявки на один будинок. Одну підтвердили о восьмій, другу попросили перенести на завтра. Яку візьме Тарас сьогодні?</p>
+<p>— Підтверджену на сьогодні. Звірю номери заявок із журналом дзвінків. І збережу умову відбору, щоб завтра її можна було повторити.</p>
+<p>Вона відкрила нову клітинку. У маленькому прикладі нижче кожен рядок містить останній відомий стан однієї заявки. Спробуй назвати номери до запуску.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">requests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">44</span><span class="p">],</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="s2">"day"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">],</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="s2">"confirmed"</span><span class="p">:</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="p">})</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="n">today</span> <span class="o">=</span> <span class="s2">"Mon"</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="n">route</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="n">requests</span><span class="p">[</span><span class="s2">"day"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">today</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">requests</span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">],</span> <span class="s2">"id"</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="k">assert</span> <span class="n">route</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">44</span><span class="p">]</span>
+</code></pre></div>
+<p>— Ти описала <strong>запит</strong> до таблиці, — сказала Анна. — А що покажеш мені, якщо я попрошу список тих, кому треба передзвонити?</p>
+<p>— Залишу сьогоднішню дату й зміню другу умову на <code>~requests["confirmed"]</code>. У мене залишиться № 43. Я сама подзвоню.</p>
+<p>Тарас дочекався, поки вона покладе слухавку.</p>
+<p>— А на вечір у тебе що в списку?</p>
+<p>— Ти. І я вже підтвердила.</p>
+<p>У <a href="../05_duckdb_data_lake/">розділі 5</a> Марта попросить щопонеділка повторювати звіт за журналами партнерів. Спробуємо записати знайомі дії мовою SQL, виконати запит у DuckDB й перевірити результат за допомогою pandas.</p>
 <ul>
 <li><a href="../intro_duckdb/">DuckDB і data lake</a> — огляд розділу 5: куди класти дані, коли CSV стає замало: Parquet, SQL поверх файлів, шари bronze / silver / gold. Для класичних баз даних (PostgreSQL) <code>pd.read_sql</code> поєднує обидва світи.</li>
 <li>Довідники: <a href="../reference/data_analytics/">аналіз даних — патерни й мислення</a>, <a href="../reference/dash_architecture/">архітектура Dash</a>.</li>

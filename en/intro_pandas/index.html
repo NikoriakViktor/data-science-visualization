@@ -3344,7 +3344,34 @@
 </ol>
 </details>
 <h3 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h3>
-<p>Next comes <a href="../05_duckdb_data_lake/">Chapter 5. DuckDB and the Data Lake</a>. The fund gets partners, and their daily logs grow to hundreds of thousands of rows in two months: pandas, which keeps everything in memory and recalculates the report from raw CSV files, can no longer cope alone.</p>
+<p>Taras found Solomiia at the printer. She had laid three lists on the table.</p>
+<p>“Which one do I sign for the parcels?”</p>
+<p>“The one with twelve addresses.”</p>
+<p>“All three have twelve. The building I just got a call from is on this one. It’s missing from the other two.”</p>
+<p>Solomiia took the pen back.</p>
+<p>“I checked the count. Now I can’t tell which of these people I promised a delivery. Anna, do you remember which file we printed last?”</p>
+<p>“No. Let’s retrace what we did after the last call. Here are two requests from one building. One was confirmed at eight. The other caller asked us to come tomorrow. Which one goes with Taras today?”</p>
+<p>“The one confirmed for today. I’ll check the request IDs against the call log. And I’ll save the selection rule so we can run it again tomorrow.”</p>
+<p>She opened a new cell. Each row in this small example holds the latest known status of one request. Predict the IDs before running it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">requests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">44</span><span class="p">],</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="s2">"day"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Mon"</span><span class="p">],</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="s2">"confirmed"</span><span class="p">:</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="p">})</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="n">today</span> <span class="o">=</span> <span class="s2">"Mon"</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="n">route</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="n">requests</span><span class="p">[</span><span class="s2">"day"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">today</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">requests</span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">],</span> <span class="s2">"id"</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="k">assert</span> <span class="n">route</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">41</span><span class="p">,</span> <span class="mi">44</span><span class="p">]</span>
+</code></pre></div>
+<p>“You just wrote a <strong>query</strong> against a table,” Anna said. “What if I ask for the people we need to call back?”</p>
+<p>“I’ll keep today’s date and change the second condition to <code>~requests["confirmed"]</code>. That leaves number 43. I’ll make the call.”</p>
+<p>Taras waited for her to hang up.</p>
+<p>“Who’s on your list for tonight?”</p>
+<p>“You. And I’ve already confirmed.”</p>
+<p>In <a href="../05_duckdb_data_lake/">Chapter 5</a> Marta will ask for a report from the partners’ logs every Monday. We’ll express familiar operations in SQL, run the query in DuckDB and check the result with pandas.</p>
 <ul>
 <li><a href="../intro_duckdb/">DuckDB and the data lake</a> — an overview of Chapter 5: where to put data when CSV is no longer enough: Parquet, SQL over files, bronze / silver / gold layers. For classic databases (PostgreSQL), <code>pd.read_sql</code> connects both worlds.</li>
 <li>Reference guides: <a href="../reference/data_analytics/">data analysis — patterns and thinking</a>, <a href="../reference/dash_architecture/">Dash architecture</a>.</li>

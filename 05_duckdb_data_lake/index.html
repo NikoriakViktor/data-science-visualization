@@ -1684,10 +1684,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sql" class="md-nav__link">
+  <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        SQL однією таблицею
+        Від pandas до першого запиту
       </span>
     </span>
   </a>
@@ -2799,10 +2799,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sql" class="md-nav__link">
+  <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        SQL однією таблицею
+        Від pandas до першого запиту
       </span>
     </span>
   </a>
@@ -4580,10 +4580,17 @@ matplotlib 3.10.8
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="sql">SQL однією таблицею<a class="anchor-link headerlink" href="#sql">¶</a></h3>
-<p>У розділах 1–4 Анна писала такі звіти в pandas. SQL каже те саме іншими словами:
-одним запитом-реченням, яке база виконує цілком. Ось кожна частина першого звіту
-(він нижче) поруч зі своїм pandas-двійником:</p>
+<h3 id="pandas">Від pandas до першого запиту<a class="anchor-link headerlink" href="#pandas">¶</a></h3>
+<p>— Почну з <code>groupby("district")</code>, — запропонувала Соломія. — І матимемо шість районів.</p>
+<p>Вона надрукувала <code>orders.columns</code> і зупинилася.</p>
+<p>— Району немає. У ресторанів є. Тоді приєднаю їх за <code>restaurant_id</code>… Стривай. Я можу порахувати шість сум і досі не знаю, куди кур’єр відвіз хоч одну вечерю.</p>
+<p>Анна поклала перед нею два клаптики паперу. На одному написала «Піцерія на Подолі», на другому — «Доставити на Оболонь». Другий сховала в кишеню.</p>
+<p>— Який із них Ігор дав нам у довіднику?</p>
+<p>— Перший. Отже, я можу показати, скільки заробили ресторани Подолу на доставлених замовленнях. А щоб спланувати маршрут на Оболонь, потрібен район доставки. Я запитаю Марту, що вона мала на увазі.</p>
+<p>— Для звіту партнерам мені потрібен район ресторану, — відповіла Марта Петрівна телефоном. — А маршрут ми з Тарасом уже склали.</p>
+<p>Соломія записала умову повністю. Взяти замовлення, приєднати ресторани за номером, залишити доставлені замовлення й підсумувати їх за районом ресторану.</p>
+<p>— Ти щойно продиктувала запит, — сказала Анна. — Запишемо його мовою <strong>SQL</strong>. DuckDB виконає його тут, у Python.</p>
+<p>Знайди в таблиці відповідники знайомих операцій pandas. Почни з <code>FROM</code>. Коли писатимеш запит, першою поставиш <code>SELECT</code> — там перелічиш, що хочеш побачити в результаті.</p>
 <table>
 <thead>
 <tr>
@@ -4641,9 +4648,9 @@ matplotlib 3.10.8
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>— Що означатиме один рядок результату? — запитала Анна.</p>
-<p>— Одне замовлення. Стривай, я ж хочу шість рядків. Один район на рядок.</p>
-<p>Соломія написала на полях <code>GROUP BY r.district</code>. Потім повернулася до слова «доставлені» й додала <code>WHERE</code>. Перед запуском знайди в запиті, звідки береться район. Чи знаємо ми, куди саме відвезли замовлення?</p>
+<p>— А якщо завтра Марта попросить один рядок на ресторан?</p>
+<p>— Тоді в <code>SELECT</code> і <code>GROUP BY</code> поставлю <code>r.restaurant_id</code> замість <code>r.district</code>. А <code>WHERE</code> залишу. Скасовані замовлення ми й далі не рахуємо.</p>
+<p>Спочатку запусти звіт за районами. Перевір, чи видно в запиті, чий саме це район.</p>
 <p>Перший звіт для Марти: для кожного району — кількість доставлених замовлень,
 виторг і середній чек. SQL <strong>однаковий</strong> для обох баз. Для DuckDB Анна створює
 базу в пам'яті <code>duckdb.connect()</code> і копіює в неї ті самі DataFrame
@@ -4746,8 +4753,7 @@ DuckDB швидший у 25 разів
 <p>(в). Результат однаковий до копійки, а DuckDB у цьому запуску швидший
 у 25 разів (0,1416 с проти 0,0056 с).</p>
 </details>
-<p>Чому так? Причин три: він читає лише 4 потрібні стовпці з 9, обробляє значення <strong>векторами</strong>
-(пачками по 2048, а не по одному) і використовує всі ядра процесора.</p>
+<p>Це час одного запуску на конкретному комп’ютері. DuckDB може читати лише потрібні стовпці, обробляти значення пакетами й розподіляти роботу між ядрами. Перевір результат і час у своєму середовищі.</p>
 <p>Ігор не поспішає радіти: <strong>«Наш застосунок пише замовлення по одному. Там
 DuckDB теж швидший?»</strong></p>
 <p>🤔 <strong>Як думаєш:</strong> що буде на 2000 окремих <code>INSERT</code> по одному рядку і 2000
@@ -6173,6 +6179,11 @@ Snowflake, BigQuery; у PostgreSQL його немає, там лишаєтьс�
 <p>— А якщо в двох кур’єрів однаковий виторг на третьому місці?</p>
 <p>Соломія ще раз прочитала <code>rank()</code>. За однакового виторгу обидва отримають третє місце. У цьому запуску маємо 18 рядків. Наступного разу їх може бути більше.</p>
 <p>— І в листівці напишемо, за що дякуємо. Виторг доставлених замовлень я бачу. Хто піднімав пакунки на дев’ятий поверх без ліфта, у файлі не написано.</p>
+<p>— А одну чисту мені залишиш? — попросив Тарас.</p>
+<p>— Кому?</p>
+<p>— Тобі. Я пів дороги придумував, що написати після «дякую за суботу».</p>
+<p>Соломія витягла з шухляди листівку й поклала на неї ручку.</p>
+<p>— А ти напиши, коли в тебе вільна наступна.</p>
 </div>
 </div>
 </div>
@@ -6186,7 +6197,7 @@ Snowflake, BigQuery; у PostgreSQL його немає, там лишаєтьс�
 <p>До цього розділу всі звіти Анни були на pandas (розділи 1–4, огляд —
 <a href="https://nikoriak.dev/data-science-visualization/intro_pandas/">«Аналіз даних з pandas»</a>).
 DuckDB не заміняє pandas, а <strong>доповнює</strong>: важке групування й з'єднання — SQL у
-DuckDB, графік і дрібна обробка — pandas. Дані між ними ходять без копіювання.</p>
+DuckDB, графік і дрібна обробка — pandas. DuckDB читає DataFrame за іменем змінної. Виклик <code>.df()</code> створює DataFrame з результатом.</p>
 <p>Анна порівнює свій старий звіт по районах (pandas: <code>merge</code> → <code>groupby</code> → <code>agg</code>)
 із запитом DuckDB прямо над тими самими DataFrame.</p>
 <p>🤔 <strong>Як думаєш:</strong> на 330 тисячах рядків DuckDB знову обжене pandas у десятки
@@ -6239,9 +6250,11 @@ DuckDB, графік і дрібна обробка — pandas. Дані між 
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">by_pandas</span> <span class="o">=</span> <span class="n">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">)</span>
 <span class="n">by_duckdb</span> <span class="o">=</span> <span class="n">report_duckdb</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">)</span>
-<span class="k">assert</span> <span class="p">(</span><span class="n">by_pandas</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-        <span class="o">==</span> <span class="n">by_duckdb</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">by_pandas</span><span class="p">[</span><span class="s2">"revenue"</span><span class="p">],</span> <span class="n">by_duckdb</span><span class="p">[</span><span class="s2">"revenue"</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span>
+    <span class="n">by_pandas</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"district"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">by_duckdb</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"district"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">check_dtype</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="n">t_pandas</span> <span class="o">=</span> <span class="n">best_time</span><span class="p">(</span>
     <span class="k">lambda</span><span class="p">:</span> <span class="n">report_pandas</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">restaurants</span><span class="p">))</span>
@@ -6286,13 +6299,10 @@ pandas: 0.0500 с | DuckDB над DataFrame: 0.0226 с
 <p>(б). pandas — 0,0500 с, DuckDB — 0,0226 с: різниця є, але обидва
 відповідають миттєво.</p>
 </details>
-<p>Числа однакові, а обидва способи вкладаються в соті частки секунди: на 330
-тисячах рядків pandas теж рахує векторно (через NumPy). Різниця з'являється, коли даних більше: pandas будує
-проміжний DataFrame на кожному кроці (результат <code>merge</code> — ще 300 тисяч рядків у
-пам'яті) і рахує одним ядром, а DuckDB виконує весь запит за один прохід кількома
-ядрами й уміє читати дані, більші за пам'ять. Отже, сьогодні Анні байдуже, чим
-рахувати; коли журнали виростуть до мільйонів рядків, — ні. На таких обсягах, як
-зараз, обирай те, що легше читається.</p>
+<p>— Обидва показали по 240 гривень, — сказала Анна. — Досить?</p>
+<p>— Два чеки по 120 і три по 80 теж дають 240. А середній чек різний. Звірю кожен район, кількість замовлень, виторг і середній чек.</p>
+<p>Саме це робить <code>assert_frame_equal</code>. Перед перевіркою обидві таблиці впорядковано за районом, щоб однаковий виторг у двох районів не зробив порядок рядків вирішальним. Для цього прикладу суми й середні вже округлено до копійок.</p>
+<p>Обидва способи впоралися з журналом. Час залежить від даних і комп’ютера. Для наступного звіту Соломія збереже SQL-запит, щоб виконувати його над новими файлами, а невелику таблицю для графіка отримає через <code>.df()</code>.</p>
 <table>
 <thead>
 <tr>
@@ -10458,12 +10468,21 @@ gold-вітрина й ще три десятки задач на тих сам�
 <p><strong>Анна</strong><br/>
 Соломія сьогодні здала звіт до дев’ятої. Я вперше не відкривала її файл.</p>
 </blockquote>
-<p>Відповідь прийшла ввечері.</p>
+<p>Відповідь із фронту прийшла ввечері.</p>
 <blockquote>
 <p><strong>Максим</strong><br/>
 Пам’ятаєш, як я вперше не відкрив твій?</p>
 </blockquote>
 <p>Анна пам’ятала. Вона тоді цілий день думала, що він забув.</p>
+<blockquote>
+<p><strong>Анна</strong><br/>
+Я тоді тричі перевіряла, чи ти прочитав моє повідомлення.</p>
+</blockquote>
+<blockquote>
+<p><strong>Максим</strong><br/>
+А я тричі відкривав наш чат. Хотів запросити тебе на вечерю.</p>
+</blockquote>
+<p>Анна всміхнулася. Тепер вона знала, чому того вечора він так довго «друкував».</p>
 <h2 id="_27">Далі<a class="anchor-link headerlink" href="#_27">¶</a></h2>
 <p>Озеро працює, і звіт для Марти рахується за секунди. Наступна сторінка —
 <a href="https://nikoriak.dev/data-science-visualization/intro_duckdb/">OLTP і OLAP, data lake і warehouse: різниця з прикладами</a>:
