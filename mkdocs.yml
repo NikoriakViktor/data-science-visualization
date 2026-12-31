@@ -155,6 +155,16 @@ plugins:
             "Бутстреп": "Bootstrap"
             "Вибір статистичного тесту": "Choosing a Statistical Test"
             "Розділ 2. Matplotlib": "Chapter 2. Matplotlib"
+            "1. Ціни WFP і середнє по Україні": "1. WFP prices and the national average"
+            "2. Лінійний графік ціни хліба": "2. A line chart of bread prices"
+            "3. Індекс цін зі спільною базою": "3. Price indices with a common baseline"
+            "4. Горизонтальні стовпці й пропущені місяці": "4. Horizontal bars and missing months"
+            "5. Згруповані й накопичені стовпці": "5. Grouped and stacked bars"
+            "6. Гістограма й перевірка цін": "6. A histogram to check prices"
+            "7. Ширина інтервалів і густина": "7. Bin width and density"
+            "8. Figure, Axes і чотири графіки": "8. Figure, Axes and four charts"
+            "9. Спільна вісь часу й GridSpec": "9. A shared timeline and GridSpec"
+            "10. Стилі, маркери й анотації": "10. Styles, markers and annotations"
             "Шкала, невизначеність і колір": "Scale, Uncertainty and Colour"
             "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
@@ -278,7 +288,17 @@ nav:
   - "Розмір вибірки й потужність": 01l_power.ipynb
   - "Бутстреп": 01m_bootstrap.ipynb
   - "Вибір статистичного тесту": 01n_tests.ipynb
-  - "Розділ 2. Matplotlib": 02_matplotlib.ipynb
+  - "Розділ 2. Matplotlib":
+    - "1. Ціни WFP і середнє по Україні": 02_matplotlib.ipynb
+    - "2. Лінійний графік ціни хліба": 02_matplotlib_02_line.ipynb
+    - "3. Індекс цін зі спільною базою": 02_matplotlib_03_index.ipynb
+    - "4. Горизонтальні стовпці й пропущені місяці": 02_matplotlib_04_markets.ipynb
+    - "5. Згруповані й накопичені стовпці": 02_matplotlib_05_basket.ipynb
+    - "6. Гістограма й перевірка цін": 02_matplotlib_06_hist.ipynb
+    - "7. Ширина інтервалів і густина": 02_matplotlib_07_bins.ipynb
+    - "8. Figure, Axes і чотири графіки": 02_matplotlib_08_subplots.ipynb
+    - "9. Спільна вісь часу й GridSpec": 02_matplotlib_09_gridspec.ipynb
+    - "10. Стилі, маркери й анотації": 02_matplotlib_10_styles.ipynb
   - "Шкала, невизначеність і колір": 02a_visual_checks.ipynb
   - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
   - "Розділ 4. Очищення реальних даних":

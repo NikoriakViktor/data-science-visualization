@@ -103,6 +103,19 @@ class SEOMetadataTests(unittest.TestCase):
             self.fixture(site, manifest, SITE_URL + "en/")
             self.assertEqual(len(apply_curated(site, manifest, SITE_URL + "en/")), len(manifest))
 
+    def test_matplotlib_lesson_routes(self):
+        root = MANIFEST.parent.parent
+        menu = (root / "mkdocs.yml").read_text(encoding="utf-8")
+        lessons = sorted((root / "docs").glob("02_matplotlib*.ipynb"))
+        stems = {p.stem for p in lessons if not p.name.endswith(".en.ipynb")}
+        self.assertEqual(len(stems), 10)
+        self.assertEqual(stems, {p.stem.removesuffix(".en") for p in lessons if p.name.endswith(".en.ipynb")})
+        for stem in stems:
+            self.assertIn(f": {stem}.ipynb", menu)
+        for manifest in (MANIFEST, MANIFEST_EN):
+            pages = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertEqual(len({pages[stem + "/"]["title"] for stem in stems}), 10)
+
     def test_stale_route_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
