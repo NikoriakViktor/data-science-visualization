@@ -701,11 +701,25 @@ Anna was about to close her laptop when a message came in from the front.
 >
 > I still have no idea what was playing.
 
-Neither did Anna. But she could still point to the crossing where he’d first taken her hand.
+Neither did Anna. But she could still point to the crossing where they’d first held hands.
 
 ## 16. Medallion Architecture
 
-Modern Data Lakes are usually organized in levels, the **Medallion Architecture**, where data is cleaned and transformed step by step:
+Marta Petrivna handed back the sheet with two amounts.
+
+“Which one do I copy? And where can I check the difference once you’ve gone home?”
+
+Solomiia reached to circle the second figure, then stopped.
+
+“Both reports show 4,955 orders. If I leave you just these sheets you’ll never know what was returned.”
+
+Anna turned the sheet over.
+
+“If it were your purchase, what would you look for in your wallet?”
+
+“The receipt. Here it is, number one. Delivered in the first file, returned in the correction. I’ll leave you a link to the order, the date and the log version.”
+
+Solomiia traced the contribution in **Gold** back to the checked order in **Silver**, then to both versions of the log in **Bronze**. This arrangement is called **medallion architecture**. Quarantine holds records that failed validation along with the reasons. An unknown amount needs clarification. A valid return stays in Silver with its new status.
 
 ```mermaid
 flowchart LR
@@ -732,6 +746,7 @@ flowchart LR
         end
 
         BRONZE --> SILVER --> GOLD
+        BRONZE --> Q["Quarantine · record and reason"]
     end
 
     subgraph CONSUME["Consumption"]
@@ -760,6 +775,26 @@ flowchart LR
 | **Gold** | Aggregated, ready | Full business logic | BI, analysts, end applications |
 
 ---
+
+On Friday outside the cinema Taras handed Solomiia the tickets.
+
+“I got us two seats on the aisle. You said you like sitting there.”
+
+“I said I like the aisle when I come on my own.”
+
+She slipped her arm through his.
+
+“Tonight I’d be happy right in the middle.”
+
+That evening another message reached Anna from the front.
+
+> **Maksym**
+>
+> I remember now. You were the one who took my hand at that crossing.
+
+> **Anna**
+>
+> You’d already let the light turn green three times.
 
 ## 17. Data Swamp
 

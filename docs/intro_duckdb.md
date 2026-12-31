@@ -2026,23 +2026,63 @@ def load_day(lake: Path, day: date, known_restaurants) -> dict:
     return {"day": day, "raw": len(raw), "silver": len(good), "rejected": len(rejected)}
 ```
 
-Для порівняння ноутбук має **наївне** `load_day_append`, яке щоразу дописує в розділ новий файл `part-<випадкове ім'я>.parquet`. Обидва варіанти — двічі для 1 вересня:
+— Різних номерів стільки ж, — сказала Соломія. — Я вже хотіла натиснути «Надіслати». А сума подвоїлася.
+
+Анна попросила її виписати один номер двічі й поряд із кожним записати суму чека. Соломія закреслила другий номер. Другу суму рука за звичкою додала до першої.
+
+— Тепер бачу. Я перевіряла різні номери, а гроші додавала з усіх рядків.
+
+У ноутбуці `load_day_append` додає новий файл, а `pipeline.load_day` замінює розділ дня. Виконай цей фрагмент після визначення обох функцій у розділі 5.
+
+Для кожного запуску прочитай чотири числа після номера спроби. Це кількість рядків, кількість різних замовлень, виторг за доставленими замовленнями та умовний внесок за день. За домовленістю зі «Смачно» беремо 1% від виторгу. Для досліду округлюємо його до копійок один раз за день. У тижневому звіті внесок обчислимо заново з виторгу за весь тиждень.
+
+Наївний варіант записує додатковий файл у тимчасовій папці. Основний конвеєр замінює розділ за 1 вересня. Спробуй передбачити, які числа в кожній парі рядків зміняться.
 
 ```python
+from tempfile import TemporaryDirectory
+from decimal import Decimal, ROUND_HALF_UP
+
+def donation(revenue):
+    return (revenue / 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def day_report(lake, day, layer="silver"):
+    files = lake / layer / "orders" / f"order_date={day}" / "*.parquet"
+    with duckdb.connect() as db:
+        return db.execute("""
+            SELECT count(*), count(DISTINCT order_id),
+                   coalesce(sum(total) FILTER (WHERE status = 'delivered'), 0)
+            FROM read_parquet(?)
+        """, [str(files)]).fetchone()
+
 day = date(2026, 9, 1)
-for run in (1, 2):
-    load_day_append(LAKE, day, KNOWN_RESTAURANTS)
-    print(f"наївне, запуск {run}:       {count_rows(LAKE / 'silver_append' / 'orders')} рядків")
+with TemporaryDirectory() as folder:
+    trial = Path(folder)
+    source = trial / "bronze" / "orders" / f"orders_{day}.csv"
+    source.parent.mkdir(parents=True)
+    shutil.copyfile(BRONZE / "orders" / source.name, source)
+    for run in (1, 2):
+        load_day_append(trial, day, KNOWN_RESTAURANTS)
+        appended = day_report(trial, day, "silver_append")
+        print("append", run, *appended, donation(appended[2]))
+
 for run in (1, 2):
     pipeline.load_day(LAKE, day, KNOWN_RESTAURANTS)
-    print(f"ідемпотентне, запуск {run}: {count_rows(LAKE / 'silver' / 'orders')} рядків")
+    result = day_report(LAKE, day)
+    print("replace", run, *result, donation(result[2]))
+    if run == 1:
+        baseline = result
+    assert result == baseline
+
+rows, ids, revenue = baseline
+assert rows == ids == len(good_day)
+assert appended == (2 * rows, ids, 2 * revenue)
 ```
 
 ```text
-наївне, запуск 1:       4955 рядків
-наївне, запуск 2:       9910 рядків
-ідемпотентне, запуск 1: 4955 рядків
-ідемпотентне, запуск 2: 4955 рядків
+append 1 4955 4955 1523423.89 15234.24
+append 2 9910 4955 3046847.78 30468.48
+replace 1 4955 4955 1523423.89 15234.24
+replace 2 4955 4955 1523423.89 15234.24
 ```
 
 Поки триває запис у тимчасовий файл, попередній файл залишається на місці. Заміна silver і карантину відбувається окремо. Після збою між ними перезавантаж день повністю.
@@ -2085,7 +2125,63 @@ print("повторний запуск:", pipeline.run_pending(LAKE, KNOWN_RESTA
 повторний запуск: [] — нічого нового
 ```
 
-Оброблено лише нове, а повторний запуск нічого не робить. Якщо дані можуть **запізнюватися** (поїздка вчорашнього вечора прийшла сьогодні), перезавантажують кілька останніх днів — завдяки ідемпотентності це безпечно.
+— У списку нових днів порожньо, — сказала Соломія. — А Ігор щойно надіслав виправлений журнал за перше вересня. Замовлення № 1 повернули.
+
+— Що саме порівнює `pending_days`?
+
+— Дати. Перше вересня вже є. То я можу запускати `run_pending` хоч до вечора й щоразу отримувати ту саму застарілу суму!
+
+— Який день попросиш перерахувати?
+
+— Перше вересня. Спочатку звірю, що Ігор надіслав повний журнал дня. Якщо там тільки одне повернення, я ж решту дня зітру.
+
+У тимчасовій папці залишаємо версії `v1` і `v2`. Для другої змінюємо статус замовлення в усіх його копіях. В активний файл потрапляє одна повна версія. Передбач, що зміниться після `load_day`. Чи має повернуте замовлення зникнути із silver?
+
+```python
+day = date(2026, 9, 1)
+with TemporaryDirectory() as folder:
+    trial = Path(folder)
+    source = trial / "bronze" / "orders" / f"orders_{day}.csv"
+    source.parent.mkdir(parents=True)
+    v1, v2 = trial / "v1.csv", trial / "v2.csv"
+    shutil.copyfile(BRONZE / "orders" / source.name, v1)
+    shutil.copyfile(v1, source)
+    pipeline.run_pending(trial, KNOWN_RESTAURANTS)
+    assert day_report(trial, day) == baseline
+
+    receipt = good_day.loc[good_day["status"].eq("delivered")].iloc[0]
+    amount = Decimal(str(receipt["total"]))
+    revised = pipeline.extract_orders(trial, day)
+    match = revised["order_id"].eq(str(receipt["order_id"]))
+    assert match.any()
+    revised.loc[match, "status"] = "returned"
+    revised.to_csv(v2, index=False)
+    shutil.copyfile(v2, source)
+    assert pipeline.run_pending(trial, KNOWN_RESTAURANTS) == []
+    assert day_report(trial, day) == baseline
+    print("v1", receipt["order_id"], amount, donation(baseline[2]))
+
+    for run in (1, 2):
+        stats = pipeline.load_day(trial, day, KNOWN_RESTAURANTS)
+        updated = day_report(trial, day)
+        assert updated == (baseline[0], baseline[1], baseline[2] - amount)
+        assert stats["rejected"] == len(rejected_day)
+        print("v2", run, *updated, donation(updated[2]))
+```
+
+```text
+v1 1 243.34 15234.24
+v2 1 4955 4955 1523180.55 15231.81
+v2 2 4955 4955 1523180.55 15231.81
+```
+
+— Номер лишився, статус змінився. Повернення на 243,34 грн зменшило виторг, а кількість записів у silver та сама. Після обох запусків внесок за день становить 15 231,81 грн. Повернення — справжня подія. Для карантину тут немає причини.
+
+— Що тепер побачить Марта?
+
+— Якщо я оновлю тільки silver, у старому звіті буде стара сума. Треба перерахувати залежні підсумки gold за день і за тиждень, перевірити різницю й повідомити Марті, яку версію брати.
+
+У досліді ми перевірили внесок за день на тимчасовій копії. Основне озеро зберегло початкові дані. Його використаємо нижче для побудови вітрин.
 
 ### Перевірки якості як код
 

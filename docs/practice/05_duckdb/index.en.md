@@ -133,6 +133,57 @@ with TemporaryDirectory() as folder, duckdb.connect() as db:
 
 Both SQL expressions are fixed in the exercise. Keep user input out of those expressions. In a separate query, change the filter to `amount IS NULL` and check which ID to send back to Ihor for clarification.
 
+## Two equal bills or one order twice?
+
+Taras put two receipts for 200 UAH each in front of Solomiia. The IDs differed. The file repeated the first receipt and showed `n/a` for the third amount.
+
+“I’ll use `sum(DISTINCT amount)`. Then it won’t count twice,” Solomiia suggested.
+
+“Which dinner did you just cross out?” Taras pushed both receipts towards her.
+
+“I can’t even tell which one. I recognised the amount and lost the order. I’ll check the IDs.”
+
+Calculate the contribution by hand before running the code. Then imagine the partner reports a return on the first order. Each version covers **the entire day**. Duplicates within one version are exact copies. Conflicting records with the same ID would need a separate rule.
+
+```python
+from decimal import Decimal
+import duckdb
+
+def rebuild(db, version):
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE checked AS
+        SELECT DISTINCT id, status, try_cast(raw AS DECIMAL(10,2)) AS amount
+        FROM bronze WHERE version = ?
+    ''', [version])
+    db.execute("CREATE OR REPLACE TEMP TABLE silver AS SELECT * FROM checked WHERE amount > 0")
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE quarantine AS
+        SELECT id, 'bad_total' AS reason FROM checked WHERE amount IS NULL OR amount <= 0
+    ''')
+    db.execute('''
+        CREATE OR REPLACE TEMP TABLE gold AS
+        SELECT round(sum(amount) * 0.01, 2) AS contribution
+        FROM silver WHERE status = 'delivered'
+    ''')
+    assert db.sql("SELECT id FROM silver ORDER BY id").fetchall() == [(1,), (2,)]
+    assert db.sql("SELECT * FROM quarantine").fetchall() == [(3, 'bad_total')]
+    return db.execute("SELECT contribution FROM gold").fetchone()[0]
+
+with duckdb.connect() as db:
+    db.execute("CREATE TABLE bronze(version INTEGER, id INTEGER, status VARCHAR, raw VARCHAR)")
+    for version, status in [(1, "delivered"), (2, "returned")]:
+        db.executemany("INSERT INTO bronze VALUES (?, ?, ?, ?)", [
+            (version, 1, status, "200"), (version, 1, status, "200"),
+            (version, 2, "delivered", "200"), (version, 3, "delivered", "n/a")
+        ])
+    actual = [rebuild(db, v) for v in (1, 1, 2, 2)]
+    assert actual == [Decimal("4.00")] * 2 + [Decimal("2.00")] * 2
+    assert db.execute("SELECT count(*) FROM bronze").fetchone() == (8,)
+    print(actual)
+```
+
+Each run here rebuilds tables for a single day. What would happen if the only incoming row were the return? Before replacing a day, reconstruct its full version from the previous log and the agreed corrections.
+
 ## Next
 
 The notebooks go from simple to harder, so start with the first one, [First queries in DuckDB](01_first_queries.ipynb). After the last one comes the [Reference](../../reference/dash_architecture.md).

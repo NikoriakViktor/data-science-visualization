@@ -2026,23 +2026,63 @@ def load_day(lake: Path, day: date, known_restaurants) -> dict:
     return {"day": day, "raw": len(raw), "silver": len(good), "rejected": len(rejected)}
 ```
 
-For comparison, the notebook has a **naive** `load_day_append`, which adds a new file `part-<random name>.parquet` to the partition every time. Both versions run twice for 1 September:
+“The distinct ID count is unchanged,” Solomiia said. “I nearly hit Send. But the amount doubled.”
+
+Anna asked her to write one ID twice with the receipt amount beside each entry. Solomiia crossed out the second ID. Out of habit she still added the second amount to the first.
+
+“Now I see it. I checked distinct IDs but added money from every row.”
+
+In the notebook `load_day_append` adds a new file, while `pipeline.load_day` replaces the day’s partition. Run this snippet after defining both functions in Chapter 5.
+
+Read the four numbers after each run number. They show rows, distinct orders, revenue from deliveries and an illustrative daily contribution. Smachno contributes 1% of delivered revenue. For this experiment we round it to two decimal places once for the day. The weekly report will calculate the contribution afresh from the entire week’s revenue.
+
+The naive loader adds a file in a temporary directory. The regular pipeline replaces the September first partition. Predict which numbers will change in each pair of lines.
 
 ```python
+from tempfile import TemporaryDirectory
+from decimal import Decimal, ROUND_HALF_UP
+
+def donation(revenue):
+    return (revenue / 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def day_report(lake, day, layer="silver"):
+    files = lake / layer / "orders" / f"order_date={day}" / "*.parquet"
+    with duckdb.connect() as db:
+        return db.execute("""
+            SELECT count(*), count(DISTINCT order_id),
+                   coalesce(sum(total) FILTER (WHERE status = 'delivered'), 0)
+            FROM read_parquet(?)
+        """, [str(files)]).fetchone()
+
 day = date(2026, 9, 1)
-for run in (1, 2):
-    load_day_append(LAKE, day, KNOWN_RESTAURANTS)
-    print(f"naive, run {run}:      {count_rows(LAKE / 'silver_append' / 'orders')} rows")
+with TemporaryDirectory() as folder:
+    trial = Path(folder)
+    source = trial / "bronze" / "orders" / f"orders_{day}.csv"
+    source.parent.mkdir(parents=True)
+    shutil.copyfile(BRONZE / "orders" / source.name, source)
+    for run in (1, 2):
+        load_day_append(trial, day, KNOWN_RESTAURANTS)
+        appended = day_report(trial, day, "silver_append")
+        print("append", run, *appended, donation(appended[2]))
+
 for run in (1, 2):
     pipeline.load_day(LAKE, day, KNOWN_RESTAURANTS)
-    print(f"idempotent, run {run}: {count_rows(LAKE / 'silver' / 'orders')} rows")
+    result = day_report(LAKE, day)
+    print("replace", run, *result, donation(result[2]))
+    if run == 1:
+        baseline = result
+    assert result == baseline
+
+rows, ids, revenue = baseline
+assert rows == ids == len(good_day)
+assert appended == (2 * rows, ids, 2 * revenue)
 ```
 
 ```text
-naive, run 1:      4955 rows
-naive, run 2:      9910 rows
-idempotent, run 1: 4955 rows
-idempotent, run 2: 4955 rows
+append 1 4955 4955 1523423.89 15234.24
+append 2 9910 4955 3046847.78 30468.48
+replace 1 4955 4955 1523423.89 15234.24
+replace 2 4955 4955 1523423.89 15234.24
 ```
 
 The previous file stays in place while the temporary file is written. Silver and quarantine are replaced separately. If a failure occurs between them, reload the entire day.
@@ -2085,7 +2125,63 @@ days processed: 7 | now in silver: 61
 second run: [] — nothing new
 ```
 
-Only the new data was processed, and a repeated run does nothing. If data can be **late** (yesterday evening's ride arrived today), you reload the last few days. Thanks to idempotency this is safe.
+“The list of new days is empty,” Solomiia said. “But Ihor just sent a corrected log for September first. Order 1 was returned.”
+
+“What exactly does `pending_days` compare?”
+
+“Dates. September first is already there. I could run `run_pending` all afternoon and get the same stale amount every time!”
+
+“Which day will you ask it to rebuild?”
+
+“September first. I’ll check that Ihor sent the whole day first. If I replace it with a single return, I’ll wipe out the rest of the day.”
+
+Keep versions `v1` and `v2` in a temporary directory. In the second version we change the status on every copy of the order. The active file holds one complete version at a time. Predict what will change after `load_day`. Should the returned order disappear from silver?
+
+```python
+day = date(2026, 9, 1)
+with TemporaryDirectory() as folder:
+    trial = Path(folder)
+    source = trial / "bronze" / "orders" / f"orders_{day}.csv"
+    source.parent.mkdir(parents=True)
+    v1, v2 = trial / "v1.csv", trial / "v2.csv"
+    shutil.copyfile(BRONZE / "orders" / source.name, v1)
+    shutil.copyfile(v1, source)
+    pipeline.run_pending(trial, KNOWN_RESTAURANTS)
+    assert day_report(trial, day) == baseline
+
+    receipt = good_day.loc[good_day["status"].eq("delivered")].iloc[0]
+    amount = Decimal(str(receipt["total"]))
+    revised = pipeline.extract_orders(trial, day)
+    match = revised["order_id"].eq(str(receipt["order_id"]))
+    assert match.any()
+    revised.loc[match, "status"] = "returned"
+    revised.to_csv(v2, index=False)
+    shutil.copyfile(v2, source)
+    assert pipeline.run_pending(trial, KNOWN_RESTAURANTS) == []
+    assert day_report(trial, day) == baseline
+    print("v1", receipt["order_id"], amount, donation(baseline[2]))
+
+    for run in (1, 2):
+        stats = pipeline.load_day(trial, day, KNOWN_RESTAURANTS)
+        updated = day_report(trial, day)
+        assert updated == (baseline[0], baseline[1], baseline[2] - amount)
+        assert stats["rejected"] == len(rejected_day)
+        print("v2", run, *updated, donation(updated[2]))
+```
+
+```text
+v1 1 243.34 15234.24
+v2 1 4955 4955 1523180.55 15231.81
+v2 2 4955 4955 1523180.55 15231.81
+```
+
+“Same ID, different status. The 243.34 UAH return reduced revenue, but the silver row count stayed the same. Both runs give a daily contribution of 15,231.81 UAH. A return is a real event. It doesn’t belong in quarantine.”
+
+“What will Marta see now?”
+
+“If I update only silver, her old report will still show the old total. I have to rebuild the affected daily and weekly gold summaries, check the difference and tell Marta which version to use.”
+
+We tested the daily contribution on a temporary copy. The main lake retains the original data for the marts we’ll build below.
 
 ### Quality checks as code
 
