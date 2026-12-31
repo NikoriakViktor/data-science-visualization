@@ -674,7 +674,50 @@ The code is syntactically correct and worked for years. What changed — and why
 
 ### What's next
 
-Next comes [Chapter 5. DuckDB and the Data Lake](05_duckdb_data_lake.ipynb). The fund gets partners, and their daily logs grow to hundreds of thousands of rows in two months: pandas, which keeps everything in memory and recalculates the report from raw CSV files, can no longer cope alone.
+Taras found Solomiia at the printer. She had laid three lists on the table.
+
+“Which one do I sign for the parcels?”
+
+“The one with twelve addresses.”
+
+“All three have twelve. The building I just got a call from is on this one. It’s missing from the other two.”
+
+Solomiia took the pen back.
+
+“I checked the count. Now I can’t tell which of these people I promised a delivery. Anna, do you remember which file we printed last?”
+
+“No. Let’s retrace what we did after the last call. Here are two requests from one building. One was confirmed at eight. The other caller asked us to come tomorrow. Which one goes with Taras today?”
+
+“The one confirmed for today. I’ll check the request IDs against the call log. And I’ll save the selection rule so we can run it again tomorrow.”
+
+She opened a new cell. Each row in this small example holds the latest known status of one request. Predict the IDs before running it.
+
+```python
+import pandas as pd
+
+requests = pd.DataFrame({
+    "id": [41, 42, 43, 44],
+    "day": ["Mon", "Tue", "Mon", "Mon"],
+    "confirmed": [True, True, False, True],
+})
+today = "Mon"
+route = requests.loc[
+    requests["day"].eq(today) & requests["confirmed"], "id"
+].sort_values()
+assert route.tolist() == [41, 44]
+```
+
+“You just wrote a **query** against a table,” Anna said. “What if I ask for the people we need to call back?”
+
+“I’ll keep today’s date and change the second condition to `~requests["confirmed"]`. That leaves number 43. I’ll make the call.”
+
+Taras waited for her to hang up.
+
+“Who’s on your list for tonight?”
+
+“You. And I’ve already confirmed.”
+
+In [Chapter 5](05_duckdb_data_lake.ipynb) Marta will ask for a report from the partners’ logs every Monday. We’ll express familiar operations in SQL, run the query in DuckDB and check the result with pandas.
 
 - [DuckDB and the data lake](intro_duckdb.md) — an overview of Chapter 5: where to put data when CSV is no longer enough: Parquet, SQL over files, bronze / silver / gold layers. For classic databases (PostgreSQL), `pd.read_sql` connects both worlds.
 - Reference guides: [data analysis — patterns and thinking](reference/data_analytics.md), [Dash architecture](reference/dash_architecture.md).

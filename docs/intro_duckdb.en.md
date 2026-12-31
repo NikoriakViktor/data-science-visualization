@@ -10,6 +10,18 @@ Start with [SQL basics](#sql-basics), [joins, CTEs and windows](#sql-joins) or j
 
 “If I gave you just the day’s total, could you reconstruct every receipt?”
 
+“All my totals matched. But I don’t know which receipt to show Marta. Even if I guess the amount, I could pick somebody else’s.”
+
+Anna wrote “240 hryvnias” and handed Solomiia a pencil.
+
+“Split it into two receipts. Now try three.”
+
+“Two at 120. Or three at 80. That’s how we checked the report! I need the table where every order has an ID.”
+
+“What one row represents is called the **grain** of the table.”
+
+“Then I’ll find Marta’s order by ID. And if Taras asks how often he stopped at a restaurant, I’ll first ask whether he could have picked up two orders in a single visit.”
+
 Solomiia turned yesterday’s report over and wrote five orders on the back.
 
 ## SQL basics in five orders { #sql-basics }
@@ -1098,8 +1110,11 @@ def report_duckdb(orders, restaurants):
 
 by_pandas = report_pandas(orders, restaurants)
 by_duckdb = report_duckdb(orders, restaurants)
-assert by_pandas["district"].tolist() == by_duckdb["district"].tolist()
-assert np.allclose(by_pandas["revenue"], by_duckdb["revenue"])
+pd.testing.assert_frame_equal(
+    by_pandas.sort_values("district").reset_index(drop=True),
+    by_duckdb.sort_values("district").reset_index(drop=True),
+    check_dtype=False, check_exact=True,
+)
 
 t_pandas = best_time(lambda: report_pandas(orders, restaurants))
 t_duckdb = best_time(lambda: report_duckdb(orders, restaurants))
@@ -1118,7 +1133,13 @@ Sviatoshyn   23208  8717125.98     375.61
 pandas: 0.0281 s | DuckDB over the same DataFrames: 0.0268 s
 ```
 
-The numbers are the same, and the time on 330 thousand rows is almost the same too: pandas also calculates in vectors (NumPy). The difference grows with the volume: pandas creates an intermediate DataFrame at every step (`merge` means another 300 thousand rows in memory) and calculates on one core, while DuckDB runs the whole query in one pass on all cores and can process data larger than RAM.
+“Both show 240 hryvnias,” Anna said. “Enough?”
+
+“Two receipts for 120 and three for 80 both add up to 240. The averages differ. I’ll check each district, order count, revenue and average bill.”
+
+That’s what `assert_frame_equal` checks. Sorting both results by district first prevents a tie in revenue from making row order decide the test. Here the amounts and averages have already been rounded to two decimal places.
+
+Both tools handled the log. Timings depend on the data and the machine. Solomiia will save the SQL query to run against new files and use `.df()` to get a small table for plotting.
 
 | task | more convenient |
 |---|---|
