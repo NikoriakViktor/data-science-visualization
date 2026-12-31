@@ -1416,6 +1416,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#we-are-repeating-ourselves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We are repeating ourselves
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-much-more-expensive-is-bread-a-line-plot" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2294,6 +2305,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         The price &quot;across Ukraine&quot; after 2017
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#we-are-repeating-ourselves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We are repeating ourselves
       </span>
     </span>
   </a>
@@ -3311,6 +3333,82 @@ National Average (calculated)    3787
 National Average                  986
 Name: count, dtype: int64</pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=mpl-fn-1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="we-are-repeating-ourselves">We are repeating ourselves<a class="anchor-link headerlink" href="#we-are-repeating-ourselves">¶</a></h3>
+<p>Solomiia opened two notebooks side by side: the previous one, about bread, and this one.</p>
+<p>“The official rows, the later prices, the average in each pile, the label. I’ve already written this.”</p>
+<p>“What is different this time?”</p>
+<p>“The table. There it was called <code>prices</code>, here it’s <code>wfp</code>. The steps are the same.”</p>
+<p>“What will you do when you need it a third time?”</p>
+<p>“Copy it again… And one day I’ll forget to label which rows are mine. We’re repeating ourselves. Let’s make a function!”</p>
+<p>“What will you give it?”</p>
+<p>“A table with prices.”</p>
+<p>“And what will it give back?”</p>
+<p>“A table with the average for Ukraine. Everything in between is already written.”</p>
+<p>A <strong>function</strong> is the same four steps under one name. In the brackets is what we give it: the table <code>df</code>. After <code>return</code> is what we get back. One word has changed in the steps: <code>df</code> instead of <code>wfp</code>, because the function doesn’t know what the table will be called next time.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=mpl-fn-2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[5]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">national_average</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Average for Ukraine: official, and after 2017 across markets."""</span>
+    <span class="c1"># 1. the official average</span>
+    <span class="n">official</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+    <span class="c1"># 2. prices at markets after it</span>
+    <span class="n">later</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">official</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()]</span>
+    <span class="c1"># 3. our average in each pile</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">]</span>
+    <span class="n">calculated</span> <span class="o">=</span> <span class="n">later</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="c1"># 4. the label</span>
+    <span class="n">calculated</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"National Average (calculated)"</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">official</span><span class="p">,</span> <span class="n">calculated</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"the same table:"</span><span class="p">,</span> <span class="n">national_average</span><span class="p">(</span><span class="n">wfp</span><span class="p">)</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">national</span><span class="p">))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>the same table: True
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=mpl-fn-3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“The same table.” Solomiia breathed out. “Now it’s one line instead of four steps: <code>national_average(wfp)</code>.”</p>
+<p>“What won’t this line tell someone who sees it?”</p>
+<p>“That after 2017 it’s our own calculation. Good thing the label stayed inside the table.”</p>
+<p>In Chapter 3 and in the practice notebooks this function is already at the start. Now you know what is inside it.</p>
 </div>
 </div>
 </div>

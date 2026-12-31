@@ -2770,7 +2770,7 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Bread (wheat) at country level: 0
 </code></pre></div>
 <p>Since 2018 WFP publishes prices <strong>for regional markets only</strong>. A chart built on the National Average rows would stop in 2017 — and you would simply not see “the break of 2022”.</p>
-<p>So in notebooks 1–3 the national average is calculated as a <strong>simple mean over all markets</strong> — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately:</p>
+<p>So in notebooks 1–3 the national average is calculated as a <strong>simple mean over all markets</strong> — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately. In notebook 2 these steps repeat, so they become the function <code>national_average</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. The country average from WFP: only up to the end of 2017</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">official</span> <span class="o">=</span> <span class="n">food</span><span class="p">[</span><span class="n">food</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># 2. Prices at markets after that date</span>

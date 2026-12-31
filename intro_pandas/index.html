@@ -2770,7 +2770,7 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Bread (wheat) на рівні країни: 0
 </code></pre></div>
 <p>З 2018 року WFP публікує ціни <strong>лише по регіональних ринках</strong>. Графік по рядках National Average обривався б на 2017 році — і «зламу 2022» просто не було б видно.</p>
-<p>Тому в ноутбуках 1–3 національне середнє дораховується як <strong>просте середнє по всіх ринках</strong> — тим самим Split-Apply-Combine. Роботу поділено на чотири кроки, кожен можна перевірити окремо:</p>
+<p>Тому в ноутбуках 1–3 національне середнє дораховується як <strong>просте середнє по всіх ринках</strong> — тим самим Split-Apply-Combine. Роботу поділено на чотири кроки, кожен можна перевірити окремо. У ноутбуці 2 ці кроки повторюються, тож стають функцією <code>national_average</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. Середнє по країні від WFP: є лише до кінця 2017 року</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">official</span> <span class="o">=</span> <span class="n">food</span><span class="p">[</span><span class="n">food</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># 2. Ціни на ринках після цієї дати</span>

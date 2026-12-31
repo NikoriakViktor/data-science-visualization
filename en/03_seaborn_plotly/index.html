@@ -3305,7 +3305,7 @@ seaborn:       0.13.2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Taras looks over Anna's shoulder at the first draft chart and asks: "And why does your Ukraine end in 2017?" As in the previous chapter, Anna computes the price "across Ukraine" herself for the years after 2017. In the fresh WFP data, <strong>National Average</strong> rows exist only for 2014–2017. From 2018 on, prices are published only for regional markets. Without this calculation the charts would stop at 2017, and you simply would not see 2022. The national average is a plain mean over all markets for each date, product and unit (Split-Apply-Combine: <code>groupby</code> → <code>mean</code> → <code>concat</code>).</p>
-<p>These are the same four steps as in <a href="https://nikoriak.dev/data-science-visualization/en/01_pandas_foundation/#7-groupby">Chapter 1</a>: the official rows, the later prices, the average in each pile, the label.</p>
+<p>Solomiia made the function <code>national_average</code> in <a href="https://nikoriak.dev/data-science-visualization/en/02_matplotlib/">Chapter 2</a>: we give it a table with prices and get back a table with the average for Ukraine.</p>
 </div>
 </div>
 </div>
@@ -3318,16 +3318,21 @@ seaborn:       0.13.2
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># 1. The country average from WFP: only up to the end of 2017</span>
-<span class="n">official</span> <span class="o">=</span> <span class="n">wfp</span><span class="p">[</span><span class="n">wfp</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
-<span class="c1"># 2. Prices at markets after that date</span>
-<span class="n">later</span> <span class="o">=</span> <span class="n">wfp</span><span class="p">[</span><span class="n">wfp</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">official</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()]</span>
-<span class="c1"># 3. Our own average: for each date, product and unit</span>
-<span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">]</span>
-<span class="n">calculated</span> <span class="o">=</span> <span class="n">later</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="c1"># 4. Label our rows and put them below the official ones</span>
-<span class="n">calculated</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"National Average (calculated)"</span>
-<span class="n">national</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">official</span><span class="p">,</span> <span class="n">calculated</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">national_average</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Average for Ukraine: official, and after 2017 across markets."""</span>
+    <span class="c1"># 1. the official average</span>
+    <span class="n">official</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+    <span class="c1"># 2. prices at markets after it</span>
+    <span class="n">later</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">official</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()]</span>
+    <span class="c1"># 3. our average in each pile</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">]</span>
+    <span class="n">calculated</span> <span class="o">=</span> <span class="n">later</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="c1"># 4. the label</span>
+    <span class="n">calculated</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"National Average (calculated)"</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">official</span><span class="p">,</span> <span class="n">calculated</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">national</span> <span class="o">=</span> <span class="n">national_average</span><span class="p">(</span><span class="n">wfp</span><span class="p">)</span>
 <span class="n">national</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 </code></pre></div>
 </div>
