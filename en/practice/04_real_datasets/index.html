@@ -653,14 +653,42 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../04_real_datasets/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04_real_datasets/" class="md-tabs__link">
+          
   
   Chapter 4. Cleaning Real Data
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1647,9 +1675,52 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../04_real_datasets/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../04_real_datasets/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1662,7 +1733,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -3599,6 +3676,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ten-tasks-for-the-lessons-in-chapter-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ten tasks for the lessons in chapter 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3781,6 +3869,19 @@
 <p>What’s still missing if the receipt is from August? Does keeping the same 16 countries guarantee the same shops reported prices in both months?</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>The notebooks go from simple to harder, so start with the first one: <a href="01_read_formats/">CSV from Excel: separators and encoding</a>. After the last one comes the <a href="../05_duckdb/">practice for chapter 5</a>.</p>
+<h2 id="ten-tasks-for-the-lessons-in-chapter-4">Ten tasks for the lessons in chapter 4<a class="headerlink" href="#ten-tasks-for-the-lessons-in-chapter-4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_datasets/">1. Data cleaning in pandas in 10 lessons. CSV from Excel</a> — Four prices cover two cities and two months. Replace the last pair with the first. Which city and month must you ask about even though every price is filled in?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_02_salary/">2. Ukrainian salary data in pandas. cp1251, melt and missing values</a> — In a copy, replace one digit in a wage with a letter. Find the new missing value after conversion and show the original text.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_03_prices/">3. How to check WFP food prices in pandas before analysis</a> — Oil costs 72 UAH for 900 ml or 78 UAH per litre. Pick the cheaper litre. What conclusion must you withdraw if the first bottle’s volume is unknown?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_04_filters/">4. Filtering data in pandas with masks, loc and query</a> — Select retail prices for a kilogram of sugar in two ways. Compare the row indices returned by the mask and query.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_05_groupby/">5. pandas groupby. How agg, transform and rank work</a> — Three drivers made 2, 4 and 9 trips. Add each driver’s deviation from the mean. What should the deviations sum to?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_06_merge/">6. pandas merge. How to avoid duplicates and lost rows</a> — Duplicate a market ID in a copy of the directory. Check whether validate stops the join before you total the prices.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_07_bread/">7. Purchasing power in Ukraine. Comparing wages and bread prices</a> — You have twelve prices in year one and only December in year two. Which two months can you compare? Label the result so nobody reads it as a change in annual means.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/">8. pandas pivot, pivot_table and melt with World Bank and WFP data</a> — Swap two distinct values of one indicator across years. Check the row count and then the keyed values. Which check caught the swap?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_09_ports/">9. Time series in pandas. UTC, resample and Ukrainian ports</a> — A port reports zero calls one day and sends no record the next. Build a two-day calendar. What evidence would justify writing two zeros?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/en/04_real_10_report/">10. Large CSV files in pandas. How to verify and defend a report</a> — A donor asks whether a family can afford the whole basket. Write one sentence about sugar, state its limits and request the missing household data.</li>
+</ul>
 
 
 

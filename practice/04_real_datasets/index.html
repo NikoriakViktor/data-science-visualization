@@ -653,14 +653,42 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../04_real_datasets/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04_real_datasets/" class="md-tabs__link">
+          
   
   Розділ 4. Очищення реальних даних
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1647,9 +1675,52 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../04_real_datasets/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../04_real_datasets/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1662,7 +1733,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -3599,6 +3676,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#десять-завдань-до-уроків-розділу-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Десять завдань до уроків розділу 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3781,6 +3869,19 @@
 <p>Яких даних бракує, якщо чек лише за серпень? Чи гарантують ті самі 16 країн, що в обох місяцях ціни записували в тих самих крамницях?</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_read_formats/">CSV з Excel: роздільники й кодування</a>. Після останнього — <a href="../05_duckdb/">практика до розділу 5</a>.</p>
+<h2 id="десять-завдань-до-уроків-розділу-4">Десять завдань до уроків розділу 4<a class="headerlink" href="#десять-завдань-до-уроків-розділу-4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_datasets/">1. Очищення даних у pandas за 10 уроків. CSV з Excel</a> — У файлі чотири ціни для двох міст за два місяці. Підміни останню пару першою. Яке місто й місяць доведеться перепитати, навіть якщо всі ціни заповнені?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_02_salary/">2. Зарплати Держстату в pandas. cp1251, melt і пропуски</a> — У копії заміни одну цифру в зарплаті літерою. Знайди новий пропуск після перетворення й покажи первинний текст.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_03_prices/">3. Як перевірити ціни WFP у pandas перед аналізом</a> — Олія коштує 72 грн за 900 мл або 78 грн за літр. Обери дешевший літр. Який висновок доведеться відкликати, якщо об’єм першої пляшки невідомий?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_04_filters/">4. Фільтрація даних у pandas. Маски, loc і query</a> — Відбери роздрібні ціни на кілограм цукру двома способами. Звір індекси рядків після маски й query.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_05_groupby/">5. pandas groupby. Як працюють agg, transform і rank</a> — Три водії зробили 2, 4 і 9 рейсів. Додай до кожного рядка відхилення від середнього. Якою має бути сума відхилень?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_06_merge/">6. pandas merge. Як уникнути дублів і втрати рядків</a> — Продублюй номер ринку в копії довідника. Перевір, чи зупинить validate з’єднання до того, як ти підсумуєш ціни.</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_07_bread/">7. Купівельна спроможність зарплати. Ціни на хліб в Україні</a> — У першому році є дванадцять цін, у другому тільки груднева. Які два місяці можна зіставити? Як підпишеш результат, щоб його не прочитали як річну зміну середніх?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_08_pivot/">8. pandas pivot, pivot_table і melt на даних Світового банку та WFP</a> — Поміняй місцями два різні значення одного показника за різні роки. Перевір кількість рядків, а потім значення за ключами. Яка перевірка виявила підміну?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_09_ports/">9. Часові ряди в pandas. UTC, resample і порти України</a> — За один день порт передав нуль заходів, за інший запису немає. Склади календар обох днів. Якого підтвердження бракує, щоб записати два нулі?</li>
+<li><a href="https://nikoriak.dev/data-science-visualization/04_real_10_report/">10. Великий CSV у pandas. Як перевірити й захистити звіт</a> — Донор питає, чи доступний родині весь кошик. Сформулюй одне речення про цукор, назви межу висновку й попроси дані, яких бракує для відповіді про родину.</li>
+</ul>
 
 
 

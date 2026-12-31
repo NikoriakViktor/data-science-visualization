@@ -1,0 +1,4144 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Reshape a long table to wide and back. Check that every year and indicator retains its value and decide how to handle repeated prices.">
+      
+      
+        <meta name="author" content="Viktor Nikoriak">
+      
+      
+        <link rel="canonical" href="https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/">
+      
+      
+      
+      
+        <link rel="prev" href="../04_real_07_bread/">
+      
+      
+        <link rel="next" href="../04_real_09_ports/">
+      
+      
+        
+          
+        
+          
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>pandas pivot, pivot_table and melt with World Bank and WFP data</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/notebooks.css">
+    
+      <link rel="stylesheet" href="../stylesheets/share.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+<link rel="stylesheet" href="/stylesheets/reading.css">
+<script defer src="/javascripts/reading.js"></script>
+<link rel="stylesheet" href="/stylesheets/python-lab.css">
+<script defer src="/javascripts/python-lab.js"></script><meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="pandas pivot, pivot_table and melt with World Bank and WFP data">
+<meta property="og:description" content="Reshape a long table to wide and back. Check that every year and indicator retains its value and decide how to handle repeated prices.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
+<meta property="og:url" content="https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/">
+<meta property="og:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="pandas pivot, pivot_table and melt with World Bank and WFP data">
+<meta name="twitter:description" content="Reshape a long table to wide and back. Check that every year and indicator retains its value and decide how to handle repeated prices.">
+<meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/en/assets/og-card.png">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/#chapter", "headline": "pandas pivot, pivot_table and melt with World Bank and WFP data", "name": "pandas pivot, pivot_table and melt with World Bank and WFP data", "description": "Reshape a long table to wide and back. Check that every year and indicator retains its value and decide how to handle repeated prices.", "url": "https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/", "image": "https://nikoriak.dev/data-science-visualization/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science and Visualization: from pandas to a Dash dashboard", "item": "https://nikoriak.dev/data-science-visualization/en/"}, {"@type": "ListItem", "position": 2, "name": "pandas pivot, pivot_table and melt with World Bank and WFP data", "item": "https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/"}]}]}</script>
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            <nav class="nk-sitebar" aria-label="nikoriak.dev">
+  <a class="nk-sitebar__home" href="https://nikoriak.dev/en/">← nikoriak.dev</a>
+  <a href="https://nikoriak.dev/en/projects/">Projects</a>
+  <a href="https://nikoriak.dev/en/books/">Books</a>
+  <a href="https://nikoriak.dev/en/about/">About</a>
+  <a href="https://nikoriak.dev/en/contact/">Contact</a>
+</nav>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://nikoriak.dev/" title="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" class="md-header__button md-logo" aria-label="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Data Science and Visualization: from pandas to Dash — Viktor Nikoriak
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. pivot, pivot_table and melt
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темна тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темна тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Світла тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Світла тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../04_real_08_pivot/" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  About the book
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../01_pandas_foundation/" class="md-tabs__link">
+          
+  
+  Chapter 1. pandas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../patterns/" class="md-tabs__link">
+          
+  
+  Analysis Patterns
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01a_statistics/" class="md-tabs__link">
+        
+  
+  Descriptive Statistics
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01b_sampling/" class="md-tabs__link">
+        
+  
+  Sampling and Uncertainty
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01c_probability/" class="md-tabs__link">
+        
+  
+  Probability and Distributions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01d_confidence/" class="md-tabs__link">
+        
+  
+  Confidence Intervals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01e_clt/" class="md-tabs__link">
+        
+  
+  Central Limit Theorem
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01f_p_value/" class="md-tabs__link">
+        
+  
+  p-value
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01g_errors/" class="md-tabs__link">
+        
+  
+  Type I and Type II Errors
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01h_significance/" class="md-tabs__link">
+        
+  
+  Statistical and Practical Significance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01i_causality/" class="md-tabs__link">
+        
+  
+  Correlation and Causation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01j_simpson/" class="md-tabs__link">
+        
+  
+  Simpson’s Paradox
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01k_ab_test/" class="md-tabs__link">
+        
+  
+  A/B Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01l_power/" class="md-tabs__link">
+        
+  
+  Sample Size and Power
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01m_bootstrap/" class="md-tabs__link">
+        
+  
+  Bootstrap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01n_tests/" class="md-tabs__link">
+        
+  
+  Choosing a Statistical Test
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_matplotlib/" class="md-tabs__link">
+        
+  
+  Chapter 2. Matplotlib
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02a_visual_checks/" class="md-tabs__link">
+        
+  
+  Scale, Uncertainty and Colour
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_seaborn_plotly/" class="md-tabs__link">
+        
+  
+  Chapter 3. Seaborn and Plotly
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../04_real_datasets/" class="md-tabs__link">
+          
+  
+  Chapter 4. Cleaning Real Data
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_pandas/" class="md-tabs__link">
+        
+  
+  Data Analysis with pandas: Chapters 1–4 in One Page
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../05_duckdb_data_lake/" class="md-tabs__link">
+          
+  
+  Chapter 5. DuckDB and the Data Lake
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../intro_duckdb/" class="md-tabs__link">
+        
+  
+  OLTP, OLAP and the Data Lake: Chapter 5 in One Page
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../duckdb_parquet_datalake/" class="md-tabs__link">
+        
+  
+  Parquet and Data Lake Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05a_quality/" class="md-tabs__link">
+        
+  
+  Data Quality Before Dispatch
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05b_replay/" class="md-tabs__link">
+        
+  
+  Reproducing a Report
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../dashboards/" class="md-tabs__link">
+          
+  
+  Dashboards: Streamlit and Dash
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_ethics/" class="md-tabs__link">
+        
+  
+  Chapter 6. Data Ethics
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_briefing/" class="md-tabs__link">
+        
+  
+  Chapter 7. Presenting Findings
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../08_capstone/" class="md-tabs__link">
+          
+  
+  Capstone
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../epilogue/" class="md-tabs__link">
+        
+  
+  Epilogue. A Long One, Please
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../practice/" class="md-tabs__link">
+          
+  
+  Practice
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/dash_architecture/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://nikoriak.dev/" title="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Data Science and Visualization: from pandas to Dash — Viktor Nikoriak" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Data Science and Visualization: from pandas to Dash — Viktor Nikoriak
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NikoriakViktor/data-science-visualization" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/data-science-visualization
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About the book
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../01_pandas_foundation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 1. pandas
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../patterns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis Patterns
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01a_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Descriptive Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b_sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sampling and Uncertainty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01c_probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Probability and Distributions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01d_confidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Confidence Intervals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01e_clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central Limit Theorem
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01f_p_value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  p-value
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01g_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Type I and Type II Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01h_significance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistical and Practical Significance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01i_causality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Correlation and Causation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01j_simpson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simpson’s Paradox
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01k_ab_test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A/B Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01l_power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample Size and Power
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01m_bootstrap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bootstrap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01n_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choosing a Statistical Test
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 2. Matplotlib
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02a_visual_checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scale, Uncertainty and Colour
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_seaborn_plotly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 3. Seaborn and Plotly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 4. Cleaning Real Data
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_21">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Chapter 4. Cleaning Real Data
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. CSV with decimal commas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_02_salary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Wages, encoding and missing values
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_03_prices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Checking WFP prices
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_04_filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Masks and query
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_05_groupby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. groupby, agg, transform and rank
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_06_merge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Common merge mistakes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_07_bread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. How much bread can a wage buy?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. pivot, pivot_table and melt
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. pivot, pivot_table and melt
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-shape-data-for-the-donor-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table shape: data for the donor report
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_09_ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. Ports and time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_real_10_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Large CSV files and the donor report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Analysis with pandas: Chapters 1–4 in One Page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../05_duckdb_data_lake/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 5. DuckDB and the Data Lake
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro_duckdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OLTP, OLAP and the Data Lake: Chapter 5 in One Page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../duckdb_parquet_datalake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parquet and Data Lake Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05a_quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Quality Before Dispatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05b_replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reproducing a Report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../dashboards/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dashboards: Streamlit and Dash
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 6. Data Ethics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_briefing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chapter 7. Presenting Findings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../08_capstone/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Capstone
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../epilogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Epilogue. A Long One, Please
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../practice/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../reference/dash_architecture/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-shape-data-for-the-donor-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table shape: data for the donor report
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    About the book
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../04_real_datasets/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Chapter 4. Cleaning Real Data
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/NikoriakViktor/data-science-visualization/edit/main/docs/04_real_08_pivot.ipynb" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<script type="module">
+  document.addEventListener("DOMContentLoaded", async () => {
+    const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
+    // do not load mermaidjs if not needed
+    if (!diagrams.length) {
+      return;
+    }
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
+    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
+    if(elkUrl) {
+      const elkLayouts = (await import(elkUrl)).default;
+      mermaid.registerLayoutLoaders(elkLayouts);
+    }
+    const parser = new DOMParser();
+
+    mermaid.initialize({
+      maxTextSize: 100000,
+      maxEdges: 100000,
+      startOnLoad: false,
+      fontFamily: window
+        .getComputedStyle(document.body)
+        .getPropertyValue("--jp-ui-font-family"),
+      theme: document.querySelector("body[data-jp-theme-light='true']")
+        ? "default"
+        : "dark",
+    });
+
+    let _nextMermaidId = 0;
+
+    function makeMermaidImage(svg) {
+      const img = document.createElement("img");
+      const doc = parser.parseFromString(svg, "image/svg+xml");
+      const svgEl = doc.querySelector("svg");
+      const { maxWidth } = svgEl?.style || {};
+      const firstTitle = doc.querySelector("title");
+      const firstDesc = doc.querySelector("desc");
+
+      img.setAttribute("src", `data:image/svg+xml,${encodeURIComponent(svg)}`);
+      if (maxWidth) {
+        img.width = parseInt(maxWidth);
+      }
+      if (firstTitle) {
+        img.setAttribute("alt", firstTitle.textContent);
+      }
+      if (firstDesc) {
+        const caption = document.createElement("figcaption");
+        caption.className = "sr-only";
+        caption.textContent = firstDesc.textContent;
+        return [img, caption];
+      }
+      return [img];
+    }
+
+    async function makeMermaidError(text) {
+      let errorMessage = "";
+      try {
+        await mermaid.parse(text);
+      } catch (err) {
+        errorMessage = `${err}`;
+      }
+
+      const result = document.createElement("details");
+      result.className = 'jp-RenderedMermaid-Details';
+      const summary = document.createElement("summary");
+      summary.className = 'jp-RenderedMermaid-Summary';
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.innerText = text;
+      pre.appendChild(code);
+      summary.appendChild(pre);
+      result.appendChild(summary);
+
+      const warning = document.createElement("pre");
+      warning.innerText = errorMessage;
+      result.appendChild(warning);
+      return [result];
+    }
+
+    async function renderOneMarmaid(src) {
+      const id = `jp-mermaid-${_nextMermaidId++}`;
+      const parent = src.parentNode;
+      let raw = src.textContent.trim();
+      const el = document.createElement("div");
+      el.style.visibility = "hidden";
+      document.body.appendChild(el);
+      let results = null;
+      let output = null;
+      try {
+        let { svg } = await mermaid.render(id, raw, el);
+        svg = cleanMermaidSvg(svg);
+        results = makeMermaidImage(svg);
+        output = document.createElement("figure");
+        results.map(output.appendChild, output);
+      } catch (err) {
+        parent.classList.add("jp-mod-warning");
+        results = await makeMermaidError(raw);
+        output = results[0];
+      } finally {
+        el.remove();
+      }
+      parent.classList.add("jp-RenderedMermaid");
+      parent.appendChild(output);
+    }
+
+
+    /**
+     * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
+     */
+    function cleanMermaidSvg(svg) {
+      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
+      return `${SVG_XML_HEADER}${svg}`;
+    }
+
+
+    /**
+     * A regular expression for all void elements, which may include attributes and
+     * a slash.
+     *
+     * @see https://developer.mozilla.org/en-US/docs/Glossary/Void_element
+     *
+     * Of these, only `<br>` is generated by Mermaid in place of `\n`,
+     * but _any_ "malformed" tag will break the SVG rendering entirely.
+     */
+    const RE_VOID_ELEMENT =
+      /<\s*(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\s*([^>]*?)\s*>/gi;
+
+    /**
+     * Ensure a void element is closed with a slash, preserving any attributes.
+     */
+    function replaceVoidElement(match, tag, rest) {
+      rest = rest.trim();
+      if (!rest.endsWith('/')) {
+        rest = `${rest} /`;
+      }
+      return `<${tag} ${rest}>`;
+    }
+
+
+  /**
+   * Named HTML entities with their decimal equivalent codes.
+   *
+   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
+   * */
+  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
+<!ENTITY aacute "&#225;">
+<!ENTITY Acirc "&#194;">
+<!ENTITY acirc "&#226;">
+<!ENTITY acute "&#180;">
+<!ENTITY AElig "&#198;">
+<!ENTITY aelig "&#230;">
+<!ENTITY Agrave "&#192;">
+<!ENTITY agrave "&#224;">
+<!ENTITY alefsym "&#8501;">
+<!ENTITY Alpha "&#913;">
+<!ENTITY alpha "&#945;">
+<!ENTITY amp "&#38;">
+<!ENTITY and "&#8869;">
+<!ENTITY ang "&#8736;">
+<!ENTITY Aring "&#197;">
+<!ENTITY aring "&#229;">
+<!ENTITY asymp "&#8776;">
+<!ENTITY Atilde "&#195;">
+<!ENTITY atilde "&#227;">
+<!ENTITY Auml "&#196;">
+<!ENTITY auml "&#228;">
+<!ENTITY bdquo "&#8222;">
+<!ENTITY Beta "&#914;">
+<!ENTITY beta "&#946;">
+<!ENTITY brvbar "&#166;">
+<!ENTITY bull "&#8226;">
+<!ENTITY cap "&#8745;">
+<!ENTITY Ccedil "&#199;">
+<!ENTITY ccedil "&#231;">
+<!ENTITY cedil "&#184;">
+<!ENTITY cent "&#162;">
+<!ENTITY Chi "&#935;">
+<!ENTITY chi "&#967;">
+<!ENTITY circ "&#710;">
+<!ENTITY clubs "&#9827;">
+<!ENTITY cong "&#8773;">
+<!ENTITY copy "&#169;">
+<!ENTITY crarr "&#8629;">
+<!ENTITY cup "&#8746;">
+<!ENTITY curren "&#164;">
+<!ENTITY dagger "&#8224;">
+<!ENTITY Dagger "&#8225;">
+<!ENTITY darr "&#8595;">
+<!ENTITY dArr "&#8659;">
+<!ENTITY deg "&#176;">
+<!ENTITY Delta "&#916;">
+<!ENTITY delta "&#948;">
+<!ENTITY diams "&#9830;">
+<!ENTITY divide "&#247;">
+<!ENTITY Eacute "&#201;">
+<!ENTITY eacute "&#233;">
+<!ENTITY Ecirc "&#202;">
+<!ENTITY ecirc "&#234;">
+<!ENTITY Egrave "&#200;">
+<!ENTITY egrave "&#232;">
+<!ENTITY empty "&#8709;">
+<!ENTITY emsp "&#8195;">
+<!ENTITY ensp "&#8194;">
+<!ENTITY epsilon "&#949;">
+<!ENTITY Epsilon "&#917;">
+<!ENTITY equiv "&#8801;">
+<!ENTITY Eta "&#919;">
+<!ENTITY eta "&#951;">
+<!ENTITY ETH "&#208;">
+<!ENTITY eth "&#240;">
+<!ENTITY Euml "&#203;">
+<!ENTITY euml "&#235;">
+<!ENTITY exist "&#8707;">
+<!ENTITY fnof "&#402;">
+<!ENTITY forall "&#8704;">
+<!ENTITY frac12 "&#189;">
+<!ENTITY frac14 "&#188;">
+<!ENTITY frac34 "&#190;">
+<!ENTITY frasl "&#8260;">
+<!ENTITY Gamma "&#915;">
+<!ENTITY gamma "&#947;">
+<!ENTITY ge "&#8805;">
+<!ENTITY gt "&#62;">
+<!ENTITY harr "&#8596;">
+<!ENTITY hArr "&#8660;">
+<!ENTITY hearts "&#9829;">
+<!ENTITY hellip "&#8230;">
+<!ENTITY Iacute "&#205;">
+<!ENTITY iacute "&#237;">
+<!ENTITY Icirc "&#206;">
+<!ENTITY icirc "&#238;">
+<!ENTITY iexcl "&#161;">
+<!ENTITY Igrave "&#204;">
+<!ENTITY igrave "&#236;">
+<!ENTITY image "&#8465;">
+<!ENTITY infin "&#8734;">
+<!ENTITY int "&#8747;">
+<!ENTITY Iota "&#921;">
+<!ENTITY iota "&#953;">
+<!ENTITY iquest "&#191;">
+<!ENTITY isin "&#8712;">
+<!ENTITY Iuml "&#207;">
+<!ENTITY iuml "&#239;">
+<!ENTITY Kappa "&#922;">
+<!ENTITY kappa "&#954;">
+<!ENTITY Lambda "&#923;">
+<!ENTITY lambda "&#955;">
+<!ENTITY lang "&#9001;">
+<!ENTITY laquo "&#171;">
+<!ENTITY larr "&#8592;">
+<!ENTITY lArr "&#8656;">
+<!ENTITY lceil "&#8968;">
+<!ENTITY ldquo "&#8220;">
+<!ENTITY le "&#8804;">
+<!ENTITY lfloor "&#8970;">
+<!ENTITY lowast "&#8727;">
+<!ENTITY loz "&#9674;">
+<!ENTITY lrm "&#8206;">
+<!ENTITY lsaquo "&#8249;">
+<!ENTITY lsquo "&#8216;">
+<!ENTITY lt "&#60;">
+<!ENTITY macr "&#175;">
+<!ENTITY mdash "&#8212;">
+<!ENTITY micro "&#181;">
+<!ENTITY middot "&#183;">
+<!ENTITY minus "&#8722;">
+<!ENTITY Mu "&#924;">
+<!ENTITY mu "&#956;">
+<!ENTITY nabla "&#8711;">
+<!ENTITY nbsp "&#160;">
+<!ENTITY ndash "&#8211;">
+<!ENTITY ne "&#8800;">
+<!ENTITY ni "&#8715;">
+<!ENTITY not "&#172;">
+<!ENTITY notin "&#8713;">
+<!ENTITY nsub "&#8836;">
+<!ENTITY Ntilde "&#209;">
+<!ENTITY ntilde "&#241;">
+<!ENTITY Nu "&#925;">
+<!ENTITY nu "&#957;">
+<!ENTITY Oacute "&#211;">
+<!ENTITY oacute "&#243;">
+<!ENTITY Ocirc "&#212;">
+<!ENTITY ocirc "&#244;">
+<!ENTITY OElig "&#338;">
+<!ENTITY oelig "&#339;">
+<!ENTITY Ograve "&#210;">
+<!ENTITY ograve "&#242;">
+<!ENTITY oline "&#8254;">
+<!ENTITY Omega "&#937;">
+<!ENTITY omega "&#969;">
+<!ENTITY Omicron "&#927;">
+<!ENTITY omicron "&#959;">
+<!ENTITY oplus "&#8853;">
+<!ENTITY or "&#8870;">
+<!ENTITY ordf "&#170;">
+<!ENTITY ordm "&#186;">
+<!ENTITY Oslash "&#216;">
+<!ENTITY oslash "&#248;">
+<!ENTITY Otilde "&#213;">
+<!ENTITY otilde "&#245;">
+<!ENTITY otimes "&#8855;">
+<!ENTITY Ouml "&#214;">
+<!ENTITY ouml "&#246;">
+<!ENTITY para "&#182;">
+<!ENTITY part "&#8706;">
+<!ENTITY permil "&#8240;">
+<!ENTITY perp "&#8869;">
+<!ENTITY Phi "&#934;">
+<!ENTITY phi "&#966;">
+<!ENTITY Pi "&#928;">
+<!ENTITY pi "&#960;">
+<!ENTITY piv "&#982;">
+<!ENTITY plusmn "&#177;">
+<!ENTITY pound "&#163;">
+<!ENTITY prime "&#8242;">
+<!ENTITY Prime "&#8243;">
+<!ENTITY prod "&#8719;">
+<!ENTITY prop "&#8733;">
+<!ENTITY Psi "&#936;">
+<!ENTITY psi "&#968;">
+<!ENTITY quot "&#34;">
+<!ENTITY radic "&#8730;">
+<!ENTITY rang "&#9002;">
+<!ENTITY raquo "&#187;">
+<!ENTITY rarr "&#8594;">
+<!ENTITY rArr "&#8658;">
+<!ENTITY rceil "&#8969;">
+<!ENTITY rdquo "&#8221;">
+<!ENTITY real "&#8476;">
+<!ENTITY reg "&#174;">
+<!ENTITY rfloor "&#8971;">
+<!ENTITY Rho "&#929;">
+<!ENTITY rho "&#961;">
+<!ENTITY rlm "&#8207;">
+<!ENTITY rsaquo "&#8250;">
+<!ENTITY rsquo "&#8217;">
+<!ENTITY sbquo "&#8218;">
+<!ENTITY Scaron "&#352;">
+<!ENTITY scaron "&#353;">
+<!ENTITY sdot "&#8901;">
+<!ENTITY sect "&#167;">
+<!ENTITY shy "&#173;">
+<!ENTITY Sigma "&#931;">
+<!ENTITY sigma "&#963;">
+<!ENTITY sigmaf "&#962;">
+<!ENTITY sim "&#8764;">
+<!ENTITY spades "&#9824;">
+<!ENTITY sub "&#8834;">
+<!ENTITY sube "&#8838;">
+<!ENTITY sum "&#8721;">
+<!ENTITY sup "&#8835;">
+<!ENTITY sup1 "&#185;">
+<!ENTITY sup2 "&#178;">
+<!ENTITY sup3 "&#179;">
+<!ENTITY supe "&#8839;">
+<!ENTITY szlig "&#223;">
+<!ENTITY Tau "&#932;">
+<!ENTITY tau "&#964;">
+<!ENTITY there4 "&#8756;">
+<!ENTITY Theta "&#920;">
+<!ENTITY theta "&#952;">
+<!ENTITY thetasym "&#977;">
+<!ENTITY thinsp "&#8201;">
+<!ENTITY THORN "&#222;">
+<!ENTITY thorn "&#254;">
+<!ENTITY tilde "&#732;">
+<!ENTITY times "&#215;">
+<!ENTITY trade "&#8482;">
+<!ENTITY Uacute "&#218;">
+<!ENTITY uacute "&#250;">
+<!ENTITY uarr "&#8593;">
+<!ENTITY uArr "&#8657;">
+<!ENTITY Ucirc "&#219;">
+<!ENTITY ucirc "&#251;">
+<!ENTITY Ugrave "&#217;">
+<!ENTITY ugrave "&#249;">
+<!ENTITY uml "&#168;">
+<!ENTITY upsih "&#978;">
+<!ENTITY Upsilon "&#933;">
+<!ENTITY upsilon "&#965;">
+<!ENTITY Uuml "&#220;">
+<!ENTITY uuml "&#252;">
+<!ENTITY weierp "&#8472;">
+<!ENTITY Xi "&#926;">
+<!ENTITY xi "&#958;">
+<!ENTITY Yacute "&#221;">
+<!ENTITY yacute "&#253;">
+<!ENTITY yen "&#165;">
+<!ENTITY Yuml "&#376;">
+<!ENTITY yuml "&#255;">
+<!ENTITY Zeta "&#918;">
+<!ENTITY zeta "&#950;">
+<!ENTITY zwj "&#8205;">
+<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
+
+  /**
+   * A reasonably strict xml declaration.
+   */
+  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
+
+  /**
+   * The beginning of the XML doctype declaration.
+   */
+  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
+
+  /**
+   * The end of the XML docype declaration.
+   */
+  const DOCTYPE_END = ']>';
+
+  /**
+   * A full header for an SVG XML document.
+   */
+  const SVG_XML_HEADER = `${XML_DECL}
+    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
+
+    void Promise.all([...diagrams].map(renderOneMarmaid));
+  });
+</script>
+<style>
+  .jp-Mermaid:not(.jp-RenderedMermaid) {
+    display: none;
+  }
+
+  .jp-RenderedMermaid {
+    overflow: auto;
+    display: flex;
+  }
+
+  .jp-RenderedMermaid.jp-mod-warning {
+    width: auto;
+    padding: 0.5em;
+    margin-top: 0.5em;
+    border: var(--jp-border-width) solid var(--jp-warn-color2);
+    border-radius: var(--jp-border-radius);
+    color: var(--jp-ui-font-color1);
+    font-size: var(--jp-ui-font-size1);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .jp-RenderedMermaid figure {
+    margin: 0;
+    overflow: auto;
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid img {
+    max-width: 100%;
+  }
+
+  .jp-RenderedMermaid-Details > pre {
+    margin-top: 1em;
+  }
+
+  .jp-RenderedMermaid-Summary {
+    color: var(--jp-warn-color2);
+  }
+
+  .jp-RenderedMermaid:not(.jp-mod-warning) pre {
+    display: none;
+  }
+
+  .jp-RenderedMermaid-Summary > pre {
+    display: inline-block;
+    white-space: normal;
+  }
+</style>
+<!-- End of mermaid configuration -->
+<div class="jupyter-wrapper" data-jp-theme-light="true" data-jupyter-dark-scheme="slate" data-jupyter-theme="">
+<div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=view-in-github">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_08_pivot.en.ipynb" target="_parent"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
+<p>📖 Chapter 4 · <a href="https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/">Open this chapter in the book</a> · <a href="https://nikoriak.dev/data-science-visualization/en/">Table of contents</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=lesson-title">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="pandas-pivot-pivot_table-and-melt-with-world-bank-and-wfp-data">pandas pivot, pivot_table and melt with World Bank and WFP data<a class="anchor-link headerlink" href="#pandas-pivot-pivot_table-and-melt-with-world-bank-and-wfp-data">¶</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ready">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lesson 8 of 10. Run the cells in order in Colab. Setup cells recreate the tables you need from the book’s data files.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=discovery">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“One year, one row,” Solomiia decided.</p>
+<p>“I’ve got population and area for the same year,” Anna said. “Which number do we keep?”</p>
+<p>“Both. But where do I put the second one? If I take the mean, what unit would that even be?”</p>
+<p>Anna drew a vertical line down a sheet of paper.</p>
+<p>“Label the two sides.”</p>
+<p>“People. Square kilometres. I’ll turn indicator names into columns. A year and a name together will point to one cell.”</p>
+<p>“That’s a <strong>pivot</strong> in pandas.”</p>
+<p>Solomiia tried the same layout for prices. Twelve months landed in the same cell for one product in one year. She added the month to the key.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ab18de6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="table-shape-data-for-the-donor-report">Table shape: data for the donor report<a class="anchor-link headerlink" href="#table-shape-data-for-the-donor-report">¶</a></h2>
+<p>The donor who will get Marta's report asks her to add context: how many people
+live in Ukraine now. Anna opens <code>climate-change_ukr.csv</code>: 48 World Bank
+indicators for Ukraine. Every row here is an indicator, a year and a value: this is the
+“long” format. To compare indicators, a “wide” table is more convenient: a row is a
+year, a column is an indicator. <code>pivot</code> is the reverse of <code>melt</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=13781fbc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[60]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">wb_long</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORLD_BANK</span><span class="p">)</span>
+<span class="n">look</span><span class="p">(</span><span class="n">wb_long</span><span class="p">,</span> <span class="s2">"World Bank, long"</span><span class="p">,</span>
+     <span class="n">cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"Year"</span><span class="p">,</span> <span class="s2">"Indicator Code"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">])</span>
+<span class="n">wb</span> <span class="o">=</span> <span class="p">(</span><span class="n">wb_long</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Year"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"Indicator Code"</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="s2">"Value"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
+<span class="n">look</span><span class="p">(</span><span class="n">wb</span><span class="p">,</span> <span class="s2">"wide"</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"size of the wide one:"</span><span class="p">,</span> <span class="n">wb</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"| indicators:"</span><span class="p">,</span>
+      <span class="n">wb_long</span><span class="p">[</span><span class="s2">"Indicator Code"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>World Bank, long: 1,405 rows × 6 columns
+wide: 66 rows × 48 columns
+size of the wide one: (66, 48) | indicators: 48
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Year</th>
+<th>Indicator Code</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2023</td>
+<td>AG.LND.AGRI.K2</td>
+<td>413110.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2022</td>
+<td>AG.LND.AGRI.K2</td>
+<td>413110.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2021</td>
+<td>AG.LND.AGRI.K2</td>
+<td>413110.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>Indicator Code</th>
+<th>AG.LND.AGRI.K2</th>
+<th>AG.LND.AGRI.ZS</th>
+<th>AG.LND.ARBL.ZS</th>
+</tr>
+<tr>
+<th>Year</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>1960</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>1961</th>
+<td>419290.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>1962</th>
+<td>419290.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e76116e2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>1,405 rows “indicator, year, value” became a table of 66 years (1960–2025) ×
+48 indicators. Many cells are <code>NaN</code>: the World Bank calculates different indicators for
+different years (<code>AG.LND.ARBL.ZS</code> is empty at the start of the series).</p>
+<p>From the wide table, the population is simply the column <code>SP.POP.TOTL</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7998bffa">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[61]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">population</span> <span class="o">=</span> <span class="n">wb</span><span class="p">[</span><span class="s2">"SP.POP.TOTL"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">peak_year</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">population</span><span class="o">.</span><span class="n">idxmax</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"peak:"</span><span class="p">,</span> <span class="n">peak_year</span><span class="p">,</span>
+      <span class="sa">f</span><span class="s2">"— </span><span class="si">{</span><span class="n">population</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> million"</span><span class="p">)</span>
+<span class="n">years</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1991</span><span class="p">,</span> <span class="mi">1993</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2022</span><span class="p">,</span> <span class="mi">2024</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">population</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">years</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>peak: 1993 — 52.35 million
+{1991: 52.17, 1993: 52.35, 2000: 49.56, 2022: 41.05, 2024: 37.86}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ad5999d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[62]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="p">(</span><span class="n">population</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#3b82c4"</span><span class="p">,</span>
+                        <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">peak_year</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span>
+           <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"peak </span><span class="si">{</span><span class="n">peak_year</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Population of Ukraine, million (World Bank)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Year"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c74b753">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>idxmax()</code> returns the index label (the year) with the largest value: 1993, with 52.35
+million. In 2024 it is 37.86 million. After the peak the population only goes down, and in 2022
+there is a sharp break (according to the World Bank estimate).</p>
+<p>The second request for the report comes from Marta: a “month × product” table with the prices
+of the basket. Anna tries the same <code>pivot</code> that has just worked for the World Bank.</p>
+<p>🤔 <strong>Predict first:</strong> what will <code>pivot(index="date", columns="commodity", values="price")</code> give for the basket prices?</p>
+<ul>
+<li>a) a “month × product” table, as for the World Bank;</li>
+<li>b) an error;</li>
+<li>c) a table, but with gaps where a product is missing.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9dc639ac">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[63]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">basket_long</span> <span class="o">=</span> <span class="n">food</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+    <span class="s2">"commodity in ['Sugar', 'Potatoes', 'Oil (sunflower)']"</span>
+    <span class="s2">" and admin1.notna()"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">basket_long</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span>
+                      <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError →"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>ValueError → Index contains duplicate entries, cannot reshape
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f3274eb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[64]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">basket_wide</span> <span class="o">=</span> <span class="n">basket_long</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+    <span class="n">index</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">look</span><span class="p">(</span><span class="n">basket_wide</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+     <span class="s2">"date × product, average over markets"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>date × product, average over markets: 3 rows × 3 columns
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>commodity</th>
+<th>Oil (sunflower)</th>
+<th>Potatoes</th>
+<th>Sugar</th>
+</tr>
+<tr>
+<th>date</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-06-15</th>
+<td>96.69</td>
+<td>24.15</td>
+<td>29.57</td>
+</tr>
+<tr>
+<th>2026-07-15</th>
+<td>98.66</td>
+<td>21.98</td>
+<td>29.82</td>
+</tr>
+<tr>
+<th>2026-08-15</th>
+<td>99.65</td>
+<td>17.90</td>
+<td>30.65</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef93631d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<details>
+<summary>Check yourself</summary>
+<p>b) <code>ValueError: Index contains duplicate entries, cannot reshape</code>.</p>
+</details>
+<p><code>pivot</code> does not know what to do when one “date, product” pair has several
+values, and here there is one for <strong>each market</strong>. <code>pivot_table</code> solves this with
+aggregation (<code>aggfunc="mean"</code> is the average over markets): 138 months × 3 products.
+The rule: use <code>pivot</code> when each “row × column” pair is unique (as in the World
+Bank data), and <code>pivot_table</code> when you also need to aggregate.</p>
+<p>But did anything get lost when Anna reshaped the World Bank table? She
+turns it back into the long form and counts the rows.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aac3df77">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[65]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">back</span> <span class="o">=</span> <span class="p">(</span><span class="n">wb</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">"Year"</span><span class="p">,</span> <span class="n">var_name</span><span class="o">=</span><span class="s2">"Indicator Code"</span><span class="p">,</span>
+              <span class="n">value_name</span><span class="o">=</span><span class="s2">"Value"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"Value"</span><span class="p">]))</span>
+<span class="n">look</span><span class="p">(</span><span class="n">back</span><span class="p">,</span> <span class="s2">"wide → long again"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows in the file:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">wb_long</span><span class="p">),</span>
+      <span class="s2">"| after pivot + melt:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">back</span><span class="p">))</span>
+<span class="n">keys_wb</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Year"</span><span class="p">,</span> <span class="s2">"Indicator Code"</span><span class="p">]</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_series_equal</span><span class="p">(</span>
+    <span class="n">wb_long</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">keys_wb</span><span class="p">)[</span><span class="s2">"Value"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span>
+    <span class="n">back</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">keys_wb</span><span class="p">)[</span><span class="s2">"Value"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span>
+    <span class="n">check_dtype</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>wide → long again: 1,405 rows × 3 columns
+rows in the file: 1405 | after pivot + melt: 1405
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Year</th>
+<th>Indicator Code</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>1</th>
+<td>1961</td>
+<td>AG.LND.AGRI.K2</td>
+<td>419290.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>1962</td>
+<td>AG.LND.AGRI.K2</td>
+<td>419290.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>1963</td>
+<td>AG.LND.AGRI.K2</td>
+<td>419290.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca9ad32c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“Back to 1,405 rows,” Solomiia said. “What if I swapped two values?”</p>
+<p>Anna slid the laptop towards her.</p>
+<p>“Try it on a copy.”</p>
+<p>In <strong>tidy data</strong>, each variable has a column and each observation has a row. In this long table the year and indicator code identify an observation. After <code>pivot</code> and the reverse <code>melt</code> we check every value against those keys. Swapping two different numbers preserves the row count, but <code>assert_series_equal</code> catches the swap.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=transfer-real">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Try it yourself.</strong> Swap two distinct values of one indicator across years. Check the row count and then the keyed values. Which check caught the swap?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=move">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<hr/>
+<p>← <a href="https://nikoriak.dev/data-science-visualization/en/04_real_07_bread/">7. Purchasing power in Ukraine. Comparing wages and bread prices</a> · <a href="https://nikoriak.dev/data-science-visualization/en/04_real_09_ports/">9. Time series in pandas. UTC, resample and Ukrainian ports</a> →</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c79d9381">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- jupyter-wrapper -->
+<script data-mathjax-url="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js" data-zensical-mathjax="">
+(() => {
+  const url = new URL(document.currentScript.dataset.mathjaxUrl, document.baseURI).href;
+  const start = () => {
+    if (window.__zensicalNotebookMathJax) {
+      window.__zensicalNotebookMathJax.refresh();
+      return;
+    }
+
+    let loading;
+    let timer;
+    let previous = [];
+
+    const ready = () => {
+      const mathjax = window.MathJax;
+      if (mathjax?.typesetPromise || mathjax?.startup?.promise)
+        return Promise.resolve(mathjax.startup?.promise).then(() => window.MathJax);
+      if (loading)
+        return loading;
+
+      // An existing legacy runtime must not be replaced by a modern one.
+      if (mathjax?.Hub)
+        return Promise.reject(new Error("A MathJax 2 runtime is already loaded"));
+
+      let script = Array.from(document.scripts).find(script =>
+        script.src && (
+          script.src === url ||
+          /\/(?:tex|tex-mml)-(?:chtml|svg)(?:-full)?\.js(?:[?#]|$)/i.test(script.src)
+        )
+      );
+      const existing = Boolean(script);
+
+      // Site configuration is preserved, including custom TeX packages,
+      // delimiters, and startup hooks. Defaults are provided only when absent.
+      if (!mathjax)
+        window.MathJax = {
+          tex: { tags: "ams" },
+          options: { ignoreHtmlClass: ".*", processHtmlClass: "arithmatex" },
+          startup: { typeset: false }
+        };
+
+      if (!script) {
+        script = document.createElement("script");
+        script.src = url;
+        script.async = true;
+      }
+      const component = script;
+      loading = new Promise((resolve, reject) => {
+        component.addEventListener("load", resolve, { once: true });
+        component.addEventListener("error", () => {
+          if (!existing)
+            component.remove();
+          reject(new Error(`MathJax could not be loaded from ${component.src}`));
+        }, { once: true });
+        if (!existing)
+          document.head.appendChild(component);
+      }).then(() => {
+        const runtime = window.MathJax;
+        if (!runtime?.startup?.promise || !runtime?.typesetPromise)
+          throw new Error("The MathJax component must provide a version 3 or 4 runtime");
+        return runtime.startup.promise.then(() => runtime);
+      }).catch(error => {
+        loading = undefined;
+        throw error;
+      });
+      return loading;
+    };
+
+    const render = () => {
+      const roots = Array.from(document.querySelectorAll(".jupyter-wrapper"));
+      if (!roots.length && !previous.length)
+        return;
+
+      ready().then(mathjax => {
+        const typeset = () => {
+          // MathItems for detached pages are removed before another notebook
+          // is processed. Already rendered regions are left to site callbacks.
+          const detached = previous.filter(root => !root.isConnected);
+          if (detached.length)
+            mathjax.typesetClear(detached);
+          previous = roots.filter(root => root.isConnected);
+          const regions = previous.flatMap(root =>
+            Array.from(root.querySelectorAll(".arithmatex"))
+          );
+          const pending = regions.filter(region => !region.querySelector("mjx-container"));
+          if (!pending.length)
+            return;
+          if (pending.length === regions.length)
+            mathjax.texReset();
+          return mathjax.typesetPromise(pending);
+        };
+
+        // Version 4 serializes its own operations. Chaining its startup promise
+        // would deadlock. Version 3 must be synchronized through that promise.
+        if (parseInt(mathjax.version, 10) >= 4)
+          return mathjax.whenReady(() => {}).then(typeset);
+        const result = Promise.resolve(mathjax.startup.promise).then(typeset);
+        mathjax.startup.promise = result.catch(() => {});
+        return result;
+      }).catch(error => console.error("Notebook math could not be rendered:", error));
+    };
+
+    // Script re-evaluation and document$ emissions are combined so that site
+    // callbacks can finish scheduling their own typesetting first.
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 0);
+    };
+    window.__zensicalNotebookMathJax = { refresh };
+    window.document$?.subscribe(refresh);
+    refresh();
+  };
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  else
+    start();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+<aside class="nk-help" aria-label="Feedback">
+  <span class="nk-help__label">Was this page helpful?</span>
+  <a class="nk-help__btn" href="https://github.com/NikoriakViktor/data-science-visualization/issues/new?template=mistake-en.yml&amp;title=Mistake%3A%208.%20pivot%2C%20pivot_table%20and%20melt&amp;page=https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" target="_blank" rel="noopener nofollow">🐞 Report a mistake</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">💬 Discuss this chapter</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev?direct" target="_blank" rel="noopener">✉️ Contact the author</a>
+  <span class="nk-help__label">nikoriak.dev on Telegram</span>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev" target="_blank" rel="noopener">📣 Subscribe</a>
+  <a class="nk-help__btn" href="https://t.me/nikoriak_dev_chat" target="_blank" rel="noopener">👥 Join the community</a>
+</aside>
+<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" data-nk-share-title="8. pivot, pivot_table and melt — Data Science and Visualization: from pandas to Dash — Viktor Nikoriak">
+  <span class="nk-share__label">Share</span>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/&text=8.%20pivot%2C%20pivot_table%20and%20melt%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=8.%20pivot%2C%20pivot_table%20and%20melt%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=8.%20pivot%2C%20pivot_table%20and%20melt%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
+  <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/data-science-visualization/en/04_real_08_pivot/&text=8.%20pivot%2C%20pivot_table%20and%20melt%20%E2%80%94%20Data%20Science%20and%20Visualization%3A%20from%20pandas%20to%20Dash%20%E2%80%94%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <button class="nk-share__btn nk-share__copy" type="button" title="Copy link" aria-label="Copy link" data-nk-done="Link copied"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
+  <button class="nk-share__btn nk-share__native" type="button" hidden title="Share…" aria-label="Share…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
+  <span class="nk-share__status" role="status" aria-live="polite"></span>
+</aside>
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../04_real_07_bread/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 7. How much bread can a wage buy?">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                7. How much bread can a wage buy?
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04_real_09_ports/" class="md-footer__link md-footer__link--next" aria-label="Next: 9. Ports and time series">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                9. Ports and time series
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NikoriakViktor" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.prune","navigation.footer","navigation.top","toc.follow","search.highlight","search.suggest","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../javascripts/sidebars.js"></script>
+      
+        <script src="../javascripts/share.js"></script>
+      
+    
+<script>
+(function () {
+  function addSiteLinks() {
+    var bar = document.querySelector(".nk-sitebar");
+    var title = document.querySelector(".md-nav--primary > .md-nav__title");
+    if (!bar || !title || document.querySelector(".nk-drawer-links")) return;
+    var box = bar.cloneNode(true);
+    box.className = "nk-drawer-links";
+    title.insertAdjacentElement("afterend", box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSiteLinks);
+  else addSiteLinks();
+})();
+</script>
+
+  </body>
+</html><!-- postbuild_links -->
