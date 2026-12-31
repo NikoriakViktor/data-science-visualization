@@ -691,6 +691,22 @@ The browser does not reload the page: it sends only the **changed value** to the
 
 ### Following one selection from mouse to chart { #callback-trace }
 
+“I know how to test this,” Solomiia said. “One `print` before the layout and another inside `render`.”
+
+She ran `projects/dispatch/dash_app.py` from the [dispatch exercise](index.md#dispatch), waited for the first report and selected School. Only the second message appeared in the terminal.
+
+“That’s odd. In Streamlit I saw the start of the file every time. Here the page changed without rebuilding the layout. Who passed School to my function?”
+
+Anna covered the function body with her hand, leaving just the decorator.
+
+“Find where it says which selection to read and where to send the answer.”
+
+“`Input("place", "value")` reads the selection. `Output("result", "children")` puts the result in that section. So I can update the heading, numbers and call list together and leave the other menus alone.”
+
+“We call that function a **callback**.”
+
+Solomiia selected 10:03 and then changed the date to November 4. She checked that both the four parcels and the reminder about R4 disappeared. Trace the value of `metrics` in `render` when the log is missing. Then find the corresponding input and output for the price chart.
+
 “Find the line where we call `update_trend("Sugar")`.”
 
 “I see a `def`, but no call. I was about to add one at the bottom.”
@@ -1897,6 +1913,14 @@ Marta Petrivna paused by the board.
 Solomiia underlined Taras’s question about the cities.
 
 They left that question on the board for the next lesson.
+
+“Remember our eleven o’clock coffee?” Taras asked. “How about another one on Saturday? No laptop this time.”
+
+“How will you know when I’m there?”
+
+“I’ll be there at half past ten.”
+
+Solomiia hid a smile behind her cup.
 
 That evening a voice message came from the front. Four seconds. A spoon clinked against a metal mug.
 

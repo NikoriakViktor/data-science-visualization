@@ -1,5 +1,57 @@
 # Streamlit vs Dash: Which Is Better for a Python Dashboard
 
+## Who still needs a call? { #dispatch }
+
+On Wednesday Marta Petrivna brought in yesterday’s three printouts.
+
+“I labelled all three,” Solomiia said. “Eight, sixteen, twenty-four. Does it make sense now?”
+
+“Yes. Who should I have called at 10:03 if I only wanted to check on the school?”
+
+Solomiia opened the [trip log](../05b_replay.ipynb). A minute later she pointed to R4.
+
+“Can I try now?” Marta took the mouse.
+
+Solomiia moved aside. Marta clicked the number eight in the report on screen. Nothing happened.
+
+“I checked yesterday that anyone could reproduce my calculation,” Solomiia said quietly. “And you can’t even move the clock forward three minutes without me.”
+
+Anna gave her two slips of paper.
+
+“On one, write down what Marta changed in the question. On the other, what you had to recalculate.”
+
+“She can choose the time and community herself. I keep filtering requests, adding up parcels and checking whose confirmation is missing. One function could do all of that. It should change the heading too, or we’ll have a new total with the old time.”
+
+“Now you have a design for an **interactive dashboard**,” Anna said.
+
+### Try it with four requests
+
+Open the [two apps using the same data](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dispatch). In this exercise Mill and School represent two fictional communities with one stop each. All times are Kyiv time. Run the following commands from the book repository root in a Python 3.10+ virtual environment. One app is enough to start.
+
+```bash
+cd projects/dispatch
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+For Dash, run `python dash_app.py` in another terminal from `projects/dispatch`. Open the address printed by the terminal. Switch to EN at the top of the page.
+
+1. Keep November 3 and 10:00. Switch from confirmations to the revised delivery log. Why does eight become sixteen and the call list disappear?
+2. Choose School. Return to confirmations. Move from 10:00 to 10:03. Who disappeared from the call list?
+3. Select November 4. Can you put zero where yesterday’s number was?
+
+??? success "What Marta saw"
+
+    At 10:00 the fund hadn’t heard about R2 yet. It appears in the revised log available at 11:00. For School, zero parcels were confirmed at 10:00 and four at 10:03. Only R4 still needed a call. There’s no log for November 4, so we can’t calculate a count.
+
+Marta handed the laptop back to Solomiia.
+
+“Could we do that with prices too? Let me pick the month?”
+
+“I’ll draw it,” Solomiia said. “Tell me where you look first.”
+
+## Where does bread cost the most?
+
 “Chernivtsi,” Marta Petrivna said.
 
 “Lviv,” Solomiia said at the same time.
@@ -189,7 +241,7 @@ This mock-up is a three-market exercise. The tutorials extend the task to region
 
 Each step is a separate working file: run it, look at what changed, then read the explanation. Both guides have tests (pytest) and deployment: Streamlit Community Cloud or Docker for Streamlit; gunicorn, Render or Docker for Dash.
 
-The Streamlit dashboards live in separate repositories: you can clone, run or host each one in the cloud without the rest of the book. The Dash dashboards are in the `projects/` folder of the book's repository. All of them have tests and `requirements.txt`.
+The full Streamlit price and café dashboards live in separate repositories: you can clone, run or host each one in the cloud without the rest of the book. The Dash dashboards are in the `projects/` folder of the book's repository. All of them have tests and `requirements.txt`.
 
 Each chapter shows the whole path: whose question it is, the first attempt and where it broke, the code, how it works, why it is done exactly this way and with which tool.
 

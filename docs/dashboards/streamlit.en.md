@@ -259,6 +259,26 @@ The browser opens by itself; if not, open `http://localhost:8501`. To stop the s
 
 ## Step 2. The rerun model { #step-2 }
 
+Remember the [call to the school](index.md#dispatch)? Solomiia put `print("start")` above the time selector in `projects/dispatch/streamlit_app.py`. The terminal printed `start` on the first run.
+
+“Now I’ll pick 10:03. We’ve already passed the line at the top, so it won’t print again.”
+
+It did.
+
+“Then why is School still selected? If the file starts over, who remembers what I chose?”
+
+Anna turned to a blank page in her notebook. She left a tab marked School on the cover.
+
+“Write the report again. Who’s it for?”
+
+“The school. The tab’s still there. Oh, the selection survived the new run. I just have to read it again and calculate the result.”
+
+In this app a widget change triggers a **script rerun**. Streamlit keeps the widget selection in the session. When the script reaches the same `selectbox` with key `place` again, it gets the current value.
+
+Solomiia tested it herself. She changed only the date to November 4. School stayed selected. A warning about the missing log replaced yesterday’s four parcels.
+
+**Try it with prices now.** What will run again if you change only the year?
+
 Taras pulled up a chair.
 
 “When Marta Petrivna moves the slider, does Python wait for her like it does for `input()`?”
@@ -685,6 +705,14 @@ Anna played the recording again. She could hear herself setting the cup down on 
 
 > **Maksym**  
 > Yes. I’ll have my tea with you.
+
+Anna had just put her phone down when another line came in from the front.
+
+> **Maksym**
+>
+> Just sit a little closer to the phone. I can hear everyone else. I can barely hear you.
+
+Anna moved her cup to the place where she used to set his. Her phone was lying there by the socket.
 
 ## Step 6. Plotly charts { #step-6 }
 
