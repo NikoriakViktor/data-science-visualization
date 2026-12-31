@@ -50,6 +50,45 @@ with duckdb.connect() as db:
 
 Adapt both filters for callbacks. Use `NOT confirmed` in SQL and `~requests["confirmed"]` in pandas. Change the expected lists to `[43]`, `[]`, `[]`. What mistake could slip through a check of the list length alone?
 
+## Order 417. The courier tapped twice
+
+On Sunday evening order 416 was delivered and 417 was pending. On Monday at 08:03 the courier tapped Delivered for 417. The screen froze, so the courier tapped again at 08:04.
+
+Before running the code, write down three answers. How many deliveries does Marta see at Sunday close? How many does dispatch see now? Which time should remain on order 417?
+
+One in-memory DuckDB database is enough for the experiment. We save the state at the weekly cutoff in a separate table. A conditional update changes only a pending order.
+
+```python
+import duckdb
+
+with duckdb.connect() as db:
+    db.execute("CREATE TABLE live_orders (id INTEGER PRIMARY KEY, delivered_at TIMESTAMP)")
+    db.execute("INSERT INTO live_orders VALUES (416, '2026-10-04 18:00'), (417, NULL)")
+    db.execute("CREATE TABLE sunday_close AS SELECT * FROM live_orders")
+    attempts = []
+    for stamp in ["2026-10-05 08:03", "2026-10-05 08:04"]:
+        changed = db.execute('''
+            UPDATE live_orders SET delivered_at = ?
+            WHERE id = 417 AND delivered_at IS NULL
+            RETURNING id
+        ''', [stamp]).fetchall()
+        attempts.append(changed)
+
+    history = db.execute("SELECT count(delivered_at) FROM sunday_close").fetchone()[0]
+    current = db.execute("SELECT count(delivered_at) FROM live_orders").fetchone()[0]
+    recorded = db.execute("SELECT delivered_at FROM live_orders WHERE id = 417").fetchone()[0]
+    print(history, current, recorded)
+    assert attempts == [[(417,)], []]
+    assert (history, current) == (1, 2)
+    assert str(recorded) == "2026-10-05 08:03:00"
+```
+
+“Why does `count(*)` give us two on Sunday?” Anna asked.
+
+“There were already two orders. Only one had a delivery time. That’s why I used `count(delivered_at)`.”
+
+Remove `AND delivered_at IS NULL` and rerun the entire cell. Which check fails first? Did the delivery count change? Did the first timestamp survive? Restore the condition and apply the same principle to a second attempt to issue a food parcel against one request.
+
 ## Next
 
 The notebooks go from simple to harder, so start with the first one, [First queries in DuckDB](01_first_queries.ipynb). After the last one comes the [Reference](../../reference/dash_architecture.md).
