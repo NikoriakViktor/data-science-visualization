@@ -136,6 +136,9 @@ LABELS["Статистика й невизначеність"] = "Statistics and
 LABELS["Гіпотези та причинність"] = "Hypotheses and causality"
 LABELS["A/B-тести й вибір методу"] = "A/B tests and method selection"
 MENU = {
+ "08b_budget": ("Захист кошторису. Одна копійка", "Defending a budget. One kopeck"),
+ "07b_research": ("Як презентувати A/B-тест за хвилину", "How to present an A/B test in one minute"),
+ "06b_export": ("Мінімізація даних і перевірка CSV", "Data minimisation and CSV checks"),
  "statistics_guide": ("Статистика в Python", "Statistics in Python"),
  "01a_statistics": ("Описова статистика", "Descriptive Statistics"),
  "01a_markets": ("Ціни на тих самих ринках", "Prices at the same markets"),

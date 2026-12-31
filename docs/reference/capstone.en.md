@@ -6,7 +6,7 @@ Anna handed Solomiia a blank score sheet.
 
 “I’d give you a different reserve and ask you to defend it again.”
 
-[Open the assignment](../08_capstone.ipynb) · [Defence and working code](../08a_defence.ipynb)
+[Open the assignment](../08_capstone.ipynb) · [Defence and working code](../08a_defence.ipynb) · [Price ceiling and defence](../08b_budget.ipynb)
 
 ## What to submit
 
@@ -20,9 +20,11 @@ Submit one notebook that runs from top to bottom, one chart with a text summary 
 | Chart | Period and units, 5. Common zero, 5. Visible missing value, 5. Monochrome legibility and text conclusion, 5. | 20 |
 | Defence | Action and decision threshold, 5. Limits of the conclusion, 5. Rerun, versions, checksums and row order test, 5. | 15 |
 
+**Rehearse with the numbers hidden.** Say whom to call, what to ask and which answer would trigger a budget review. Have the listener [repeat the decision](board_brief.md#retell). Check the unit and whether the limit itself is acceptable.
+
 ## Rehearse in pairs
 
-One person opens the chart and has [one minute to speak](../07_briefing.ipynb). The other plays the accountant. After the first answer the accountant changes **one assumption**. Before rerunning the analysis, the speaker predicts what will change and what will stay the same.
+One person opens the chart and has [one minute to speak](../07b_research.ipynb). The other plays the accountant. After the first answer the accountant changes **one assumption**. Before rerunning the analysis, the speaker predicts what will change and what will stay the same.
 
 | Question from the audience | What to listen for |
 |---|---|

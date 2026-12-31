@@ -28,7 +28,7 @@
 Згодом в історії з'являються ще двоє: **Уляна**, координаторка організації-донора, яка фінансує закупівлі фонду
 (розділи 2–4), і **Ігор**, технічний директор служби доставки «Смачно» — тієї самої, яку починала писати Анна; тепер вона партнер фонду (розділ 5).
 
-Коли дійдеш до [перевірки перед виїздом](05a_quality.ipynb), придивися, хто тепер ставить запитання. У [розмові про дашборд](dashboards/streamlit_13_deploy.md#socratic-dialogue) Соломія вже чекає, поки Тарас сам помітить помилку. На [захисті](08a_defence.ipynb) Анні доведеться вирішити, чи втручатися, коли в кімнаті запанує тиша.
+Коли дійдеш до [перевірки перед виїздом](05a_quality.ipynb), придивися, хто тепер ставить запитання. У [розмові про дашборд](dashboards/streamlit_13_deploy.md#socratic-dialogue) Соломія вже чекає, поки Тарас сам помітить помилку. На [захисті](08a_defence.ipynb) · [Захист кошторису. Одна копійка](08b_budget.ipynb) Анні доведеться вирішити, чи втручатися, коли в кімнаті запанує тиша.
 
 ## Що всередині
 
@@ -61,8 +61,8 @@
 | **Перед виїздом** | [Якість даних](05a_quality.ipynb) · [Як відтворити звіт](05b_replay.ipynb) | [Пам’ятка диспетчера](reference/dispatch.md) |
 | **Streamlit** | [Дашборд з нуля: фільтри, графіки, кеш, стан, деплой](dashboards/streamlit.md) · [13 уроків](dashboards/index.md#streamlit-lessons) | [Довідник Streamlit](reference/streamlit.md) · [Bistro Analytics крок за кроком](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [Дашборд з нуля: Plotly, layout, callbacks, тести](dashboards/dash.md) · [12 уроків](dashboards/index.md#dash-lessons) | [Архітектура Dash](reference/dash_architecture.md) · [Bistro Analytics на Dash](reference/dash_zero_to_hero.md) · [Порівняння Streamlit і Dash](dashboards/index.md) |
-| **Перед правлінням** | [Етика даних](06_ethics.ipynb) · [Презентація результатів](07_briefing.ipynb) | [Один звіт для трьох аудиторій](reference/board_brief.md) |
-| **Дипломний проєкт** | [Кому зателефонувати до дев’ятої?](08_capstone.ipynb) · [Захист Соломії](08a_defence.ipynb) | [Оцінювання зі 100 балів](reference/capstone.md) |
+| **Перед правлінням** | [Етика даних](06_ethics.ipynb) · [Мінімізація даних і перевірка CSV](06b_export.ipynb) · [Презентація результатів](07_briefing.ipynb) · [Як презентувати A/B-тест за хвилину](07b_research.ipynb) | [Один звіт для трьох аудиторій](reference/board_brief.md) |
+| **Дипломний проєкт** | [Кому зателефонувати до дев’ятої?](08_capstone.ipynb) · [Захист Соломії](08a_defence.ipynb) · [Захист кошторису. Одна копійка](08b_budget.ipynb) | [Оцінювання зі 100 балів](reference/capstone.md) |
 | **Епілог** | [Тільки довге, добре?](epilogue.md) | [Повернутися до першого рядка](01_pandas_foundation.ipynb) |
 
 Хочеш повторити Python перед дашбордами? [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/) пояснюють синтаксис, на якому побудовано кешування Streamlit; [декоратори як архітектурний інструмент](https://nikoriak.dev/python-fundamentals/03_functions/06_decorators_architecture/) допоможуть зрозуміти реєстрацію callbacks.

@@ -104,7 +104,8 @@ def build_language(config: dict, locale: str, work: Path) -> None:
     # Keep the regeneration cells in Colab. Only omit them from the reading copy.
     for page in [*docs.glob("02_matplotlib_*.ipynb"), *docs.glob("03_seaborn_*.ipynb"),
                  *docs.glob("03_plotly_*.ipynb"), *docs.glob("04_real_*.ipynb"),
-                 *docs.glob("05_duckdb_*.ipynb")]:
+                 *docs.glob("05_duckdb_*.ipynb"), *docs.glob("06b_*.ipynb"),
+                 *docs.glob("08b_*.ipynb")]:
         book = json.loads(page.read_text(encoding="utf-8"))
         book["cells"] = [
             cell for cell in book["cells"]
