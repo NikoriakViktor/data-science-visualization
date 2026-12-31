@@ -3420,6 +3420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#where-did-four-pairs-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where did four pairs go?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3578,6 +3589,26 @@
 <li><a href="04_plotly_express/">Interactive charts in Plotly Express</a> — <code>px.line</code>, <code>px.scatter</code>, <code>px.bar</code>; what is inside <code>fig.data</code> and <code>fig.layout</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/04_plotly_express.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 <li><a href="05_plotly_layout/">Plotly settings: hover, facet, layout</a> — RangeSlider, <code>hovermode</code>, <code>hovertemplate</code>, <code>facet_col</code>, <code>add_vline</code>, <code>make_subplots</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/05_plotly_layout.en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 </ul>
+<h2 id="where-did-four-pairs-go">Where did four pairs go?<a class="headerlink" href="#where-did-four-pairs-go" title="Permanent link">&para;</a></h2>
+<p>“I put ‘73 months’ on every chart,” Solomiia said. “We have the exchange rate for every month.”</p>
+<p>Anna asked her to print <code>yoy.count()</code>. The number beside oil was 69.</p>
+<p>“But only two oil prices are missing. Where did the other two gaps come from? Which months did I lose?”</p>
+<p>“Cover May 2021 with your finger. What will you compare May 2022 with?”</p>
+<p>“The one I just covered… And I can’t compare May 2021 with the year before either! One gap can affect two comparisons.”</p>
+<p>“And for the correlation we need both changes for the same month. We call those complete pairs.”</p>
+<p>After computing <code>yoy</code> in Chapter 3, find the months lost for oil. Then test Solomiia’s idea on milk. If the counts match, do the missing months match too?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">rate</span><span class="p">,</span> <span class="n">oil</span><span class="p">,</span> <span class="n">milk</span> <span class="o">=</span> <span class="s2">"Rate"</span><span class="p">,</span> <span class="s2">"Oil"</span><span class="p">,</span> <span class="s2">"Milk"</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">changes</span> <span class="o">=</span> <span class="n">yoy</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">yoy</span><span class="p">[</span><span class="n">rate</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">missing</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="p">(</span><span class="n">oil</span><span class="p">,</span> <span class="n">milk</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">pairs</span> <span class="o">=</span> <span class="n">changes</span><span class="p">[[</span><span class="n">rate</span><span class="p">,</span> <span class="n">product</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">missing</span><span class="p">[</span><span class="n">product</span><span class="p">]</span> <span class="o">=</span> <span class="n">changes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">product</span><span class="p">]))</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">changes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">73</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">69</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">oil</span><span class="p">]</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">milk</span><span class="p">]))</span>
+</code></pre></div>
+<p>“Milk lost four months in a row, October 2025 through January 2026,” Solomiia said. “Oil lost December and January twice. If Uliana wants to compare both products over the same months, I’ll keep only the months they share.”</p>
+<p>How many months will that leave? Work it out from the lists first, then check with <code>len(changes[[oil, milk]].dropna())</code>.</p>
 <h2 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h2>
 <p>The notebooks go from simple to harder, so start with the first one — <a href="01_distributions/">Distributions: boxplot, violinplot, histplot</a>. After the last one, go to the <a href="../04_real_datasets/">practice for Chapter 4</a>.</p>
 

@@ -3420,6 +3420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#куди-зникли-чотири-пари" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Куди зникли чотири пари?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3578,6 +3589,26 @@
 <li><a href="04_plotly_express/">Інтерактивні графіки в Plotly Express</a> — <code>px.line</code>, <code>px.scatter</code>, <code>px.bar</code>; що лежить у <code>fig.data</code> і <code>fig.layout</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/04_plotly_express.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 <li><a href="05_plotly_layout/">Налаштування Plotly: hover, facet, layout</a> — RangeSlider, <code>hovermode</code>, <code>hovertemplate</code>, <code>facet_col</code>, <code>add_vline</code>, <code>make_subplots</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/03_seaborn_plotly/05_plotly_layout.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
 </ul>
+<h2 id="куди-зникли-чотири-пари">Куди зникли чотири пари?<a class="headerlink" href="#куди-зникли-чотири-пари" title="Permanent link">&para;</a></h2>
+<p>— Я скрізь підписала «73 місяці», — сказала Соломія. — Курс же є за всі місяці.</p>
+<p>Анна попросила її вивести <code>yoy.count()</code>. Навпроти олії стояло 69.</p>
+<p>— Але ж у таблиці цін на олію всього два пропуски. Не розумію, звідки ще два. Які місяці я загубила?</p>
+<p>— Прикрий пальцем травень 2021-го. З чим порівняєш травень 2022-го?</p>
+<p>— З тим, що я закрила… І сам травень 2021-го з попереднім роком теж не порівняю! Один пропуск може зачепити два порівняння.</p>
+<p>— А для кореляції нам потрібні обидві зміни за той самий місяць. Такі спостереження називають повними парами.</p>
+<p>Після розрахунку <code>yoy</code> у розділі 3 знайди місяці, які випали для олії. Потім перевір припущення Соломії для молока. Чи збігаються самі місяці, якщо кількість однакова?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">rate</span><span class="p">,</span> <span class="n">oil</span><span class="p">,</span> <span class="n">milk</span> <span class="o">=</span> <span class="s2">"Курс"</span><span class="p">,</span> <span class="s2">"Олія"</span><span class="p">,</span> <span class="s2">"Молоко"</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">changes</span> <span class="o">=</span> <span class="n">yoy</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">yoy</span><span class="p">[</span><span class="n">rate</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">missing</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="p">(</span><span class="n">oil</span><span class="p">,</span> <span class="n">milk</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">pairs</span> <span class="o">=</span> <span class="n">changes</span><span class="p">[[</span><span class="n">rate</span><span class="p">,</span> <span class="n">product</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">missing</span><span class="p">[</span><span class="n">product</span><span class="p">]</span> <span class="o">=</span> <span class="n">changes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">product</span><span class="p">]))</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">changes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">73</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">69</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">oil</span><span class="p">]</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="n">milk</span><span class="p">]))</span>
+</code></pre></div>
+<p>— У молока випали чотири місяці поспіль, від жовтня 2025-го до січня 2026-го, — сказала Соломія. — А в олії двічі випали грудень і січень. Якщо Уляна захоче порівняти обидва товари за ті самі місяці, залишу тільки спільні.</p>
+<p>Скільки таких місяців залишиться? Спочатку порахуй за списками, потім перевір через <code>len(changes[[oil, milk]].dropna())</code>.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_distributions/">Розподіли: boxplot, violinplot, histplot</a>. Після останнього — <a href="../04_real_datasets/">практика до розділу 4</a>.</p>
 

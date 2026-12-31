@@ -3659,6 +3659,11 @@ Name: count, dtype: int64</pre>
 <p>“The third one. You can zoom in.”</p>
 <p>Solomiia dragged a box around 2022. A single point remained in the middle of the screen.</p>
 <p>“I made the year bigger,” she said at last. “Still no March.”</p>
+<p>“March was in the file. Where did I lose it?”</p>
+<p>Anna wrote “Feb ₴30, Mar ₴34” on one slip of paper and “Feb ₴34, Mar ₴30” on another. Solomiia worked out the mean price on each slip. Anna folded the tops over. All that showed was a pair of 32s.</p>
+<p>“Which shop charged more in March?”</p>
+<p>Solomiia reached to unfold the slips and laughed.</p>
+<p>“I need to go back to the table to do that. I’ll keep one row per month and put the date in the tooltip.”</p>
 <p><strong>One point here represents a year.</strong> Zooming changes the view. The months disappeared earlier, in <code>groupby</code>. We’ll return to Uliana’s question with a monthly table.</p>
 <h3 id="how-a-price-appeared-to-triple-on-paper">How a price appeared to triple on paper<a class="anchor-link headerlink" href="#how-a-price-appeared-to-triple-on-paper">¶</a></h3>
 <p>Solomiia picked the last two complete years and wrote 38.02 and 45.40 in the margin.</p>
@@ -4277,6 +4282,8 @@ Name: count, dtype: int64</pre>
 <p>“Almost everything’s red. I’ll say prices went up.”</p>
 <p>“What if two products had both got cheaper?”</p>
 <p>“Still red. I can’t see the direction over time here.”</p>
+<p>Anna wrote the prices of bread and milk on three cards, one per month. The first read 30 and 40, the second 31 and 42, the third 32 and 44. Then she swapped the first and last cards.</p>
+<p>“Now both prices are falling,” Solomiia said. “But bread at thirty is still paired with milk at forty. All three pairs are intact! That’s why we get plus one either way. To show Taras when prices started falling, I’ll put dates back on the horizontal axis.”</p>
 <p>Correlations among bread, milk and pork range from 0.94 to 0.99. Potatoes and sugar give 0.30. A shared trend can raise correlations between levels. We’ll check changes later.</p>
 <h3 id="bread-seasonality-a-year-by-month-heatmap">Bread seasonality: a year-by-month heatmap<a class="anchor-link headerlink" href="#bread-seasonality-a-year-by-month-heatmap">¶</a></h3>
 <p>“If a cell means hryvnias per kilogram, where should the middle of the scale be?”</p>
@@ -4535,6 +4542,11 @@ dtype: float64</pre>
 <p>“It says zero point nine six.”</p>
 <p>“If we wrote prices in kopiykas, what would happen to the coefficient? And if the dollar cost one more hryvnia, how many kopiykas would that add to the price of bread?”</p>
 <p>Solomiia answered the first question straight away. For the second she opened the table again.</p>
+<p>“Still 0.96 in kopiykas. Wait. I’ve just blamed the dollar for ninety-six kopiykas out of every hryvnia of the increase. I can’t account for even one.”</p>
+<p>She selected the sentence in the email but left it there.</p>
+<p>“Let’s invent two bakeries,” Anna said. “A dollar cost 38, then 39, then 40 hryvnias. Bread at the first bakery cost 30, 31, 32. At the second it cost 30, 35, 40. Take a ruler and join the dots for each bakery.”</p>
+<p>“Both are straight lines sloping uphill. Both get a one, but each step adds one hryvnia here and five there. The slope tells me how much the price went up. As for why… I’d want to ask the baker what changed in the bills.”</p>
+<p>Now she deleted ‘96 percent’.</p>
 <p><strong>Pearson correlation</strong> describes the direction and strength of a linear association. Multiplying every price by 100 leaves <code>r</code> unchanged. The coefficient alone tells us neither how many kopiykas the price would rise nor what fraction of the increase the exchange rate caused.</p>
 <p>Anna suggested colouring months by period. <strong>Before running the cell</strong>, picture two clouds of points, one at the bottom left and one at the top right. Must each cloud stretch diagonally on its own?</p>
 </div>
@@ -4987,7 +4999,7 @@ dtype: float64</pre>
 <p>“I know what to leave out now. But what is she supposed to do with ‘we don’t know’?”</p>
 <p>“Imagine you’re signing off the budget. What would you ask the supplier for?”</p>
 <p>“Two quotes for the same basket. One fixed and one tied to the exchange rate. And the date when the supplier can change the price.”</p>
-<p><strong>What we checked.</strong> We have 85 monthly observations from January 2019 to January 2026. Comparing each month with the same month a year earlier leaves 73 pairs. Adjacent annual intervals overlap, so these are not 73 independent experiments.</p>
+<p><strong>What we checked.</strong> We have 85 monthly observations from January 2019 to January 2026. We compare each month’s price with the price a year earlier and do the same for the exchange rate. Bread and potatoes each give us 73 pairs of changes, milk and oil only 69 each. If the price is missing at either end of a year-long interval, we can’t compute that change. Adjacent annual intervals overlap, so these are not 73 independent experiments.</p>
 <table>
 <thead>
 <tr>
@@ -6018,12 +6030,20 @@ Marta Petrivna asks where the bread price is the least stable.</p>
 <h3 id="one-coin">One coin<a class="anchor-link headerlink" href="#one-coin">¶</a></h3>
 <p>That evening Solomiia laid two coins on the desk.</p>
 <p>“Can I borrow them until Monday? I want to show my dad. I’ll let him guess first.”</p>
-<p>Anna heard Maksym in the way she said it. She waited until the door closed behind Solomiia and typed a message.</p>
+<p>Taras was waiting in the doorway.</p>
+<p>“Do I get a guess too?”</p>
+<p>“Saturday. Over coffee.”</p>
+<p>He was already reaching for his phone.</p>
+<p>“Who else shall we invite?”</p>
+<p>Solomiia closed her fingers around the coins for a moment.</p>
+<p>“Taras, I’m asking you out.”</p>
+<p>“In that case I’m really glad I asked,” he said, slipping the phone back into his pocket.</p>
+<p>Anna could still hear Solomiia saying “I’ll let him guess first.” It was just what Maksym used to say. She waited until the door closed behind Solomiia and typed a message.</p>
 <blockquote>
 <p><strong>Anna</strong><br/>
 I heard you talking today. In Solomiia’s voice. She took home the two coins we used in class.</p>
 </blockquote>
-<p>The answer came in the morning.</p>
+<p>His reply from the front came the next morning.</p>
 <blockquote>
 <p><strong>Maksym</strong><br/>
 Have you learned to keep quiet when you know the answer yet?</p>
