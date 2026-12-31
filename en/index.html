@@ -313,14 +313,44 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="./01_pandas_foundation/" class="md-tabs__link">
+    
+      
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./01_pandas_foundation/" class="md-tabs__link">
+          
   
   Chapter 1. pandas
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1071,6 +1101,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pandas-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a note to a decision. 11 pandas lessons
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1117,9 +1158,54 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="./01_pandas_foundation/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="./01_pandas_foundation/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1132,7 +1218,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -2239,6 +2331,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pandas-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a note to a decision. 11 pandas lessons
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2480,6 +2583,21 @@ Examples draw on open Ukrainian data about food prices, salaries, exchange rates
 <p>Do you want to refresh your Python before the dashboards? <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/">Decorators</a> explains the syntax that caching in Streamlit is built on; <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/">decorators as an architectural tool</a> will help you understand how callbacks are registered.</p>
 <p>The data is in <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>,
 the code of the dashboards in <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects"><code>projects/</code></a>: <code>dash_api/</code> (the dashboard of the book's story), <code>dash_bread/</code> (the step-by-step guide), <code>nyc_taxi_dashboard/</code> (a data lake on DuckDB). The Streamlit dashboards live in their own repositories: <a href="https://github.com/NikoriakViktor/streamlit-bread-dashboard"><code>streamlit-bread-dashboard</code></a> and <a href="https://github.com/NikoriakViktor/streamlit-restaurant-dashboard"><code>streamlit-restaurant-dashboard</code></a>.</p>
+<h2 id="pandas-route">From a note to a decision. 11 pandas lessons<a class="headerlink" href="#pandas-route" title="Permanent link">&para;</a></h2>
+<p>Each lesson runs on its own in Colab. Try answering Solomiia before running the code, then change one condition. Lessons 1–3 use short notes, 4–9 explore WFP and FAO data, and in lesson 10 you prepare a recommendation for the foundation. Lesson 11 goes deeper and returns to Anna’s conversation with Maksym.</p>
+<ol>
+<li><a href="01_pandas_foundation/">Series and Taras’s note</a> — Which city does the number 32 belong to?</li>
+<li><a href="01_pandas_02_dataframe/">A DataFrame for two products</a> — How do we find both bread and milk for one market?</li>
+<li><a href="01_pandas_03_index/">Indexes and first charts</a> — Why does Kyiv have no change when we subtract January prices?</li>
+<li><a href="01_pandas_04_csv/">CSV and the meaning of a row</a> — Are two entries on one date duplicates?</li>
+<li><a href="01_pandas_05_missing/">Data types and missing values</a> — How do we distinguish a missing region from a missing price?</li>
+<li><a href="01_pandas_06_filters/">Filtering with loc and query</a> — Why can even two rye bread prices be incomparable?</li>
+<li><a href="01_pandas_07_groupby/">Comparing regions with groupby</a> — Where is bread most expensive and where did it rise most?</li>
+<li><a href="01_pandas_08_dates/">Dates and incomplete periods</a> — Which months does a year label cover?</li>
+<li><a href="01_pandas_09_merge/">Prices and exchange rates with merge and concat</a> — Why did joining exchange rates produce extra rows?</li>
+<li><a href="01_pandas_10_decision/">A recommendation for Marta Petrivna</a> — Who is missing from the list of expensive markets?</li>
+<li><a href="01_pandas_11_memory/">Time and memory for large tables</a> — What should we measure before loading a million rows?</li>
+</ol>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <p>Next: <a href="01_pandas_foundation/">Chapter 1. pandas</a>. It is Monday, Solomiia pulls up a chair beside Anna, and Marta Petrivna asks whether bread has become more expensive.</p>
 <h2 id="found-a-mistake">Found a mistake?<a class="headerlink" href="#found-a-mistake" title="Permanent link">&para;</a></h2>
@@ -2547,13 +2665,13 @@ the code of the dashboards in <a href="https://github.com/NikoriakViktor/data-sc
         
         
           
-          <a href="./01_pandas_foundation/" class="md-footer__link md-footer__link--next" aria-label="Next: Chapter 1. pandas">
+          <a href="./01_pandas_foundation/" class="md-footer__link md-footer__link--next" aria-label="Next: 1. Series and Taras’s note">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Chapter 1. pandas
+                1. Series and Taras’s note
               </div>
             </div>
             <div class="md-footer__button md-icon">
