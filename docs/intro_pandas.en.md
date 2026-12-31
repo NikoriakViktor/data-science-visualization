@@ -9,7 +9,7 @@ Between the first table and the charts, Anna and Solomiia worked through [statis
 This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries. The material: three notebooks and a Dash app; plus a fourth notebook on extra datasets.
 
 !!! note "📖 The story"
-    **Anna** wrote a program for the “Smachno” cafe (the book [“Python Fundamentals”](https://nikoriak.dev/python-fundamentals/en/)) and moved on to work as an analyst at the **“Bread Basket”** charity fund, which delivers food parcels across Ukraine. On Monday the head of the fund, **Marta Petrivna**, asks her two questions:
+    Remember [Solomiia’s two calls on Friday](01_pandas_foundation.ipynb)? Anna nearly kept only the last entry. Now, looking back over four chapters, Solomiia returns to the two questions **Marta Petrivna**, head of the **Bread Basket** charity, asked that first Monday.
 
     > “What happened to food prices in Ukraine over these years? And where should we take help first?”
 

@@ -59,6 +59,9 @@ def skeleton(kind: str, code: str) -> str:
 
 def plain(link: str) -> str:
     """A link without its language: /en/ of the books, .en. of a source file, /uk/ of the Python docs, the anchor."""
+    # The English asyncio notebook includes the three separate Ukrainian lessons.
+    if link.startswith("https://nikoriak.dev/python-fundamentals/en/07_concurrency/06_asyncio/#") and link.split("#", 1)[1] in {"table-seven", "two-seats"}:
+        link = link.replace("/06_asyncio/", "/06c_promo/")
     link = re.sub(r"(nikoriak\.dev/[\w-]+/)en/", r"\1", link).replace("nikoriak.dev/en/", "nikoriak.dev/")
     link = link.replace("docs.python.org/uk/3/", "docs.python.org/3/").replace("/deed.uk", "/").replace(".en.", ".")
     return link.split("#")[0] or "#"
