@@ -44,6 +44,19 @@ flowchart LR
 | 2 | [`02_matplotlib.ipynb`](02_matplotlib.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.en.ipynb) | Figure and Axes, line / bar / histogram, subplots, styles |
 | 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.en.ipynb) | boxplot, correlation heatmap, “exchange rate ↔ prices” pairplot, the break of 2022, interactive Plotly |
 | 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.en.ipynb) | a “dirty” State Statistics CSV, salary versus bread, `pivot`, ports and `resample`, world prices |
+
+**Chapter 4. From file to decision**
+
+- [1. Data cleaning in pandas in 10 lessons. CSV from Excel](https://nikoriak.dev/data-science-visualization/en/04_real_datasets/)
+- [2. Ukrainian salary data in pandas. cp1251, melt and missing values](https://nikoriak.dev/data-science-visualization/en/04_real_02_salary/)
+- [3. How to check WFP food prices in pandas before analysis](https://nikoriak.dev/data-science-visualization/en/04_real_03_prices/)
+- [4. Filtering data in pandas with masks, loc and query](https://nikoriak.dev/data-science-visualization/en/04_real_04_filters/)
+- [5. pandas groupby. How agg, transform and rank work](https://nikoriak.dev/data-science-visualization/en/04_real_05_groupby/)
+- [6. pandas merge. How to avoid duplicates and lost rows](https://nikoriak.dev/data-science-visualization/en/04_real_06_merge/)
+- [7. Purchasing power in Ukraine. Comparing wages and bread prices](https://nikoriak.dev/data-science-visualization/en/04_real_07_bread/)
+- [8. pandas pivot, pivot_table and melt with World Bank and WFP data](https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/)
+- [9. Time series in pandas. UTC, resample and Ukrainian ports](https://nikoriak.dev/data-science-visualization/en/04_real_09_ports/)
+- [10. Large CSV files in pandas. How to verify and defend a report](https://nikoriak.dev/data-science-visualization/en/04_real_10_report/)
 | 5 | `projects/dash_api/` | a Dash dashboard: a “📖 Data story” tab + 7 analysis tabs, filters, a market map, correlations |
 
 The theory is in two reference guides: [**data analysis: patterns and thinking**](reference/data_analytics.md) (levels of analytics, “data = information + noise”, eight patterns — aggregation, filtering, grouping, comparison, time, space, relationships, distribution — the full cycle, typical mistakes, metrics) and [**Dash architecture**](reference/dash_architecture.md). This page gives the route through the part and the key results on real data.

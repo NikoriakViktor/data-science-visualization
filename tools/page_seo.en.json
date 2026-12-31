@@ -168,8 +168,8 @@
     "description": "Seaborn or Plotly: which to choose. Box plots, a correlation heatmap, pairplot and interactive Plotly charts, and why a high correlation proves nothing."
   },
   "04_real_datasets/": {
-    "title": "Data Cleaning with pandas: Messy CSV, merge and pivot",
-    "description": "How to clean data in pandas: cp1251 encoding, separators, missing values, melt, groupby, merge traps, pivot, time zones and a big CSV on real files."
+    "title": "Data cleaning in pandas in 10 lessons. CSV from Excel",
+    "description": "Read an Excel CSV with decimal commas and semicolon separators in pandas. Find duplicate and missing city and month pairs in Taras’s file."
   },
   "05_duckdb_data_lake/": {
     "title": "One order and a whole month — DuckDB 1/10",
@@ -426,5 +426,41 @@
   "05_duckdb_10_report/": {
     "title": "Monday at 8:47 — DuckDB 10/10",
     "description": "Do 42 rows prove the report includes all seven days for six districts? Solomiia tests her answer in DuckDB using the Smachno and Taxi logs."
+  },
+  "04_real_02_salary/": {
+    "title": "Ukrainian salary data in pandas. cp1251, melt and missing values",
+    "description": "Decode a Windows-1251 CSV, reshape years into rows with melt and compare Ukrainian regional wages with the Excel source."
+  },
+  "04_real_03_prices/": {
+    "title": "How to check WFP food prices in pandas before analysis",
+    "description": "Can you compare a loaf with a kilogram? Inspect missing values, units and outliers in World Food Programme price data for Ukraine."
+  },
+  "04_real_04_filters/": {
+    "title": "Filtering data in pandas with masks, loc and query",
+    "description": "Separate Kyiv city from Kyiv region. Filter salaries and food prices by multiple conditions and compare boolean masks with query."
+  },
+  "04_real_05_groupby/": {
+    "title": "pandas groupby. How agg, transform and rank work",
+    "description": "Compare each region’s wages with its annual group mean. Learn when to aggregate rows and how to keep individual observations for ranking."
+  },
+  "04_real_06_merge/": {
+    "title": "pandas merge. How to avoid duplicates and lost rows",
+    "description": "Why did a join multiply price records? Check WFP market keys with validate and use indicator to find unmatched rows in pandas."
+  },
+  "04_real_07_bread/": {
+    "title": "Purchasing power in Ukraine. Comparing wages and bread prices",
+    "description": "How much bread could an average wage buy in 2019 and 2021? Match Ukrainian regions across years and explain missing comparisons."
+  },
+  "04_real_08_pivot/": {
+    "title": "pandas pivot, pivot_table and melt with World Bank and WFP data",
+    "description": "Reshape a long table to wide and back. Check that every year and indicator retains its value and decide how to handle repeated prices."
+  },
+  "04_real_09_ports/": {
+    "title": "Time series in pandas. UTC, resample and Ukrainian ports",
+    "description": "Resample daily port data by year, compare ship calls before and after 24 February 2022 and assess what the figures reveal about exports."
+  },
+  "04_real_10_report/": {
+    "title": "Large CSV files in pandas. How to verify and defend a report",
+    "description": "Read selected columns with usecols, compare retail sugar prices across countries and prepare a donor report with a record of source files."
   }
 }

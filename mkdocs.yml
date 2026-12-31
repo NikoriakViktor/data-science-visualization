@@ -158,6 +158,16 @@ plugins:
             "Шкала, невизначеність і колір": "Scale, Uncertainty and Colour"
             "Розділ 3. Seaborn і Plotly": "Chapter 3. Seaborn and Plotly"
             "Розділ 4. Очищення реальних даних": "Chapter 4. Cleaning Real Data"
+            "1. CSV із десятковою комою": "1. CSV with decimal commas"
+            "2. Зарплати, кодування й пропуски": "2. Wages, encoding and missing values"
+            "3. Перевірка цін WFP": "3. Checking WFP prices"
+            "4. Маски та query": "4. Masks and query"
+            "5. groupby, agg, transform і rank": "5. groupby, agg, transform and rank"
+            "6. Пастки merge": "6. Common merge mistakes"
+            "7. Хліб на зарплату": "7. How much bread can a wage buy?"
+            "8. pivot, pivot_table і melt": "8. pivot, pivot_table and melt"
+            "9. Порти й часові ряди": "9. Ports and time series"
+            "10. Великий CSV і захист звіту": "10. Large CSV files and the donor report"
             "Аналіз даних з pandas: огляд розділів 1–4": "Data Analysis with pandas: Chapters 1–4 in One Page"
             "Розділ 5. DuckDB і data lake": "Chapter 5. DuckDB and the Data Lake"
             "1. Одне замовлення й цілий місяць": "1. One order and a whole month"
@@ -271,7 +281,17 @@ nav:
   - "Розділ 2. Matplotlib": 02_matplotlib.ipynb
   - "Шкала, невизначеність і колір": 02a_visual_checks.ipynb
   - "Розділ 3. Seaborn і Plotly": 03_seaborn_plotly.ipynb
-  - "Розділ 4. Очищення реальних даних": 04_real_datasets.ipynb
+  - "Розділ 4. Очищення реальних даних":
+    - "1. CSV із десятковою комою": 04_real_datasets.ipynb
+    - "2. Зарплати, кодування й пропуски": 04_real_02_salary.ipynb
+    - "3. Перевірка цін WFP": 04_real_03_prices.ipynb
+    - "4. Маски та query": 04_real_04_filters.ipynb
+    - "5. groupby, agg, transform і rank": 04_real_05_groupby.ipynb
+    - "6. Пастки merge": 04_real_06_merge.ipynb
+    - "7. Хліб на зарплату": 04_real_07_bread.ipynb
+    - "8. pivot, pivot_table і melt": 04_real_08_pivot.ipynb
+    - "9. Порти й часові ряди": 04_real_09_ports.ipynb
+    - "10. Великий CSV і захист звіту": 04_real_10_report.ipynb
   - "Аналіз даних з pandas: огляд розділів 1–4": intro_pandas.md
   - "Розділ 5. DuckDB і data lake":
     - "1. Одне замовлення й цілий місяць": 05_duckdb_data_lake.ipynb

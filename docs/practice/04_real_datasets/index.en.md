@@ -56,3 +56,16 @@ What’s still missing if the receipt is from August? Does keeping the same 16 c
 ## Next
 
 The notebooks go from simple to harder, so start with the first one: [CSV from Excel: separators and encoding](01_read_formats.ipynb). After the last one comes the [practice for chapter 5](../05_duckdb/index.md).
+
+## Ten tasks for the lessons in chapter 4
+
+- [1. Data cleaning in pandas in 10 lessons. CSV from Excel](https://nikoriak.dev/data-science-visualization/en/04_real_datasets/) — Four prices cover two cities and two months. Replace the last pair with the first. Which city and month must you ask about even though every price is filled in?
+- [2. Ukrainian salary data in pandas. cp1251, melt and missing values](https://nikoriak.dev/data-science-visualization/en/04_real_02_salary/) — In a copy, replace one digit in a wage with a letter. Find the new missing value after conversion and show the original text.
+- [3. How to check WFP food prices in pandas before analysis](https://nikoriak.dev/data-science-visualization/en/04_real_03_prices/) — Oil costs 72 UAH for 900 ml or 78 UAH per litre. Pick the cheaper litre. What conclusion must you withdraw if the first bottle’s volume is unknown?
+- [4. Filtering data in pandas with masks, loc and query](https://nikoriak.dev/data-science-visualization/en/04_real_04_filters/) — Select retail prices for a kilogram of sugar in two ways. Compare the row indices returned by the mask and query.
+- [5. pandas groupby. How agg, transform and rank work](https://nikoriak.dev/data-science-visualization/en/04_real_05_groupby/) — Three drivers made 2, 4 and 9 trips. Add each driver’s deviation from the mean. What should the deviations sum to?
+- [6. pandas merge. How to avoid duplicates and lost rows](https://nikoriak.dev/data-science-visualization/en/04_real_06_merge/) — Duplicate a market ID in a copy of the directory. Check whether validate stops the join before you total the prices.
+- [7. Purchasing power in Ukraine. Comparing wages and bread prices](https://nikoriak.dev/data-science-visualization/en/04_real_07_bread/) — You have twelve prices in year one and only December in year two. Which two months can you compare? Label the result so nobody reads it as a change in annual means.
+- [8. pandas pivot, pivot_table and melt with World Bank and WFP data](https://nikoriak.dev/data-science-visualization/en/04_real_08_pivot/) — Swap two distinct values of one indicator across years. Check the row count and then the keyed values. Which check caught the swap?
+- [9. Time series in pandas. UTC, resample and Ukrainian ports](https://nikoriak.dev/data-science-visualization/en/04_real_09_ports/) — A port reports zero calls one day and sends no record the next. Build a two-day calendar. What evidence would justify writing two zeros?
+- [10. Large CSV files in pandas. How to verify and defend a report](https://nikoriak.dev/data-science-visualization/en/04_real_10_report/) — A donor asks whether a family can afford the whole basket. Write one sentence about sugar, state its limits and request the missing household data.

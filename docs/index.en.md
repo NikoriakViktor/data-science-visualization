@@ -55,7 +55,7 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Matplotlib** | [Figure, Axes, charts and histograms](02_matplotlib.ipynb) | [5 notebooks on visualization](practice/02_matplotlib/index.md) |
 | **Checking a chart** | [Scale, uncertainty and colour](02a_visual_checks.ipynb) | Cropped bars · Confidence interval · Monochrome print |
 | **Seaborn and Plotly** | [Distributions, correlations, interactive charts](03_seaborn_plotly.ipynb) | [5 practice notebooks](practice/03_seaborn_plotly/index.md) |
-| **Real datasets** | [Cleaning, merge, pivot, time series](04_real_datasets.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |
+| **Real datasets** | [10 data cleaning lessons](04_real_datasets.ipynb) · [Donor report](04_real_10_report.ipynb) | [7 notebooks on Ukrainian data](practice/04_real_datasets/index.md) |
 | **Data analysis** | [Overview of chapters 1–4 and a Dash application](intro_pandas.md) | [Data analytics patterns](reference/data_analytics.md) |
 | **DuckDB and the data lake** | [10 SQL and data lake lessons](05_duckdb_data_lake.ipynb) · [Marta’s report](05_duckdb_10_report.ipynb) · [DuckDB overview](intro_duckdb.md) | [7 practice notebooks](practice/05_duckdb/index.md) · [Parquet and data lake reference](duckdb_parquet_datalake.md) |
 | **Before dispatch** | [Data quality](05a_quality.ipynb) · [Reproducing a report](05b_replay.ipynb) | [Dispatch checklist](reference/dispatch.md) |
