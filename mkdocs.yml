@@ -121,6 +121,8 @@ plugins:
             "Реальні дані": "Real data"
             "DuckDB і data lake": "DuckDB and the data lake"
             "Розділ 1. Pandas": "Chapter 1. pandas"
+            "Патерни аналізу": "Analysis Patterns"
+            "Той самий місяць торік": "The Same Month Last Year"
             "Описова статистика": "Descriptive Statistics"
             "Вибірка і невизначеність": "Sampling and Uncertainty"
             "Імовірність і розподіли": "Probability and Distributions"
@@ -205,6 +207,8 @@ validation:
 nav:
   - Про книгу: index.md
   - "Розділ 1. Pandas": 01_pandas_foundation.ipynb
+  - "Патерни аналізу":
+    - "Той самий місяць торік": patterns/01_same_month.ipynb
   - "Описова статистика": 01a_statistics.ipynb
   - "Вибірка і невизначеність": 01b_sampling.ipynb
   - "Імовірність і розподіли": 01c_probability.ipynb
