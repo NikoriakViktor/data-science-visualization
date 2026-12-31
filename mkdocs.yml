@@ -121,6 +121,17 @@ plugins:
             "Реальні дані": "Real data"
             "DuckDB і data lake": "DuckDB and the data lake"
             "Розділ 1. Pandas": "Chapter 1. pandas"
+            "1. Series і записка Тараса": "1. Series and Taras’s note"
+            "2. DataFrame і ціни на два товари": "2. A DataFrame for two products"
+            "3. Індекси й перші графіки": "3. Indexes and first charts"
+            "4. CSV і значення одного рядка": "4. CSV and the meaning of a row"
+            "5. Типи даних і пропуски": "5. Data types and missing values"
+            "6. Фільтри loc і query": "6. Filtering with loc and query"
+            "7. Порівняння областей із groupby": "7. Comparing regions with groupby"
+            "8. Дати й неповні періоди": "8. Dates and incomplete periods"
+            "9. Ціни та курс із merge і concat": "9. Prices and exchange rates with merge and concat"
+            "10. Висновок для Марти Петрівни": "10. A recommendation for Marta Petrivna"
+            "11. Час і пам’ять великих таблиць": "11. Time and memory for large tables"
             "Патерни аналізу": "Analysis Patterns"
             "Той самий місяць торік": "The Same Month Last Year"
             "Спільний старт": "A Common Start"
@@ -212,7 +223,18 @@ validation:
 
 nav:
   - Про книгу: index.md
-  - "Розділ 1. Pandas": 01_pandas_foundation.ipynb
+  - "Розділ 1. Pandas":
+    - "1. Series і записка Тараса": 01_pandas_foundation.ipynb
+    - "2. DataFrame і ціни на два товари": 01_pandas_02_dataframe.ipynb
+    - "3. Індекси й перші графіки": 01_pandas_03_index.ipynb
+    - "4. CSV і значення одного рядка": 01_pandas_04_csv.ipynb
+    - "5. Типи даних і пропуски": 01_pandas_05_missing.ipynb
+    - "6. Фільтри loc і query": 01_pandas_06_filters.ipynb
+    - "7. Порівняння областей із groupby": 01_pandas_07_groupby.ipynb
+    - "8. Дати й неповні періоди": 01_pandas_08_dates.ipynb
+    - "9. Ціни та курс із merge і concat": 01_pandas_09_merge.ipynb
+    - "10. Висновок для Марти Петрівни": 01_pandas_10_decision.ipynb
+    - "11. Час і пам’ять великих таблиць": 01_pandas_11_memory.ipynb
   - "Патерни аналізу":
     - patterns/index.md
     - "Той самий місяць торік": patterns/01_same_month.ipynb

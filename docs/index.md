@@ -70,6 +70,22 @@
 Дані лежать у [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
 код дашбордів — у [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (дашборд історії книги), `dash_bread/` (покрокова інструкція), `nyc_taxi_dashboard/` (озеро даних на DuckDB). Дашборди на Streamlit — в окремих репозиторіях: [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) і [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard).
 
+## Від записки до рішення. 11 уроків pandas { #pandas-route }
+
+Кожен урок відкривається окремо в Colab. Спочатку спробуй відповісти Соломії, потім запусти код і зміни одну умову. Уроки 1–3 працюють із короткими записками, 4–9 ведуть крізь дані WFP і FAO, у десятому ти готуєш відповідь для фонду. Урок 11 — поглиблення й завершення розмови Анни з Максимом.
+
+1. [Series і записка Тараса](01_pandas_foundation.ipynb) — Як повернути місто числу 32?
+2. [DataFrame і ціни на два товари](01_pandas_02_dataframe.ipynb) — Як знайти і хліб, і молоко для одного ринку?
+3. [Індекси й перші графіки](01_pandas_03_index.ipynb) — Чому зник Київ, коли ми відняли січневі ціни?
+4. [CSV і значення одного рядка](01_pandas_04_csv.ipynb) — Чи два записи за одну дату означають повтор?
+5. [Типи даних і пропуски](01_pandas_05_missing.ipynb) — Як відрізнити відсутню область від відсутньої ціни?
+6. [Фільтри loc і query](01_pandas_06_filters.ipynb) — Чому навіть житній хліб не завжди можна порівняти?
+7. [Порівняння областей із groupby](01_pandas_07_groupby.ipynb) — Де хліб найдорожчий і де він подорожчав найбільше?
+8. [Дати й неповні періоди](01_pandas_08_dates.ipynb) — Які місяці ховаються за підписом року?
+9. [Ціни та курс із merge і concat](01_pandas_09_merge.ipynb) — Чому після приєднання курсу побільшало цін?
+10. [Висновок для Марти Петрівни](01_pandas_10_decision.ipynb) — Кого не видно у списку найдорожчих ринків?
+11. [Час і пам’ять великих таблиць](01_pandas_11_memory.ipynb) — Що варто виміряти перед завантаженням мільйона рядків?
+
 ## З чого почати
 
 Далі — [Розділ 1. Pandas](01_pandas_foundation.ipynb): понеділок, Соломія сідає поруч з Анною, і Марта Петрівна питає, чи подорожчав хліб.
