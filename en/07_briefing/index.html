@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../06_ethics/">
+        <link rel="prev" href="../06b_export/">
       
       
-        <link rel="next" href="../08_capstone/">
+        <link rel="next" href="../07b_research/">
       
       
         
@@ -812,6 +812,22 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../06b_export/" class="md-tabs__link">
+        
+  
+  Data minimisation and CSV checks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -831,8 +847,26 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../07b_research/" class="md-tabs__link">
+        
+  
+  How to present an A/B test in one minute
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
       
+      
+        
       
         
       
@@ -1935,6 +1969,32 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../06b_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data minimisation and CSV checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -2040,17 +2100,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#a-one-minute-research-talk" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A one-minute research talk
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2065,8 +2114,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../07b_research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to present an A/B test in one minute
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
+      
+        
       
         
       
@@ -2364,17 +2441,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Socratic dialogue. What did the program decide?
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-one-minute-research-talk" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A one-minute research talk
       </span>
     </span>
   </a>
@@ -2925,7 +2991,7 @@
 <p>“Say I read one line before I get called away to the phone. What should I tell the others when I come back?”</p>
 <p>“Whether we need a second van, and under what conditions. And here I am telling you how I checked for duplicates.”</p>
 <h2 id="whats-missing-from-the-table">What’s missing from the table<a class="anchor-link headerlink" href="#whats-missing-from-the-table">¶</a></h2>
-<p>Solomiia wrote down two figures from the <a href="https://nikoriak.dev/data-science-visualization/en/06_ethics/">previous chapter</a>. Eight confirmed. Four still arranging a time. The records and contract terms in this exercise are fictional.</p>
+<p>Solomiia wrote down two figures from the <a href="https://nikoriak.dev/data-science-visualization/en/06b_export/">previous chapter</a>. Eight confirmed. Four still arranging a time. The records and contract terms in this exercise are fictional.</p>
 <p>“The first van works for eight. It’s too small for twelve. How many of the four should I put down?”</p>
 <p>“Remember the two serving windows? What number did Marta Petrivna give you then?”</p>
 <p>“Five minutes. The point where paying extra became worthwhile. Here … could I borrow your keys?”</p>
@@ -3083,7 +3149,7 @@ If unresolved requests could still put us over capacity, please authorise Marta 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=briefing-04">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=end-scene">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3109,68 +3175,17 @@ She didn’t look at me once during the meeting today.</p>
 Neither did you. I still picked a seat where you could see me.</p>
 </blockquote>
 <p>Anna looked at the chair opposite the board. That was exactly where she’d sat today.</p>
-<h2 id="a-one-minute-research-talk">A one-minute research talk<a class="anchor-link headerlink" href="#a-one-minute-research-talk">¶</a></h2>
-<p>Preparing for her defence, Solomiia dug out an old slide from <a href="https://nikoriak.dev/data-science-visualization/en/01k_ab_test/">the two-message experiment</a>. The title read “Version B will save five calls.”</p>
-<p>“Would you stand by that if I took someone off tomorrow’s shift?” Taras asked.</p>
-<p>“No. I’m showing you what happened that morning.”</p>
-<p>Taras quietly underlined “will save”.</p>
-<p>“Oh. My table is about yesterday. My title is already about tomorrow.”</p>
-<p>Solomiia opened the results. Each group had 50 families. By nine, 30 had replied to A and 35 to B. Families were assigned at random. Only the order of the sentences changed.</p>
-<p><strong>Draft a title before calculating.</strong> How does “replied more often in this trial” differ from “will reply more often”? Check which differences are compatible with the data.</p>
-<p>For this exercise we’ll use an approximate 95% confidence interval for the difference between two independent proportions. Each family counts once. We estimate variability using each group’s own rate. The earlier z-test pooled the rates because it tested the assumption that they were equal. This normal approximation can be unreliable with small groups or rates close to 0 or 1.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=pilot-interval">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
-
-<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">/</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">35</span> <span class="o">/</span> <span class="mi">50</span>
-<span class="n">gap</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
-<span class="n">se</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span><span class="p">)</span>
-<span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="n">gap</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"B - A = </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> pp, 95% CI [</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
-<span class="k">assert</span> <span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="o">-</span><span class="mf">8.6</span><span class="p">,</span> <span class="mf">28.6</span><span class="p">)</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>B - A = +10.0 pp, 95% CI [-8.6, +28.6]
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pilot-talk">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=next-lesson">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="B minus A is +10 percentage points, 95% confidence interval from −8.6 to +28.6 points." src="https://nikoriak.dev/data-science-visualization/en/reference/img/pilot.en.png"/></p>
-<p>“I’d start like this.” Solomiia put the laptop aside and turned to Taras.</p>
-<blockquote>
-<p>Can we get more replies by nine by changing the order of two sentences? We randomly split a hundred families into two equal groups. When the request came first, 35 out of 50 replied. In the other group, 30 out of 50 did. That’s a difference of ten percentage points. Now look at the line through the dot. It extends to the left of zero. The new wording could even reduce replies. I’d keep tomorrow’s full shift and test the wording with a larger sample.</p>
-</blockquote>
-<p>“So you’ve proved the two messages work equally well?”</p>
-<p>“No. Our data are compatible with a small loss and a substantial gain. Before we can talk about equivalent results, we need to agree on how small a difference we’d be willing to ignore.”</p>
-<p><strong>Your rehearsal.</strong> Open <a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/#research-talk">the slide and five-minute talk plan</a>. Show the chart to one person. Hide it and ask them to tell you what you measured, what you found and what remains uncertain. If they say “B is definitely better”, revisit the title and your explanation of zero.</p>
-<p><a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/">Meeting checklist</a> · <a href="https://nikoriak.dev/data-science-visualization/en/08_capstone/">Next, the capstone</a></p>
+<p><strong>Try it without a slide.</strong> Give yourself twenty seconds. State Marta’s decision, when it can be reviewed and the number that matters. Ask your listener to repeat what they will do next.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/07b_research/">Next — How to present an A/B test in one minute</a></p>
 </div>
 </div>
 </div>
@@ -3356,7 +3371,7 @@ Neither did you. I still picked a seat where you could see me.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../06_ethics/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Chapter 6. Data Ethics">
+          <a href="../06b_export/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Data minimisation and CSV checks">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3366,20 +3381,20 @@ Neither did you. I still picked a seat where you could see me.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Chapter 6. Data Ethics
+                Data minimisation and CSV checks
               </div>
             </div>
           </a>
         
         
           
-          <a href="../08_capstone/" class="md-footer__link md-footer__link--next" aria-label="Next: Independent Assignment">
+          <a href="../07b_research/" class="md-footer__link md-footer__link--next" aria-label="Next: How to present an A&#x2f;B test in one minute">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Independent Assignment
+                How to present an A/B test in one minute
               </div>
             </div>
             <div class="md-footer__button md-icon">

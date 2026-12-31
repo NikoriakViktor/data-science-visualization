@@ -22,7 +22,7 @@
         <link rel="prev" href="../dashboards/dash_12_deploy/">
       
       
-        <link rel="next" href="../07_briefing/">
+        <link rel="next" href="../06b_export/">
       
       
         
@@ -816,6 +816,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="../06b_export/" class="md-tabs__link">
+        
+  
+  Data minimisation and CSV checks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../07_briefing/" class="md-tabs__link">
         
   
@@ -831,8 +847,26 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../07b_research/" class="md-tabs__link">
+        
+  
+  How to present an A/B test in one minute
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
       
+      
+        
       
         
       
@@ -1992,32 +2026,36 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#what-leaves-the-office" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        What leaves the office
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#socratic-dialogue-who-got-crossed-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Socratic dialogue. Who got crossed out?
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06b_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data minimisation and CSV checks
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2054,8 +2092,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../07b_research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to present an A/B test in one minute
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
+      
+        
       
         
       
@@ -2331,28 +2397,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         What if we hide one cell?
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-leaves-the-office" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        What leaves the office
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#socratic-dialogue-who-got-crossed-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Socratic dialogue. Who got crossed out?
       </span>
     </span>
   </a>
@@ -3063,129 +3107,27 @@ dtype: int64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ethics-06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=end-scene">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Two of four households confirmed for the afternoon. Those counts alone don’t tell us which ones. Also check what readers could infer from other pages, filters, earlier publications and any CSV they can download.</p>
-<h2 id="what-leaves-the-office">What leaves the office<a class="anchor-link headerlink" href="#what-leaves-the-office">¶</a></h2>
-<p>“Dispatch needs a contact and a time to call,” Solomiia said. “The board needs a parcel count to decide about the van. Who promised the partners a list of today’s stops?”</p>
-<p>“Nobody. They want to see what the transport money pays for.”</p>
-<p>This is <strong>data minimisation</strong>. Start with each recipient’s task. Add only the information needed to do it. For the internal meeting we’ll prepare a separate summary of all requests as of 08:45.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ethics-07">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[4]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">board_summary</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check request IDs"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Check status"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
-        <span class="s2">"confirmed"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
-        <span class="s2">"pending"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"open"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-    <span class="p">}])</span>
-
-<span class="n">board</span> <span class="o">=</span> <span class="n">board_summary</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">board</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">board</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>confirmed,pending
-8,4
-
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ethics-08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=next-lesson">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Your check.</strong> Taras added a driver note to one request. Solomiia removed every unnecessary field she knew about. Before running the code, compare <code>drop</code> with <code>board_summary</code>. Which file will still contain a note if Taras adds another column under a different name tomorrow?</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ethics-09">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[5]</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">trial</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">driver_note</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
-<span class="n">trial</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">trial</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"driver_note"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"CALL_AFTER_TEN"</span>
-<span class="n">draft</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"place"</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">])</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">in</span> <span class="n">draft</span>
-
-<span class="n">export</span> <span class="o">=</span> <span class="n">board_summary</span><span class="p">(</span><span class="n">trial</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">export</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"confirmed,pending"</span><span class="p">,</span> <span class="s2">"8,4"</span><span class="p">]</span>
-<span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">export</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">export</span><span class="p">)</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>confirmed,pending
-8,4
-
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ethics-10">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The function builds a new table with two explicitly chosen fields. Only pass reviewed results to the public side of a dashboard. Hidden columns, tooltips, <code>dcc.Store</code> or downloads can contain data absent from the chart. Inspect the notebook itself, including saved outputs. We displayed rows here because they’re fictional.</p>
-<h2 id="socratic-dialogue-who-got-crossed-out">Socratic dialogue. Who got crossed out?<a class="anchor-link headerlink" href="#socratic-dialogue-who-got-crossed-out">¶</a></h2>
-<p>“I’ll put ‘eight deliveries, four declined’ in the board report, then,” Anna said.</p>
-<p>“Anna, what time is it?”</p>
-<p>“Quarter to nine.”</p>
-<p>“When did she ask us to call?”</p>
-<p>Anna picked up her pen. The word “declined” left a deep groove in the paper.</p>
-<p>“Four haven’t agreed a time yet. Thanks for stopping me.”</p>
-<p>Taras appeared in the doorway again and pointed at the sugar bowl. Solomiia shook her head.</p>
-<p>“I remember,” he said. “I was asking about Saturday. Still no sugar?”</p>
-<p>“I’ll tell you on Saturday.”</p>
-<p>He disappeared into the kitchen. Solomiia gathered the slips and laid a clean sheet of paper in front of Anna.</p>
-<p>“Now tell me how much the first van can carry.”</p>
-<p><a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/">Three audiences, one checklist</a> · <a href="https://nikoriak.dev/data-science-visualization/en/07_briefing/">Next, presenting findings</a></p>
+<p>“I removed three columns,” Solomiia said.</p>
+<p>“How many will you send tomorrow if dispatch adds a fourth?” Anna asked.</p>
+<p>Solomiia looked at her list of deletions.</p>
+<p>“I don’t know. I can’t even see what they’ll add. I need to write down what can stay.”</p>
+<p><strong>Before the next lesson</strong>, write down the two counts the board needs to discuss a second van.</p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/06b_export/">Next — Data minimisation and CSV checks</a></p>
 </div>
 </div>
 </div>
@@ -3388,13 +3330,13 @@ dtype: int64
         
         
           
-          <a href="../07_briefing/" class="md-footer__link md-footer__link--next" aria-label="Next: Chapter 7. Presenting Findings">
+          <a href="../06b_export/" class="md-footer__link md-footer__link--next" aria-label="Next: Data minimisation and CSV checks">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Chapter 7. Presenting Findings
+                Data minimisation and CSV checks
               </div>
             </div>
             <div class="md-footer__button md-icon">
