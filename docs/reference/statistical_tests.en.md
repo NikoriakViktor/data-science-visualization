@@ -63,6 +63,34 @@ North gets 40 of 50 there on time and South gets 20 of 50. That makes 60. The ov
 
 </details>
 
+## Solomiia plans the next shift
+
+“Could I bring you the plan before we have any numbers this time?” Solomiia asked.
+
+Anna handed her a blank form. Try filling it in before Solomiia does.
+
+| Decision | What will you write down before starting? |
+|---|---|
+| [Two messages](../01k_ab_test.ipynb) | A mother and daughter have separate phones and share one parcel. How many times do they enter the draw? |
+| [Power and sample size](../01l_power.ipynb) | There are 800 households. We need to free up 15 minutes per 100 households. Each call takes three minutes. With a 60% baseline reply rate, will 400 per message give us 80% power? |
+| [Bootstrap](../01m_bootstrap.ipynb) | Twelve lunches produced thirteen receipts. One lunch had separate receipts for soup and the main course. How many amounts will you draw with replacement in one resample? |
+| [Choosing a test](../01n_tests.ipynb) | The same drivers tried both windows. At first we recorded minutes, then only “on time” or “late”. Does the test change? |
+
+<details><summary>Compare your plan with Solomiia’s</summary>
+
+1. One draw per household. Choose one contact before allocation. In each group count the proportion of households that confirm delivery or suggest another time by nine. Call anyone who hasn’t replied.
+2. Fifteen minutes means five calls. We now care about a rise from 60% to 65%. With a two-sided test at the 5% significance level, 400 households per group give about 31% power. For 80% power the approximate formula gives **1,471 households per group**. Count everyone assigned, including those who don’t reply.
+3. Add the two receipts for the same lunch. Draw 12 times with replacement from the 12 amounts and record one mean. Ten thousand repetitions give ten thousand means. We still observed only twelve lunches.
+4. For the mean time difference under the lesson’s assumptions, use a paired t-test. For two yes/no outcomes per driver, use McNemar’s test. Count switches in both directions. With few switches use the exact version.
+
+</details>
+
+“If the director says tomorrow that saving fifteen minutes instead of thirty is enough, why would you need **more** people?” Taras asked.
+
+Solomiia drew two scales in the margin. She marked 60 and 70 on one, 60 and 65 on the other.
+
+“Because now I want the same chance of spotting a difference as small as this.”
+
 ## When the table isn’t enough
 
 One driver logged 30 trips and another logged two. Do we have 32 independent observations about drivers?
