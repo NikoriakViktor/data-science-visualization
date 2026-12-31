@@ -102,7 +102,8 @@ def build_language(config: dict, locale: str, work: Path) -> None:
                 page.replace(page.with_name(page.name.removesuffix(suffix) + suffix.removeprefix(".en")))
 
     # Keep the regeneration cells in Colab. Only omit them from the reading copy.
-    for page in [*docs.glob("05_duckdb_*.ipynb"), *docs.glob("02_matplotlib_*.ipynb")]:
+    for page in [*docs.glob("02_matplotlib_*.ipynb"), *docs.glob("04_real_*.ipynb"),
+                 *docs.glob("05_duckdb_*.ipynb")]:
         book = json.loads(page.read_text(encoding="utf-8"))
         book["cells"] = [
             cell for cell in book["cells"]

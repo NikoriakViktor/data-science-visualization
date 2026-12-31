@@ -55,7 +55,7 @@
 | **Matplotlib** | [10 уроків від цін WFP до звіту з анотаціями](02_matplotlib.ipynb) | [5 ноутбуків із візуалізації](practice/02_matplotlib/index.md) |
 | **Перевірка графіка** | [Шкала, невизначеність і колір](02a_visual_checks.ipynb) | Обрізані стовпчики · Довірчий інтервал · Одноколірний друк |
 | **Seaborn і Plotly** | [Розподіли, кореляції, інтерактивні графіки](03_seaborn_plotly.ipynb) | [5 практичних ноутбуків](practice/03_seaborn_plotly/index.md) |
-| **Реальні датасети** | [Очищення, merge, pivot, часові ряди](04_real_datasets.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
+| **Реальні датасети** | [10 уроків очищення даних](04_real_datasets.ipynb) · [Звіт для донорів](04_real_10_report.ipynb) | [7 ноутбуків на українських даних](practice/04_real_datasets/index.md) |
 | **Аналіз даних** | [Огляд розділів 1–4 та Dash-застосунок](intro_pandas.md) | [Патерни Data Analytics](reference/data_analytics.md) |
 | **DuckDB і Data Lake** | [10 уроків SQL і Data Lake](05_duckdb_data_lake.ipynb) · [Звіт для Марти](05_duckdb_10_report.ipynb) · [Огляд DuckDB](intro_duckdb.md) | [7 практичних ноутбуків](practice/05_duckdb/index.md) · [Довідник Parquet і Data Lake](duckdb_parquet_datalake.md) |
 | **Перед виїздом** | [Якість даних](05a_quality.ipynb) · [Як відтворити звіт](05b_replay.ipynb) | [Пам’ятка диспетчера](reference/dispatch.md) |

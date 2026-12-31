@@ -44,6 +44,19 @@ flowchart LR
 | 2 | [`02_matplotlib.ipynb`](02_matplotlib.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/02_matplotlib.ipynb) | Figure і Axes, line / bar / histogram, subplots, стилі |
 | 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly |
 | 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb) | «брудний» CSV Держстату, зарплата проти хліба, `pivot`, порти й `resample`, ціни у світі |
+
+**Розділ 4. Від файлу до рішення**
+
+- [1. Очищення даних у pandas за 10 уроків. CSV з Excel](https://nikoriak.dev/data-science-visualization/04_real_datasets/)
+- [2. Зарплати Держстату в pandas. cp1251, melt і пропуски](https://nikoriak.dev/data-science-visualization/04_real_02_salary/)
+- [3. Як перевірити ціни WFP у pandas перед аналізом](https://nikoriak.dev/data-science-visualization/04_real_03_prices/)
+- [4. Фільтрація даних у pandas. Маски, loc і query](https://nikoriak.dev/data-science-visualization/04_real_04_filters/)
+- [5. pandas groupby. Як працюють agg, transform і rank](https://nikoriak.dev/data-science-visualization/04_real_05_groupby/)
+- [6. pandas merge. Як уникнути дублів і втрати рядків](https://nikoriak.dev/data-science-visualization/04_real_06_merge/)
+- [7. Купівельна спроможність зарплати. Ціни на хліб в Україні](https://nikoriak.dev/data-science-visualization/04_real_07_bread/)
+- [8. pandas pivot, pivot_table і melt на даних Світового банку та WFP](https://nikoriak.dev/data-science-visualization/04_real_08_pivot/)
+- [9. Часові ряди в pandas. UTC, resample і порти України](https://nikoriak.dev/data-science-visualization/04_real_09_ports/)
+- [10. Великий CSV у pandas. Як перевірити й захистити звіт](https://nikoriak.dev/data-science-visualization/04_real_10_report/)
 | 5 | `projects/dash_api/` | дашборд на Dash: вкладка «📖 Історія даних» + 7 аналітичних вкладок, фільтри, карта ринків, кореляції |
 
 Теорія — у двох довідниках: [**аналіз даних: патерни й мислення**](reference/data_analytics.md) (рівні аналітики, «дані = інформація + шум», вісім патернів — агрегація, фільтрація, групування, порівняння, час, простір, зв'язки, розподіл — повний цикл, типові помилки, метрики) і [**архітектура Dash**](reference/dash_architecture.md). На цій сторінці — маршрут частини й ключові результати на справжніх даних.

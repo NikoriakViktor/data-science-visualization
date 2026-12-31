@@ -71,6 +71,19 @@ DUCKDB = [
     "05_duckdb_10_report.ipynb",
 ]
 LABELS["Розділ 5. DuckDB і data lake"] = "Chapter 5. DuckDB and the Data Lake"
+REAL_DATA = [
+    "04_real_datasets.ipynb",
+    "04_real_02_salary.ipynb",
+    "04_real_03_prices.ipynb",
+    "04_real_04_filters.ipynb",
+    "04_real_05_groupby.ipynb",
+    "04_real_06_merge.ipynb",
+    "04_real_07_bread.ipynb",
+    "04_real_08_pivot.ipynb",
+    "04_real_09_ports.ipynb",
+    "04_real_10_report.ipynb",
+]
+LABELS["Розділ 4. Очищення реальних даних"] = "Chapter 4. Cleaning Real Data"
 MENU = {
  "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
  "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
@@ -94,7 +107,16 @@ MENU = {
  "02_matplotlib_09_gridspec": ("9. Спільна вісь часу й GridSpec", "9. A shared timeline and GridSpec"),
  "02_matplotlib_10_styles": ("10. Стилі, маркери й анотації", "10. Styles, markers and annotations"),
  "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
- "04_real_datasets": ("Розділ 4. Очищення реальних даних", "Chapter 4. Cleaning Real Data"),
+ "04_real_datasets": ("1. CSV із десятковою комою", "1. CSV with decimal commas"),
+ "04_real_02_salary": ("2. Зарплати, кодування й пропуски", "2. Wages, encoding and missing values"),
+ "04_real_03_prices": ("3. Перевірка цін WFP", "3. Checking WFP prices"),
+ "04_real_04_filters": ("4. Маски та query", "4. Masks and query"),
+ "04_real_05_groupby": ("5. groupby, agg, transform і rank", "5. groupby, agg, transform and rank"),
+ "04_real_06_merge": ("6. Пастки merge", "6. Common merge mistakes"),
+ "04_real_07_bread": ("7. Хліб на зарплату", "7. How much bread can a wage buy?"),
+ "04_real_08_pivot": ("8. pivot, pivot_table і melt", "8. pivot, pivot_table and melt"),
+ "04_real_09_ports": ("9. Порти й часові ряди", "9. Ports and time series"),
+ "04_real_10_report": ("10. Великий CSV і захист звіту", "10. Large CSV files and the donor report"),
  "intro_pandas": ("Аналіз даних з pandas: огляд розділів 1–4", "Data Analysis with pandas: Chapters 1–4 in One Page"),
  "05_duckdb_data_lake": ("1. Одне замовлення й цілий місяць", "1. One order and a whole month"),
  "05_duckdb_02_sql": ("2. DuckDB у пам’яті й на диску", "2. DuckDB in memory and on disk"),
@@ -163,7 +185,7 @@ def entries(folder: Path, indent: int):
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
-             "docs": [*PANDAS, *MATPLOTLIB, "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
+             "docs": [*PANDAS, *MATPLOTLIB, "03_seaborn_plotly.ipynb", *REAL_DATA,
                       "intro_pandas.md", *DUCKDB, "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
@@ -182,6 +204,10 @@ def entries(folder: Path, indent: int):
             elif folder == docs and p.name in DUCKDB:
                 if p.name == DUCKDB[0]:
                     out.append(f'{pad}- "Розділ 5. DuckDB і data lake":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            elif folder == docs and p.name in REAL_DATA:
+                if p.name == REAL_DATA[0]:
+                    out.append(f'{pad}- "Розділ 4. Очищення реальних даних":')
                 out.append(f'{pad}  - "{label(p)}": {p.name}')
             else:
                 out.append(f'{pad}- "{label(p)}": {p.relative_to(docs).as_posix()}')
