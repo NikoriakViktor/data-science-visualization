@@ -2017,10 +2017,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#extract-and-load-idempotent-loading" class="md-nav__link">
+  <a href="#what-changes-on-the-second-load" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Extract and load: idempotent loading
+        What changes on the second load?
       </span>
     </span>
   </a>
@@ -3132,10 +3132,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#extract-and-load-idempotent-loading" class="md-nav__link">
+  <a href="#what-changes-on-the-second-load" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Extract and load: idempotent loading
+        What changes on the second load?
       </span>
     </span>
   </a>
@@ -8130,6 +8130,9 @@ status                      str
 <p>Anna said nothing. Solomiia had already opened the log.</p>
 <p>“A hundred orders came through twice. And I thought we had a hundred people going without dinner.”</p>
 <p><strong>Reconcile 1 September.</strong> In this generator, repeats are exact copies with the same ID. Account for all incoming rows, then examine why some distinct orders were rejected. Which reason would you take up with Ihor first?</p>
+<p>“While we’re waiting for the amount, what do we tell Marta?”</p>
+<p>“The order exists, but we can’t include it in the contribution yet. I’ll keep its ID, original entry and reason separately. When Ihor replies, I’ll know what to check again.”</p>
+<p>“That’s <strong>data quarantine</strong>. Let’s open it.”</p>
 </div>
 </div>
 </div>
@@ -8320,8 +8323,17 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <p>“What happens when the comparison involves <code>NULL</code>?”</p>
 <p>Solomiia checked her <code>CASE</code>. If a condition evaluates to unknown, SQL moves to the next branch. She now checks <code>status IS NULL</code> explicitly.</p>
 <p>Four tests cover cleaning and duplicates, rejection reasons, the count of distinct orders and a missing status. The last test stays with the rule to catch a regression.</p>
-<h3 id="extract-and-load-idempotent-loading">Extract and load: idempotent loading<a class="anchor-link headerlink" href="#extract-and-load-idempotent-loading">¶</a></h3>
-<p>Ihor might resend a file. Predict what will change after a second run. When processing the same input again leaves the same result, the operation is <strong>idempotent</strong>.</p>
+<h3 id="what-changes-on-the-second-load">What changes on the second load?<a class="anchor-link headerlink" href="#what-changes-on-the-second-load">¶</a></h3>
+<p>“I counted 4,955 distinct IDs for September first,” Solomiia said. “Same after the second run. The report can go out.”</p>
+<p>Anna asked her to reopen the draft email to Marta. It said 15,234.24 UAH. The freshly saved table said 30,468.48.</p>
+<p>“I checked every ID. There isn’t a single new one. Where did the other half of the money come from? I don’t even know who to call. I haven’t got an extra order number.”</p>
+<p>Anna laid receipt 17 for two hundred hryvnias on the desk and put a copy beside it.</p>
+<p>“Read me all the distinct IDs. Now add the amounts on both slips.”</p>
+<p>“Seventeen. And four hundred hryvnias… Copies disappear when I list distinct IDs. But every copy contributes to the sum. I need to check the row count and total too. If the day is already there, I’ll replace the whole day.”</p>
+<p>“And if you run it a third time?”</p>
+<p>“With the same inputs and rules I should get the same report.”</p>
+<p>“That property is called <strong>idempotence</strong>.”</p>
+<p>Solomiia put the email aside. First she would test both approaches on one day.</p>
 </div>
 </div>
 </div>
@@ -8444,16 +8456,8 @@ ordinary pytest tests. The test lives in a file, and it is run with the command
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>To see what such writing protects from, Anna writes for comparison a <strong>naive</strong> load,
-which appends a new file to the day's partition every time, and runs both versions
-twice for 1 September.</p>
-<p>🤔 <strong>Predict first:</strong> how many rows will silver hold for 1 September after the
-<strong>second</strong> run of each version?</p>
-<ul>
-<li>(a) 4955 in both;</li>
-<li>(b) naive: 9910, idempotent: 4955;</li>
-<li>(c) both fail on the second run.</li>
-</ul>
+<p>Read the four numbers after each run number. They show rows, distinct orders, revenue from deliveries and an illustrative daily contribution. Smachno contributes 1% of delivered revenue. For this experiment we round it to two decimal places once for the day. The weekly report will calculate the contribution afresh from the entire week’s revenue.</p>
+<p>The naive loader adds a file in a temporary directory. The regular pipeline replaces the September first partition. Predict which numbers will change in each pair of lines.</p>
 </div>
 </div>
 </div>
@@ -8504,15 +8508,43 @@ twice for 1 September.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[76]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">day</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
-    <span class="n">load_day_append</span><span class="p">(</span><span class="n">LAKE</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="n">count_rows</span><span class="p">(</span><span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"silver_append"</span> <span class="o">/</span> <span class="s2">"orders"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"naive, run </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">:      </span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span><span class="p">,</span> <span class="n">ROUND_HALF_UP</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">donation</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">revenue</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.01"</span><span class="p">),</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_HALF_UP</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">day_report</span><span class="p">(</span><span class="n">lake</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"silver"</span><span class="p">):</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">lake</span> <span class="o">/</span> <span class="n">layer</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"order_date=</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">"</span> <span class="o">/</span> <span class="s2">"*.parquet"</span>
+    <span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">            SELECT count(*), count(DISTINCT order_id),</span>
+<span class="s2">                   coalesce(sum(total) FILTER (WHERE status = 'delivered'), 0)</span>
+<span class="s2">            FROM read_parquet(?)</span>
+<span class="s2">        """</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">files</span><span class="p">)])</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+
+<span class="n">day</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+    <span class="n">trial</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">trial</span> <span class="o">/</span> <span class="s2">"bronze"</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"orders_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="n">source</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">BRONZE</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">load_day_append</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
+        <span class="n">appended</span> <span class="o">=</span> <span class="n">day_report</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="s2">"silver_append"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"append"</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="o">*</span><span class="n">appended</span><span class="p">,</span> <span class="n">donation</span><span class="p">(</span><span class="n">appended</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+
 <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
     <span class="n">pipeline</span><span class="o">.</span><span class="n">load_day</span><span class="p">(</span><span class="n">LAKE</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="n">count_rows</span><span class="p">(</span><span class="n">LAKE</span> <span class="o">/</span> <span class="s2">"silver"</span> <span class="o">/</span> <span class="s2">"orders"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"idempotent, run </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">day_report</span><span class="p">(</span><span class="n">LAKE</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"replace"</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="o">*</span><span class="n">result</span><span class="p">,</span> <span class="n">donation</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="n">run</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">baseline</span> <span class="o">=</span> <span class="n">result</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="n">baseline</span>
+
+<span class="n">rows</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">revenue</span> <span class="o">=</span> <span class="n">baseline</span>
+<span class="k">assert</span> <span class="n">rows</span> <span class="o">==</span> <span class="n">ids</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">good_day</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">appended</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rows</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">revenue</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -8525,10 +8557,10 @@ twice for 1 September.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>naive, run 1:      4955 rows
-naive, run 2:      9910 rows
-idempotent, run 1: 4955 rows
-idempotent, run 2: 4955 rows
+<pre>append 1 4955 4955 1523423.89 15234.24
+append 2 9910 4955 3046847.78 30468.48
+replace 1 4955 4955 1523423.89 15234.24
+replace 2 4955 4955 1523423.89 15234.24
 </pre>
 </div>
 </div>
@@ -8540,14 +8572,7 @@ idempotent, run 2: 4955 rows
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>Check yourself</summary>
-<p>(b). The naive version quietly, without a single error, appended the same 4955 rows
-once more.</p>
-</details>
-<p>“I got 4,955 twice,” Solomiia said.</p>
-<p>“How many are in the files?”</p>
-<p>“9,910 in the first folder. 4,955 in the other one. Good thing I hadn’t sent the first figure.”</p>
+<p>“The first folder has 9,910 rows but only 4,955 IDs. The second gives 4,955 rows and a contribution of 15,234.24 UAH both times,” Solomiia read out. “And when Taras resends the parcel list, I’ll check request IDs and the number of parcels issued. Even if the list of families stays the same.”</p>
 <p><strong>Idempotence</strong> is about the result of running the same load again. Each local partition here holds a single <code>data.parquet</code>. We write a temporary file beside it, close it and replace the previous file with <code>Path.replace()</code>. If the write fails before replacement, the previous file survives.</p>
 <p>This example assumes one writer. Silver and quarantine are updated separately. If the process stops between them, reload that day and check both results.</p>
 <p>Another common way to be idempotent is in a database table: <code>DELETE</code> the rows of a day
@@ -8682,11 +8707,83 @@ second run: [] — nothing new
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>“Looks like we’re done. The list is empty.”</p>
-<p>Her phone lit up. Ihor wrote that an order from yesterday had been returned and he’d sent a correction.</p>
-<p>“The list is still empty,” Solomiia said.</p>
-<p>“Did you compare the dates or the contents?”</p>
-<p><code>pending_days</code> sees only missing days. For a correction, keep both source versions, identify the current one and reprocess the affected day with <code>load_day</code>. Refresh the dependent marts as well. We’re discussing a correction here and leaving the input files unchanged.</p>
+<p>“The list of new days is empty,” Solomiia said. “But Ihor just sent a corrected log for September first. Order 1 was returned.”</p>
+<p>“What exactly does <code>pending_days</code> compare?”</p>
+<p>“Dates. September first is already there. I could run <code>run_pending</code> all afternoon and get the same stale amount every time!”</p>
+<p>“Which day will you ask it to rebuild?”</p>
+<p>“September first. I’ll check that Ihor sent the whole day first. If I replace it with a single return, I’ll wipe out the rest of the day.”</p>
+<p>Keep versions <code>v1</code> and <code>v2</code> in a temporary directory. In the second version we change the status on every copy of the order. The active file holds one complete version at a time. Predict what will change after <code>load_day</code>. Should the returned order disappear from silver?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=replay-revision">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[ ]</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">day</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+    <span class="n">trial</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">trial</span> <span class="o">/</span> <span class="s2">"bronze"</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"orders_</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="n">source</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">v1</span><span class="p">,</span> <span class="n">v2</span> <span class="o">=</span> <span class="n">trial</span> <span class="o">/</span> <span class="s2">"v1.csv"</span><span class="p">,</span> <span class="n">trial</span> <span class="o">/</span> <span class="s2">"v2.csv"</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">BRONZE</span> <span class="o">/</span> <span class="s2">"orders"</span> <span class="o">/</span> <span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">v1</span><span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="n">pipeline</span><span class="o">.</span><span class="n">run_pending</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">day_report</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span> <span class="o">==</span> <span class="n">baseline</span>
+
+    <span class="n">receipt</span> <span class="o">=</span> <span class="n">good_day</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">good_day</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"delivered"</span><span class="p">)]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">receipt</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]))</span>
+    <span class="n">revised</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">extract_orders</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">revised</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">receipt</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]))</span>
+    <span class="k">assert</span> <span class="n">match</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="n">revised</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">match</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"returned"</span>
+    <span class="n">revised</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">v2</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">v2</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run_pending</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">day_report</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span> <span class="o">==</span> <span class="n">baseline</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"v1"</span><span class="p">,</span> <span class="n">receipt</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span> <span class="n">amount</span><span class="p">,</span> <span class="n">donation</span><span class="p">(</span><span class="n">baseline</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+
+    <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">load_day</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">KNOWN_RESTAURANTS</span><span class="p">)</span>
+        <span class="n">updated</span> <span class="o">=</span> <span class="n">day_report</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">updated</span> <span class="o">==</span> <span class="p">(</span><span class="n">baseline</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">baseline</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">baseline</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">amount</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"rejected"</span><span class="p">]</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected_day</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"v2"</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="o">*</span><span class="n">updated</span><span class="p">,</span> <span class="n">donation</span><span class="p">(</span><span class="n">updated</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>v1 1 243.34 15234.24
+v2 1 4955 4955 1523180.55 15231.81
+v2 2 4955 4955 1523180.55 15231.81
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=replay-result">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>“Same ID, different status. The 243.34 UAH return reduced revenue, but the silver row count stayed the same. Both runs give a daily contribution of 15,231.81 UAH. A return is a real event. It doesn’t belong in quarantine.”</p>
+<p>“What will Marta see now?”</p>
+<p>“If I update only silver, her old report will still show the old total. I have to rebuild the affected daily and weekly gold summaries, check the difference and tell Marta which version to use.”</p>
+<p>We tested the daily contribution on a temporary copy. The main lake retains the original data for the marts we’ll build below.</p>
 <h3 id="quality-checks-as-code">Quality checks as code<a class="anchor-link headerlink" href="#quality-checks-as-code">¶</a></h3>
 <p>“What will you show Marta if you find a duplicate?”</p>
 <p>“I’ll tell her which day is holding up the report. If I put a warning below a finished total, she’ll have copied the number already.”</p>
@@ -9120,6 +9217,8 @@ on the clean rides without any changes.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="gold-and-the-star-schema-a-report-calculated-in-seconds">Gold and the star schema: a report calculated in seconds<a class="anchor-link headerlink" href="#gold-and-the-star-schema-a-report-calculated-in-seconds">¶</a></h2>
+<p>“What if Marta asks why the total changed?”</p>
+<p>“I’ll trace the gold total back to the order in silver,” Solomiia said. “Then I’ll compare Ihor’s two versions in bronze. I can’t guess the order ID from the difference in hryvnias.”</p>
 <p>“One order. What could you add up?” Anna asked.</p>
 <p>“The amount. The number of items. I wouldn’t add up the district.”</p>
 <p>“What would you do with it?”</p>

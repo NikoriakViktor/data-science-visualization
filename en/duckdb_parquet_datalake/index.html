@@ -4459,9 +4459,16 @@
 <p><strong>Maksym</strong></p>
 <p>I still have no idea what was playing.</p>
 </blockquote>
-<p>Neither did Anna. But she could still point to the crossing where he’d first taken her hand.</p>
+<p>Neither did Anna. But she could still point to the crossing where they’d first held hands.</p>
 <h2 id="16-medallion-architecture">16. Medallion Architecture<a class="headerlink" href="#16-medallion-architecture" title="Permanent link">&para;</a></h2>
-<p>Modern Data Lakes are usually organized in levels, the <strong>Medallion Architecture</strong>, where data is cleaned and transformed step by step:</p>
+<p>Marta Petrivna handed back the sheet with two amounts.</p>
+<p>“Which one do I copy? And where can I check the difference once you’ve gone home?”</p>
+<p>Solomiia reached to circle the second figure, then stopped.</p>
+<p>“Both reports show 4,955 orders. If I leave you just these sheets you’ll never know what was returned.”</p>
+<p>Anna turned the sheet over.</p>
+<p>“If it were your purchase, what would you look for in your wallet?”</p>
+<p>“The receipt. Here it is, number one. Delivered in the first file, returned in the correction. I’ll leave you a link to the order, the date and the log version.”</p>
+<p>Solomiia traced the contribution in <strong>Gold</strong> back to the checked order in <strong>Silver</strong>, then to both versions of the log in <strong>Bronze</strong>. This arrangement is called <strong>medallion architecture</strong>. Quarantine holds records that failed validation along with the reasons. An unknown amount needs clarification. A valid return stays in Silver with its new status.</p>
 <pre class="mermaid"><code>flowchart LR
     subgraph SOURCES["Sources"]
         IOT["IoT sensors"]
@@ -4486,6 +4493,7 @@
         end
 
         BRONZE --&gt; SILVER --&gt; GOLD
+        BRONZE --&gt; Q["Quarantine · record and reason"]
     end
 
     subgraph CONSUME["Consumption"]
@@ -4535,6 +4543,18 @@
 </tbody>
 </table>
 <hr />
+<p>On Friday outside the cinema Taras handed Solomiia the tickets.</p>
+<p>“I got us two seats on the aisle. You said you like sitting there.”</p>
+<p>“I said I like the aisle when I come on my own.”</p>
+<p>She slipped her arm through his.</p>
+<p>“Tonight I’d be happy right in the middle.”</p>
+<p>That evening another message reached Anna from the front.</p>
+<blockquote>
+<p><strong>Maksym</strong></p>
+<p>I remember now. You were the one who took my hand at that crossing.</p>
+<p><strong>Anna</strong></p>
+<p>You’d already let the light turn green three times.</p>
+</blockquote>
 <h2 id="17-data-swamp">17. Data Swamp<a class="headerlink" href="#17-data-swamp" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph LR
     subgraph GOOD["✅ A healthy Data Lake"]

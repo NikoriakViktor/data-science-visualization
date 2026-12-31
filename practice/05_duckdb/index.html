@@ -3453,6 +3453,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#два-однакові-чеки-чи-одне-замовлення-двічі" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Два однакові чеки чи одне замовлення двічі?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3710,6 +3721,48 @@
 </code></pre></div>
 <p>— Я почала з таблиці, де другого чека вже не було. Коли повернулася до джерела, отримала 1 022,50 грн. А суму третього чека досі не знаю.</p>
 <p>Обидва SQL-вирази задано в коді вправи. Не підставляй у них довільний текст користувача. Тепер зміни умову на <code>amount IS NULL</code> в окремому запиті й перевір, який номер треба повернути Ігореві для уточнення.</p>
+<h2 id="два-однакові-чеки-чи-одне-замовлення-двічі">Два однакові чеки чи одне замовлення двічі?<a class="headerlink" href="#два-однакові-чеки-чи-одне-замовлення-двічі" title="Permanent link">&para;</a></h2>
+<p>Тарас поклав перед Соломією два чеки по 200 грн. Номери різні. У файлі перший чек повторено, а в третього замість суми стоїть <code>n/a</code>.</p>
+<p>— Запишу <code>sum(DISTINCT amount)</code>. Тоді двічі не додасться, — запропонувала Соломія.</p>
+<p>— Котру з двох вечерь ти зараз викреслила? — Тарас присунув їй обидва чеки.</p>
+<p>— Не знаю навіть котру. Суму я впізнала, а замовлення загубила. Звірю номери.</p>
+<p>Перед запуском порахуй внесок вручну. Потім уяви, що партнер повернув перше замовлення. Обидві версії містять <strong>повний день</strong>. Всередині версії повтори точні. Різні записи з одним номером потребували б окремого правила.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">rebuild</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">version</span><span class="p">):</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'''</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s1">        CREATE OR REPLACE TEMP TABLE checked AS</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s1">        SELECT DISTINCT id, status, try_cast(raw AS DECIMAL(10,2)) AS amount</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="s1">        FROM bronze WHERE version = ?</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="s1">    '''</span><span class="p">,</span> <span class="p">[</span><span class="n">version</span><span class="p">])</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE OR REPLACE TEMP TABLE silver AS SELECT * FROM checked WHERE amount &gt; 0"</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'''</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="s1">        CREATE OR REPLACE TEMP TABLE quarantine AS</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="s1">        SELECT id, 'bad_total' AS reason FROM checked WHERE amount IS NULL OR amount &lt;= 0</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="s1">    '''</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'''</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="s1">        CREATE OR REPLACE TEMP TABLE gold AS</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="s1">        SELECT round(sum(amount) * 0.01, 2) AS contribution</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="s1">        FROM silver WHERE status = 'delivered'</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="s1">    '''</span><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="k">assert</span> <span class="n">db</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT id FROM silver ORDER BY id"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,)]</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="k">assert</span> <span class="n">db</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"SELECT * FROM quarantine"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="s1">'bad_total'</span><span class="p">)]</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT contribution FROM gold"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE bronze(version INTEGER, id INTEGER, status VARCHAR, raw VARCHAR)"</span><span class="p">)</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="k">for</span> <span class="n">version</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">)]:</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>        <span class="n">db</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO bronze VALUES (?, ?, ?, ?)"</span><span class="p">,</span> <span class="p">[</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>            <span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">),</span> <span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">),</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>            <span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">),</span> <span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"n/a"</span><span class="p">)</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>        <span class="p">])</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="n">actual</span> <span class="o">=</span> <span class="p">[</span><span class="n">rebuild</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>    <span class="k">assert</span> <span class="n">actual</span> <span class="o">==</span> <span class="p">[</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"4.00"</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">[</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"2.00"</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">2</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>    <span class="k">assert</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM bronze"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span> <span class="o">==</span> <span class="p">(</span><span class="mi">8</span><span class="p">,)</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">actual</span><span class="p">)</span>
+</code></pre></div>
+<p>У цьому прикладі кожен запуск перебудовує таблиці одного дня. Що станеться, якщо надійде тільки рядок про повернення? Перш ніж замінити день, віднови повну версію з попереднього журналу та погоджених виправлень.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_first_queries/">Перші запити в DuckDB</a>. Після останнього — <a href="../../reference/dash_architecture/">Довідник</a>.</p>
 
