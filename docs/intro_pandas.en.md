@@ -45,6 +45,16 @@ flowchart LR
 | 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.en.ipynb) | boxplot, correlation heatmap, “exchange rate ↔ prices” pairplot, the break of 2022, interactive Plotly |
 | 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.en.ipynb) | a “dirty” State Statistics CSV, salary versus bread, `pivot`, ports and `resample`, world prices |
 
+**Chapter 3. From chart to conclusion**
+
+- [1. Scales and chart selection](https://nikoriak.dev/data-science-visualization/en/03_seaborn_plotly/)
+- [2. Boxplot and violinplot](https://nikoriak.dev/data-science-visualization/en/03_seaborn_02_distributions/)
+- [3. Heatmaps and correlations](https://nikoriak.dev/data-science-visualization/en/03_seaborn_03_heatmap/)
+- [4. Pairplot and the exchange rate](https://nikoriak.dev/data-science-visualization/en/03_seaborn_04_pairplot/)
+- [5. A calendar and two coins](https://nikoriak.dev/data-science-visualization/en/03_seaborn_05_trends/)
+- [6. Interactive Plotly charts](https://nikoriak.dev/data-science-visualization/en/03_plotly_06_hover/)
+- [7. Global prices and the donor report](https://nikoriak.dev/data-science-visualization/en/03_plotly_07_world/)
+
 **Chapter 4. From file to decision**
 
 - [1. Data cleaning in pandas in 10 lessons. CSV from Excel](https://nikoriak.dev/data-science-visualization/en/04_real_datasets/)

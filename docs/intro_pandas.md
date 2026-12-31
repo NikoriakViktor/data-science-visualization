@@ -45,6 +45,16 @@ flowchart LR
 | 3 | [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/03_seaborn_plotly.ipynb) | boxplot, heatmap кореляцій, pairplot «курс ↔ ціни», злам 2022 року, інтерактивний Plotly |
 | 4 | [`04_real_datasets.ipynb`](04_real_datasets.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/04_real_datasets.ipynb) | «брудний» CSV Держстату, зарплата проти хліба, `pivot`, порти й `resample`, ціни у світі |
 
+**Розділ 3. Від графіка до висновку**
+
+- [1. Шкала й вибір графіка](https://nikoriak.dev/data-science-visualization/03_seaborn_plotly/)
+- [2. Boxplot і violinplot](https://nikoriak.dev/data-science-visualization/03_seaborn_02_distributions/)
+- [3. Heatmap і кореляції](https://nikoriak.dev/data-science-visualization/03_seaborn_03_heatmap/)
+- [4. Pairplot і курс гривні](https://nikoriak.dev/data-science-visualization/03_seaborn_04_pairplot/)
+- [5. Календар і дві монети](https://nikoriak.dev/data-science-visualization/03_seaborn_05_trends/)
+- [6. Інтерактивні графіки Plotly](https://nikoriak.dev/data-science-visualization/03_plotly_06_hover/)
+- [7. Світові ціни й звіт для донорів](https://nikoriak.dev/data-science-visualization/03_plotly_07_world/)
+
 **Розділ 4. Від файлу до рішення**
 
 - [1. Очищення даних у pandas за 10 уроків. CSV з Excel](https://nikoriak.dev/data-science-visualization/04_real_datasets/)

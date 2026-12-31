@@ -103,6 +103,22 @@ class SEOMetadataTests(unittest.TestCase):
             self.fixture(site, manifest, SITE_URL + "en/")
             self.assertEqual(len(apply_curated(site, manifest, SITE_URL + "en/")), len(manifest))
 
+    def test_seaborn_plotly_routes(self):
+        root = MANIFEST.parent.parent
+        docs = root / "docs"
+        nav = (root / "mkdocs.yml").read_text(encoding="utf-8")
+        routes = {p.stem + "/" for p in docs.glob("03_*.ipynb") if not p.stem.endswith(".en")}
+        self.assertEqual(len(routes), 7)
+        self.assertIn("03_seaborn_plotly/", routes)
+        for route in routes:
+            stem = route.rstrip("/")
+            self.assertTrue((docs / (stem + ".en.ipynb")).exists())
+            self.assertEqual(nav.count(": " + stem + ".ipynb"), 1)
+        for manifest in (MANIFEST, MANIFEST_EN):
+            pages = json.loads(manifest.read_text(encoding="utf-8"))
+            for field in ("title", "description"):
+                self.assertEqual(len({pages[r][field] for r in routes}), len(routes))
+
     def test_matplotlib_lesson_routes(self):
         root = MANIFEST.parent.parent
         menu = (root / "mkdocs.yml").read_text(encoding="utf-8")
