@@ -5156,8 +5156,20 @@
 <p><strong>Try writing both labels.</strong> In the first case we have two prices of 50 hryvnias per kilo. In the second we have only the first price.</p>
 <p>“‘Was 50, now 50 UAH/kg’ and ‘Waiting for second price’,” Taras read out. “I’ll add the time of the last call to the second one.”</p>
 <p>“Good. In the morning I’ll start with the people we need to call back.”</p>
-<p>Solomiia underlined Taras’s question about the cities.</p>
-<p>They left that question on the board for the next lesson.</p>
+<p>Solomiia went back to Taras’s question about the cities.</p>
+<p>“Remember <a href="../../01a_statistics/">Mykolaiv and the median</a>? What would you do if July and August each had twenty-two markets?”</p>
+<p>“Twenty-two and twenty-two… I was going to say everyone’s there. What if one dropped out and another joined?”</p>
+<p>He wrote the names in two columns and drew lines between matches.</p>
+<p>“For first-grade bread in August 2026 I have all 22 pairs. If there were no lines at all, I could still compare two medians. I couldn’t tell you how the price changed at any particular market.”</p>
+<p><strong>Try this in <code>projects/dash_bread</code>.</strong> Compare the sets of market names for one product and unit. Then replace one name in one set with a made-up name. Which check detects the change?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">data</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="n">quotes</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">select_prices</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">DEFAULT_COMMODITY</span><span class="p">,</span> <span class="s2">"KG"</span><span class="p">,</span> <span class="p">[</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">2026</span><span class="p">])</span>
+<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a><span class="n">july</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">quotes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quotes</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">])</span>
+<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="n">august</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">quotes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quotes</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">])</span>
+<a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">july</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">august</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">july</span> <span class="o">&amp;</span> <span class="n">august</span><span class="p">))</span>
+<a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">july</span> <span class="o">-</span> <span class="n">august</span><span class="p">,</span> <span class="n">august</span> <span class="o">-</span> <span class="n">july</span><span class="p">)</span>
+</code></pre></div>
 <p>“Remember our eleven o’clock coffee?” Taras asked. “How about another one on Saturday? No laptop this time.”</p>
 <p>“How will you know when I’m there?”</p>
 <p>“I’ll be there at half past ten.”</p>

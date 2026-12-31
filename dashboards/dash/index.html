@@ -5076,8 +5076,20 @@
 <p><strong>Спробуй написати обидва підписи.</strong> У першому випадку маємо дві ціни по 50 гривень за кілограм. У другому відома тільки перша ціна.</p>
 <p>— «Було 50, стало 50 грн/кг» і «Чекаємо другу ціну», — прочитав Тарас. — А в другому я ще поставлю час останнього дзвінка.</p>
 <p>— Домовилися. Вранці почну з тих, кому треба передзвонити.</p>
-<p>Соломія підкреслила Тарасове запитання про міста.</p>
-<p>Це питання лишилося на дошці до наступного заняття.</p>
+<p>Соломія повернулася до Тарасового запитання про міста.</p>
+<p>— Згадаймо <a href="../../01a_statistics/">Миколаїв і медіану</a>. Що зробиш, якщо в липні й серпні по двадцять два ринки?</p>
+<p>— Двадцять два й двадцять два… Я хотів сказати, що всі на місці. А якщо один зник, а інший додався?</p>
+<p>Він виписав назви у два стовпці й з’єднав однакові.</p>
+<p>— Для хліба першого ґатунку в серпні 2026-го маю всі 22 пари. А якщо таких ліній не буде зовсім, я зможу порівняти дві медіани. Як змінилася ціна хоча б на одному конкретному ринку, з них не довідаюся.</p>
+<p><strong>Перевір у <code>projects/dash_bread</code>.</strong> Для одного товару й одиниці порівняй множини назв. Потім заміни в одному списку одну назву вигаданою. Яка перевірка тепер помітить зміну?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">data</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="n">quotes</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">select_prices</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">DEFAULT_COMMODITY</span><span class="p">,</span> <span class="s2">"KG"</span><span class="p">,</span> <span class="p">[</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">2026</span><span class="p">])</span>
+<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a><span class="n">july</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">quotes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quotes</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">])</span>
+<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="n">august</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">quotes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">quotes</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">])</span>
+<a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">july</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">august</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">july</span> <span class="o">&amp;</span> <span class="n">august</span><span class="p">))</span>
+<a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">july</span> <span class="o">-</span> <span class="n">august</span><span class="p">,</span> <span class="n">august</span> <span class="o">-</span> <span class="n">july</span><span class="p">)</span>
+</code></pre></div>
 <p>— А пам’ятаєш нашу каву об одинадцятій? — запитав Тарас. — Давай у суботу знову. Цього разу без ноутбука.</p>
 <p>— А як ти знатимеш, що я вже там?</p>
 <p>— Я прийду о пів на одинадцяту.</p>

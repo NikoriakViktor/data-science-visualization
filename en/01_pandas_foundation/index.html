@@ -11887,8 +11887,14 @@ same result: True
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <details><summary>Check yourself</summary>
-<p>Correct answer: (c). In this run the loop took 453.2 ms and <code>transform</code> took 0.5 ms: 856 times faster, with the same result. Your numbers will be different, but the order of magnitude is the same: hundreds of times or more. The loop looked through the whole table 1839 times, while <code>transform</code> split it into 83 dates once.</p>
-<p>This is the first measured "wow" moment of the chapter: the same answer, and a difference in time of about three orders of magnitude. On a table with a million rows you would never wait for the loop to finish, and <code>transform</code> would manage in a fraction of a second.</p>
+<p>The saved run gave (c). The speed ratio uses the timings before rounding for display.</p>
+<p>“I’ll write that <code>transform</code> can handle a million rows in half a second too,” Solomiia said.</p>
+<p>“Where’s that million?” Taras slid the laptop towards her.</p>
+<p>“Nowhere. I have 1,839 rows. I don’t even know how many distinct dates that table would have.”</p>
+<p>“What part of your explanation still holds if my computer is slower?” Anna asked.</p>
+<p>“The loop still scans the entire table for every row. Here I ask for a mean for each of the 83 dates and put it back in the right places. I can explain that. I’d have to measure the time again.”</p>
+<p>Anna wrote <strong>benchmark conditions</strong> in the notebook. Solomiia added the table size and number of dates.</p>
+<p><strong>Try it.</strong> Run both timing cells three times. Check that <code>np.allclose</code> returns <code>True</code> each time. Record the shortest and longest time for each method. Can three runs guarantee the exact time of the next one?</p>
 </details>
 </div>
 </div>
