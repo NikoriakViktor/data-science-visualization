@@ -6,6 +6,25 @@
 
 Start with one sentence. **Who are we comparing, what are we measuring and what difference would change the decision?** If you measured the same person twice, keep their ID. Equal row counts alone don’t create pairs.
 
+## Four notes from the bakery
+
+Taras copied four numbers into the report and lost their labels. Solomiia covered the right column with her hand. Try it yourself. What would you repeat to check each number?
+
+| Note | What we repeat and what we count |
+|---|---|
+| [1 in 4](../01c_probability.ipynb) | Shuffle 12 cards and draw three distinct cards each time. What fraction of trios include 7A? |
+| [At least 95%](../01d_confidence.ipynb) | Fix the number of households that ran short. Build an interval for each trio. How many intervals contain the true count? Repeat for each possible count. |
+| [0.6 minutes](../01e_clt.ipynb) | Simulate 100 independent visits each time and record one mean. This is the standard deviation of those means in the model with two possible waiting times. |
+| [About 1.28%](../01f_p_value.ipynb) | Simulate groups of 10 independent visits, each with a 10% chance of a long wait. What fraction of groups have four or more long waits? |
+
+**Change one condition.** Taras recorded four long waits. All four people stood in the same queue waiting for the same tray. Can he keep 1.28% in the report?
+
+<details><summary>Solomiia’s answer</summary>
+
+Four people did wait. But only one tray was delayed. I’ll keep all four records, give them the same batch ID and find out how many separate delays there were. Before choosing a new test we need to decide what counts as an independent trial.
+
+</details>
+
 ## From question to method
 
 | What we compare | How the data were collected | Where to start |
