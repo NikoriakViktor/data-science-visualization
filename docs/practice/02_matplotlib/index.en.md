@@ -12,6 +12,35 @@ Short Colab notebooks for [Chapter 2](../../02_matplotlib.ipynb). Each one has a
 4. [Figure, Axes and subplots](04_subplots.ipynb) — `plt.subplots` grids, a 2×2 page, `sharex`, correlation, `GridSpec`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/04_subplots.en.ipynb)
 5. [Colors, styles, annotations and saving](05_styles_annotate_save.ipynb) — format strings, an accent color, `plt.style.context`, `ax.annotate`, `fig.savefig`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/02_matplotlib/05_styles_annotate_save.en.ipynb)
 
+## Before printing. Where did ten calls go?
+
+After [checking the printout](../../02a_visual_checks.ipynb), Solomiia picked up another page of the report. Shift A had 20 calls left, B had 15. Taras glanced at the chart and thought the work had halved.
+
+Run this example in a separate cell. First explain what led Taras to that conclusion. Then change **one line** and run it again. Keep both numbers and their labels.
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(5, 3), layout="constrained")
+bars = ax.bar(["A", "B"], [20, 15], color="#005d86", width=0.55)
+ax.bar_label(bars, padding=4)
+ax.set_ylabel("Calls to households")
+ax.set_ylim(10, 24)
+plt.show()
+
+bottom, top = ax.get_ylim()
+assert [bar.get_height() for bar in bars] == [20, 15]
+assert bottom == 0 and top >= 24, "Where does the visible height start?"
+```
+
+The first run deliberately fails the check. What would happen if you raised the lower edge to 14?
+
+<details><summary>Solomiia’s answer</summary>
+
+Starting at 10 leaves visible heights of 10 and 5. Starting at 14 leaves 6 and 1. I changed the line to `ax.set_ylim(0, 24)`. Now we see 20 and 15. Shift B had five fewer calls left, a 25% reduction relative to A. The chart can’t tell us how long the conversations took.
+
+</details>
+
 ## What's next
 
 The notebooks go from simple to harder, so start with the first one — [Line plot](01_line_plot.ipynb). After the last one, go to the [practice for Chapter 3](../03_seaborn_plotly/index.md).
