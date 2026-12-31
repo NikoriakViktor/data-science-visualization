@@ -2759,15 +2759,16 @@
 <h1 id="data-ethics-but-i-removed-the-names">Data ethics. But I removed the names<a class="anchor-link headerlink" href="#data-ethics-but-i-removed-the-names">¶</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p>The office still smelled of tea. Anna played Maksym’s voice note from last night again. Four seconds in, a spoon clinked against a mug. She smiled and finally opened her inbox.</p>
+<p>The office still smelled of tea. Anna played the voice note Maksym had sent from the front last night again. Four seconds in, a spoon clinked against a mug. She smiled and finally opened her inbox.</p>
 <blockquote>
 <p><strong>Marta Petrivna</strong><br/>
 At nine the board decides whether to hire a second van. I need the figures. After the meeting they’ll ask for a slide for our partners.</p>
 </blockquote>
 <p>Taras brought in today’s list. Anna made a copy, removed names and phone numbers and turned the screen towards Solomiia.</p>
 <p>“See if this is ready to share.”</p>
+<p>“I’d send it,” Solomiia said. “Even if my request were in there, you couldn’t pick it out.”</p>
 <p>Taras glanced back from the door.</p>
-<p>“Why does it say to call her back? She asked us to wait until after ten.”</p>
+<p>“Still waiting for confirmation at the mill at three? Yesterday I promised her nobody would call before ten.”</p>
 <p>Anna shut the laptop.</p>
 <p>“Who’s ‘her’?”</p>
 <h2 id="what-taras-saw">What Taras saw<a class="anchor-link headerlink" href="#what-taras-saw">¶</a></h2>
@@ -2831,10 +2832,13 @@ School    15   open
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>“Take out the request ID too,” Solomiia suggested.</p>
-<p>“I already did. How does he know?”</p>
-<p>Taras put his keys on the windowsill.</p>
-<p>“Who’s meeting us at the mill after lunch?”</p>
-<p><strong>Pause here.</strong> Cover the status column. How many households match “mill, three in the afternoon”? What could someone learn if they already knew who was due there?</p>
+<p>“I already did.”</p>
+<p>Solomiia turned the screen back and ran a finger across the three headings.</p>
+<p>“If you’d asked me to find that woman here, I’d have told you it was impossible. Taras found her from the doorway. I can’t even tell what he read that I’m missing.”</p>
+<p>“We spoke yesterday about where to meet,” Taras said.</p>
+<p>Anna covered the last column with her hand.</p>
+<p>“Imagine you overheard that conversation. Show me every row that could be hers.”</p>
+<p><strong>Try it before running the code.</strong> Keep all the requests at the mill. Now keep only those with a proposed time of three in the afternoon. How many rows remain? What will you learn when Anna lifts her hand?</p>
 </div>
 </div>
 </div>
@@ -2879,16 +2883,18 @@ dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>“One. If I know who’s coming, I know whose row that is.”</p>
-<p>“But I removed the names,” Anna repeated quietly. She reopened the file. “Let’s start with a blank sheet this time. What does the board need to decide?”</p>
-<p>This is a <strong>re-identification</strong> risk. Ordinary details combined with someone’s existing knowledge can point to a particular household. A group of one tells us where to look for trouble. Having several rows in a group doesn’t guarantee privacy.</p>
+<p>“One row. Taras already knew the place and time. What he learnt from us was that she hadn’t confirmed yet. I kept looking for her name on the screen.”</p>
+<p>“Recognising someone in the data from clues like those is called <strong>re-identification</strong>,” Anna said. “I thought removing the names would be enough too.”</p>
+<p>Solomiia pointed to the four morning requests at the mill.</p>
+<p>“I couldn’t pick out my own row there… Hang on. All four say <code>yes</code>. If I know my neighbour is in that group, I know her answer. I don’t even need to know which row is hers.”</p>
+<p>This is <strong>attribute disclosure</strong>. You can learn something about a person even when several rows fit their description equally well.</p>
 <h2 id="what-if-we-hide-one-cell">What if we hide one cell?<a class="anchor-link headerlink" href="#what-if-we-hide-one-cell">¶</a></h2>
-<p>“For the partners, we could give just the mill totals,” Solomiia suggested. “Five requests, four confirmations overall. Four confirmations in the morning row. I’ll cover the afternoon cell.”</p>
-<p>Anna put her pencil on the four.</p>
-<p>“Four all day. Four in the morning. How many in the afternoon?”</p>
-<p>Solomiia didn’t answer. Then she crossed out the whole table.</p>
-<p>“I didn’t even have to do the maths. Did you?”</p>
-<p><strong>Try the other stop.</strong> If the school has four confirmations all day and two in the morning, what does the total reveal about the afternoon? Do you now know exactly which households replied?</p>
+<p>“I’ll just give the partners the confirmation counts for the mill. Four for the day, four in the morning. I’ll cover the afternoon cell.”</p>
+<p>Anna laid four slips on the desk.</p>
+<p>“Here are all the confirmations for the day. Slide the morning ones over to me.”</p>
+<p>Solomiia pushed all four across. She looked at the empty space in front of her.</p>
+<p>“Zero. I hid the answer and left both numbers you need to work it out. It would still work if the morning count and the daily total were on different slides.”</p>
+<p><strong>Try the other stop.</strong> The school has four confirmations for the day and two in the morning. How many in the afternoon? Can you draw the same conclusion about your neighbour as at the mill if all you know is that she was offered a three o’clock slot at the school?</p>
 </div>
 </div>
 </div>
@@ -2901,8 +2907,13 @@ dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">school</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and status == 'yes'"</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">mill</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'Mill' and hour == 11"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">mill</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">mill</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="n">school</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and status == 'yes'"</span><span class="p">)</span>
 <span class="n">after_lunch</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">school</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">school</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">afternoon</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and hour == 15"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">afternoon</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">afternoon</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">after_lunch</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">after_lunch</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">after_lunch</span> <span class="o">==</span> <span class="mi">2</span>
 </code></pre></div>
@@ -2985,7 +2996,7 @@ dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Your check.</strong> Tomorrow the source gains a column of notes for the driver. Will those notes appear in the board’s file? Before running the cell, find where the code decides.</p>
+<p><strong>Your check.</strong> Taras added a driver note to one request. Solomiia removed every unnecessary field she knew about. Before running the code, compare <code>drop</code> with <code>board_summary</code>. Which file will still contain a note if Taras adds another column under a different name tomorrow?</p>
 </div>
 </div>
 </div>
@@ -2998,7 +3009,11 @@ dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[5]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">trial</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">driver_note</span><span class="o">=</span><span class="s2">"CALL_AFTER_TEN"</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">trial</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">driver_note</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="n">trial</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">trial</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"driver_note"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"CALL_AFTER_TEN"</span>
+<span class="n">draft</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"place"</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">])</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">in</span> <span class="n">draft</span>
+
 <span class="n">export</span> <span class="o">=</span> <span class="n">board_summary</span><span class="p">(</span><span class="n">trial</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">export</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"confirmed,pending"</span><span class="p">,</span> <span class="s2">"8,4"</span><span class="p">]</span>
 <span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">export</span>
@@ -3037,9 +3052,12 @@ dtype: int64
 <p>“When did she ask us to call?”</p>
 <p>Anna picked up her pen. The word “declined” left a deep groove in the paper.</p>
 <p>“Four haven’t agreed a time yet. Thanks for stopping me.”</p>
-<p>Solomiia gathered the slips.</p>
+<p>Taras appeared in the doorway again and pointed at the sugar bowl. Solomiia shook her head.</p>
+<p>“I remember,” he said. “I was asking about Saturday. Still no sugar?”</p>
+<p>“I’ll tell you on Saturday.”</p>
+<p>He disappeared into the kitchen. Solomiia gathered the slips and laid a clean sheet of paper in front of Anna.</p>
 <p>“Now tell me how much the first van can carry.”</p>
-<p><a href="https://nikoriak.dev/data-science-visualization/en/07_briefing/">Next, presenting findings</a></p>
+<p><a href="https://nikoriak.dev/data-science-visualization/en/reference/board_brief/">Three audiences, one checklist</a> · <a href="https://nikoriak.dev/data-science-visualization/en/07_briefing/">Next, presenting findings</a></p>
 </div>
 </div>
 </div>

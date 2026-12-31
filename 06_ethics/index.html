@@ -2759,15 +2759,16 @@
 <h1 id="_1">Етика даних. Я ж прибрала імена<a class="anchor-link headerlink" href="#_1">¶</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
-<p>Уранці в кабінеті ще пахло чаєм. Анна знову ввімкнула вчорашнє голосове Максима. На четвертій секунді ложечка дзенькнула об горнятко. Вона усміхнулася й нарешті відкрила пошту.</p>
+<p>Уранці в кабінеті ще пахло чаєм. Анна знову ввімкнула вчорашнє голосове, яке Максим надіслав із фронту. На четвертій секунді ложечка дзенькнула об горнятко. Вона усміхнулася й нарешті відкрила пошту.</p>
 <blockquote>
 <p><strong>Марта Петрівна</strong><br/>
 О дев’ятій правління вирішує, чи брати другу машину. Потрібні цифри. Після наради попросять слайд для партнерів.</p>
 </blockquote>
 <p>Тарас приніс список на сьогодні. Анна зробила копію, видалила імена й телефони, повернула екран до Соломії.</p>
 <p>— Перевір, чи можна показувати.</p>
+<p>— Можна, — сказала Соломія. — Навіть якби це була моя заявка, ви б її не впізнали.</p>
 <p>Тарас, уже в дверях, озирнувся.</p>
-<p>— А чого ви написали, що їй треба передзвонити? Вона ж просила тільки після десятої.</p>
+<p>— Біля млина о третій досі не підтверджено? Я їй учора пообіцяв, що раніше десятої ніхто не дзвонитиме.</p>
 <p>Анна закрила ноутбук.</p>
 <p>— Кому «їй»?</p>
 <h2 id="_2">Що побачив Тарас<a class="anchor-link headerlink" href="#_2">¶</a></h2>
@@ -2831,10 +2832,13 @@ School    15   open
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>— Ти ще й номер заявки прибери, — запропонувала Соломія.</p>
-<p>— Я вже прибрала. Звідки він знає?</p>
-<p>Тарас поклав ключі на підвіконня.</p>
-<p>— Хто в нас біля млина після обіду?</p>
-<p><strong>Зупинись.</strong> Закрий стовпець зі статусом. Скільки родин відповідають опису «млин, третя година»? Що дізнається про одну з них людина, яка вже знає, кого там чекатимуть?</p>
+<p>— Я вже прибрала.</p>
+<p>Соломія повернула екран до себе. Провела пальцем по трьох заголовках.</p>
+<p>— Якби ви попросили мене знайти тут ту жінку, я б сказала, що це неможливо. А Тарас знайшов її з порога. Я навіть не розумію, що він прочитав такого, чого я не бачу.</p>
+<p>— Я вчора з нею домовлявся, де зустрінемось, — сказав Тарас.</p>
+<p>Анна прикрила долонею останній стовпець.</p>
+<p>— Уяви, що ти була поруч під час тієї розмови. Покажи мені всі рядки, які могли б бути її.</p>
+<p><strong>Спробуй до запуску коду.</strong> Спочатку залиш усі заявки біля млина. Тепер залиш серед них лише ті, де запропонували третю годину. Скільки рядків залишилося? Що нового відкриється, коли Анна забере руку?</p>
 </div>
 </div>
 </div>
@@ -2879,16 +2883,18 @@ dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>— Одна. Якщо я знаю, хто туди прийде, я знаю і чий це рядок.</p>
-<p>— Я ж прибрала імена, — тихо повторила Анна. Вона знову відкрила файл. — Давай цього разу почнемо з порожнього аркуша. Яке рішення мусить ухвалити правління?</p>
-<p>Так виникає ризик <strong>повторної ідентифікації</strong>. Кілька звичайних ознак разом із тим, що людина вже знає, можуть вказати на конкретну родину. Єдиний рядок у групі підказує, де шукати ризик. Кілька рядків у групі ще не гарантують приватності.</p>
+<p>— Один рядок. Тарас уже знав місце й годину. Від нас він дізнався, що вона ще не підтвердила час. А я шукала її ім’я тільки на екрані.</p>
+<p>— Коли за такими підказками вдається впізнати людину в даних, це називають <strong>повторною ідентифікацією</strong>, — сказала Анна. — Я теж думала, що досить стерти імена.</p>
+<p>Соломія перевела палець на чотири ранкові заявки біля млина.</p>
+<p>— А тут я б свого рядка не впізнала… Стривайте. У всіх чотирьох <code>yes</code>. Якщо я знаю, що сусідка серед них, то вже знаю і її відповідь. Навіть не треба знати, котрий рядок її.</p>
+<p>Це <strong>розкриття ознаки</strong>. Можна дізнатися щось про людину, навіть коли кілька рядків однаково підходять під її опис.</p>
 <h2 id="_3">А якщо сховати одну клітинку?<a class="anchor-link headerlink" href="#_3">¶</a></h2>
-<p>— Для партнерів дамо тільки підсумок по млину, — запропонувала Соломія. — Усього п’ять заявок, чотири підтвердження. У ранковому рядку чотири підтвердження. Післяобідню клітинку закрию.</p>
-<p>Анна поставила олівець на четвірку.</p>
-<p>— Чотири за день. Чотири зранку. Скільки після обіду?</p>
-<p>Соломія не відповіла. Потім закреслила таблицю цілком.</p>
-<p>— Я навіть рахувати не мусила. А ви?</p>
-<p><strong>Спробуй на іншій зупинці.</strong> Якщо в школі чотири підтвердження за день і два зранку, що розкриває підсумок про другу половину дня? Чи знаєш ти тепер, які саме родини відповіли?</p>
+<p>— Партнерам покажу тільки кількість підтверджень біля млина. За день чотири, зранку чотири. Післяобідню клітинку закрию.</p>
+<p>Анна поклала на стіл чотири талони.</p>
+<p>— Ось усі підтвердження за день. Посунь до мене ранкові.</p>
+<p>Соломія посунула всі чотири. Подивилася на порожнє місце перед собою.</p>
+<p>— Нуль. Я сховала число, а залишила обидва числа, з яких його можна отримати. Навіть якщо ранкові підтвердження будуть на одному слайді, а підсумок за день — на іншому.</p>
+<p><strong>Спробуй на іншій зупинці.</strong> Біля школи за день чотири підтвердження, зранку два. Скільки після обіду? Чи можна тепер сказати про сусідку те саме, що й біля млина, якщо знаєш лише, що їй запропонували зустріч біля школи о третій?</p>
 </div>
 </div>
 </div>
@@ -2901,8 +2907,13 @@ dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">school</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and status == 'yes'"</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">mill</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'Mill' and hour == 11"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">mill</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">mill</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="n">school</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and status == 'yes'"</span><span class="p">)</span>
 <span class="n">after_lunch</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">school</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">school</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">afternoon</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"place == 'School' and hour == 15"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">afternoon</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">afternoon</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">after_lunch</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">after_lunch</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">after_lunch</span> <span class="o">==</span> <span class="mi">2</span>
 </code></pre></div>
@@ -2985,7 +2996,7 @@ dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Твоя перевірка.</strong> Завтра в таблиці з’явиться стовпець із примітками для водія. Чи потрапить він у файл правління? Перед запуском знайди в коді рядок, де це вирішується.</p>
+<p><strong>Твоя перевірка.</strong> Тарас додав примітку для водія до однієї заявки. Соломія прибрала з робочої таблиці всі відомі їй зайві поля. Перш ніж запустити код, порівняй <code>drop</code> і <code>board_summary</code>. У якому файлі залишиться примітка, якщо завтра Тарас додасть ще одну колонку під іншою назвою?</p>
 </div>
 </div>
 </div>
@@ -2998,7 +3009,11 @@ dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[5]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">trial</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">driver_note</span><span class="o">=</span><span class="s2">"CALL_AFTER_TEN"</span><span class="p">)</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">trial</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">driver_note</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="n">trial</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">trial</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"driver_note"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"CALL_AFTER_TEN"</span>
+<span class="n">draft</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"place"</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">])</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">in</span> <span class="n">draft</span>
+
 <span class="n">export</span> <span class="o">=</span> <span class="n">board_summary</span><span class="p">(</span><span class="n">trial</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">export</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"confirmed,pending"</span><span class="p">,</span> <span class="s2">"8,4"</span><span class="p">]</span>
 <span class="k">assert</span> <span class="s2">"CALL_AFTER_TEN"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">export</span>
@@ -3037,9 +3052,12 @@ dtype: int64
 <p>— А коли вона просила дзвонити?</p>
 <p>Анна взяла ручку. Під словом «відмовилися» лишилася глибока борозна.</p>
 <p>— Четверо ще не погодили час. Дякую, що спинила.</p>
-<p>Соломія прибрала зі столу талони.</p>
+<p>У дверях знову з’явився Тарас. Показав на цукорницю. Соломія похитала головою.</p>
+<p>— Я пам’ятаю, — сказав він. — Хотів спитати, чи в суботу теж без цукру.</p>
+<p>— У суботу я сама тобі скажу.</p>
+<p>Він зник на кухні. Соломія зібрала талони й поклала перед Анною чистий аркуш.</p>
 <p>— А тепер скажіть, скільки в першу машину поміститься?</p>
-<p><a href="https://nikoriak.dev/data-science-visualization/07_briefing/">Далі — презентація результатів</a></p>
+<p><a href="https://nikoriak.dev/data-science-visualization/reference/board_brief/">Пам’ятка для трьох аудиторій</a> · <a href="https://nikoriak.dev/data-science-visualization/07_briefing/">Далі — презентація результатів</a></p>
 </div>
 </div>
 </div>
