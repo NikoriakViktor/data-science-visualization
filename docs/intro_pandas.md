@@ -243,36 +243,20 @@ Bread (wheat) на рівні країни: 0
 
 З 2018 року WFP публікує ціни **лише по регіональних ринках**. Графік по рядках National Average обривався б на 2017 році — і «зламу 2022» просто не було б видно.
 
-Тому в ноутбуках 1–3 одразу після завантаження національне середнє дораховується як **просте середнє по всіх ринках** — тим самим Split-Apply-Combine:
-
-```python title="клітинка «🆕 National Average» у ноутбуках 1–3"
-def add_national_average(df):
-    official_dates = set(df.loc[df["admin1"].isna(), "date"])       # де WFP сам дав National Average
-    regional = df[df["admin1"].notna() & ~df["date"].isin(official_dates)]
-    computed = (
-        regional
-        .groupby(["date", "category", "commodity", "unit", "currency"], as_index=False)["price"]
-        .mean()
-        .assign(market="National Average (розрахунок)")
-    )
-    return pd.concat([df, computed], ignore_index=True)
-```
+Тому в ноутбуках 1–3 національне середнє дораховується як **просте середнє по всіх ринках** — тим самим Split-Apply-Combine. Роботу поділено на чотири кроки, кожен можна перевірити окремо:
 
 ```python
-def add_national_average(df):
-    official_dates = set(df.loc[df["admin1"].isna(), "date"])
-    regional = df[df["admin1"].notna() & ~df["date"].isin(official_dates)]
-    computed = (
-        regional
-        .groupby(["date", "category", "commodity", "unit", "currency"], as_index=False)["price"]
-        .mean()
-        .assign(market="National Average (розрахунок)")
-    )
-    return pd.concat([df, computed], ignore_index=True)
+# 1. Середнє по країні від WFP: є лише до кінця 2017 року
+official = food[food["admin1"].isna()]
+# 2. Ціни на ринках після цієї дати
+later = food[food["date"] > official["date"].max()]
+# 3. Своє середнє: на кожну дату, товар і одиницю
+keys = ["date", "category", "commodity", "unit", "currency"]
+calculated = later.groupby(keys, as_index=False)["price"].mean()
+# 4. Підписати свої рядки й поставити під офіційними
+calculated["market"] = "National Average (розрахунок)"
+national = pd.concat([official, calculated], ignore_index=True)
 
-
-food = add_national_average(food)
-national = food[food["admin1"].isna()]
 print("National Average:", national["date"].min().date(), "—", national["date"].max().date())
 print(national.groupby("market").size().to_dict())
 ```
@@ -302,7 +286,7 @@ Matplotlib — «низькорівневий рушій»: **Figure** (поло
 ```python
 basket = {"Potatoes": "Картопля", "Oil (sunflower)": "Олія соняшникова", "Meat (pork)": "Свинина"}
 yearly = (
-    food.query("admin1.isna() and currency == 'UAH' and commodity in @basket")
+    national.query("currency == 'UAH' and commodity in @basket")
     .assign(рік=lambda d: d["date"].dt.year, місяць=lambda d: d["date"].dt.month)
     .groupby(["commodity", "рік"])
     .agg(ціна=("price", "mean"), місяців=("місяць", "nunique"))
@@ -416,7 +400,7 @@ rates = rates.rename(columns={"StartDate": "date", "Value": "uah_per_usd"})
 rates["month"] = rates["date"].dt.to_period("M")
 
 monthly = (
-    food.query("admin1.isna() and currency == 'UAH' and commodity in ['Meat (pork)', 'Oil (sunflower)']")
+    national.query("currency == 'UAH' and commodity in ['Meat (pork)', 'Oil (sunflower)']")
     .assign(month=lambda d: d["date"].dt.to_period("M"))
     .pivot_table(index="month", columns="commodity", values="price")
     .reset_index()
@@ -579,7 +563,7 @@ sequenceDiagram
 
 ```python
 sugar = (
-    food.query("commodity == 'Sugar' and unit == 'KG' and currency == 'UAH' and admin1.isna()")
+    national.query("commodity == 'Sugar' and unit == 'KG' and currency == 'UAH'")
     .assign(month=lambda d: d["date"].dt.to_period("M"))
     .groupby("month", as_index=False)["price"].mean()
     .merge(rates[["month", "uah_per_usd"]], on="month", how="inner")
