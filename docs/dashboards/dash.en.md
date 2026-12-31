@@ -1954,9 +1954,27 @@ Marta Petrivna paused by the board.
 
 “Good. In the morning I’ll start with the people we need to call back.”
 
-Solomiia underlined Taras’s question about the cities.
+Solomiia went back to Taras’s question about the cities.
 
-They left that question on the board for the next lesson.
+“Remember [Mykolaiv and the median](../01a_statistics.ipynb)? What would you do if July and August each had twenty-two markets?”
+
+“Twenty-two and twenty-two… I was going to say everyone’s there. What if one dropped out and another joined?”
+
+He wrote the names in two columns and drew lines between matches.
+
+“For first-grade bread in August 2026 I have all 22 pairs. If there were no lines at all, I could still compare two medians. I couldn’t tell you how the price changed at any particular market.”
+
+**Try this in `projects/dash_bread`.** Compare the sets of market names for one product and unit. Then replace one name in one set with a made-up name. Which check detects the change?
+
+```python
+import data
+
+quotes = data.select_prices(data.DEFAULT_COMMODITY, "KG", [2026, 2026])
+july = set(quotes.loc[quotes.date.dt.month == 7, "market"])
+august = set(quotes.loc[quotes.date.dt.month == 8, "market"])
+print(len(july), len(august), len(july & august))
+print(july - august, august - july)
+```
 
 “Remember our eleven o’clock coffee?” Taras asked. “How about another one on Saturday? No laptop this time.”
 

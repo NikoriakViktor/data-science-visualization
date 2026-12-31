@@ -72,13 +72,19 @@ At lunchtime Taras brought back a loaf of rye bread from the market. Anna was lo
 
 “Where to? Do we need to pick something up?”
 
-“Solomiia, I’ve been trying to tell you for three weeks that this is a date.”
+“Remember the first time you asked me out? I asked who else we should invite.”
+
+“I nearly said the whole foundation.”
+
+“Well, I thought it was my turn. Solomiia, will you go on a date with me? This time I know how many of us there’ll be.”
 
 Anna found the knife. She opened the same drawer again.
 
-“And I’ve been waiting three weeks for you to say it.”
+Solomiia took a sugar packet folded in quarters out of her phone case. The words Taras had written across the crease, “Another date?”, had almost rubbed off.
 
-Taras cut off the heel of the loaf and handed it to her.
+“I’m out of room to write you an answer. Got a fresh piece of paper?”
+
+Taras smoothed out the receipt, wrote something on the back and slid it over with the heel of the loaf.
 
 “Eleven, then?”
 
