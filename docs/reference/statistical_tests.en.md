@@ -37,6 +37,32 @@ Four people did wait. But only one tray was delayed. I’ll keep all four record
 
 In these examples import `stats` with `from scipy import stats`. For small samples in t-tests, consider whether approximate normality is plausible. For pairs look at the **differences**, for independent groups look within each group. Check extremes and data provenance. Switching to a sign test changes the question because the size of the saving in minutes disappears.
 
+## Four sentences before sign-off
+
+Marta Petrivna handed Solomiia a draft. “I have one minute. Which words would you cross out?” Try it yourself first. Keep the part of each sentence you can defend.
+
+1. [The bell](../01g_errors.ipynb). “Three of ten visits involved long waits. No alarm, so the risk hasn’t risen.”
+2. [The order](../01h_significance.ipynb). “Members were cheaper in all ten pairs. Now we know where to buy 20,000 loaves at the lowest total cost.”
+3. [The delivery](../01i_causality.ipynb). “In community F, 60 households reported shortages and now 25 do. The parcels helped 35 households.”
+4. [The schedule](../01j_simpson.ipynb). “On-time arrivals rose from 54% to 76%. Drivers in both regions became more punctual.”
+
+<details><summary>Solomiia’s edits</summary>
+
+1. Three delays fall below the threshold of four. Missing a real increase is a Type II error. Raising the alarm when the risk is still 10% is a Type I error. To identify an error we need to know the true risk.
+2. The sign test uses the direction of the differences. For this order we need the two current quotes. A gap of 12 kopiykas per loaf saves 2,400 UAH before delivery. At 1,800 UAH per trip, one trip saves 600 UAH overall and two cost an extra 1,200 UAH.
+3. There were 35 fewer households reporting shortages. We don’t know how many would have reported shortages that same Friday without the extra parcels.
+4. North fell from 90% to 80%, South from 50% to 40%. North now accounts for 90 trips out of every hundred, up from 10. With the old mix and the new regional rates, 44 out of 100 would have arrived on time.
+
+</details>
+
+**Your turn.** Next week the trips are split equally and the regional rates stay at 80% and 40%. How many of a hundred arrive by noon? Is that enough evidence to scrap the new schedule?
+
+<details><summary>Check the calculation</summary>
+
+North gets 40 of 50 there on time and South gets 20 of 50. That makes 60. The overall rate fell from 76% to 60% with no change in either regional rate. To assess the effect of the schedule we need to compare similar trips under different schedules.
+
+</details>
+
 ## When the table isn’t enough
 
 One driver logged 30 trips and another logged two. Do we have 32 independent observations about drivers?
