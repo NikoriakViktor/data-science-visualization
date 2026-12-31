@@ -3431,6 +3431,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#замовлення--417-курєр-натиснув-двічі" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Замовлення № 417. Кур’єр натиснув двічі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3623,6 +3634,36 @@
 <p>— У середу ніхто не чекає? — запитав Тарас.</p>
 <p>— У цих чотирьох рядках немає жодної заявки на середу. Я ще перевірю, чи надійшов журнал за цей день.</p>
 <p>Зміни обидва фільтри для списку дзвінків. У SQL використай <code>NOT confirmed</code>, у pandas — <code>~requests["confirmed"]</code>. Заміни очікувані списки на <code>[43]</code>, <code>[]</code>, <code>[]</code>. Чому перевірка лише довжини списку могла б пропустити помилку?</p>
+<h2 id="замовлення--417-курєр-натиснув-двічі">Замовлення № 417. Кур’єр натиснув двічі<a class="headerlink" href="#замовлення--417-курєр-натиснув-двічі" title="Permanent link">&para;</a></h2>
+<p>У неділю ввечері замовлення № 416 уже доставили, № 417 ще чекало. У понеділок о 08:03 кур’єр натиснув «Доставлено» для № 417. Екран завис, і він натиснув ще раз о 08:04.</p>
+<p>Перш ніж запускати код, запиши три відповіді. Скільки доставок бачить Марта на кінець неділі? Скільки бачить диспетчер зараз? Який час має залишитися в замовленні № 417?</p>
+<p>Для досліду вистачить однієї бази DuckDB у пам’яті. Ми зберігаємо стан на межі тижнів в окремій таблиці. Умовне оновлення змінює тільки замовлення, яке ще чекає.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">duckdb</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">with</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE live_orders (id INTEGER PRIMARY KEY, delivered_at TIMESTAMP)"</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO live_orders VALUES (416, '2026-10-04 18:00'), (417, NULL)"</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE sunday_close AS SELECT * FROM live_orders"</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">attempts</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">for</span> <span class="n">stamp</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"2026-10-05 08:03"</span><span class="p">,</span> <span class="s2">"2026-10-05 08:04"</span><span class="p">]:</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'''</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="s1">            UPDATE live_orders SET delivered_at = ?</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="s1">            WHERE id = 417 AND delivered_at IS NULL</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="s1">            RETURNING id</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="s1">        '''</span><span class="p">,</span> <span class="p">[</span><span class="n">stamp</span><span class="p">])</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="n">attempts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="n">history</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(delivered_at) FROM sunday_close"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">current</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(delivered_at) FROM live_orders"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">recorded</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT delivered_at FROM live_orders WHERE id = 417"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">recorded</span><span class="p">)</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">assert</span> <span class="n">attempts</span> <span class="o">==</span> <span class="p">[[(</span><span class="mi">417</span><span class="p">,)],</span> <span class="p">[]]</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="k">assert</span> <span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="n">current</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="k">assert</span> <span class="nb">str</span><span class="p">(</span><span class="n">recorded</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2026-10-05 08:03:00"</span>
+</code></pre></div>
+<p>— Чому <code>count(*)</code> у неділю дає два? — запитала Анна.</p>
+<p>— Бо замовлень уже було два. А час доставки стояв тільки в одному. Тому я рахую <code>count(delivered_at)</code>.</p>
+<p>Прибери <code>AND delivered_at IS NULL</code> і запусти всю клітинку знову. Яка перевірка спрацює першою? Подивись, чи змінилася кількість доставок і чи зберігся час першого натискання. Поверни умову й перенеси той самий принцип на повторну видачу продуктового набору за однією заявкою.</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_first_queries/">Перші запити в DuckDB</a>. Після останнього — <a href="../../reference/dash_architecture/">Довідник</a>.</p>
 

@@ -1865,10 +1865,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#small-transactions-here-the-row-database-wins" class="md-nav__link">
+  <a href="#two-thousand-inserts-in-one-transaction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Small transactions: here the row database wins
+        Two thousand inserts in one transaction
       </span>
     </span>
   </a>
@@ -3048,10 +3048,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#small-transactions-here-the-row-database-wins" class="md-nav__link">
+  <a href="#two-thousand-inserts-in-one-transaction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Small transactions: here the row database wins
+        Two thousand inserts in one transaction
       </span>
     </span>
   </a>
@@ -3978,10 +3978,11 @@
 </tbody>
 </table>
 <h2 id="oltp-olap">OLTP and OLAP. Who is waiting?<a class="headerlink" href="#oltp-olap" title="Permanent link">&para;</a></h2>
-<p>“Imagine a courier taps Delivered,” Anna said. “What do they expect to see?”</p>
-<p>“That the order is closed. And if they tap again, they shouldn’t get credit for a second delivery.”</p>
-<p>“And Marta Petrivna?”</p>
-<p>“She needs the weekly count. Sunday night’s figures will do. I wouldn’t ask the courier to wait until Monday.”</p>
+<p>“Remember when I nearly sent out a second courier?” Solomiia showed Anna two marks on the page. “At midnight the order was pending. At 8:03 it was delivered. Let’s always use the freshest data.”</p>
+<p>“Even if Marta asks on Wednesday for another copy of Sunday’s report?”</p>
+<p>“Then I’d count Monday’s delivery on Sunday… I’d fix my answer for dispatch and spoil Marta’s report.”</p>
+<p>“Think of a till. What stays the same when you ring up the first sale in the morning?”</p>
+<p>“Yesterday’s closing total. So I check the current status for dispatch. For Marta I keep a snapshot at the weekly cutoff or reconstruct the status from an event log. If all I have is the current status with no history, I can’t recover yesterday’s.”</p>
 <p><strong>OLTP</strong> (online transaction processing) handles day-to-day operations. The app can change the order status and record the delivery time in one transaction. Either both changes stick or neither does. Preventing double credit takes a separate rule allowing just one delivery record per order.</p>
 <p><strong>OLAP</strong> (online analytical processing) helps us compare and summarise data. Even the district query over our five receipts was analytical. One database can handle both workloads. Smachno runs heavy reports on a separate copy to free up resources for dispatch. Here are typical examples.</p>
 <table>
@@ -4087,8 +4088,8 @@
 <p>“Thirty-one times faster! That goes on the slide.”</p>
 <p>“Which query did you time?”</p>
 <p>“This report. On this dataset. All right, I’ll put that in the title. And show both timings.”</p>
-<h3 id="small-transactions-here-the-row-database-wins">Small transactions: here the row database wins<a class="headerlink" href="#small-transactions-here-the-row-database-wins" title="Permanent link">&para;</a></h3>
-<p>Now the work of the dispatch office: 2000 inserts of one order each and 2000 lookups by the primary key.</p>
+<h3 id="two-thousand-inserts-in-one-transaction">Two thousand inserts in one transaction<a class="headerlink" href="#two-thousand-inserts-in-one-transaction" title="Permanent link">&para;</a></h3>
+<p>Each database gets 2,000 individual <code>INSERT</code> statements in one transaction, followed by 2,000 key lookups. Anna added <code>BEGIN TRANSACTION</code> and <code>COMMIT</code> so each database commits the inserts once. If an insert fails, <code>ROLLBACK</code> undoes the changes in that transaction.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">oltp_inserts</span><span class="p">(</span><span class="n">execute</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>        <span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO tiny VALUES (?, ?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mf">100.0</span> <span class="o">+</span> <span class="n">i</span><span class="p">))</span>
@@ -4104,23 +4105,34 @@
 <a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="n">timings</span> <span class="o">=</span> <span class="p">{}</span>
 <a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">execute</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SQLite"</span><span class="p">,</span> <span class="n">lite</span><span class="o">.</span><span class="n">execute</span><span class="p">),</span> <span class="p">(</span><span class="s2">"DuckDB"</span><span class="p">,</span> <span class="n">mem</span><span class="o">.</span><span class="n">execute</span><span class="p">)]:</span>
 <a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="n">oltp_inserts</span><span class="p">(</span><span class="n">execute</span><span class="p">)</span>
-<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="n">inserts</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
-<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>    <span class="n">oltp_lookups</span><span class="p">(</span><span class="n">execute</span><span class="p">)</span>
-<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>    <span class="n">timings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">inserts</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
-<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: 2000 INSERT — </span><span class="si">{</span><span class="n">inserts</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s, 2000 lookups by id — </span><span class="si">{</span><span class="n">timings</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
-<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"on small operations SQLite is </span><span class="si">{</span><span class="n">timings</span><span class="p">[</span><span class="s1">'DuckDB'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">timings</span><span class="p">[</span><span class="s1">'SQLite'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> times faster"</span><span class="p">)</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN TRANSACTION"</span><span class="p">)</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>        <span class="n">oltp_inserts</span><span class="p">(</span><span class="n">execute</span><span class="p">)</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>        <span class="n">execute</span><span class="p">(</span><span class="s2">"COMMIT"</span><span class="p">)</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>        <span class="n">execute</span><span class="p">(</span><span class="s2">"ROLLBACK"</span><span class="p">)</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>        <span class="k">raise</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>    <span class="n">inserts</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>    <span class="n">oltp_lookups</span><span class="p">(</span><span class="n">execute</span><span class="p">)</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>    <span class="n">timings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">inserts</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>    <span class="k">assert</span> <span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(*), sum(total) FROM tiny"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2199000</span><span class="p">)</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: 2000 INSERT = </span><span class="si">{</span><span class="n">inserts</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> s, "</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>          <span class="sa">f</span><span class="s2">"2000 SELECT = </span><span class="si">{</span><span class="n">timings</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>SQLite: 2000 INSERT — 0.001 s, 2000 lookups by id — 0.002 s
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>DuckDB: 2000 INSERT — 0.900 s, 2000 lookups by id — 0.450 s
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>on small operations SQLite is 660 times faster
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>SQLite: 2000 INSERT = 0.0019 s, 2000 SELECT = 0.0032 s
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>DuckDB: 2000 INSERT = 0.8610 s, 2000 SELECT = 0.8279 s
 </code></pre></div>
-<p>SQLite was faster here. Transaction boundaries, settings and the overhead of each Python call affect timing. For a fair insert comparison, check that both databases commit equally often.</p>
-<div class="admonition tip">
-<p class="admonition-title">The rule</p>
-<p><strong>Orders that are happening now</strong> (OLTP) go to PostgreSQL. <strong>Analytics over history</strong> (OLAP) goes to a column engine. A report must not scan the database that is taking orders at that moment.</p>
-</div>
+<p>“What if dispatch had to wait until two thousand orders piled up?” Solomiia asked.</p>
+<p>“What would you measure for them?”</p>
+<p>“Time from tapping Delivered to confirmation of one update while other couriers are working. We haven’t tested that yet.”</p>
+<p>Both databases run in memory and receive commands sequentially from Python. Compare inserts and lookups separately. The check after timing verifies the row count and total.</p>
+<p>Ihor kept Smachno’s live operations in PostgreSQL. The fund runs reports in DuckDB on verified nightly copies. Solomiia labels each report with the time its data represents.</p>
+<p>Taras sent her a photo of that same car park. Two cups stood on the bonnet.</p>
+<blockquote>
+<p>I’m actually here this time. Coming out?</p>
+</blockquote>
+<p>She recognised her cup. For the first time, he’d written her nickname on it. “Solia.”</p>
 <h2 id="duckdb">DuckDB: an analytical database inside your program<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h2>
 <p>DuckDB is an <strong>embedded</strong> (in-process) analytical DBMS. Like SQLite, it works inside your Python process: no server, port, login or password. The database is either in memory or in a single <code>.duckdb</code> file. But inside there is a column-oriented vectorized engine for analytics and an SQL dialect close to PostgreSQL.</p>
 <pre class="mermaid"><code>flowchart LR
@@ -5870,6 +5882,12 @@
 </code></pre></div>
 <p>The catalog shows the path of the data: bronze is 61 CSV files with duplicates (336 465 rows), silver is 61 Parquet partitions with types, then quarantine and two small data marts. The path to the files is passed here as a <code>?</code> parameter: <code>read_csv</code> and <code>read_parquet</code> accept it just like a value.</p>
 <h2 id="architecture">Architecture: what lives where<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<p>While Solomiia was outside, Anna received a voice note from the front. Maksym sleepily wished her good morning. It was half past five in the evening.</p>
+<p>Anna put in her earphones. At the start of the recording Maksym had laughed softly because he couldn’t get the word “morning” out on the first try. She played the laugh again.</p>
+<blockquote>
+<p><strong>Anna</strong>
+I’d forgotten how you yawn right in my ear. Good morning, love.</p>
+</blockquote>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
