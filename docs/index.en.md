@@ -36,6 +36,8 @@ The order is the same as in the menu: every page builds on the previous ones, so
 |---|---|---|
 | **Pandas** | [Series, DataFrame, CSV, filters, groupby](01_pandas_foundation.ipynb) | [7 practice notebooks](practice/01_pandas/index.md) |
 | **Analysis patterns** | [The same month last year](patterns/01_same_month.ipynb) | A price rise or just the season? Market prices and port cargo |
+| | [A common start](patterns/02_common_start.ipynb) | What is growing faster when the numbers differ in size? Campaigns, prices and the harvest |
+| | [Share of the whole](patterns/03_share.ipynb) | Did it grow by itself or with everything else? Donations, ports and foods that went up |
 | **Statistics** | [Who does the average describe?](01a_statistics.ipynb) · [Sampling and uncertainty](01b_sampling.ipynb) | Compare 21 markets and draw samples from 12 households |
 | **Probability** | [Probability and distributions](01c_probability.ipynb) · [Confidence intervals](01d_confidence.ipynb) | All 220 possible samples of three households · Exact coverage |
 | **At the bakery** | [Central limit theorem](01e_clt.ipynb) · [p-value](01f_p_value.ipynb) | Who waited four minutes? · Four long waits in ten visits |
