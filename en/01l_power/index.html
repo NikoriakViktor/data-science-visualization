@@ -2811,6 +2811,14 @@
 <p>“Each square is a whole experiment. Imagine the true chance of replying is 60% for A and 70% for B. We invite new people every time. If the test detects a difference, mark a plus. When the evidence falls short despite that gap, leave the square empty.”</p>
 <p>“Like the two envelopes. The bell can stay silent even with four long waits inside.”</p>
 <p>“Exactly. Let’s test yesterday’s plan. Then you can propose one of your own.”</p>
+<p>Solomiia shaded seven squares.</p>
+<p>“Hang on,” Anna said. “What do your seven stand for?”</p>
+<p>“Seventy per cent replied to B. Oh. Did I just put seven households where seven experiments should go? I haven’t even looked at the replies to A. How could I have marked any of the squares?”</p>
+<p>Anna circled one square and drew two rows of ten little circles beneath it.</p>
+<p>“Suppose seven people in each row replied. Can you see an advantage for B in this experiment?”</p>
+<p>“No. Seven replies in B and the square stays blank. I get it now. Inside each square I have to compare two groups using our rule. Then I can count how often the test picks up the difference we built into the model.”</p>
+<p>“What if we put in five percentage points instead of ten?”</p>
+<p>“I’ll have to count again. With the same number of people a smaller difference will be harder to spot.”</p>
 <p><strong>Power</strong> is the chance of rejecting the null hypothesis when a particular difference really exists. Our target for this exercise is 80%. Over a long run we’d like to detect that difference about eight times in ten. Any particular set of ten can have more or fewer pluses.</p>
 <h3 id="how-to-replay-a-day-twenty-thousand-times">How to replay a day twenty thousand times<a class="anchor-link headerlink" href="#how-to-replay-a-day-twenty-thousand-times">¶</a></h3>
 <p><code>binomial(n, p, repeats)</code> returns a reply count for each imaginary group. For example, <code>n=50</code> and <code>p=0.60</code> give between 0 and 50 replies each time, usually around 30. One row of two counts is one experiment.</p>
@@ -2967,6 +2975,9 @@
 <p>“A false alarm. There’s our five per cent.”</p>
 <p>The last row estimates the Type I error rate. Results vary slightly with a different random seed. The z-test itself is also an approximation.</p>
 <h2 id="where-did-anna-get-712">Where did Anna get 712?<a class="anchor-link headerlink" href="#where-did-anna-get-712">¶</a></h2>
+<p>“We have eight hundred households.” Solomiia drew two columns of four hundred. “What do I tell Marta Petrivna? Is that enough? I just got two different answers for the same list.”</p>
+<p>“What did you keep the same in those two runs? What did you change?”</p>
+<p>“Four hundred per group and the same test. I changed the gain I wanted to detect. For ten points we cleared our 80% target. For five we didn’t even reach half. So the first thing I’ll ask is how many minutes the shift needs to free up.”</p>
 <p>Anna unfolded her sheet.</p>
 <p>“Remember when we <a href="https://nikoriak.dev/data-science-visualization/en/01e_clt/">averaged waiting times</a>? How many observations did we need to halve the spread of the average?”</p>
 <p>“Four times as many. And we can record a household’s reply as a number too. One or zero. Add them up and divide by everyone in the group and we have a proportion.”</p>
@@ -3045,6 +3056,15 @@ Maksym, did you ever finish work early and wait for me to ask for help?</p>
 <blockquote>
 <p><strong>Maksym</strong><br/>
 Sometimes I hadn’t even started mine.</p>
+</blockquote>
+<p>Anna had her hand on the door handle when another line came through from the front.</p>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+Don’t tell me I went to all that trouble to hide a blank screen for nothing.</p>
+</blockquote>
+<blockquote>
+<p><strong>Anna</strong><br/>
+Why do you think I always sat on the side where I couldn’t see it?</p>
 </blockquote>
 <p><a href="https://nikoriak.dev/data-science-visualization/en/01m_bootstrap/">Next, bootstrap</a></p>
 </div>
