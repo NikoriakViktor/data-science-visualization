@@ -4125,16 +4125,17 @@
 <p>She told him about Taras teaching her to change a tyre and the switch on the office kettle sticking again. Six minutes in, she ran out of news.</p>
 <p>“I miss the way you interrupt me.”</p>
 <p>This time she sent it without cutting anything.</p>
-<p>Maksym was serving on the front line. When Anna woke up, there was a message under her voice note.</p>
+<p>Maksym was serving on the front line. When Anna woke up on Saturday, there was a message under her voice note.</p>
 <blockquote>
 <p><strong>Maksym · 05:47</strong><br/>
 Listened to it all. Last minute twice.</p>
 </blockquote>
 <h3 id="monday">Monday<a class="anchor-link headerlink" href="#monday">¶</a></h3>
-<p>A few months earlier, sitting at table seven at Smachno, Maksym had encouraged Anna to apply for a data analyst job at the Bread Basket charity. That café was where <a href="https://nikoriak.dev/python-fundamentals/en/">Python Fundamentals</a> began. Now Anna’s desk held a map of Ukraine marked with the communities the charity delivered food to.</p>
-<p>“They said you’d show me how you work all this out.”</p>
+<p>At nine on Monday Anna smoothed out Friday’s note from under the map. On the back were the first three words of the instruction she’d never finished. “Keep the last…”</p>
+<p>A few months ago, at table seven at Smachno, Maksym had shown her <a href="https://nikoriak.dev/python-fundamentals/en/07_concurrency/06_asyncio/#table-seven">the opening at the Bread Basket charity</a>. Back then she’d worried about getting the job. Now she was worried about what to say to the young woman outside her door.</p>
+<p>“I brought my notebook. You promised to show me the report.”</p>
 <p>A young woman stood in the doorway holding a notebook. Anna knew her voice. Solomiia had spent the past month taking calls from local communities. She always ended by asking when it would be convenient to call back.</p>
-<p>“I’m Anna. Marta Petrivna asked me to be your mentor. Where shall we start?”</p>
+<p>“Come in, Solomiia. Marta Petrivna asked me to be your mentor. And on Friday I nearly told you to cross out the first call.”</p>
 <p>“On Friday I wrote ‘no bread left’. Then I saw my row in the report. It was blank. Where did my words go?”</p>
 <p>Anna moved her chair over to make room.</p>
 <p>“Show me how you wrote it down. I think you’ll have to teach me something first.”</p>
@@ -4578,9 +4579,20 @@ Name: Rye bread, UAH, dtype: float64</pre>
 <h3 id="where-did-solomiias-words-go">Where did Solomiia’s words go?<a class="anchor-link headerlink" href="#where-did-solomiias-words-go">¶</a></h3>
 <p>“What would zero do to Kyiv?”</p>
 <p>“It would look like a drop of 34 hryvnias,” Solomiia said. “Taras never went there. My case is different. I called. They’d sold out by then.”</p>
-<p>Anna drew two columns in the notebook. Solomiia added a third.</p>
-<p>“Keep the time too. I called twice on Friday.”</p>
-<p><strong>One row represents one check at one place and time.</strong> Why do these practice records have two missing prices but only one confirmed sellout?</p>
+<p>“I know how to fix the report,” Solomiia said, opening her notebook. “One row per village per day. I’ll put ‘available’ or ‘sold out’ beside the price.”</p>
+<p>Anna laid Friday’s note next to it.</p>
+<p>“Would you fill in Friday’s row for me?”</p>
+<p>Solomiia wrote “available”, glanced at the second entry and crossed it out. She wrote “sold out”. Her eyes went back to the first entry.</p>
+<p>“At seven ten I wrote down the price myself. At ten the shopkeeper said they’d sold out. I called her twice. She told me the truth both times. Why does my report make it look as if she lied to me once?”</p>
+<p>Anna reached for her pencil. She remembered how Maksym had once laid out two bills for 540 hryvnias and asked her to cover the totals with her finger. She tore a blank sheet in half.</p>
+<p>“One slip per call. If I shuffle them, how will you know what happened first?”</p>
+<p>Solomiia added the times. She put both slips under the village name.</p>
+<p>“I kept giving the village a row. Each check needs its own row. The place can appear twice. And even when there’s no price, I still have something to record.”</p>
+<p>“What a row describes is called the <strong>unit of observation</strong>,” Anna said.</p>
+<p>Taras appeared in the doorway. He hadn’t made it to the other village.</p>
+<p>“Will you put ‘sold out’ there too?”</p>
+<p>“Hang on.” Solomiia reached for another slip. “You never saw the shelf. I’ll put ‘not checked’. That’s another call for today.”</p>
+<p><strong>The practice log has a row for each scheduled check, even if it never took place.</strong> Why do these practice records have two missing prices but only one confirmed sellout?</p>
 <div class="highlight"><pre><span></span><span class="n">checks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"market"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
     <span class="s2">"time"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"07:10"</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">,</span> <span class="s2">"10:00"</span><span class="p">],</span>
