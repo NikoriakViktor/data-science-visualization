@@ -70,6 +70,22 @@ Do you want to refresh your Python before the dashboards? [Decorators](https://n
 The data is in [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data),
 the code of the dashboards in [`projects/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects): `dash_api/` (the dashboard of the book's story), `dash_bread/` (the step-by-step guide), `nyc_taxi_dashboard/` (a data lake on DuckDB). The Streamlit dashboards live in their own repositories: [`streamlit-bread-dashboard`](https://github.com/NikoriakViktor/streamlit-bread-dashboard) and [`streamlit-restaurant-dashboard`](https://github.com/NikoriakViktor/streamlit-restaurant-dashboard).
 
+## From a note to a decision. 11 pandas lessons { #pandas-route }
+
+Each lesson runs on its own in Colab. Try answering Solomiia before running the code, then change one condition. Lessons 1–3 use short notes, 4–9 explore WFP and FAO data, and in lesson 10 you prepare a recommendation for the foundation. Lesson 11 goes deeper and returns to Anna’s conversation with Maksym.
+
+1. [Series and Taras’s note](01_pandas_foundation.ipynb) — Which city does the number 32 belong to?
+2. [A DataFrame for two products](01_pandas_02_dataframe.ipynb) — How do we find both bread and milk for one market?
+3. [Indexes and first charts](01_pandas_03_index.ipynb) — Why does Kyiv have no change when we subtract January prices?
+4. [CSV and the meaning of a row](01_pandas_04_csv.ipynb) — Are two entries on one date duplicates?
+5. [Data types and missing values](01_pandas_05_missing.ipynb) — How do we distinguish a missing region from a missing price?
+6. [Filtering with loc and query](01_pandas_06_filters.ipynb) — Why can even two rye bread prices be incomparable?
+7. [Comparing regions with groupby](01_pandas_07_groupby.ipynb) — Where is bread most expensive and where did it rise most?
+8. [Dates and incomplete periods](01_pandas_08_dates.ipynb) — Which months does a year label cover?
+9. [Prices and exchange rates with merge and concat](01_pandas_09_merge.ipynb) — Why did joining exchange rates produce extra rows?
+10. [A recommendation for Marta Petrivna](01_pandas_10_decision.ipynb) — Who is missing from the list of expensive markets?
+11. [Time and memory for large tables](01_pandas_11_memory.ipynb) — What should we measure before loading a million rows?
+
 ## Where to start
 
 Next: [Chapter 1. pandas](01_pandas_foundation.ipynb). It is Monday, Solomiia pulls up a chair beside Anna, and Marta Petrivna asks whether bread has become more expensive.

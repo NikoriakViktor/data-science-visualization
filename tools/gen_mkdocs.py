@@ -42,8 +42,32 @@ def title(p: Path) -> str:
 
 # Menu labels (Ukrainian, English) of pages whose title is a search query. The text of the book says «розділ 1»,
 # so the menu keeps the chapter numbers. A page without a label is named by its heading.
+PANDAS = [
+    "01_pandas_foundation.ipynb",
+    "01_pandas_02_dataframe.ipynb",
+    "01_pandas_03_index.ipynb",
+    "01_pandas_04_csv.ipynb",
+    "01_pandas_05_missing.ipynb",
+    "01_pandas_06_filters.ipynb",
+    "01_pandas_07_groupby.ipynb",
+    "01_pandas_08_dates.ipynb",
+    "01_pandas_09_merge.ipynb",
+    "01_pandas_10_decision.ipynb",
+    "01_pandas_11_memory.ipynb",
+]
+LABELS["Розділ 1. Pandas"] = "Chapter 1. pandas"
 MENU = {
- "01_pandas_foundation": ("Розділ 1. Pandas", "Chapter 1. pandas"),
+ "01_pandas_foundation": ("1. Series і записка Тараса", "1. Series and Taras’s note"),
+ "01_pandas_02_dataframe": ("2. DataFrame і ціни на два товари", "2. A DataFrame for two products"),
+ "01_pandas_03_index": ("3. Індекси й перші графіки", "3. Indexes and first charts"),
+ "01_pandas_04_csv": ("4. CSV і значення одного рядка", "4. CSV and the meaning of a row"),
+ "01_pandas_05_missing": ("5. Типи даних і пропуски", "5. Data types and missing values"),
+ "01_pandas_06_filters": ("6. Фільтри loc і query", "6. Filtering with loc and query"),
+ "01_pandas_07_groupby": ("7. Порівняння областей із groupby", "7. Comparing regions with groupby"),
+ "01_pandas_08_dates": ("8. Дати й неповні періоди", "8. Dates and incomplete periods"),
+ "01_pandas_09_merge": ("9. Ціни та курс із merge і concat", "9. Prices and exchange rates with merge and concat"),
+ "01_pandas_10_decision": ("10. Висновок для Марти Петрівни", "10. A recommendation for Marta Petrivna"),
+ "01_pandas_11_memory": ("11. Час і пам’ять великих таблиць", "11. Time and memory for large tables"),
  "02_matplotlib": ("Розділ 2. Matplotlib", "Chapter 2. Matplotlib"),
  "03_seaborn_plotly": ("Розділ 3. Seaborn і Plotly", "Chapter 3. Seaborn and Plotly"),
  "04_real_datasets": ("Розділ 4. Очищення реальних даних", "Chapter 4. Cleaning Real Data"),
@@ -106,7 +130,7 @@ def entries(folder: Path, indent: int):
              # «Dash від нуля» builds on the Streamlit version, so it goes after it
              "reference": ["dash_architecture.md", "data_analytics.md", "streamlit.md", "streamlit_zero_to_hero.md", "dash_zero_to_hero.md"],
              # DS book root: the pandas overview closes chapters 1–4, the DuckDB overview and reference follow chapter 5
-             "docs": ["01_pandas_foundation.ipynb", "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
+             "docs": [*PANDAS, "02_matplotlib.ipynb", "03_seaborn_plotly.ipynb", "04_real_datasets.ipynb",
                       "intro_pandas.md", "05_duckdb_data_lake.ipynb", "intro_duckdb.md", "duckdb_parquet_datalake.md"]}
     order = ORDER.get(folder.name, [])
     key = lambda p: (order.index(p.name) if p.name in order else len(order), p.name)
@@ -114,7 +138,12 @@ def entries(folder: Path, indent: int):
         if p.is_file() and p.suffix in (".md", ".ipynb") and p.name != "index.md" and ".en." not in p.name:
             en = p.with_name(f"{p.stem}.en{p.suffix}")
             if en.exists(): LABELS[label(p)] = label(en)
-            out.append(f'{pad}- "{label(p)}": {p.relative_to(docs).as_posix()}')
+            if folder == docs and p.name in PANDAS:
+                if p.name == PANDAS[0]:
+                    out.append(f'{pad}- "Розділ 1. Pandas":')
+                out.append(f'{pad}  - "{label(p)}": {p.name}')
+            else:
+                out.append(f'{pad}- "{label(p)}": {p.relative_to(docs).as_posix()}')
     for p in sorted(folder.iterdir()):
         if p.is_dir() and any(q.suffix in (".md", ".ipynb") for q in p.rglob("*")) and p.name not in ("img", "stylesheets", "javascripts", "classes"):
             out.append(f'{pad}- "{SUB.get(p.name, p.name)}":'); out += entries(p, indent + 2)
