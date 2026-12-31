@@ -14,6 +14,45 @@ Short notebooks for the chapter [“Chapter 4. Cleaning Real Data”](../../04_r
 - [pivot, pivot_table and melt](06_reshape.ipynb): `pivot`, `pivot_table`, `melt` on World Bank and WFP data. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/06_reshape.en.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 - [Time zones and a large CSV](07_ports_big_file.ipynb): dates with the UTC time zone, `sort_index` and slices, `resample`, `usecols`, `dtype`, `chunksize`. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/07_ports_big_file.en.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
+## Did sugar get cheaper as Ukraine moved up the ranking?
+
+Taras put two of Solomiia’s notes side by side. Fourth place in January, second in August.
+
+“Would a dollar have bought me more in August, then?”
+
+Before running the code, write down what you need to know to answer him. Remember why `world` has no date column. In the Chapter 4 notebook, after the cell defining `WORLD`, read the file again. Include the date and keep only retail prices for a kilogram of sugar.
+
+```python
+quotes = pd.read_csv(WORLD, usecols=[
+    "date", "countryiso3", "commodity", "unit", "pricetype", "usdprice"
+], parse_dates=["date"])
+quotes = quotes.query("commodity == 'Sugar' and unit == 'KG' and pricetype == 'Retail'")
+months = ["2026-01", "2026-08"]
+prices = (quotes.assign(month=quotes["date"].dt.strftime("%Y-%m"))
+          .pivot_table(index="countryiso3", columns="month",
+                       values="usdprice", aggfunc="median")[months])
+print(prices.count(), prices.loc["UKR"], prices.rank(method="min").loc["UKR"])
+```
+
+Keep only countries with prices in both months. Predict what will happen to Ukraine’s January rank if you exclude countries without August prices **before** ranking January. Check your prediction.
+
+```python
+paired = prices.dropna()
+assert prices.count().tolist() == [37, 17]
+assert prices.rank(method="min").loc["UKR"].tolist() == [4, 2]
+assert len(paired) == 16
+assert paired.rank(method="min").loc["UKR"].tolist() == [2, 2]
+print((1 / paired.loc["UKR"]).round(2))
+```
+
+“At the median price, a dollar would buy about 1.52 kg in January and 1.47 kg in August,” Solomiia said. “I can’t tell you how much you’d get at your own shop.”
+
+Taras pulled a receipt out of his wallet.
+
+“How about now?”
+
+What’s still missing if the receipt is from August? Does keeping the same 16 countries guarantee the same shops reported prices in both months?
+
 ## Next
 
 The notebooks go from simple to harder, so start with the first one: [CSV from Excel: separators and encoding](01_read_formats.ipynb). After the last one comes the [practice for chapter 5](../05_duckdb/index.md).
