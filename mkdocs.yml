@@ -111,6 +111,9 @@ plugins:
             "Пам’ятка для наради": "Meeting Checklist"
             "Дипломний проєкт": "Capstone"
             "Завдання для самостійної роботи": "Independent Assignment"
+            "Мінімізація даних і перевірка CSV": "Data minimisation and CSV checks"
+            "Як презентувати A/B-тест за хвилину": "How to present an A/B test in one minute"
+            "Захист кошторису. Одна копійка": "Defending a budget. One kopeck"
             "Захист Соломії": "Solomiia’s Defence"
             "Критерії оцінювання": "Assessment Criteria"
             "Епілог. Тільки довге, добре?": "Epilogue. A Long One, Please"
@@ -407,10 +410,13 @@ nav:
       - "11. Тести Dash для даних, callbacks та інтерфейсу": dashboards/dash_11_tests.md
       - "12. Публікація Dash на Render і запуск у Docker": dashboards/dash_12_deploy.md
   - "Розділ 6. Етика даних": 06_ethics.ipynb
+  - "Мінімізація даних і перевірка CSV": 06b_export.ipynb
   - "Розділ 7. Презентація результатів": 07_briefing.ipynb
+  - "Як презентувати A/B-тест за хвилину": 07b_research.ipynb
   - "Дипломний проєкт":
     - "Завдання для самостійної роботи": 08_capstone.ipynb
     - "Захист Соломії": 08a_defence.ipynb
+    - "Захист кошторису. Одна копійка": 08b_budget.ipynb
     - "Критерії оцінювання": reference/capstone.md
   - "Епілог. Тільки довге, добре?": epilogue.md
   - "Практика":

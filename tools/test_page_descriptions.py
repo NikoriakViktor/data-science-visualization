@@ -136,6 +136,22 @@ class SEOMetadataTests(unittest.TestCase):
                     values = {entries["dashboards/" + p.stem + "/"][field] for p in pages}
                     self.assertEqual(len(values), count)
 
+    def test_final_lessons_link_to_the_next_topic_in_both_languages(self):
+        root = MANIFEST.parent.parent
+        steps = ["06_ethics", "06b_export", "07_briefing", "07b_research",
+                 "08_capstone", "08a_defence", "08b_budget", "epilogue"]
+        menu = (root / "mkdocs.yml").read_text(encoding="utf-8")
+        for suffix, manifest in (("", MANIFEST), (".en", MANIFEST_EN)):
+            entries = json.loads(manifest.read_text(encoding="utf-8"))
+            for current, following in zip(steps, steps[1:]):
+                with self.subTest(lesson=current, language=suffix):
+                    self.assertIn(current + "/", entries)
+                    self.assertIn(": " + current + ".ipynb", menu)
+                    path = root / "docs" / f"{current}{suffix}.ipynb"
+                    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+                    self.assertIn("docs/" + path.name, "".join(cells[0]["source"]))
+                    self.assertIn("/" + following + "/", "".join(cells[-1]["source"]))
+
     def test_statistics_lesson_order_and_metadata(self):
         root = MANIFEST.parent.parent
         menu = (root / "mkdocs.yml").read_text(encoding="utf-8")

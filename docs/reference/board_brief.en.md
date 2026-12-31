@@ -79,7 +79,7 @@ Use the [fictional A/B test](../01k_ab_test.ipynb). Write five headlines on sepa
 1. **Headline.** Replace “Experiment results” with a sentence the audience can check against the chart. A word like “always” would require evidence beyond this pilot.
 2. **Chart.** Use a line for change over time, dots or bars to compare groups, a map for spatial patterns. Here we care about the precision of a difference, so we use a dot and an interval. Label the direction of subtraction, units and zero. Check the chart in greyscale.
 3. **Voice.** Guide the eye from zero to the dot and then to the ends of the line. Say “To the left, B gets fewer replies. To the right, it gets more.” Pause. Explain why the line crosses zero and what that means for tomorrow’s shift.
-4. **Source.** Identify the sample, period and origin of the data. In your own work, link to the methods or give a DOI if available. Put formulas, assumption checks and supporting charts on backup slides after your conclusion. [Chapter 7 calculates the interval](../07_briefing.ipynb).
+4. **Source.** Identify the sample, period and origin of the data. In your own work, link to the methods or give a DOI if available. Put formulas, assumption checks and supporting charts on backup slides after your conclusion. [Chapter 7 calculates the interval](../07b_research.ipynb).
 
 ### Taking a difficult question
 
@@ -92,5 +92,39 @@ When you don’t know, say what’s missing and how you’ll check. If someone a
 **Apply it to your own research.** Suppose you’re comparing two forecasts of flood peak timing. Replace “Model B is better” with “Across ___ independent floods, median absolute peak timing error was ___ hours for A and ___ hours for B.” Show errors for both models on the same events. Highlight an event where B did worse. If someone asks about peak height, explain why timing accuracy can’t tell you how well the model predicts water level.
 
 **Final rehearsal.** Record the talk on your phone. Listen without slides, then view the slides on mute. Cut passages where you read the same thing twice. Open the exported PDF on another screen and check the smallest label from the back row.
+
+## When the listener heard a promise { #retell }
+
+“Forty seconds,” Solomiia said. “I finished in time.”
+
+“Taras, what will you do differently tomorrow?” Anna asked.
+
+“I’ll ask Oleh to come in later. I’ve got five fewer calls to make.”
+
+Solomiia stopped the timer.
+
+“I said ‘in our experiment’ twice. I even underlined it. When did I promise him five fewer calls?”
+
+Anna covered the chart with a sheet of paper. The headline above it read “Five calls can come off the shift.”
+
+“What if all you got was a screenshot?”
+
+“I’d have told Oleh to come in later too. Give me another go.”
+
+### What stays on the slide
+
+**Keep tomorrow’s shift fully staffed.** Show two equal-sized groups under the headline. Label them “A — 30 of 50” and “B — 35 of 50”. Beside the difference, state the response deadline and what you counted. Keep the [interval plot](../07b_research.ipynb) ready for questions about precision.
+
+### What to say aloud
+
+> I recommend keeping both dispatchers on tomorrow. We tested two invitations. By nine in the morning, thirty of fifty families had replied to the first and thirty-five of fifty to the second. If we call everyone who has yet to reply, that leaves twenty families on the first list and fifteen on the second. Tomorrow we’ll be contacting different families. We still can’t rule out getting fewer replies to the second message. Before changing the rota, I suggest we work out how many calls we need to save per shift and use that figure to plan the next test.
+
+“What goes on the rota now?”
+
+“Both of us in the morning. And I’ll ask Oleh how much time we spent on repeat calls yesterday.”
+
+“Now you’ve checked what he understood,” Anna said. “That’s **teach-back**.”
+
+**Try a different audience.** A partner wants to write “The fund spent 900 UAH.” Read the [van booking terms](../07_briefing.ipynb). Give the partner one sentence that distinguishes the authorised amount from the actual payment. Hide the slide and ask them to state both figures or say which one they don’t know yet.
 
 [Review the data to share](../06_ethics.ipynb) · [Present the decision at the meeting](../07_briefing.ipynb)

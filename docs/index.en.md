@@ -28,7 +28,7 @@ In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym t
 Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
 (chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
 
-When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit_13_deploy.md#socratic-dialogue), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb), Anna must decide whether to step in when the room goes quiet.
+When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit_13_deploy.md#socratic-dialogue), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb) · [Defending a budget. One kopeck](08b_budget.ipynb), Anna must decide whether to step in when the room goes quiet.
 
 ## What is inside
 
@@ -61,8 +61,8 @@ The order is the same as in the menu: every page builds on the previous ones, so
 | **Before dispatch** | [Data quality](05a_quality.ipynb) · [Reproducing a report](05b_replay.ipynb) | [Dispatch checklist](reference/dispatch.md) |
 | **Streamlit** | [A dashboard from zero: filters, charts, cache, state, deployment](dashboards/streamlit.md) · [13 lessons](dashboards/index.md#streamlit-lessons) | [Streamlit reference](reference/streamlit.md) · [Bistro Analytics step by step](reference/streamlit_zero_to_hero.md) |
 | **Dash** | [A dashboard from zero: Plotly, layout, callbacks, tests](dashboards/dash.md) · [12 lessons](dashboards/index.md#dash-lessons) | [Dash architecture](reference/dash_architecture.md) · [Bistro Analytics in Dash](reference/dash_zero_to_hero.md) · [Streamlit and Dash compared](dashboards/index.md) |
-| **At the board meeting** | [Data ethics](06_ethics.ipynb) · [Presenting findings](07_briefing.ipynb) | [One report, three audiences](reference/board_brief.md) |
-| **Capstone** | [Who gets the call before nine?](08_capstone.ipynb) · [Solomiia’s defence](08a_defence.ipynb) | [100-point assessment](reference/capstone.md) |
+| **At the board meeting** | [Data ethics](06_ethics.ipynb) · [Data minimisation and CSV checks](06b_export.ipynb) · [Presenting findings](07_briefing.ipynb) · [How to present an A/B test in one minute](07b_research.ipynb) | [One report, three audiences](reference/board_brief.md) |
+| **Capstone** | [Who gets the call before nine?](08_capstone.ipynb) · [Solomiia’s defence](08a_defence.ipynb) · [Defending a budget. One kopeck](08b_budget.ipynb) | [100-point assessment](reference/capstone.md) |
 | **Epilogue** | [A long one, please](epilogue.md) | [Back to the first row](01_pandas_foundation.ipynb) |
 
 Do you want to refresh your Python before the dashboards? [Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/) explains the syntax that caching in Streamlit is built on; [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) will help you understand how callbacks are registered.
