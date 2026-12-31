@@ -3420,6 +3420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#чи-подешевшав-цукор-якщо-україна-піднялася-в-рейтингу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи подешевшав цукор, якщо Україна піднялася в рейтингу?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3584,6 +3595,32 @@
 <li><a href="06_reshape/">pivot, pivot_table і melt</a> — <code>pivot</code>, <code>pivot_table</code>, <code>melt</code> на даних Світового банку й WFP. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/06_reshape.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a></li>
 <li><a href="07_ports_big_file/">Часові пояси і великий CSV</a> — дати з поясом UTC, <code>sort_index</code> і зрізи, <code>resample</code>, <code>usecols</code>, <code>dtype</code>, <code>chunksize</code>. <a href="https://colab.research.google.com/github/NikoriakViktor/data-science-visualization/blob/main/docs/practice/04_real_datasets/07_ports_big_file.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a></li>
 </ul>
+<h2 id="чи-подешевшав-цукор-якщо-україна-піднялася-в-рейтингу">Чи подешевшав цукор, якщо Україна піднялася в рейтингу?<a class="headerlink" href="#чи-подешевшав-цукор-якщо-україна-піднялася-в-рейтингу" title="Permanent link">&para;</a></h2>
+<p>Тарас поклав поруч дві записки Соломії. На січневій — четверте місце, на серпневій — друге.</p>
+<p>— То в серпні за долар я купив би більше?</p>
+<p>Перш ніж запускати код, запиши, що тобі треба знати для відповіді. Згадай, чому в таблиці <code>world</code> бракує дати. У ноутбуці розділу 4 після клітинки з <code>WORLD</code> прочитай файл ще раз. Додай дату й залиш тільки роздрібні ціни кілограма цукру.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">quotes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORLD</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"countryiso3"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"pricetype"</span><span class="p">,</span> <span class="s2">"usdprice"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">],</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">quotes</span> <span class="o">=</span> <span class="n">quotes</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"commodity == 'Sugar' and unit == 'KG' and pricetype == 'Retail'"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"2026-01"</span><span class="p">,</span> <span class="s2">"2026-08"</span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">prices</span> <span class="o">=</span> <span class="p">(</span><span class="n">quotes</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">month</span><span class="o">=</span><span class="n">quotes</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>          <span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"countryiso3"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                       <span class="n">values</span><span class="o">=</span><span class="s2">"usdprice"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)[</span><span class="n">months</span><span class="p">])</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="n">prices</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"UKR"</span><span class="p">],</span> <span class="n">prices</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"UKR"</span><span class="p">])</span>
+</code></pre></div>
+<p>Тепер залиш тільки країни з ціною в обох місяцях. Спрогнозуй, чи зміниться місце України, якщо прибрати країни без серпневої ціни <strong>до</strong> обчислення січневого рейтингу. Перевір себе.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">paired</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">assert</span> <span class="n">prices</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">37</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">assert</span> <span class="n">prices</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"UKR"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">paired</span><span class="p">)</span> <span class="o">==</span> <span class="mi">16</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">assert</span> <span class="n">paired</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"UKR"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">print</span><span class="p">((</span><span class="mi">1</span> <span class="o">/</span> <span class="n">paired</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"UKR"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+<p>— Якщо рахувати за медіанною ціною, то в січні за долар виходило приблизно 1,52 кг, а в серпні — 1,47 кг, — відповіла Соломія. — А скільки ти купив би у своїй крамниці, я не знаю.</p>
+<p>Тарас дістав із гаманця чек.</p>
+<p>— А тепер?</p>
+<p>Яких даних бракує, якщо чек лише за серпень? Чи гарантують ті самі 16 країн, що в обох місяцях ціни записували в тих самих крамницях?</p>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Зошити йдуть від простого до складного, тож почни з першого — <a href="01_read_formats/">CSV з Excel: роздільники й кодування</a>. Після останнього — <a href="../05_duckdb/">практика до розділу 5</a>.</p>
 

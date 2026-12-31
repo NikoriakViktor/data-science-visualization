@@ -1803,10 +1803,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ports-has-grain-logistics-recovered" class="md-nav__link">
+  <a href="#ports-how-much-grain-is-in-a-tonne-of-cargo" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ports: has grain logistics recovered
+        Ports. How much grain is in a tonne of cargo?
       </span>
     </span>
   </a>
@@ -2665,10 +2665,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ports-has-grain-logistics-recovered" class="md-nav__link">
+  <a href="#ports-how-much-grain-is-in-a-tonne-of-cargo" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ports: has grain logistics recovered
+        Ports. How much grain is in a tonne of cargo?
       </span>
     </span>
   </a>
@@ -3517,6 +3517,14 @@ as text and will read it through <code>io.StringIO</code>, which is a “file in
 <p>“I wanted to catch you before you started driving today.”</p>
 <p>“Tomorrow I’ll be in the car park until half past six. They sell coffee there.”</p>
 <p>“I know,” she said and hung up. A minute later she texted him. “No sugar.”</p>
+<p>Taras sent a photo of two empty cups on the windowsill of the café where they’d spent Saturday afternoon. A sugar packet lay between them.</p>
+<blockquote>
+<p>I remember. Have you still got the one you took home?</p>
+</blockquote>
+<p>Solomiia unfolded the little slip of paper. On the back, in his handwriting, were the words “Another date?” She took a picture of her answer and sent it to him.</p>
+<blockquote>
+<p>Tomorrow at six.</p>
+</blockquote>
 <p><strong>Before running the cell</strong>, draw four boxes. What will you still need to check if pandas reads exactly four rows?</p>
 </div>
 </div>
@@ -4693,6 +4701,10 @@ missing values: 21
 <p>“Done. I started with 435 rows. I still have 435.”</p>
 <p>“Where did the little crosses go?”</p>
 <p>Solomiia clicked an empty cell. It said <code>NaN</code>, just like the cell that used to contain three dots.</p>
+<p>“If I gave you just this table, even I couldn’t tell you where the crosses were. How can I prove I didn’t ruin a perfectly good number?”</p>
+<p>Anna wrote <code>1 250</code> and <code>1 2O0</code> in the margin and covered the first entry.</p>
+<p>“There’s a letter O between the two and the zero in the second one. What will be left after conversion?”</p>
+<p>“Another blank. I need to look up every blank in the original text. If I find a letter like that, I’ll check it against the source.”</p>
 <p><code>salary_source</code> keeps a copy of the original text. We stripped ordinary and non-breaking spaces between thousands. With <code>errors="coerce"</code>, anything that couldn’t be read as a number became missing. A salary with a letter accidentally typed in the middle would disappear the same way.</p>
 <p><strong>Locate the missing values first.</strong> Then use their indices to recover the text.</p>
 </div>
@@ -8645,12 +8657,16 @@ rows in the file: 1405 | after pivot + melt: 1405
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="ports-has-grain-logistics-recovered">Ports: has grain logistics recovered<a class="anchor-link headerlink" href="#ports-has-grain-logistics-recovered">¶</a></h2>
-<p>Marta's second question is about grain. If the ports do not work, the grain stays in
-the country, and flour becomes more expensive because of logistics. Anna finds daily data on the ports
-of Ukraine: ship calls and estimates of imports and exports in tonnes for 16 ports,
-2019–2026. The dates in the file are written as <code>2026-03-27 00:00:00+00:00</code>, with the
-UTC time zone.</p>
+<h2 id="ports-how-much-grain-is-in-a-tonne-of-cargo">Ports. How much grain is in a tonne of cargo?<a class="anchor-link headerlink" href="#ports-how-much-grain-is-in-a-tonne-of-cargo">¶</a></h2>
+<p>“An easy one at last,” Solomiia said. “I’ll add up <code>export</code> for the year and Marta Petrivna will have her tonnes of grain.”</p>
+<p>“Show me where the file says what the ships carried.”</p>
+<p>Solomiia read the column names again.</p>
+<p>“There’s <code>export_dry_bulk</code>. Grain is dry bulk… Wait, so is ore. I can’t even tell you how much grain there is in one tonne in this column.”</p>
+<p>Anna drew two cargo holds. One held a hundred tonnes of wheat. The other held twenty tonnes of wheat and eighty of ore.</p>
+<p>“What would someone recording just the weight of dry bulk write down for each?”</p>
+<p>“A hundred tonnes. You can’t work out the mix from the weight. I can compare overall exports through the ports for Marta. For grain I’ll ask for a breakdown by commodity.”</p>
+<p>“That’s how <strong>aggregation</strong> can hide detail. This time it happened before we even got the file.”</p>
+<p>The file gives daily estimates of imports and exports in tonnes and counts of ship calls for 16 ports over 2019–2026. The timestamp <code>2026-03-27 00:00:00+00:00</code> is in UTC.</p>
 </div>
 </div>
 </div>
@@ -9032,7 +9048,7 @@ exports 2022 vs 2021: −63%
 <p><code>resample</code> groups rows by <strong>periods of time</strong> on a <code>DatetimeIndex</code>: <code>"YE"</code> is a year
 (the label is the end of the year), <code>"ME"</code> a month, <code>"W"</code> a week. Anna replaced the index with
 the year number to make the table easier to read. Exports in 2022 were 63% lower than in
-2021; 2023 is the worst year in the data; 2026 goes only up to 27 March.</p>
+2021; 2023 has the lowest estimate among complete years; 2026 goes only up to 27 March.</p>
 <p>Doesn't <code>groupby</code> by year give the same?</p>
 </div>
 </div>
@@ -9129,8 +9145,7 @@ January 2019 to March 2026.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>🤔 <strong>Predict first:</strong> 2023 is the worst year for exports in the data. Why is 2024
-twice as big again?</p>
+<p>🤔 <strong>Predict first:</strong> estimated exports rose from 28.1 million tonnes in 2023 to 58.4 million in 2024. How would you explain the difference?</p>
 <ul>
 <li>a) the data explains it itself;</li>
 <li>b) it is a mistake in the data;</li>
@@ -9328,6 +9343,16 @@ million t) did not raise any suspicion, but the breakdown by port did. The data 
 a question for the source: estimates based on satellite signals from ships may assign
 cargo to the wrong port. You <strong>cannot</strong> conclude that “2025 exports went through Kerch”.
 Checking the data from different sides means exactly this kind of breakdown.</p>
+<p>“I just circled the smallest number,” Anna admitted. “Twelve million in 2026.”</p>
+<p>“Pass me the calendar,” Solomiia said. “We’ve only got 86 days that year. I’ll take 1 January through 27 March in 2025 too. And I’ll put both dates in the caption before I forget.”</p>
+<div class="highlight"><pre><span></span><span class="n">window</span> <span class="o">=</span> <span class="n">ports</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ports</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2026</span><span class="p">])</span>
+                   <span class="o">&amp;</span> <span class="p">(</span><span class="n">ports</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">dayofyear</span> <span class="o">&lt;=</span> <span class="mi">86</span><span class="p">)]</span>
+<span class="n">totals</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">window</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">days</span><span class="o">=</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">),</span> <span class="n">tonnes</span><span class="o">=</span><span class="p">(</span><span class="s2">"export"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"days"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span><span class="mi">2025</span><span class="p">:</span> <span class="mi">86</span><span class="p">,</span> <span class="mi">2026</span><span class="p">:</span> <span class="mi">86</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">totals</span><span class="p">)</span>
+</pre></div>
+<p>“That gives us 8.45 and 12.27 million tonnes. If we’d used all of 2025, the letter would have said ‘fell’. Over matching periods the estimate rose. I’ll keep the question about Kerch open.”</p>
 <p>Now “before and after”, with a mask by date:</p>
 </div>
 </div>
@@ -9382,7 +9407,7 @@ days before: 1150 | days after: 1493
 by the index), then the average separately before and after 24.02.2022: about 19.5 ship
 calls a day before and about 9 after. Anna compares averages per day and not
 sums, because the periods have different lengths (1,150 and 1,493 days).</p>
-<p>Were there days when the ports stood completely still?</p>
+<p>On which days did the file record no calls at all?</p>
 </div>
 </div>
 </div>
@@ -9428,7 +9453,7 @@ first: 2020-12-07 | last: 2025-12-09
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The mask <code>daily_calls == 0</code> finds the days when no port received a ship, and
+<p>The mask <code>daily_calls == 0</code> finds the days when the total recorded calls came to zero, and
 <code>resample("ME").size()</code> counts such days by month. The most are in March and
 April 2022 (14 out of 27 days). The single “zero” days in 2020 and 2024–2025
 are more likely gaps in the estimates than a real stop of all ports: check such a day
@@ -9501,8 +9526,7 @@ won: ['Kerch', 'Izmail', 'Reni']
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>A column <code>період</code> (period) made with <code>np.where</code>, grouping by port and period, <code>unstack()</code>,
-and the periods became the columns <code>до</code> (before) and <code>після</code> (after); <code>зміна</code> is the change. Izmail and Reni are Danube ports: when the sea ports
-closed, part of the cargo went by the Danube. Kerch is a temporarily occupied port;
+and the periods became the columns <code>до</code> (before) and <code>після</code> (after); <code>зміна</code> is the change. Average calls increased at Izmail and Reni on the Danube. To trace a particular shipment we would need the shipping documents. Kerch is a temporarily occupied port;
 the growth there is a separate story, and, as the breakdown by year showed, these estimates should be
 checked. Olvia, Odesa and Pivdennyi lost the most: 2.3–2.5 ship calls
 a day each.</p>
@@ -9704,9 +9728,21 @@ country, the <strong>median</strong> (it is robust to single very expensive mark
 sorting. <code>index.get_loc("UKR")</code> gives the position of Ukraine in the sorted index
 (counting from zero, hence <code>+ 1</code>). Ukraine is 4th out of 40 for cheapness: $0.66/kg against
 a median across countries of $1.06.</p>
-<p>Anna honestly adds a warning: prices in dollars compare the “cost in the world”, not
-affordability for people. Affordability needs incomes, as in “bread for a
-salary” above.</p>
+<p>“So we have the fourth most affordable sugar,” Solomiia began.</p>
+<p>“Suppose you earn two dollars an hour and I earn ten. A kilo costs you a dollar and me two.”</p>
+<p>“I’d work half an hour and you’d work twelve minutes. Mine costs less but I work longer. I’ll take out ‘affordable’.”</p>
+<p>She read the letter again and underlined “fourth”.</p>
+<p>“Which month did I just tell Uliana about?”</p>
+<p>Anna turned the screen towards her. The date was missing from the five columns.</p>
+<p>“I chose to leave it out,” Solomiia said. “Now I can’t even tell whether all forty countries reported prices at the same time.”</p>
+<p>“Remember those two Septembers with the bread prices? What would you put back?”</p>
+<p>“The date. Then I’ll check the countries too.”</p>
+<p>In January 2026 Ukraine had the fourth lowest median price among 37 countries. In August it had the second lowest among 17. In the meantime the Ukrainian median had risen from 0.66 to 0.68 dollars per kilogram.</p>
+<p>“How can sugar get more expensive and still move us closer to the cheapest end?”</p>
+<p>Anna wrote three prices in a column, 50, 60, 70. She covered the top one with her finger.</p>
+<p>“Sixty just came first without the price tag changing,” Solomiia said. “I need to keep the countries that appear in both months.”</p>
+<p>“That’s a change in sample composition. Test your idea.”</p>
+<p>Solomiia found 16 countries in common. Ukraine ranked second both times. In the letter she kept fourth place for the pooled records and specified that she had compared retail prices for a single product. To assess whether families could afford the whole basket, she asked Marta for household incomes. You can reproduce the monthly comparison on this chapter’s practice page.</p>
 </div>
 </div>
 </div>
@@ -9817,7 +9853,7 @@ wfp_food_prices_global_2026.csv 8cb8217761f355a58c40382680694cb08777eb7c535e3e0f
 <td>How much of the cargo was grain? How did a particular mill’s costs change? Total tonnage cannot tell us.</td>
 </tr>
 <tr>
-<td>The median retail price of a kilogram of sugar in the Ukrainian sample was 0.66 US dollars, fourth lowest among 40 countries.</td>
+<td>The median retail price of a kilogram of sugar across all Ukrainian observations in the 2026 WFP file was 0.66 US dollars, fourth lowest among 40 countries.</td>
 <td>How much does the whole food basket cost, and what share of a family’s income would it take?</td>
 </tr>
 </tbody>
@@ -9960,6 +9996,20 @@ file. Every notebook opens in Colab.</p>
 <p>For a few seconds neither spoke. Anna could hear him breathing.</p>
 <p>“Your minute’s up,” she said.</p>
 <p>“I know.”</p>
+<p>Anna was already in bed when she saw the message.</p>
+<blockquote>
+<p><strong>Maksym</strong><br/>
+Is the blue one still in one piece?</p>
+</blockquote>
+<blockquote>
+<p><strong>Anna</strong><br/>
+I checked. It’s yours.</p>
+</blockquote>
+<p>She plugged in her phone. A minute later she picked it up again to say what she hadn’t managed to tell him on the call.</p>
+<blockquote>
+<p><strong>Anna</strong><br/>
+I miss the way you pick all the fried onions off my plate.</p>
+</blockquote>
 <h2 id="whats-next">What's next<a class="anchor-link headerlink" href="#whats-next">¶</a></h2>
 <p>The three answers for the donors are ready, and with them the first part of the book is finished: pandas, charts and messy files. The next page is <a href="https://nikoriak.dev/data-science-visualization/en/intro_pandas/">Data Analysis with pandas: from a CSV to a Dash Dashboard</a>: four chapters at a glance, a summary table of techniques and a ready Dash application in which Anna's story becomes one screen for Marta Petrivna.</p>
 <ul>
