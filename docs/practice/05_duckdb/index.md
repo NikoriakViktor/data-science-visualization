@@ -50,6 +50,45 @@ with duckdb.connect() as db:
 
 Зміни обидва фільтри для списку дзвінків. У SQL використай `NOT confirmed`, у pandas — `~requests["confirmed"]`. Заміни очікувані списки на `[43]`, `[]`, `[]`. Чому перевірка лише довжини списку могла б пропустити помилку?
 
+## Замовлення № 417. Кур’єр натиснув двічі
+
+У неділю ввечері замовлення № 416 уже доставили, № 417 ще чекало. У понеділок о 08:03 кур’єр натиснув «Доставлено» для № 417. Екран завис, і він натиснув ще раз о 08:04.
+
+Перш ніж запускати код, запиши три відповіді. Скільки доставок бачить Марта на кінець неділі? Скільки бачить диспетчер зараз? Який час має залишитися в замовленні № 417?
+
+Для досліду вистачить однієї бази DuckDB у пам’яті. Ми зберігаємо стан на межі тижнів в окремій таблиці. Умовне оновлення змінює тільки замовлення, яке ще чекає.
+
+```python
+import duckdb
+
+with duckdb.connect() as db:
+    db.execute("CREATE TABLE live_orders (id INTEGER PRIMARY KEY, delivered_at TIMESTAMP)")
+    db.execute("INSERT INTO live_orders VALUES (416, '2026-10-04 18:00'), (417, NULL)")
+    db.execute("CREATE TABLE sunday_close AS SELECT * FROM live_orders")
+    attempts = []
+    for stamp in ["2026-10-05 08:03", "2026-10-05 08:04"]:
+        changed = db.execute('''
+            UPDATE live_orders SET delivered_at = ?
+            WHERE id = 417 AND delivered_at IS NULL
+            RETURNING id
+        ''', [stamp]).fetchall()
+        attempts.append(changed)
+
+    history = db.execute("SELECT count(delivered_at) FROM sunday_close").fetchone()[0]
+    current = db.execute("SELECT count(delivered_at) FROM live_orders").fetchone()[0]
+    recorded = db.execute("SELECT delivered_at FROM live_orders WHERE id = 417").fetchone()[0]
+    print(history, current, recorded)
+    assert attempts == [[(417,)], []]
+    assert (history, current) == (1, 2)
+    assert str(recorded) == "2026-10-05 08:03:00"
+```
+
+— Чому `count(*)` у неділю дає два? — запитала Анна.
+
+— Бо замовлень уже було два. А час доставки стояв тільки в одному. Тому я рахую `count(delivered_at)`.
+
+Прибери `AND delivered_at IS NULL` і запусти всю клітинку знову. Яка перевірка спрацює першою? Подивись, чи змінилася кількість доставок і чи зберігся час першого натискання. Поверни умову й перенеси той самий принцип на повторну видачу продуктового набору за однією заявкою.
+
 ## Далі
 
 Зошити йдуть від простого до складного, тож почни з першого — [Перші запити в DuckDB](01_first_queries.ipynb). Після останнього — [Довідник](../../reference/dash_architecture.md).

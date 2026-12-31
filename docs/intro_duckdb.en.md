@@ -431,13 +431,15 @@ orders: 329 894, taxi rides: 166 186
 
 ## OLTP and OLAP. Who is waiting? { #oltp-olap }
 
-“Imagine a courier taps Delivered,” Anna said. “What do they expect to see?”
+“Remember when I nearly sent out a second courier?” Solomiia showed Anna two marks on the page. “At midnight the order was pending. At 8:03 it was delivered. Let’s always use the freshest data.”
 
-“That the order is closed. And if they tap again, they shouldn’t get credit for a second delivery.”
+“Even if Marta asks on Wednesday for another copy of Sunday’s report?”
 
-“And Marta Petrivna?”
+“Then I’d count Monday’s delivery on Sunday… I’d fix my answer for dispatch and spoil Marta’s report.”
 
-“She needs the weekly count. Sunday night’s figures will do. I wouldn’t ask the courier to wait until Monday.”
+“Think of a till. What stays the same when you ring up the first sale in the morning?”
+
+“Yesterday’s closing total. So I check the current status for dispatch. For Marta I keep a snapshot at the weekly cutoff or reconstruct the status from an event log. If all I have is the current status with no history, I can’t recover yesterday’s.”
 
 **OLTP** (online transaction processing) handles day-to-day operations. The app can change the order status and record the delivery time in one transaction. Either both changes stick or neither does. Preventing double credit takes a separate rule allowing just one delivery record per order.
 
@@ -528,9 +530,9 @@ SQLite (rows): 0.1013 s | DuckDB (columns): 0.0037 s | DuckDB is 28 times faster
 
 “This report. On this dataset. All right, I’ll put that in the title. And show both timings.”
 
-### Small transactions: here the row database wins
+### Two thousand inserts in one transaction
 
-Now the work of the dispatch office: 2000 inserts of one order each and 2000 lookups by the primary key.
+Each database gets 2,000 individual `INSERT` statements in one transaction, followed by 2,000 key lookups. Anna added `BEGIN TRANSACTION` and `COMMIT` so each database commits the inserts once. If an insert fails, `ROLLBACK` undoes the changes in that transaction.
 
 ```python
 def oltp_inserts(execute, n=2000):
@@ -548,25 +550,42 @@ mem.execute("CREATE TABLE tiny (id INTEGER PRIMARY KEY, total DOUBLE)")
 timings = {}
 for name, execute in [("SQLite", lite.execute), ("DuckDB", mem.execute)]:
     start = time.perf_counter()
-    oltp_inserts(execute)
+    execute("BEGIN TRANSACTION")
+    try:
+        oltp_inserts(execute)
+        execute("COMMIT")
+    except Exception:
+        execute("ROLLBACK")
+        raise
     inserts = time.perf_counter() - start
     start = time.perf_counter()
     oltp_lookups(execute)
     timings[name] = (inserts, time.perf_counter() - start)
-    print(f"{name}: 2000 INSERT — {inserts:.3f} s, 2000 lookups by id — {timings[name][1]:.3f} s")
-print(f"on small operations SQLite is {timings['DuckDB'][0] / timings['SQLite'][0]:.0f} times faster")
+    assert execute("SELECT count(*), sum(total) FROM tiny").fetchone() == (2000, 2199000)
+    print(f"{name}: 2000 INSERT = {inserts:.4f} s, "
+          f"2000 SELECT = {timings[name][1]:.4f} s")
 ```
 
 ```text
-SQLite: 2000 INSERT — 0.001 s, 2000 lookups by id — 0.002 s
-DuckDB: 2000 INSERT — 0.900 s, 2000 lookups by id — 0.450 s
-on small operations SQLite is 660 times faster
+SQLite: 2000 INSERT = 0.0019 s, 2000 SELECT = 0.0032 s
+DuckDB: 2000 INSERT = 0.8610 s, 2000 SELECT = 0.8279 s
 ```
 
-SQLite was faster here. Transaction boundaries, settings and the overhead of each Python call affect timing. For a fair insert comparison, check that both databases commit equally often.
+“What if dispatch had to wait until two thousand orders piled up?” Solomiia asked.
 
-!!! tip "The rule"
-    **Orders that are happening now** (OLTP) go to PostgreSQL. **Analytics over history** (OLAP) goes to a column engine. A report must not scan the database that is taking orders at that moment.
+“What would you measure for them?”
+
+“Time from tapping Delivered to confirmation of one update while other couriers are working. We haven’t tested that yet.”
+
+Both databases run in memory and receive commands sequentially from Python. Compare inserts and lookups separately. The check after timing verifies the row count and total.
+
+Ihor kept Smachno’s live operations in PostgreSQL. The fund runs reports in DuckDB on verified nightly copies. Solomiia labels each report with the time its data represents.
+
+Taras sent her a photo of that same car park. Two cups stood on the bonnet.
+
+> I’m actually here this time. Coming out?
+
+She recognised her cup. For the first time, he’d written her nickname on it. “Solia.”
 
 ## DuckDB: an analytical database inside your program { #duckdb }
 
@@ -2371,6 +2390,14 @@ schema of silver.orders: {'order_id': 'BIGINT', 'ts': 'TIMESTAMP', 'restaurant_i
 The catalog shows the path of the data: bronze is 61 CSV files with duplicates (336 465 rows), silver is 61 Parquet partitions with types, then quarantine and two small data marts. The path to the files is passed here as a `?` parameter: `read_csv` and `read_parquet` accept it just like a value.
 
 ## Architecture: what lives where { #architecture }
+
+While Solomiia was outside, Anna received a voice note from the front. Maksym sleepily wished her good morning. It was half past five in the evening.
+
+Anna put in her earphones. At the start of the recording Maksym had laughed softly because he couldn’t get the word “morning” out on the first try. She played the laugh again.
+
+> **Anna**
+> I’d forgotten how you yawn right in my ear. Good morning, love.
+
 
 ```mermaid
 flowchart LR
