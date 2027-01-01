@@ -2167,6 +2167,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 3. Data and cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-price-taras-corrected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The price Taras corrected
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -3262,6 +3279,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 3. Data and cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-price-taras-corrected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The price Taras corrected
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -3502,6 +3536,15 @@
 <p>Option 2. The script runs three times (three <code>▶ скрипт стартував</code>), but the body of <code>load_prices()</code> runs only the first time. After that <code>st.cache_data</code> sees the same function with the same arguments and returns the saved result without entering the function body. That is why the <code>print</code> inside is silent.</p>
 </details>
 <p>The script ran three times, the CSV was read once.</p>
+<h3 id="the-price-taras-corrected">The price Taras corrected<a class="headerlink" href="#the-price-taras-corrected" title="Permanent link">&para;</a></h3>
+<p>“Refresh it,” Taras said. “I fixed the first price in the CSV.”</p>
+<p>Solomiia pressed F5. The terminal printed the start message. The old price was still there.</p>
+<p>“I know the script ran. And I know he saved the file. Which line would have had to run for me to see his correction?”</p>
+<p>Anna covered the function body. “What can the wrapper see when you call it?”</p>
+<p>“Same function. Empty parentheses. Yesterday’s file and today’s look exactly alike from here.” Solomiia turned to Taras. “When you send a correction, give the file a revision number. I’ll pass that number into the function.”</p>
+<p>That number becomes part of the <strong>cache key</strong>. An unchanged key can return an earlier result. A new revision makes the function read the file again.</p>
+<p><strong>Test the idea on a copy.</strong> Replace <code>def load_prices():</code> with <code>def load_prices(revision):</code> and call it with <code>prices = load_prices(st.number_input("Revision", min_value=1, step=1))</code>. Start at 1. Correct a visible price in your copy of the CSV and rerun with 1, then select 2. Watch the two terminal messages. What happens if you return to 1 while both entries are still cached?</p>
+<p>The old price can reappear. The number labels a cached result. It cannot recover an old file once that result is gone.</p>
 <div class="admonition success">
 <p class="admonition-title">How much it gives: measurements</p>
 <p>We measured both variants on the same computer (Streamlit 1.68, pandas 3.1, <code>time.perf_counter</code>):</p>
@@ -3535,8 +3578,7 @@
 <p>The fix is to build the path from <code>__file__</code>, like <code>find_data_dir()</code> above. Then the app works from any folder: <code>streamlit run streamlit_app.py</code> in the project folder and <code>streamlit run streamlit-bread-dashboard/streamlit_app.py</code> from the folder above.</p>
 </div>
 <hr />
-<hr />
-<p><strong>Try it yourself.</strong> Read the WFP price CSV once. Change the year and use terminal messages to check whether Streamlit opened the file again.</p>
+<p><strong>Try it yourself.</strong> With the original script, predict which message will appear after <code>load_prices.clear()</code> runs just before the next call. Explain your prediction to Taras.</p>
 <p>← <a href="../streamlit_02_rerun/">2. Why Streamlit reruns your script</a> · <a href="../streamlit_04_filters/">4. Streamlit sidebar filters</a> →</p>
 
 

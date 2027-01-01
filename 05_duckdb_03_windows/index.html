@@ -3385,10 +3385,7 @@
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Кожен рядок <code>running</code> — це попередній плюс <code>revenue</code> цього дня. Стовпці
 <code>order_date</code> і <code>revenue</code> лишилися: рядки не згорнулися.</p>
-<p>Тепер рейтинг. <code>rank() OVER (PARTITION BY district ORDER BY revenue DESC)</code>
-нумерує ресторани <strong>всередині кожного району</strong> від найприбутковішого. Щоб лишити
-лише двох лідерів, Анна спершу пише найочевидніше: <code>WHERE place &lt;= 2</code> у тому
-самому запиті.</p>
+<p>Анна хоче залишити в кожному районі ресторани, які посіли перше або друге місце за виторгом. Вона пише <code>WHERE place &lt;= 2</code>. Перш ніж запускати запит, покажи, на якому етапі в ресторану вже є місце.</p>
 </div>
 </div>
 </div>
@@ -3438,13 +3435,14 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Запит навмисно не виконується. <code>place</code> — це вікно над <code>sum(total)</code>, а <code>WHERE</code>
-працює <strong>до</strong> групування й віконних функцій: на цьому кроці ні суми, ні місця ще
-немає. DuckDB підставляє замість <code>place</code> увесь вираз і тому скаржиться на
-агрегат у <code>WHERE</code>.</p>
-<p>Анна питає себе: <strong>як дати віконній функції спершу порахуватися, а вже потім
-фільтрувати?</strong> Класичний SQL відповідає підзапитом: внутрішній запит рахує
-місця, зовнішній їх фільтрує.</p>
+<p>— Я ж бачу <code>place</code> на кілька рядків вище за <code>WHERE</code>, — сказала Соломія. — Як його може не бути?</p>
+<p>Анна намалювала три чеки з одного району. У ресторану А два чеки на 60 і 50 гривень. У Б один на 90.</p>
+<p>— Залиш тільки переможця. У тебе в руці перший чек А. Залишаєш чи викидаєш?</p>
+<p>— Викидаю. Дев’яносто більше за шістдесят. — Вона потяглася по чек назад. — Стривайте. В А ж сто десять. Якщо викину шістдесят, у мене зміниться переможець. Як я відберу чеки, поки не порахую й ті, які збираюся викинути?</p>
+<p>— Якби я була в журі, що б ти мені принесла?</p>
+<p>— По одній сумі на ресторан. Тоді ви зможете розставити місця. А як повернете мені аркуш, я обведу перші два місця.</p>
+<p>Цей аркуш і є результатом <strong>внутрішнього запиту</strong> <code>ranked</code>, якому даємо ім’я через <code>WITH</code> (CTE). У ньому <code>WHERE</code> відбирає чеки ще до того, як <code>GROUP BY</code> збере суми, а віконна функція розставить місця. <strong>Зовнішній запит</strong> отримує готовий стовпець <code>place</code> й уже може за ним фільтрувати.</p>
+<p><strong>Спробуй.</strong> У цьому ж районі ресторан В має один чек на 90 гривень. Запиши три місця, перш ніж дивитися в запит. Скільки ресторанів уміститься на перших двох місцях із <code>rank()</code>?</p>
 </div>
 </div>
 </div>
@@ -3494,6 +3492,7 @@
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>А посідає перше місце, Б і В ділять друге. Усі троє проходять <code>place &lt;= 2</code>. А як бути, коли листівок лише дві?</p>
 <p>Віконна функція працює <strong>після</strong> <code>GROUP BY</code>, тому всередині <code>OVER</code> можна писати
 агрегат <code>sum(total)</code>.</p>
 <p><code>QUALIFY</code> — це <code>WHERE</code> для віконних функцій: він виконується після них. Той самий

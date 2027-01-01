@@ -3451,7 +3451,12 @@
 <p>“Only when you press Send. So I listen for the button and read the years at that instant.”</p>
 <p>“In Dash a change to an <strong>Input</strong> triggers the callback. <strong>State</strong> supplies a current value.”</p>
 <p>Solomiia sketched another example. A city name could wait in a search box until someone pressed Search.</p>
-<p>Marta Petrivna wants to look only at the "war" years. We add a <code>dcc.RangeSlider</code> with years. Anna asks herself: "If the slider becomes an <code>Input</code>, how many times will the chart be recalculated while Marta Petrivna drags the handle from 2014 to 2022?" The answer: for every intermediate year, eight recalculations instead of one. So:</p>
+<p>“Then why bother with a button?” Anna asked. “What if we just wait until Marta lets go of the slider?”</p>
+<p>Solomiia drew a line between two actions on the page. First Marta selects 2022. Then she chooses sugar.</p>
+<p>“Halfway through, the chart would still show bread, just for fewer years. That could be the picture she sends to the board.” She crossed out the line. “Letting go tells us she’s finished moving one handle. How would we know she’s finished asking her question?”</p>
+<p>“What would count as her signature?”</p>
+<p>“The button. Until she presses it, both choices are a draft.”</p>
+<p>There are two separate decisions. By default, <a href="https://dash.plotly.com/dash-core-components/rangeslider">RangeSlider</a> updates <code>value</code> when the user releases the handle (<code>updatemode="mouseup"</code>). A single drag across eight years can therefore produce just one change to <code>value</code>. With <code>updatemode="drag"</code>, it can produce several. Whether that change triggers this callback depends on how we connect the property.</p>
 <ul>
 <li><strong><code>Input("show", "n_clicks")</code></strong> is the trigger: the callback fires only on a button press (<code>n_clicks</code> is a press counter);</li>
 <li><strong><code>State("commodity", "value")</code>, <code>State("years", "value")</code></strong>: the values are read at the moment of the call, but changing them does <strong>not</strong> start the callback;</li>

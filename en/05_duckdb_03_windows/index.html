@@ -3385,10 +3385,7 @@ sum is counted from the start of the window to the current row.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Every value of <code>running</code> is the previous one plus the <code>revenue</code> of that day. The
 columns <code>order_date</code> and <code>revenue</code> are still there: the rows were not folded.</p>
-<p>Now a ranking. <code>rank() OVER (PARTITION BY district ORDER BY revenue DESC)</code> numbers
-the restaurants <strong>inside every district</strong>, starting from the most profitable one. To
-keep only the two leaders, Anna first writes the most obvious thing:
-<code>WHERE place &lt;= 2</code> in the same query.</p>
+<p>Anna wants the restaurants with the two highest ranks in each district by revenue. She writes <code>WHERE place &lt;= 2</code>. Before running it, point to the row where a restaurant first has a rank.</p>
 </div>
 </div>
 </div>
@@ -3438,13 +3435,14 @@ keep only the two leaders, Anna first writes the most obvious thing:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The query fails on purpose. <code>place</code> is a window over <code>sum(total)</code>, and <code>WHERE</code> works
-<strong>before</strong> grouping and window functions: at that step there is neither a sum nor a
-place yet. DuckDB puts the whole expression in place of <code>place</code>, and that is why it
-complains about an aggregate in <code>WHERE</code>.</p>
-<p>Anna asks herself: <strong>how can I let the window function be calculated first and filter
-only afterwards?</strong> Classic SQL answers with a subquery: the inner query calculates the
-places, and the outer one filters them.</p>
+<p>“I can see <code>place</code> right above <code>WHERE</code>,” Solomiia said. “How can it be missing?”</p>
+<p>Anna drew three receipts from one district. A had 60 and 50. B had 90.</p>
+<p>“Keep just the winner. You’re holding A’s first receipt. Keep it or throw it out?”</p>
+<p>“Throw it out. Ninety beats sixty.” She reached for the receipt again. “Wait. A has 110. If I throw away the sixty, I change who wins. How can I know which receipts to keep until I’ve counted the ones I’m about to throw away?”</p>
+<p>“What would you hand me if I were judging the contest?”</p>
+<p>“One total per restaurant. Then you can rank them. Give me that sheet back and I’ll circle the first two places.”</p>
+<p>That sheet is the result of an <strong>inner query</strong> named <code>ranked</code> using <code>WITH</code> (a CTE). Within it, <code>WHERE</code> filters receipts before <code>GROUP BY</code> adds them up and the window function assigns ranks. The <strong>outer query</strong> receives <code>place</code> as a column it can filter.</p>
+<p><strong>Try it.</strong> Give C a single receipt for 90 in the same district. Write down the three ranks before looking at the query. How many restaurants will fit into the first two places with <code>rank()</code>?</p>
 </div>
 </div>
 </div>
@@ -3494,6 +3492,7 @@ places, and the outer one filters them.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A takes first place. B and C tie for second. All three pass <code>place &lt;= 2</code>. Would that work if you had only two postcards?</p>
 <p>A window function works <strong>after</strong> <code>GROUP BY</code>, so inside <code>OVER</code> you can write the
 aggregate <code>sum(total)</code>.</p>
 <p><code>QUALIFY</code> is a <code>WHERE</code> for window functions: it runs after them. The same report
