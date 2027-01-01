@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Приклад аналізу даних на Python цілком: таблиця в Pandas, графіки, історія з даних і Dash-застосунок на реальних цінах, зарплатах і курсі гривні.">
+        <meta name="description" content="Від CSV до дашборда на Dash на прикладі цін на продукти в Україні. Як у pandas перевірити одиниці, порівняти ринки й пояснити висновки волонтерам.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -88,7 +88,7 @@
 <meta property="og:site_name" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Аналіз даних на Python: приклад від CSV до дашборду">
-<meta property="og:description" content="Приклад аналізу даних на Python цілком: таблиця в Pandas, графіки, історія з даних і Dash-застосунок на реальних цінах, зарплатах і курсі гривні.">
+<meta property="og:description" content="Від CSV до дашборда на Dash на прикладі цін на продукти в Україні. Як у pandas перевірити одиниці, порівняти ринки й пояснити висновки волонтерам.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/data-science-visualization/intro_pandas/">
 <meta property="og:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
@@ -97,10 +97,10 @@
 <meta property="og:image:alt" content="Data Science і візуалізація: від pandas до Dash — Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Аналіз даних на Python: приклад від CSV до дашборду">
-<meta name="twitter:description" content="Приклад аналізу даних на Python цілком: таблиця в Pandas, графіки, історія з даних і Dash-застосунок на реальних цінах, зарплатах і курсі гривні.">
+<meta name="twitter:description" content="Від CSV до дашборда на Dash на прикладі цін на продукти в Україні. Як у pandas перевірити одиниці, порівняти ринки й пояснити висновки волонтерам.">
 <meta name="twitter:image" content="https://nikoriak.dev/data-science-visualization/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/intro_pandas/#chapter", "headline": "Аналіз даних на Python: приклад від CSV до дашборду", "name": "Аналіз даних на Python: приклад від CSV до дашборду", "description": "Приклад аналізу даних на Python цілком: таблиця в Pandas, графіки, історія з даних і Dash-застосунок на реальних цінах, зарплатах і курсі гривні.", "url": "https://nikoriak.dev/data-science-visualization/intro_pandas/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/intro_pandas/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Аналіз даних на Python: приклад від CSV до дашборду", "item": "https://nikoriak.dev/data-science-visualization/intro_pandas/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/data-science-visualization/intro_pandas/#chapter", "headline": "Аналіз даних на Python: приклад від CSV до дашборду", "name": "Аналіз даних на Python: приклад від CSV до дашборду", "description": "Від CSV до дашборда на Dash на прикладі цін на продукти в Україні. Як у pandas перевірити одиниці, порівняти ринки й пояснити висновки волонтерам.", "url": "https://nikoriak.dev/data-science-visualization/intro_pandas/", "mainEntityOfPage": "https://nikoriak.dev/data-science-visualization/intro_pandas/", "image": "https://nikoriak.dev/data-science-visualization/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/data-science-visualization/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data Science і візуалізація: від pandas до дашборда на Dash", "item": "https://nikoriak.dev/data-science-visualization/"}, {"@type": "ListItem", "position": 2, "name": "Аналіз даних на Python: приклад від CSV до дашборду", "item": "https://nikoriak.dev/data-science-visualization/intro_pandas/"}]}]}</script>
 </head>
   
   
@@ -1773,12 +1773,12 @@
   <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 1. pandas
+        Розділ 1. pandas
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 1. pandas">
+    <nav class="md-nav" aria-label="Розділ 1. pandas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1786,6 +1786,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         «National Average» після 2017 року
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#яку-хлібину-купити" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Яку хлібину купити?
       </span>
     </span>
   </a>
@@ -1801,12 +1812,12 @@
   <a href="#matplotlib" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 2. matplotlib
+        Розділ 2. matplotlib
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 2. matplotlib">
+    <nav class="md-nav" aria-label="Розділ 2. matplotlib">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1829,7 +1840,7 @@
   <a href="#seaborn-plotly" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 3. seaborn і Plotly
+        Розділ 3. seaborn і Plotly
       </span>
     </span>
   </a>
@@ -1840,7 +1851,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Реальні дані, реальні проблеми
+        Розділ 4. Реальні дані, реальні проблеми
       </span>
     </span>
   </a>
@@ -2629,12 +2640,12 @@
   <a href="#pandas" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 1. pandas
+        Розділ 1. pandas
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 1. pandas">
+    <nav class="md-nav" aria-label="Розділ 1. pandas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2642,6 +2653,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         «National Average» після 2017 року
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#яку-хлібину-купити" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Яку хлібину купити?
       </span>
     </span>
   </a>
@@ -2657,12 +2679,12 @@
   <a href="#matplotlib" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 2. matplotlib
+        Розділ 2. matplotlib
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Ноутбук 2. matplotlib">
+    <nav class="md-nav" aria-label="Розділ 2. matplotlib">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2685,7 +2707,7 @@
   <a href="#seaborn-plotly" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 3. seaborn і Plotly
+        Розділ 3. seaborn і Plotly
       </span>
     </span>
   </a>
@@ -2696,7 +2718,7 @@
   <a href="#extra" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ноутбук 4. Реальні дані, реальні проблеми
+        Розділ 4. Реальні дані, реальні проблеми
       </span>
     </span>
   </a>
@@ -2867,7 +2889,7 @@
 <p><strong>Коротко.</strong> Аналіз даних на Python іде так: прочитати файл, оглянути й очистити таблицю, згрупувати й порівняти, показати графіком і сформулювати висновок одним реченням. На цій сторінці весь шлях показано на цінах на продукти в Україні, а в кінці результат стає дашбордом на Dash.</p>
 <p>Чотири розділи позаду. Анна прочитала файли WFP і FAO в pandas (розділ 1), показала відповіді графіками Matplotlib (розділ 2), перевірила «чи винен курс» у Seaborn і Plotly (розділ 3) і вилікувала брудні файли Держстату, портів і світових цін (розділ 4). Ця сторінка збирає ту саму частину книги в один огляд: маршрут, ключові результати, підсумкова таблиця прийомів — і <strong>Dash-застосунок</strong>, у якому історія Анни стає одним екраном для Марти Петрівни. Якщо розділи 1–4 ще попереду, почни з <a href="../01_pandas_foundation/">розділу 1</a> і повертайся сюди після розділу 4.</p>
 <p>Між першою таблицею й графіками Анна і Соломія пройшли <a href="../01a_statistics/">шлях від середнього до вибору тесту</a>. Тут їм знову знадобиться запитання з тих розмов. Кого ми не побачимо, якщо візьмемо тільки повні рядки?</p>
-<p>Ця частина — на справжніх даних про Україну: ціни на продукти WFP за 2014–2026 роки (112 тис. записів по 27 ринках — обласних центрах і Києву), курс гривні, зовнішній борг, показники Світового банку, зарплати Держстату, щоденна робота портів і ціни у 71 країні. Матеріал: три ноутбуки й Dash-застосунок; до них — четвертий ноутбук на додаткових датасетах.</p>
+<p>Ця частина — на справжніх даних про Україну: ціни на продукти WFP за 2014–2026 роки (112 тис. записів по 27 ринках — обласних центрах і Києву), курс гривні, зовнішній борг, показники Світового банку, зарплати Держстату, щоденна робота портів і ціни у 71 країні.</p>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія</p>
 <p>Пам’ятаєш <a href="../01_pandas_foundation/">два п’ятничні дзвінки Соломії</a>? Анна ледь не залишила тільки останній запис. Тепер, переглядаючи матеріали чотирьох розділів, Соломія повертається до двох питань, які того першого понеділка поставила <strong>Марта Петрівна</strong>, керівниця фонду <strong>«Хлібний кошик»</strong>.</p>
@@ -2877,16 +2899,16 @@
 <p>У Марти Петрівни є п'ять хвилин між дзвінками. Таблиця на 112 тисяч рядків їй не потрібна — їй потрібен <strong>висновок</strong>, якому можна довіряти, і <strong>дія</strong>. Анна має файли WFP, курс гривні й волонтера <strong>Тараса</strong>, який приносить «сирі» таблиці з сюрпризами.</p>
 <p>Соломія записує обидва питання на різних сторінках блокнота. Другу сторінку поки що залишає порожньою.</p>
 </div>
-<p>Ідея сторітелінгу взята з книги Cole Nussbaumer Knaflic <em>«Storytelling with Data: Let's Practice!»</em> (SWD). Спершу аналітик <strong>досліджує</strong> дані (exploratory: перебирає сотню «устриць», щоб знайти дві «перлини»), потім <strong>пояснює</strong> (explanatory: показує аудиторії лише перлини). Ноутбуки 1–4 — дослідження, дашборд і фінальний висновок для Марти Петрівни — пояснення. Сюжет побудовано за <strong>наративною дугою</strong>:</p>
+<p>Ідея сторітелінгу взята з книги Cole Nussbaumer Knaflic <em>«Storytelling with Data: Let's Practice!»</em> (SWD). Спершу аналітик <strong>досліджує</strong> дані (exploratory: перебирає сотню «устриць», щоб знайти дві «перлини»), потім <strong>пояснює</strong> (explanatory: показує аудиторії лише перлини). Розділи 1–4 — дослідження, дашборд і фінальний висновок для Марти Петрівни — пояснення. Сюжет побудовано за <strong>наративною дугою</strong>:</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
-    P["сюжет&lt;br&gt;питання Марти,&lt;br&gt;файли WFP&lt;br&gt;(ноутбук 1)"] --&gt; T["напруга&lt;br&gt;National Average&lt;br&gt;зникає після 2017,&lt;br&gt;одиниці різні"]
-    T --&gt; C["кульмінація&lt;br&gt;олія ×6, злам 2022,&lt;br&gt;курс і ціни поруч&lt;br&gt;(ноутбуки 2–3)"]
-    C --&gt; F["спад&lt;br&gt;зарплати, порти,&lt;br&gt;світ — перевіряємо&lt;br&gt;(ноутбук 4)"]
+    P["сюжет&lt;br&gt;питання Марти,&lt;br&gt;файли WFP&lt;br&gt;(розділ 1)"] --&gt; T["напруга&lt;br&gt;National Average&lt;br&gt;зникає після 2017,&lt;br&gt;одиниці різні"]
+    T --&gt; C["кульмінація&lt;br&gt;олія ×6, злам 2022,&lt;br&gt;курс і ціни поруч&lt;br&gt;(розділи 2–3)"]
+    C --&gt; F["спад&lt;br&gt;зарплати, порти,&lt;br&gt;світ — перевіряємо&lt;br&gt;(розділ 4)"]
     F --&gt; R["розв'язка&lt;br&gt;дашборд і Big Idea&lt;br&gt;для Марти&lt;br&gt;(Dash)"]
 
     class P step
@@ -2894,6 +2916,12 @@
     class C error
     class F step
     class R success</code></pre>
+<p>Кнопка Colab у таблиці відкриває перший урок розділу. Якщо повертаєшся з конкретним запитанням, переходь одразу до прикладу.</p>
+<ul>
+<li><strong>Яких ринків бракує?</strong> Зістав <a href="../01_pandas_07_groupby/">групи</a> і <a href="../01_pandas_08_dates/">неповні періоди</a>.</li>
+<li><strong>Чи дорожчали товари одночасно?</strong> Почни зі <a href="../02_matplotlib_03_index/">спільної бази</a>, потім перевір <a href="../03_seaborn_04_pairplot/">діаграми розсіювання</a>.</li>
+<li><strong>Чи можна було купити більше хліба на зарплату?</strong> <a href="../04_real_06_merge/">З’єднай таблиці за роком</a> і <a href="../04_real_07_bread/">перевір одиниці</a>.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -3016,7 +3044,7 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>активність портів                                  42,288 рядків    4.8 МБ
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>ціни WFP, 71 країна, 2026                         245,288 рядків   32.0 МБ
 </code></pre></div>
-<p>Плюс таблиця зарплат Держстату (<code>101-…-pr.csv</code> і <code>.xlsx</code>) — з нею працюємо в ноутбуці 4, бо вона «брудна».</p>
+<p>Плюс таблиця зарплат Держстату (<code>101-…-pr.csv</code> і <code>.xlsx</code>) — з нею працюємо в розділі 4, бо вона «брудна».</p>
 <h2 id="конвеєр-аналітика">Конвеєр аналітика<a class="headerlink" href="#конвеєр-аналітика" title="Permanent link">&para;</a></h2>
 <p>Кожен ноутбук — крок одного процесу: від сирого файлу до рішення. Зверни увагу: конвеєр починається не з <code>read_csv</code>, а з <strong>питання</strong> — і закінчується не графіком, а <strong>рішенням</strong>. За SWD, спершу з'ясуй контекст: <em>хто</em> аудиторія (Марта Петрівна), <em>що</em> їй треба вирішити (куди везти набори), <em>як</em> ти їй це покажеш (одна сторінка дашборду, 3 хвилини розмови). Детально, з прикладами кожного кроку — у довіднику <a href="../reference/data_analytics/">«Аналіз даних»</a> (розділи «Повний цикл аналізу даних» і «Як мислить аналітик»).</p>
 <pre class="mermaid"><code>flowchart TD
@@ -3040,12 +3068,12 @@
     class V,D step
     class R success</code></pre>
 <p>Найдовший крок у реальному житті — <strong>очищення</strong>. У цій частині воно трапилось не у вправі, а в самих даних — див. наступний розділ.</p>
-<h2 id="pandas">Ноутбук 1. pandas<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
+<h2 id="pandas">Розділ 1. pandas<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · сюжет</p>
 <p>Перше, що хоче знати Марта Петрівна, — найпростіше: «Цукор цього місяця дорожчий, ніж минулого?» Анна могла б відкрити CSV в Excel і рахувати середнє калькулятором по кожному місту. Але міст 27, товарів десятки, місяців — понад сто. Їй потрібен інструмент, який рахує «по групах» однією командою.</p>
 </div>
-<p>Ноутбук починається з моделі: <strong>DataFrame</strong> — таблиця, де кожен стовпець — <code>Series</code> одного типу, а рядки вирівняні за індексом. Далі — пам'ять і типи (<code>category</code>, PyArrow), читання CSV, огляд, фільтрація, групування, дати, об'єднання. Головна операція аналітика — <strong>Split-Apply-Combine</strong>: розбити дані на групи, застосувати функцію до кожної, зібрати результат.</p>
+<p>Почни з одного <a href="../01_pandas_foundation/">ряду Series</a>. У <a href="../01_pandas_02_dataframe/">таблиці DataFrame</a> кожен стовпець є рядом Series, а індекс у них спільний. Головна операція аналітика — <strong>Split-Apply-Combine</strong>: розбити дані на групи, застосувати функцію до кожної, зібрати результат.</p>
 <p>Ось вона в роботі — середня ціна цукру по чотирьох обласних центрах на дві дати:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">food</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"wfp_food_prices_ukr.csv"</span><span class="p">),</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -3098,7 +3126,7 @@
     class G1,G2 step
     class A1,A2 warning
     class C1 success</code></pre>
-<p><code>groupby</code> — ліниве: поки не викликано агрегацію (<code>mean</code>, <code>sum</code>, <code>agg</code>), він лише запам'ятовує, як розбити дані. Докладно — у ноутбуці (розділ 7) і в довіднику, <a href="../reference/data_analytics/#-33-grouping-групування">патерн «Групування»</a>.</p>
+<p><code>groupby</code> — ліниве: поки не викликано агрегацію (<code>mean</code>, <code>sum</code>, <code>agg</code>), він лише запам'ятовує, як розбити дані. Докладно — в <a href="../01_pandas_07_groupby/">уроці про groupby</a> і в довіднику, <a href="../reference/data_analytics/#-33-grouping-групування">патерн «Групування»</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Як Анна сказала б це Марті Петрівні</p>
 <p>Не «середнє <code>price</code> по <code>date</code> дорівнює 30.21 і 31.08», а: <strong>«Цукор за місяць подорожчав у середньому на 87 копійок — з 30,21 до 31,08 грн/кг; найдорожчий — у Києві».</strong> Число з одиницею, напрямок і одна деталь, яку можна запам'ятати.</p>
@@ -3120,7 +3148,7 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Bread (wheat) на рівні країни: 0
 </code></pre></div>
 <p>З 2018 року WFP публікує ціни <strong>лише по регіональних ринках</strong>. Графік по рядках National Average обривався б на 2017 році — і «зламу 2022» просто не було б видно.</p>
-<p>Тому в ноутбуках 1–3 національне середнє дораховується як <strong>просте середнє по всіх ринках</strong> — тим самим Split-Apply-Combine. Роботу поділено на чотири кроки, кожен можна перевірити окремо. У ноутбуці 2 ці кроки повторюються, тож стають функцією <code>national_average</code>:</p>
+<p>Тому в розділах 1–3 національне середнє дораховується як <strong>просте середнє по всіх ринках</strong> — тим самим Split-Apply-Combine. Роботу поділено на чотири кроки, кожен можна перевірити окремо. У ноутбуці 2 ці кроки повторюються, тож стають функцією <code>national_average</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. Середнє по країні від WFP: є лише до кінця 2017 року</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">official</span> <span class="o">=</span> <span class="n">food</span><span class="p">[</span><span class="n">food</span><span class="p">[</span><span class="s2">"admin1"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># 2. Ціни на ринках після цієї дати</span>
@@ -3138,6 +3166,18 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>National Average: 2014-03-15 — 2026-08-15
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>{'National Average': 986, 'National Average (розрахунок)': 3787}
 </code></pre></div>
+<h3 id="яку-хлібину-купити">Яку хлібину купити?<a class="headerlink" href="#яку-хлібину-купити" title="Permanent link">&para;</a></h3>
+<p>— По тридцять гривень в обох пекарнях. Напишу Тарасові, хай заїде в ближчу.</p>
+<p>Анна перевернула два цінники з навчального набору. На одному було написано «500 г», на другому — «750 г».</p>
+<p>Соломія прикрила вагу великим пальцем.</p>
+<p>— Я ж обидві ціни прочитала правильно. Звідки я взяла, що привезу Марті Петрівні однаково хліба?</p>
+<p>— Спробуй покласти на кожну шальку по півтора кілограма.</p>
+<p>— Три малі хлібини або дві великі. Тут дев’яносто гривень, там шістдесят. — Соломія знову взяла олівець. — Треба порівнювати, скільки коштує та сама вага. У більшій хлібині кілограм обходиться в сорок гривень, у меншій — у шістдесят.</p>
+<p>— Це <strong>ціна за одиницю виміру</strong>. А якщо на старому чеку тільки «одна хлібина»?</p>
+<p>— Залишу ціну за кілограм порожньою, поки не знайду ваги. — Соломія сама відкрила файл із цінами на молоко. — А тут літри й кілограми рознесу в різні рядки. З самого цінника я одне в друге не переведу.</p>
+<p>Написала Тарасові. «Сфотографуєш так, щоб і вагу було видно?»</p>
+<p>«Я тобі етикетку привезу. І цілушку».</p>
+<p>Соломія усміхнулася. Вона лише раз сказала йому, що найбільше любить цілушку.</p>
 <div class="admonition warning">
 <p class="admonition-title">Обмеження розрахунку</p>
 <p><strong>Одиниці.</strong> Офіційний «National Average» житнього хліба (2014–2017) — ціна <strong>буханки</strong> (<code>Loaf</code>), регіональні ринки з 2018 — ціна <strong>кілограма</strong> (<code>KG</code>). Графіки хліба в ноутбуках, що беруть <code>commodity.str.contains('Bread')</code>, після 2017 року порівнюють різні одиниці й різні сорти — перш ніж робити висновок, фільтруй за <code>unit</code>. Так само молоко й сметана трапляються і в <code>L</code>, і в <code>KG</code>.</p>
@@ -3147,12 +3187,12 @@
 <p class="admonition-title">Висновок розділу</p>
 <p><strong>Big Idea для себе (не для Марти):</strong> «Ряд "по Україні" після 2017 року — наш розрахунок, а не офіційне число; висновки по країні роблю з цією приміткою». Аналітик, який знає межі своїх даних, викликає довіру — а довіра в історії важить більше за красивий графік.</p>
 </div>
-<h2 id="matplotlib">Ноутбук 2. matplotlib<a class="headerlink" href="#matplotlib" title="Permanent link">&para;</a></h2>
+<h2 id="matplotlib">Розділ 2. matplotlib<a class="headerlink" href="#matplotlib" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · кульмінація</p>
 <p>Тепер у Анни є безперервний ряд 2014–2026. Марта Петрівна питає: «Що подорожчало найбільше?» Порівняти картоплю (грн/кг) з олією (грн/л) напряму не можна — різні одиниці. Анна згадує простий прийом із життя: ніхто не порівнює зарплату 2014 і 2026 років у гривнях — кажуть «виросла у 3 рази». Так само й тут: <strong>індекс, 2014 = 100</strong>.</p>
 </div>
-<p>Matplotlib — «низькорівневий рушій»: <strong>Figure</strong> (полотно) містить одну чи кілька <strong>Axes</strong> (систем координат), і все малюється методами <code>ax.plot</code>, <code>ax.bar</code>, <code>ax.hist</code>. Ноутбук проходить line, bar, histogram, subplots і стилі на тих самих цінах.</p>
+<p>Matplotlib — «низькорівневий рушій»: <strong>Figure</strong> (полотно) містить одну чи кілька <strong>Axes</strong> (систем координат), і все малюється методами <code>ax.plot</code>, <code>ax.bar</code>, <code>ax.hist</code>. Розділ проходить line, bar, histogram, subplots і стилі на тих самих цінах.</p>
 <p>Приклад: як змінились ціни трьох базових продуктів відносно 2014 року. Ціни мають різні одиниці (кг, л), тож порівнюємо <strong>індекси</strong> (2014 = 100) — одна вісь, одна шкала. Товари обрано з <strong>незмінною одиницею</strong> за всі роки (про хліб — нижче):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">basket</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Potatoes"</span><span class="p">:</span> <span class="s2">"Картопля"</span><span class="p">,</span> <span class="s2">"Oil (sunflower)"</span><span class="p">:</span> <span class="s2">"Олія соняшникова"</span><span class="p">,</span> <span class="s2">"Meat (pork)"</span><span class="p">:</span> <span class="s2">"Свинина"</span><span class="p">}</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">yearly</span> <span class="o">=</span> <span class="p">(</span>
@@ -3261,12 +3301,12 @@
 <p>Підписати один момент прямо на графіку (<code>ax.annotate</code>) — наприклад, стрибок 2020 → 2021 (індекс 231 → 380) — і згадати його в заголовку. Новий колір лише розпорошить увагу; текстова анотація веде око туди, куди треба.</p>
 </details>
 </details>
-<h2 id="seaborn-plotly">Ноутбук 3. seaborn і Plotly<a class="headerlink" href="#seaborn-plotly" title="Permanent link">&para;</a></h2>
+<h2 id="seaborn-plotly">Розділ 3. seaborn і Plotly<a class="headerlink" href="#seaborn-plotly" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · «а чому?»</p>
 <p>Марта Петрівна дивиться на помаранчеву лінію олії й ставить головне питання: «А чому?» Тарас із порога: «Та це все курс долара!» Звучить переконливо — але Анна вже знає, що «звучить переконливо» і «підтверджено даними» — різні речі. Час перейти від описової аналітики («що сталося») до діагностичної («чому»).</p>
 </div>
-<p>Три рівні візуалізації: <strong>matplotlib</strong> — повний контроль, <strong>seaborn</strong> — статистика й стиль одним викликом (boxplot, heatmap, pairplot), <strong>Plotly</strong> — інтерактивність (hover, zoom, RangeSlider). Центральна частина ноутбука — pairplot «ціни ↔ курс UAH/USD» до і після 2022 року. Ось кореляція, яку він показує, на свіжих даних:</p>
+<p>Три рівні візуалізації: <strong>matplotlib</strong> — повний контроль, <strong>seaborn</strong> — статистика й стиль одним викликом (boxplot, heatmap, pairplot), <strong>Plotly</strong> — інтерактивність (hover, zoom, RangeSlider). Центральна частина <a href="../03_seaborn_04_pairplot/">четвертого уроку</a> — pairplot «ціни ↔ курс UAH/USD» до і після 2022 року. Ось кореляція, яку він показує, на свіжих даних:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"exchange-rates_ukr.csv"</span><span class="p">),</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">"StartDate"</span><span class="p">,</span> <span class="s2">"Months"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">],</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"StartDate"</span><span class="p">])</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"Months != 'Annual value' and StartDate &gt;= '1996-01-01'"</span><span class="p">)</span>  <span class="c1"># без річних рядків і курсу до гривні</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">rates</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"StartDate"</span><span class="p">:</span> <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">:</span> <span class="s2">"uah_per_usd"</span><span class="p">})</span>
@@ -3295,7 +3335,7 @@
 <p class="admonition-title">Висновок розділу</p>
 <p>— Тарасе, а якби ми знали тільки ціни й курс, де в таблиці ти побачив би, скільки коштувала б олія, якби курс не змінився?</p>
 </div>
-<h2 id="extra">Ноутбук 4. Реальні дані, реальні проблеми<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
+<h2 id="extra">Розділ 4. Реальні дані, реальні проблеми<a class="headerlink" href="#extra" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">📖 Історія · перевірка з різних боків</p>
 <p>Перед зустріччю з Мартою Петрівною Анна ставить собі незручні питання. «Олія ×6» — це багато чи мало, якщо зарплати теж росли? Чи справді 2022 рік — злам, чи лише збіг? Чи дешева їжа в Україні порівняно зі світом? Тарас приносить нові файли — і кожен зі своєю «хворобою».</p>
@@ -3437,7 +3477,7 @@
 <p class="admonition-title">📖 Історія</p>
 <p>Тарас показує Марті Петрівні вкладку «Ціни та курс валюти»: «Бачите, лінії йдуть разом!» Анна мовчки змінює масштаб правої осі — і лінії розходяться. Ті самі дані, протилежне враження. Час показати чесніший спосіб.</p>
 </div>
-<p>На вкладці «Ціни та курс валюти» дашборд малює ціну й курс на <strong>двох вертикальних осях</strong>. Такий графік легко «підкрутити»: зсунь масштаб однієї осі — і лінії зійдуться чи розійдуться, хоча дані ті самі. Чесніша альтернатива — звести обидва ряди до спільної бази, як у ноутбуці 2: індекс, 2014 = 100.</p>
+<p>На вкладці «Ціни та курс валюти» дашборд малює ціну й курс на <strong>двох вертикальних осях</strong>. Такий графік легко «підкрутити»: зсунь масштаб однієї осі — і лінії зійдуться чи розійдуться, хоча дані ті самі. Чесніша альтернатива — звести обидва ряди до спільної бази, як у <a href="../02_matplotlib_03_index/">третьому уроці Matplotlib</a>: індекс, 2014 = 100.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">sugar</span> <span class="o">=</span> <span class="p">(</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">national</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"commodity == 'Sugar' and unit == 'KG' and currency == 'UAH'"</span><span class="p">)</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">month</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">))</span>
@@ -3458,7 +3498,7 @@
 <p>Тепер обидва ряди — на одній шкалі «у скільки разів від старту», і висновок не залежить від того, як налаштовано осі. Заголовок-висновок для такого графіка: <strong>«Цукор подорожчав у 3,25 раза, а долар — у 4,3: ціна цукру росла повільніше за курс»</strong>.</p>
 <h3 id="зміни-приклад">Зміни приклад<a class="headerlink" href="#зміни-приклад" title="Permanent link">&para;</a></h3>
 <ol>
-<li>У <code>yearly</code> (ноутбук 2) заміни кошик на <code>Milk</code>, <code>Eggs</code>, <code>Sugar</code>. Пам'ятай про одиниці: <code>Eggs</code> продаються десятками — перевір <code>unit</code> перед усередненням.</li>
+<li>У <a href="#matplotlib">прикладі з <code>yearly</code></a> заміни кошик на <code>Milk</code>, <code>Eggs</code>, <code>Sugar</code>. Пам'ятай про одиниці: <code>Eggs</code> продаються десятками — перевір <code>unit</code> перед усередненням.</li>
 <li>Поріг <code>місяців &gt;= 6</code> прибирає 2018 рік (лише грудень). Що покаже графік, якщо поріг прибрати? Чому це неправда?</li>
 </ol>
 <h3 id="спробуй-самостійно">Спробуй самостійно<a class="headerlink" href="#спробуй-самостійно" title="Permanent link">&para;</a></h3>
@@ -3609,7 +3649,7 @@
 </ul>
 <h2 id="документація-і-джерела">Документація і джерела<a class="headerlink" href="#документація-і-джерела" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ноутбуки: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; дані — <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>.</li>
+<li>Перші уроки розділів: <a href="../01_pandas_foundation/"><code>01_pandas_foundation.ipynb</code></a>, <a href="../02_matplotlib/"><code>02_matplotlib.ipynb</code></a>, <a href="../03_seaborn_plotly/"><code>03_seaborn_plotly.ipynb</code></a>, <a href="../04_real_datasets/"><code>04_real_datasets.ipynb</code></a>; дані — <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/data"><code>data/</code></a>.</li>
 <li>pandas: <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a>, <a href="https://pandas.pydata.org/docs/user_guide/groupby.html">Group by: split-apply-combine</a>, <a href="https://pandas.pydata.org/docs/user_guide/reshaping.html">Reshaping and pivot tables</a>, <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series</a>, <a href="https://pandas.pydata.org/docs/user_guide/merging.html">Merge, join, concatenate</a></li>
 <li>Сторітелінг: Cole Nussbaumer Knaflic, <em>Storytelling with Data: Let's Practice!</em> (Wiley, 2019) — контекст і Big Idea (розд. 1), вибір візуалу (2), прибирання зайвого (3), фокус уваги (4), заголовки-висновки й наративна дуга (5–6); сайт <a href="https://www.storytellingwithdata.com/">storytellingwithdata.com</a></li>
 <li><a href="https://matplotlib.org/stable/users/index.html">Matplotlib</a>, <a href="https://seaborn.pydata.org/tutorial.html">seaborn</a>, <a href="https://plotly.com/python/plotly-express/">Plotly Express</a>, <a href="https://dash.plotly.com/">Dash</a></li>
