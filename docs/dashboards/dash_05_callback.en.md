@@ -2,15 +2,25 @@
 
 Lesson 5/12 · [Setup](dash.md#setup) · [Project files](https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread)
 
-From the project directory run `python step_05_callback.py`.
+Before trying step 5, imagine combining the dropdown from step 2 with the bread chart from step 4. Solomiia put them side by side and left the rest of the code unchanged.
 
 ## Step 5. The first callback { #step-5 }
 
-If the notation `@app.callback(...)` is not obvious yet, review [decorators as an architectural tool](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/). Here a decorator registers dependencies between components, and a Python function computes the result.
+“The menu and the chart are on the same page,” Solomiia said. “Try sugar.”
 
-Marta Petrivna asks: "I picked sugar, and the chart is still about bread. Won't it change by itself?" Anna puts the question more precisely: "How do I tell Dash: when *this* menu changes, recalculate *that* chart?"
+Marta Petrivna pointed to the screen. “Sugar up here. Bread down there. Which price am I looking at?”
 
-A **callback** is a function that Dash calls when a property of a component changes. The decorator describes the link: `Input("commodity", "value")` means listen to the `value` property of the `commodity` menu, `Output("trend", "figure")` means put the function result into the `figure` property of the `trend` chart. The `Input` values arrive in the function **as arguments in the same order** as in the decorator.
+Solomiia checked the menu again. “It did change. I can tell you what Marta picked, but I can’t find a single line that tells the chart about it.”
+
+Anna drew two boxes on a slip of paper. “Write down what you can read from the menu in the first one. What would you have to replace in the chart?”
+
+“Read the selected value, use it to make a new chart and put that in the same spot. The menu can stay where it is.”
+
+“Dash calls a function to do that. It’s called a **callback**.”
+
+In the project folder, run `python step_05_callback.py`. Find Solomiia’s two boxes in the code. `Input("commodity", "value")` reads the selected product. `Output("trend", "figure")` says where Dash puts the returned chart.
+
+The [decorator](https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/) above the function connects the two. In this example, Dash passes the selected product to `update_trend`.
 
 ```python title="step_05_callback.py"
 """Step 5. The first callback: choose a product in the menu → the chart is redrawn."""
@@ -51,7 +61,7 @@ if __name__ == "__main__":
 1. Empty axes, as in step 2: the callback waits for the menu to change.
 2. The bread chart.
 
-At startup Dash calls every callback once with the initial values, so the chart appears at once, without a click.
+Check the initial value of the dropdown before you open the answer.
 
 ??? success "Check yourself"
 
@@ -80,7 +90,7 @@ sequenceDiagram
     B-->>U: Plotly.js redraws the chart
 ```
 
-The browser does not reload the page: it sends only the **changed value** to the server and gets back only the **new property** `figure`. Python works only on the server; in the browser there are React and Plotly.js. The full request cycle is in the reference page, ["The full cycle of network interaction"](../reference/dash_architecture.md#the-full-cycle-of-network-interaction).
+Here the browser sends the current value of the one input and receives a new `figure`. With several inputs, the server receives their current values together, even if only one changed. Python works only on the server; in the browser there are React and Plotly.js. The full request cycle is in the reference page, ["The full cycle of network interaction"](../reference/dash_architecture.md#the-full-cycle-of-network-interaction).
 
 !!! warning "Typical mistake: an id with a typo"
     A callback listens to a component that is not in the layout, for example `Input("comodity", "value")` instead of `"commodity"`. Python does not fail: the server starts, and the browser error panel (`debug=True`) shows:
@@ -108,7 +118,7 @@ Anna covered the function body with her hand, leaving just the decorator.
 
 “`Input("place", "value")` reads the selection. `Output("result", "children")` puts the result in that section. So I can update the heading, numbers and call list together and leave the other menus alone.”
 
-“We call that function a **callback**.”
+“The same callback pattern again,” Solomiia said. “But this time there are five inputs. If I change just the date, the function still needs the place and the time.”
 
 Solomiia selected 10:03 and then changed the date to November 4. She checked that both the four parcels and the reminder about R4 disappeared. Trace the value of `metrics` in `render` when the log is missing. Then find the corresponding input and output for the price chart.
 

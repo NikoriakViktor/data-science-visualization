@@ -14,7 +14,7 @@ This reference is not a list of definitions. It is the story of one analyst. You
 !!! note "📖 Story"
     Go back a few months to Anna’s first Monday at the charity. She hasn’t met Solomiia yet.
 
-    **Anna** has just started as an analyst at the **“Bread Basket”** charity fund, which delivers food boxes across Ukraine. She knows Python and a little pandas: about as much as you do after the first notebook of the book.
+    **Anna** has just started as an analyst at the **“Bread Basket”** charity fund, which delivers food boxes across Ukraine. She knows Python and a little pandas: about as much as you do after the [opening pandas lessons](../01_pandas_foundation.ipynb).
 
     **Marta Petrivna** is the head of the fund. Every day she decides where the truck goes and what is in it. She has little time: she does not need a table with 112 thousand rows, she needs the answer to “where do we deliver and why”.
 
@@ -53,7 +53,7 @@ Twelve rows, three markets, four months. On this small table we will go all the 
 
 ---
 
-### One call before the meeting
+### One call before the meeting { #one-call }
 
 Later, Anna handed the same table to Solomiia. Her first pencil note was still on the back. “Kharkiv. Call back.”
 
@@ -67,7 +67,17 @@ Later, Anna handed the same table to Solomiia. Her first pencil note was still o
 
 “I’d asked Anna to check whether Taras had mixed up the loaf weights,” Marta Petrivna put in. “Which market would you check first?”
 
-Solomiia turned the sheet over. After “Call back” she added “Check loaf weight”. On a separate line she wrote “Get actual purchase quantities for the budget”.
+“Kharkiv. But I still get Lviv when I add up the money. If you’d just told me to start with the biggest, I could have made either call and defended it.”
+
+Anna wrote **biggest** on the back of the sheet and handed her the pencil.
+
+“Biggest what?”
+
+“Rise per loaf if I’m checking a price. Increase in the bill if I’m planning the budget. And I made up those quantities for the exercise. I’d better ask the warehouse how much we actually buy.”
+
+“You’ve just chosen a **metric** for each decision,” Anna said.
+
+Solomiia wrote both endings beside Anna’s word. After “Call back” she added “Check loaf weight”. On a separate line she wrote “Get actual purchase quantities for the budget”.
 
 **Check yourself.** If Kharkiv confirms the weight, can you sign off on the budget? Go back to the question and find three numbers missing from Taras’s file.
 
