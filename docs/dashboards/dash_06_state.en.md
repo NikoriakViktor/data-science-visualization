@@ -22,7 +22,17 @@ Anna pointed at a draft email.
 
 Solomiia sketched another example. A city name could wait in a search box until someone pressed Search.
 
-Marta Petrivna wants to look only at the "war" years. We add a `dcc.RangeSlider` with years. Anna asks herself: "If the slider becomes an `Input`, how many times will the chart be recalculated while Marta Petrivna drags the handle from 2014 to 2022?" The answer: for every intermediate year, eight recalculations instead of one. So:
+“Then why bother with a button?” Anna asked. “What if we just wait until Marta lets go of the slider?”
+
+Solomiia drew a line between two actions on the page. First Marta selects 2022. Then she chooses sugar.
+
+“Halfway through, the chart would still show bread, just for fewer years. That could be the picture she sends to the board.” She crossed out the line. “Letting go tells us she’s finished moving one handle. How would we know she’s finished asking her question?”
+
+“What would count as her signature?”
+
+“The button. Until she presses it, both choices are a draft.”
+
+There are two separate decisions. By default, [RangeSlider](https://dash.plotly.com/dash-core-components/rangeslider) updates `value` when the user releases the handle (`updatemode="mouseup"`). A single drag across eight years can therefore produce just one change to `value`. With `updatemode="drag"`, it can produce several. Whether that change triggers this callback depends on how we connect the property.
 
 - **`Input("show", "n_clicks")`** is the trigger: the callback fires only on a button press (`n_clicks` is a press counter);
 - **`State("commodity", "value")`, `State("years", "value")`**: the values are read at the moment of the call, but changing them does **not** start the callback;
