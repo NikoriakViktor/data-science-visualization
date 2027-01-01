@@ -4,7 +4,7 @@
 
 ![Data analysis with Dash and pandas: charts, a table and a dashboard](assets/img/data-analysis-dash-pandas.webp){ width="1536" height="840" style="height:auto;border-radius:12px" }
 
-**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 30 December 2026
+**Author:** Viktor Nikoriak · **Edition:** 1.0 · **Python:** 3.12 · **Updated:** 1 January 2027
 
 An open book about data analysis and visualization in Python: the way from a table in pandas, through charts in Matplotlib, Seaborn and Plotly and SQL in DuckDB, to your own interactive dashboards in Streamlit and Dash.
 Examples draw on open Ukrainian data about food prices, salaries, exchange rates, ports and climate, alongside fictional scenarios.
@@ -28,7 +28,7 @@ In [Python Fundamentals](https://nikoriak.dev/python-fundamentals/en/), Maksym t
 Later two more people join the story: **Uliana**, the coordinator of the donor organization that pays for the fund's purchases
 (chapters 2–4), and **Ihor**, the technical director of the delivery service "Smachno", the same one that Anna started to write; now it is a partner of the fund (chapter 5).
 
-When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit_13_deploy.md#socratic-dialogue), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb) · [Defending a budget. One kopeck](08b_budget.ipynb), Anna must decide whether to step in when the room goes quiet.
+When you reach [the checks before dispatch](05a_quality.ipynb), notice who’s asking the questions now. In [the dashboard conversation](dashboards/streamlit_13_deploy.md#socratic-dialogue), Solomiia waits for Taras to spot his own mistake. At [the defence](08a_defence.ipynb), Anna must decide whether to step in when the room goes quiet.
 
 ## What is inside
 
