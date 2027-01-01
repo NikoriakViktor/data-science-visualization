@@ -6,7 +6,7 @@ Four chapters are behind you. Anna read the WFP and FAO files with pandas (Chapt
 
 Between the first table and the charts, Anna and Solomiia worked through [statistics, from averages to choosing a test](01a_statistics.ipynb). One question from those conversations returns here. Whom will we miss if we keep only complete rows?
 
-This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries. The material: three notebooks and a Dash app; plus a fourth notebook on extra datasets.
+This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 thousand records from 27 markets — the oblast capitals and Kyiv), the hryvnia exchange rate, external debt, World Bank indicators, salaries from the State Statistics Service, daily port activity and prices in 71 countries.
 
 !!! note "📖 The story"
     Remember [Solomiia’s two calls on Friday](01_pandas_foundation.ipynb)? Anna nearly kept only the last entry. Now, looking back over four chapters, Solomiia returns to the two questions **Marta Petrivna**, head of the **Bread Basket** charity, asked that first Monday.
@@ -17,7 +17,7 @@ This part uses real data about Ukraine: WFP food prices for 2014–2026 (112 tho
 
     Solomiia writes the two questions on separate pages of her notebook. She leaves the rest of the second page blank.
 
-The idea of storytelling comes from Cole Nussbaumer Knaflic's book *“Storytelling with Data: Let's Practice!”* (SWD). First the analyst **explores** the data (exploratory: opens a hundred “oysters” to find two “pearls”), then **explains** (explanatory: shows the audience only the pearls). Notebooks 1–4 are exploration; the dashboard and the final conclusion for Marta Petrivna are explanation. The plot follows a **narrative arc**:
+The idea of storytelling comes from Cole Nussbaumer Knaflic's book *“Storytelling with Data: Let's Practice!”* (SWD). First the analyst **explores** the data (exploratory: opens a hundred “oysters” to find two “pearls”), then **explains** (explanatory: shows the audience only the pearls). Chapters 1–4 are exploration; the dashboard and the final conclusion for Marta Petrivna are explanation. The plot follows a **narrative arc**:
 
 ```mermaid
 flowchart LR
@@ -26,9 +26,9 @@ flowchart LR
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
-    P["plot<br>Marta's question,<br>WFP files<br>(notebook 1)"] --> T["tension<br>National Average<br>disappears after 2017,<br>units differ"]
-    T --> C["climax<br>oil ×6, the break of 2022,<br>prices alongside the rate<br>(notebooks 2–3)"]
-    C --> F["falling action<br>salaries, ports,<br>the world — we check<br>(notebook 4)"]
+    P["plot<br>Marta's question,<br>WFP files<br>(chapter 1)"] --> T["tension<br>National Average<br>disappears after 2017,<br>units differ"]
+    T --> C["climax<br>oil ×6, the break of 2022,<br>prices alongside the rate<br>(chapters 2–3)"]
+    C --> F["falling action<br>salaries, ports,<br>the world — we check<br>(chapter 4)"]
     F --> R["resolution<br>dashboard and Big Idea<br>for Marta<br>(Dash)"]
 
     class P step
@@ -37,6 +37,12 @@ flowchart LR
     class F step
     class R success
 ```
+
+Each Colab button opens the first lesson of a chapter. To revisit a specific question, go straight to the example.
+
+- **Which markets are missing?** Compare [the groups](01_pandas_07_groupby.ipynb) and [incomplete periods](01_pandas_08_dates.ipynb).
+- **Did prices rise together?** Start with [a common baseline](02_matplotlib_03_index.ipynb), then check [the scatter plots](03_seaborn_04_pairplot.ipynb).
+- **Could someone buy more bread on a salary?** [Join the tables by year](04_real_06_merge.ipynb) and [check the units](04_real_07_bread.ipynb).
 
 | Step | Material | What we learn |
 |---|---|---|
@@ -140,7 +146,7 @@ port activity                                      42,288 rows    4.8 MB
 WFP prices, 71 countries, 2026                    245,288 rows   32.0 MB
 ```
 
-Plus the State Statistics salary table (`101-…-pr.csv` and `.xlsx`) — we work with it in notebook 4, because it is “dirty”.
+Plus the State Statistics salary table (`101-…-pr.csv` and `.xlsx`) — we work with it in chapter 4, because it is “dirty”.
 
 ## The analyst's pipeline
 
@@ -171,12 +177,12 @@ flowchart TD
 
 In real life the longest step is **cleaning**. In this part it did not happen in an exercise but in the data itself — see the next section.
 
-## Notebook 1. pandas { #pandas }
+## Chapter 1. pandas { #pandas }
 
 !!! note "📖 The story · the plot"
     The first thing Marta Petrivna wants to know is the simplest: “Is sugar more expensive this month than last month?” Anna could open the CSV in Excel and calculate the average for each city on a calculator. But there are 27 cities, dozens of products and more than a hundred months. She needs a tool that calculates “by group” with one command.
 
-The notebook starts with a model: a **DataFrame** is a table where every column is a `Series` of one type, and the rows are aligned by an index. Then come memory and types (`category`, PyArrow), reading CSV, inspection, filtering, grouping, dates and joining. The analyst's main operation is **Split-Apply-Combine**: split the data into groups, apply a function to each one, combine the result.
+Start with a single [Series](01_pandas_foundation.ipynb). In a [DataFrame](01_pandas_02_dataframe.ipynb), each column is a Series and the rows share an index. The analyst's main operation is **Split-Apply-Combine**: split the data into groups, apply a function to each one, combine the result.
 
 Here it is at work — the average sugar price in four oblast capitals on two dates:
 
@@ -238,7 +244,7 @@ flowchart TD
     class C1 success
 ```
 
-`groupby` is lazy: until you call an aggregation (`mean`, `sum`, `agg`), it only remembers how to split the data. There are more details in the notebook (section 7) and in the reference guide, [the “Grouping” pattern](reference/data_analytics.md#-33-grouping).
+`groupby` is lazy: until you call an aggregation (`mean`, `sum`, `agg`), it only remembers how to split the data. There are more details in [the groupby lesson](01_pandas_07_groupby.ipynb) and in the reference guide, [the “Grouping” pattern](reference/data_analytics.md#-33-grouping).
 
 !!! tip "How Anna would say it to Marta Petrivna"
     Not “the mean of `price` by `date` is 30.21 and 31.08”, but: **“Sugar went up by 87 kopiikas on average in a month — from 30.21 to 31.08 UAH/kg; it is most expensive in Kyiv.”** A number with a unit, a direction and one detail that is easy to remember.
@@ -266,7 +272,7 @@ Bread (wheat) at country level: 0
 
 Since 2018 WFP publishes prices **for regional markets only**. A chart built on the National Average rows would stop in 2017 — and you would simply not see “the break of 2022”.
 
-So in notebooks 1–3 the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately. In notebook 2 these steps repeat, so they become the function `national_average`:
+So in chapters 1–3 the national average is calculated as a **simple mean over all markets** — with the same Split-Apply-Combine. The work is split into four steps, and you can check each one separately. In notebook 2 these steps repeat, so they become the function `national_average`:
 
 ```python
 # 1. The country average from WFP: only up to the end of 2017
@@ -289,6 +295,30 @@ National Average: 2014-03-15 — 2026-08-15
 {'National Average': 986, 'National Average (calculated)': 3787}
 ```
 
+### Which loaf would you buy?
+
+“Thirty hryvnias at both bakeries. I’ll tell Taras to stop at the closer one.”
+
+Anna turned over two price tags from their practice set. One read 500 g, the other 750 g.
+
+Solomiia held her thumb over the weights.
+
+“I read both prices correctly. How did I manage to promise Marta the same amount of bread?”
+
+“Try putting a kilo and a half on each side of the scales.”
+
+“Three small loaves or two large ones. Ninety hryvnias here, sixty there.” Solomiia picked up her pencil again. “I need the price for the same weight. Forty hryvnias a kilo for the larger loaf, sixty for the smaller one.”
+
+“That’s the **unit price**. What if the old receipt just says ‘one loaf’?”
+
+“I’ll leave the price per kilo blank until I find the weight.” She opened the milk file on her own. “And these litres and kilos need separate lines. I can’t convert them from the price tag alone.”
+
+She texted Taras. “Could you get the weight in the photo too?”
+
+“I’ll bring you the label. And the end piece.”
+
+She smiled. She’d only told him once which part she liked.
+
 !!! warning "Limits of this calculation"
     **Units.** The official “National Average” for rye bread (2014–2017) is the price of a **loaf** (`Loaf`), while regional markets since 2018 give the price of a **kilogram** (`KG`). The bread charts in the notebooks that take `commodity.str.contains('Bread')` compare different units and different kinds of bread after 2017 — before you draw a conclusion, filter by `unit`. In the same way, milk and sour cream appear both in `L` and in `KG`.
 
@@ -297,12 +327,12 @@ National Average: 2014-03-15 — 2026-08-15
 !!! tip "Section takeaway"
     **A Big Idea for yourself (not for Marta):** “The 'across Ukraine' series after 2017 is our own calculation, not an official number; I add this note to country-level conclusions.” An analyst who knows the limits of their data earns trust — and in a story, trust matters more than a beautiful chart.
 
-## Notebook 2. matplotlib { #matplotlib }
+## Chapter 2. matplotlib { #matplotlib }
 
 !!! note "📖 The story · climax"
     Now Anna has a continuous series for 2014–2026. Marta Petrivna asks: “What went up the most?” You cannot compare potatoes (UAH/kg) with oil (UAH/L) directly — the units differ. Anna remembers a simple trick from everyday life: nobody compares a 2014 salary with a 2026 salary in hryvnias — people say “it grew 3 times”. The same works here: an **index, 2014 = 100**.
 
-Matplotlib is a “low-level engine”: a **Figure** (the canvas) holds one or several **Axes** (coordinate systems), and everything is drawn with the methods `ax.plot`, `ax.bar`, `ax.hist`. The notebook goes through line, bar, histogram, subplots and styles on the same prices.
+Matplotlib is a “low-level engine”: a **Figure** (the canvas) holds one or several **Axes** (coordinate systems), and everything is drawn with the methods `ax.plot`, `ax.bar`, `ax.hist`. The chapter goes through line, bar, histogram, subplots and styles on the same prices.
 
 An example: how the prices of three basic products changed compared with 2014. The prices have different units (kg, L), so we compare **indexes** (2014 = 100) — one axis, one scale. The products are chosen so that their **unit stays the same** in all years (more about bread below):
 
@@ -413,12 +443,12 @@ It is the same data, but now the eye goes first to the orange line, and the titl
     ??? success "Answer"
         Label one moment right on the chart (`ax.annotate`) — for example, the jump from 2020 to 2021 (index 231 → 380) — and mention it in the title. A new colour would only scatter attention; a text annotation leads the eye where it needs to go.
 
-## Notebook 3. seaborn and Plotly { #seaborn-plotly }
+## Chapter 3. seaborn and Plotly { #seaborn-plotly }
 
 !!! note "📖 The story · “but why?”"
     Marta Petrivna looks at the orange oil line and asks the main question: “But why?” Taras says from the doorway: “It's all the dollar rate!” It sounds convincing — but Anna already knows that “sounds convincing” and “confirmed by data” are different things. It is time to move from descriptive analytics (“what happened”) to diagnostic analytics (“why”).
 
-Three levels of visualization: **matplotlib** — full control, **seaborn** — statistics and style in one call (boxplot, heatmap, pairplot), **Plotly** — interactivity (hover, zoom, RangeSlider). The central part of the notebook is the “prices ↔ UAH/USD rate” pairplot before and after 2022. Here is the correlation it shows, on fresh data:
+Three levels of visualization: **matplotlib** — full control, **seaborn** — statistics and style in one call (boxplot, heatmap, pairplot), **Plotly** — interactivity (hover, zoom, RangeSlider). The central part of [lesson four](03_seaborn_04_pairplot.ipynb) is the “prices ↔ UAH/USD rate” pairplot before and after 2022. Here is the correlation it shows, on fresh data:
 
 ```python
 rates = pd.read_csv(os.path.join(DATA_DIR, "exchange-rates_ukr.csv"), usecols=["StartDate", "Months", "Value"], parse_dates=["StartDate"])
@@ -452,7 +482,7 @@ From 2022 onwards the correlation with the exchange rate rose from 0.68 to 0.78 
 !!! tip "Section takeaway"
     “Taras, if all we knew were prices and exchange rates, which row would tell us what oil would have cost if the rate had stayed the same?”
 
-## Notebook 4. Real data, real problems { #extra }
+## Chapter 4. Real data, real problems { #extra }
 
 !!! note "📖 The story · checking from different sides"
     Before the meeting with Marta Petrivna, Anna asks herself uncomfortable questions. “Oil ×6” — is that a lot or a little, if salaries grew too? Is 2022 really a break, or just a coincidence? Is food in Ukraine cheap compared with the world? Taras brings new files — each with its own “illness”.
@@ -586,7 +616,7 @@ The “Prices and exchange rate” tab — the product price next to the UAH/USD
 !!! note "📖 The story"
     Taras shows Marta Petrivna the “Prices and exchange rate” tab: “You see, the lines go together!” Anna silently changes the scale of the right axis — and the lines move apart. The same data, the opposite impression. It is time to show a more honest way.
 
-On the “Prices and exchange rate” tab the dashboard draws the price and the rate on **two vertical axes**. Such a chart is easy to “tune”: shift the scale of one axis and the lines come together or move apart, although the data is the same. A more honest alternative is to bring both series to a common base, as in notebook 2: an index, 2014 = 100.
+On the “Prices and exchange rate” tab the dashboard draws the price and the rate on **two vertical axes**. Such a chart is easy to “tune”: shift the scale of one axis and the lines come together or move apart, although the data is the same. A more honest alternative is to bring both series to a common base, as in [Matplotlib lesson 3](02_matplotlib_03_index.ipynb): an index, 2014 = 100.
 
 ```python
 sugar = (
@@ -613,7 +643,7 @@ Now both series are on one scale of “how many times since the start”, and th
 
 ### Change the example
 
-1. In `yearly` (notebook 2), replace the basket with `Milk`, `Eggs`, `Sugar`. Remember the units: `Eggs` are sold in tens — check `unit` before averaging.
+1. In [the example with `yearly`](#matplotlib), replace the basket with `Milk`, `Eggs`, `Sugar`. Remember the units: `Eggs` are sold in tens — check `unit` before averaging.
 2. The threshold `місяців >= 6` removes 2018 (December only). What will the chart show if you remove the threshold? Why would that be untrue?
 
 ### Try it yourself
@@ -747,7 +777,7 @@ In [Chapter 5](05_duckdb_data_lake.ipynb) Marta will ask for a report from the p
 
 ## Documentation and sources
 
-- Notebooks: [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb), [`02_matplotlib.ipynb`](02_matplotlib.ipynb), [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb), [`04_real_datasets.ipynb`](04_real_datasets.ipynb); data — [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data).
+- Opening lessons: [`01_pandas_foundation.ipynb`](01_pandas_foundation.ipynb), [`02_matplotlib.ipynb`](02_matplotlib.ipynb), [`03_seaborn_plotly.ipynb`](03_seaborn_plotly.ipynb), [`04_real_datasets.ipynb`](04_real_datasets.ipynb); data — [`data/`](https://github.com/NikoriakViktor/data-science-visualization/tree/main/data).
 - pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html), [Group by: split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html), [Reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html), [Time series](https://pandas.pydata.org/docs/user_guide/timeseries.html), [Merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html)
 - Storytelling: Cole Nussbaumer Knaflic, *Storytelling with Data: Let's Practice!* (Wiley, 2019) — context and Big Idea (ch. 1), choosing a visual (2), removing clutter (3), focusing attention (4), takeaway titles and the narrative arc (5–6); website [storytellingwithdata.com](https://www.storytellingwithdata.com/)
 - [Matplotlib](https://matplotlib.org/stable/users/index.html), [seaborn](https://seaborn.pydata.org/tutorial.html), [Plotly Express](https://plotly.com/python/plotly-express/), [Dash](https://dash.plotly.com/)
