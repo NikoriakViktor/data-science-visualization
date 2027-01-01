@@ -121,6 +121,24 @@ We opened the page and reloaded it twice (`F5`). In the terminal:
 
 The script ran three times, the CSV was read once.
 
+### The price Taras corrected
+
+“Refresh it,” Taras said. “I fixed the first price in the CSV.”
+
+Solomiia pressed F5. The terminal printed the start message. The old price was still there.
+
+“I know the script ran. And I know he saved the file. Which line would have had to run for me to see his correction?”
+
+Anna covered the function body. “What can the wrapper see when you call it?”
+
+“Same function. Empty parentheses. Yesterday’s file and today’s look exactly alike from here.” Solomiia turned to Taras. “When you send a correction, give the file a revision number. I’ll pass that number into the function.”
+
+That number becomes part of the **cache key**. An unchanged key can return an earlier result. A new revision makes the function read the file again.
+
+**Test the idea on a copy.** Replace `def load_prices():` with `def load_prices(revision):` and call it with `prices = load_prices(st.number_input("Revision", min_value=1, step=1))`. Start at 1. Correct a visible price in your copy of the CSV and rerun with 1, then select 2. Watch the two terminal messages. What happens if you return to 1 while both entries are still cached?
+
+The old price can reappear. The number labels a cached result. It cannot recover an old file once that result is gone.
+
 !!! success "How much it gives: measurements"
     We measured both variants on the same computer (Streamlit 1.68, pandas 3.1, `time.perf_counter`):
 
@@ -146,8 +164,6 @@ The rule from the reference page, section ["Caching: `st.cache_data` and `st.cac
 
 ---
 
----
-
-**Try it yourself.** Read the WFP price CSV once. Change the year and use terminal messages to check whether Streamlit opened the file again.
+**Try it yourself.** With the original script, predict which message will appear after `load_prices.clear()` runs just before the next call. Explain your prediction to Taras.
 
 ← [2. Why Streamlit reruns your script](streamlit_02_rerun.md) · [4. Streamlit sidebar filters](streamlit_04_filters.md) →
