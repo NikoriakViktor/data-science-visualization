@@ -3441,11 +3441,16 @@
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
 <p>Lesson 5/12 · <a href="../dash/#setup">Setup</a> · <a href="https://github.com/NikoriakViktor/data-science-visualization/tree/main/projects/dash_bread">Project files</a></p>
-<p>From the project directory run <code>python step_05_callback.py</code>.</p>
+<p>Before trying step 5, imagine combining the dropdown from step 2 with the bread chart from step 4. Solomiia put them side by side and left the rest of the code unchanged.</p>
 <h2 id="step-5">Step 5. The first callback<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h2>
-<p>If the notation <code>@app.callback(...)</code> is not obvious yet, review <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/">decorators as an architectural tool</a>. Here a decorator registers dependencies between components, and a Python function computes the result.</p>
-<p>Marta Petrivna asks: "I picked sugar, and the chart is still about bread. Won't it change by itself?" Anna puts the question more precisely: "How do I tell Dash: when <em>this</em> menu changes, recalculate <em>that</em> chart?"</p>
-<p>A <strong>callback</strong> is a function that Dash calls when a property of a component changes. The decorator describes the link: <code>Input("commodity", "value")</code> means listen to the <code>value</code> property of the <code>commodity</code> menu, <code>Output("trend", "figure")</code> means put the function result into the <code>figure</code> property of the <code>trend</code> chart. The <code>Input</code> values arrive in the function <strong>as arguments in the same order</strong> as in the decorator.</p>
+<p>“The menu and the chart are on the same page,” Solomiia said. “Try sugar.”</p>
+<p>Marta Petrivna pointed to the screen. “Sugar up here. Bread down there. Which price am I looking at?”</p>
+<p>Solomiia checked the menu again. “It did change. I can tell you what Marta picked, but I can’t find a single line that tells the chart about it.”</p>
+<p>Anna drew two boxes on a slip of paper. “Write down what you can read from the menu in the first one. What would you have to replace in the chart?”</p>
+<p>“Read the selected value, use it to make a new chart and put that in the same spot. The menu can stay where it is.”</p>
+<p>“Dash calls a function to do that. It’s called a <strong>callback</strong>.”</p>
+<p>In the project folder, run <code>python step_05_callback.py</code>. Find Solomiia’s two boxes in the code. <code>Input("commodity", "value")</code> reads the selected product. <code>Output("trend", "figure")</code> says where Dash puts the returned chart.</p>
+<p>The <a href="https://nikoriak.dev/python-fundamentals/en/03_functions/06_decorators_architecture/">decorator</a> above the function connects the two. In this example, Dash passes the selected product to <code>update_trend</code>.</p>
 <div class="highlight"><span class="filename">step_05_callback.py</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""Step 5. The first callback: choose a product in the menu → the chart is redrawn."""</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dash</span><span class="p">,</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">dcc</span><span class="p">,</span> <span class="n">html</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -3483,7 +3488,7 @@
 <li>Empty axes, as in step 2: the callback waits for the menu to change.</li>
 <li>The bread chart.</li>
 </ol>
-<p>At startup Dash calls every callback once with the initial values, so the chart appears at once, without a click.</p>
+<p>Check the initial value of the dropdown before you open the answer.</p>
 <details class="success">
 <summary>Check yourself</summary>
 <p>Option 2. We opened the page in a browser (Playwright, headless Chromium) and counted the requests to <code>/_dash-update-component</code>: right after loading there is exactly one, for <code>trend.figure</code>, without any changed input. This is the initial call <code>update_trend("Bread (first grade flour)")</code>. After choosing sugar there is one more request, now with a changed <code>commodity.value</code>.</p>
@@ -3505,7 +3510,7 @@
     F--&gt;&gt;S: return fig
     S--&gt;&gt;B: figure JSON
     B--&gt;&gt;U: Plotly.js redraws the chart</code></pre>
-<p>The browser does not reload the page: it sends only the <strong>changed value</strong> to the server and gets back only the <strong>new property</strong> <code>figure</code>. Python works only on the server; in the browser there are React and Plotly.js. The full request cycle is in the reference page, <a href="../../reference/dash_architecture/#the-full-cycle-of-network-interaction">"The full cycle of network interaction"</a>.</p>
+<p>Here the browser sends the current value of the one input and receives a new <code>figure</code>. With several inputs, the server receives their current values together, even if only one changed. Python works only on the server; in the browser there are React and Plotly.js. The full request cycle is in the reference page, <a href="../../reference/dash_architecture/#the-full-cycle-of-network-interaction">"The full cycle of network interaction"</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Typical mistake: an id with a typo</p>
 <p>A callback listens to a component that is not in the layout, for example <code>Input("comodity", "value")</code> instead of <code>"commodity"</code>. Python does not fail: the server starts, and the browser error panel (<code>debug=True</code>) shows:</p>
@@ -3523,7 +3528,7 @@
 <p>Anna covered the function body with her hand, leaving just the decorator.</p>
 <p>“Find where it says which selection to read and where to send the answer.”</p>
 <p>“<code>Input("place", "value")</code> reads the selection. <code>Output("result", "children")</code> puts the result in that section. So I can update the heading, numbers and call list together and leave the other menus alone.”</p>
-<p>“We call that function a <strong>callback</strong>.”</p>
+<p>“The same callback pattern again,” Solomiia said. “But this time there are five inputs. If I change just the date, the function still needs the place and the time.”</p>
 <p>Solomiia selected 10:03 and then changed the date to November 4. She checked that both the four parcels and the reminder about R4 disappeared. Trace the value of <code>metrics</code> in <code>render</code> when the log is missing. Then find the corresponding input and output for the price chart.</p>
 <p>“Find the line where we call <code>update_trend("Sugar")</code>.”</p>
 <p>“I see a <code>def</code>, but no call. I was about to add one at the bottom.”</p>

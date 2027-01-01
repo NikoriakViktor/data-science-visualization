@@ -3369,7 +3369,9 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="the-note-becomes-a-table-dataframe">The note becomes a table: DataFrame<a class="anchor-link headerlink" href="#the-note-becomes-a-table-dataframe">¶</a></h2>
-<p>For a separate exercise Taras puts together a four-market table that includes Odesa, milk prices and regions. Now the note has several columns of different types, and Anna asks herself: "A Series holds one type and one column. Where do I put both the prices and the region names?" She tries to build the note from a dictionary of columns:</p>
+<p>Taras added Odesa and wrote the region beside each market. Solomiia put the two notes side by side.</p>
+<p>“Lviv is second on both lists. If I move Odesa to the top of the milk list alone, whose milk price will Lviv get?”</p>
+<p><strong>Before you run the code</strong>, find the second item in each list. Read those four items aloud as one sentence. The dictionary keys will become column names. pandas pairs the items in these lists by position.</p>
 </div>
 </div>
 </div>
@@ -3525,31 +3527,31 @@ dtype: object</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Each column has its own type: names are text (<code>str</code>), prices are decimal numbers. One column taken separately is again a Series. The whole table is called a <strong>DataFrame</strong>.</p>
-<p>A table always describes something real. Taras's note describes markets, and every part of it matches something in life:</p>
+<p>“Lviv, bread 32, milk 32.50, West. If I moved 38.50 to the front, Lviv would get Kyiv’s 34. All four lists would still be the same length. The program would happily print the wrong price.”</p>
+<p>Solomiia drew a line across the note. “If I move a market, everything on this line goes with it.”</p>
 <table>
 <thead>
 <tr>
-<th>In life</th>
-<th>In the table</th>
+<th>On the note</th>
+<th>In pandas</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>One market</td>
-<td><strong>row</strong></td>
+<td>All the entries for one market</td>
+<td>A <strong>row</strong></td>
 </tr>
 <tr>
-<td>What Taras wrote down about it: the bread price, the milk price, the region</td>
-<td><strong>column</strong></td>
+<td>One detail, such as the milk price, for every market</td>
+<td>A <strong>column</strong>. Selecting it alone gives a Series.</td>
 </tr>
 <tr>
-<td>The name you can find this market by</td>
-<td><strong>index</strong></td>
+<td>The labels used to look up rows</td>
+<td>The <strong>index</strong></td>
 </tr>
 </tbody>
 </table>
-<p>For now the index holds the numbers 0 to 3 instead of names. Anna makes the market name the index:</p>
+<p>At first the rows are labelled 0 through 3. Solomiia uses <code>set_index("market")</code> to give them market names instead. Predict which selection will give Taras all the details for Lviv.</p>
 </div>
 </div>
 </div>
@@ -3623,6 +3625,7 @@ Name: Lviv, dtype: object</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><code>note["bread"]</code> returned a column, but for the Lviv row we had to ask with <code>note.loc["Lviv"]</code>. Remember: in a DataFrame <code>df["a"]</code> is the column <code>"a"</code>; if you need a row, use <code>df.loc["a"]</code>.</p>
+<p>For just the two prices, use <code>note.loc["Lviv", ["bread", "milk"]]</code>. The part before the comma chooses the row. The list after it chooses the columns.</p>
 </div>
 </div>
 </div>
