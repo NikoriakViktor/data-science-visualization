@@ -1,8 +1,16 @@
 name: Ukrainian book PDF
 on:
   workflow_dispatch:
+    inputs:
+      zenodo_doi:
+        description: 'Optional reserved Zenodo DOI for this edition'
+        type: string
+        required: false
   pull_request:
     paths:
+      - 'publishing/**'
+      - 'CITATION.cff'
+      - 'tools/*edition.py'
       - 'tools/book_pdf.py'
       - 'requirements-pdf.txt'
       - '.github/workflows/book-pdf.yml'
@@ -14,6 +22,9 @@ on:
       - 'data/README.md'
       - 'mkdocs.yml'
       - 'LICENSE*'
+      - 'publishing/**'
+      - 'CITATION.cff'
+      - 'tools/*edition.py'
       - 'tools/book_pdf.py'
       - 'requirements-pdf.txt'
       - '.github/workflows/book-pdf.yml'
@@ -23,6 +34,8 @@ jobs:
   pdf:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    env:
+      BOOK_DOI: ${{ inputs.zenodo_doi }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +45,7 @@ jobs:
           python-version: '3.12'
       - run: |
           pip install -r requirements-pdf.txt
+          python tools/test_edition.py
           python -m playwright install --with-deps chromium --only-shell
           curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js -o mermaid.js
           curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.1.0/plotly.min.js -o plotly.js
